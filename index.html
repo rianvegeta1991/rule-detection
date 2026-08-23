@@ -402,6 +402,17 @@
     border:2.5px solid rgba(var(--bub,250,204,21),0.98); animation:bubRing 0.55s ease-out forwards;
   }
   @keyframes bubRing{ from{transform:scale(0.45); opacity:1;} to{transform:scale(1.4); opacity:0;} }
+  /* Online-Duell: der "Geist" des Gegners. Er zeigt nur, an welcher Stelle der Gegner gerade auf
+     SEINER eigenen Strecke faehrt – deutlich durchscheinend und entfaerbt, damit er nie mit der
+     eigenen Figur verwechselt wird. Er liegt unter dem eigenen Auto und beruehrt nichts. */
+  .race-ghost{z-index:4; opacity:0.3; pointer-events:none;
+    transition:left .22s linear, top .22s linear, transform .13s ease-out, opacity .45s ease;}
+  .race-ghost svg{filter:grayscale(1) brightness(1.3) !important;}
+  .race-ghost::before{content:''; position:absolute; inset:-12%; border-radius:50%; pointer-events:none;
+    border:1.5px dashed var(--p2); opacity:0.8;}
+  .race-ghost.tot{opacity:0.13;}
+  .race-ghost.tot::before{border-style:solid;}
+  .race-ghost.weg{display:none;}
   .race-grid{position:relative; display:grid; gap:2px; padding:4px; border-radius:10px; border:1px solid rgba(var(--accent-rgb),0.5); box-shadow:0 0 22px rgba(var(--accent-rgb),0.2); background:#0b1220; margin:0 auto; overflow:hidden;}
   /* im Spiel bringt die Bodenebene die Farbe mit – der Gitterhintergrund wuerde sie verdecken */
   .race-view .race-grid{background:transparent;}
@@ -1602,10 +1613,11 @@
     </details>
     <details class="ed-adv">
       <summary data-en="Racing mode">Racing-Modus</summary>
-      <div class="intro" style="margin-top:8px;" data-en="Your car drives along the bottom edge while the road rushes towards you. <b>&#9664; / &#9654;</b> steer, <b>A</b> lifts the car 2.5 cells (then a 3-cell cooldown), <b>B</b> keeps the current colour rule for 2 rows &ndash; even if you leave the zone. Bombs and rockets end the run, coins score points. As in field and circle mode the <b>colour zones</b> twist your input, and they do it in secret: working them out is the actual job. A hit only counts once car and obstacle clearly overlap &ndash; clipping the edge is still fine.<br><br><b>Finish line:</b> with &#8222;Endless&#8221; switched off in the settings a chequered finish line comes in after <b>2:30</b> of driving &ndash; drive through it and you have won. Every <b>coin</b> you pick up pulls it one <b>second</b> closer &ndash; collecting gets you there sooner. With &#8222;Endless&#8221; on you drive as before, until something gets you. <b>Top speed</b> is reached after 90 seconds of driving.<br><br><b>Free driving</b> (switch off &#8222;Grid based&#8221; in the settings): this drops the cell grid. The car keeps moving sideways <b>as long as you hold the key</b>, and obstacles, coins and rockets sit freely on the road instead of in cells &ndash; rockets keep picking new lines. The sideways rules no longer change the number of cells but the <b>speed</b>: where it would otherwise say &#8222;two cells&#8221;, the car simply drives twice as fast. In an online duel free driving stays off so both devices race under the same rules.">
+      <div class="intro" style="margin-top:8px;" data-en="Your car drives along the bottom edge while the road rushes towards you. <b>&#9664; / &#9654;</b> steer, <b>A</b> lifts the car 2.5 cells (then a 3-cell cooldown), <b>B</b> keeps the current colour rule for 2 rows &ndash; even if you leave the zone. Bombs and rockets end the run, coins score points. As in field and circle mode the <b>colour zones</b> twist your input, and they do it in secret: working them out is the actual job. A hit only counts once car and obstacle clearly overlap &ndash; clipping the edge is still fine.<br><br><b>Finish line:</b> with &#8222;Endless&#8221; switched off in the settings a chequered finish line comes in after <b>2:30</b> of driving &ndash; drive through it and you have won. Every <b>coin</b> you pick up pulls it one <b>second</b> closer &ndash; collecting gets you there sooner. With &#8222;Endless&#8221; on you drive as before, until something gets you. <b>Top speed</b> is reached after 90 seconds of driving.<br><br><b>Free driving</b> (switch off &#8222;Grid based&#8221; in the settings): this drops the cell grid. The car keeps moving sideways <b>as long as you hold the key</b>, and obstacles, coins and rockets sit freely on the road instead of in cells &ndash; rockets keep picking new lines. The sideways rules no longer change the number of cells but the <b>speed</b>: where it would otherwise say &#8222;two cells&#8221;, the car simply drives twice as fast. In an online duel free driving stays off so both devices race under the same rules.<br><br><b>The opponent&#8217;s ghost</b> (online duel only): half see-through and drained of colour, your opponent drives along on your board &ndash; the ghost always sits where they currently are on <b>their own</b> track. It is pure information: it collects nothing, blocks nothing and changes your race in no way at all. Once they are out, the ghost fades away.">
         Dein Auto f&auml;hrt am unteren Rand, die Strecke kommt dir entgegen. <b>&#9664; / &#9654;</b> lenken, <b>A</b> hebt das Auto 2,5 Felder ab (danach 3 Felder Pause), <b>B</b> beh&auml;lt die aktuelle Farbregel 2 Reihen lang bei &ndash; auch wenn du die Zone wechselst. Bomben und Raketen bedeuten das Aus, M&uuml;nzen bringen Punkte. Wie im Feld- und Kreis-Modus verzerren die <b>Farbzonen</b> deine Eingaben, und zwar verborgen: Herausfinden ist die eigentliche Aufgabe. Getroffen wird erst, wenn sich Auto und Hindernis deutlich &uuml;berdecken &ndash; ein Streifen am Rand geht noch gut.<br><br>
         <b>Ziellinie:</b> Ist in den Einstellungen „Endlos" aus, kommt nach <b>2:30</b> Fahrzeit eine karierte Ziellinie herein &ndash; wer sie durchf&auml;hrt, hat gewonnen. Jede eingesammelte <b>M&uuml;nze</b> holt sie eine <b>Sekunde</b> n&auml;her &ndash; wer sammelt, ist also fr&uuml;her am Ziel. Mit „Endlos" f&auml;hrst du wie bisher, bis es dich erwischt. Das <b>H&ouml;chsttempo</b> ist nach 90 Fahrsekunden erreicht.<br><br>
-        <b>Freie Fahrt</b> (in den Einstellungen „K&auml;stchenbasiert" abschalten): Damit f&auml;llt die K&auml;stchenbindung weg. Das Auto f&auml;hrt seitlich, <b>solange du die Taste gedr&uuml;ckt h&auml;ltst</b>, und Hindernisse, M&uuml;nzen und Raketen liegen frei auf der Strecke statt in Feldern &ndash; Raketen suchen sich dabei immer wieder neue Bahnen. Die Regeln zum Seitw&auml;rtsfahren wirken hier nicht mehr auf die Feldzahl, sondern auf die <b>Geschwindigkeit</b>: Wo sonst „zwei Felder" st&uuml;nde, f&auml;hrt das Auto doppelt so schnell. Im Online-Duell bleibt die freie Fahrt aus, damit beide Ger&auml;te nach denselben Regeln fahren.
+        <b>Freie Fahrt</b> (in den Einstellungen „K&auml;stchenbasiert" abschalten): Damit f&auml;llt die K&auml;stchenbindung weg. Das Auto f&auml;hrt seitlich, <b>solange du die Taste gedr&uuml;ckt h&auml;ltst</b>, und Hindernisse, M&uuml;nzen und Raketen liegen frei auf der Strecke statt in Feldern &ndash; Raketen suchen sich dabei immer wieder neue Bahnen. Die Regeln zum Seitw&auml;rtsfahren wirken hier nicht mehr auf die Feldzahl, sondern auf die <b>Geschwindigkeit</b>: Wo sonst „zwei Felder" st&uuml;nde, f&auml;hrt das Auto doppelt so schnell. Im Online-Duell bleibt die freie Fahrt aus, damit beide Ger&auml;te nach denselben Regeln fahren.<br><br>
+        <b>Der Geist des Gegners</b> (nur im Online-Duell): Halb durchsichtig und entf&auml;rbt f&auml;hrt der Gegner auf deinem Feld mit &ndash; sein Geist steht immer dort, wo er gerade auf <b>seiner eigenen</b> Strecke f&auml;hrt. Er ist reine Information: Er sammelt nichts ein, ist kein Hindernis und ver&auml;ndert dein Rennen in keiner Weise. Scheidet er aus, verblasst der Geist.
       </div>
     </details>
     <details class="ed-adv">
@@ -2274,7 +2286,7 @@
 
   // Laufende Versionsnummer: major.minor. Major = großer Umbau, minor = jedes Update.
   // Bei jedem veröffentlichten Update die minor-Zahl um 1 erhöhen (siehe CLAUDE.md).
-  const APP_VERSION = "1.62";
+  const APP_VERSION = "1.63";
   (function(){ const v=$('app-version'); if(v) v.textContent = 'Version ' + APP_VERSION; })();
 
   // ===================== SPRACHE =====================
@@ -4447,8 +4459,17 @@
     const car=el('div','race-car'); car.innerHTML=gartenBlume()?blumeSvg(2):carSvg();
     car.style.width=cs+'px'; car.style.height=cs+'px';
     view.appendChild(car);
+    // Online-Duell: der Geist des Gegners als eigene, durchscheinende Ebene unter dem Auto.
+    // Seine Figur haengt am Gegner (Auto oder Blume) und wird beim ersten Stand gesetzt.
+    race.ghostEl=null;
+    if(raceDuel && raceDuel.kind==='online'){
+      const geist=el('div','race-car race-ghost weg');
+      geist.style.width=cs+'px'; geist.style.height=cs+'px';
+      view.appendChild(geist); race.ghostEl=geist;
+    }
     host.appendChild(view);
     race.gridEl=grid; race.carEl=car;
+    raceGhostRender();
     raceApplyShift(0);
   }
   // frac 0 = Feld gerade eingerastet, 1 = eine volle Reihe weiter. Gesetzt wird der Wert bei
@@ -4859,6 +4880,8 @@
     else if(a.act==='hop') raceHop();
     else if(a.act==='bubble') raceBubble();
     else if(a.act==='skid') raceSkid();
+    // Der Geist des Gegners soll der Eingabe folgen, nicht erst dem naechsten Takt hinterher
+    if(raceDuel && raceDuel.kind==='online') raceOnlinePublish();
   }
   // Freie Fahrt: das Auto faehrt, solange die Taste unten ist. Aus "zwei Felder" wird dabei
   // "doppelt so schnell" – die Strecke ergibt sich aus der Haltedauer.
@@ -4995,6 +5018,47 @@
       bar.innerHTML=`<div class="rd me${mine>op?' lead':''}"><span>${T('Du','You')}${race&&!race.alive?T(' &ndash; ausgeschieden',' &ndash; out'):''}</span><b>${mine}</b></div>`
         +`<div class="rd opp${raceDuel.oppAlive?'':' out'}"><span>${T('Gegner','Opponent')}${raceDuel.oppAlive?'':T(' &ndash; ausgeschieden',' &ndash; out')}</span><b>${op}</b></div>`;
     }
+  }
+  // ---- Geist des Gegners (nur Online-Duell) ----
+  // Beide fahren dieselbe Strecke, aber jeder auf seinem eigenen Geraet. Der Geist zeigt, an
+  // welcher Stelle der Gegner darauf gerade faehrt – rein zur Information: er ist kein Hindernis,
+  // taucht in keiner Kollisionspruefung auf und aendert am eigenen Rennen nichts.
+  function raceGhostKind(){
+    if(raceDuel && raceDuel.oppFig) return raceDuel.oppFig;
+    return gartenBlume()?'blume':'auto';               // ohne Angabe: dieselbe Figur wie die eigene
+  }
+  function raceGhostRender(){
+    if(!race||!race.ghostEl) return;
+    const g=race.ghostEl, d=raceDuel;
+    const zeigen = d && d.kind==='online' && d.oppX!=null;
+    let cls='race-car race-ghost';
+    if(!zeigen) cls+=' weg';
+    else{
+      const k=raceGhostKind();
+      if(g.dataset.fig!==k){ g.dataset.fig=k; g.innerHTML = k==='blume' ? blumeSvg(2) : carSvg(); }
+      g.style.left=(race.pad+d.oppX*race.stepPx)+'px';
+      g.style.top=(race.pad+race.carRow*race.stepPx)+'px';
+      if(d.oppAir) cls+=' air';
+      if(!d.oppAlive) cls+=' tot';
+      if(d.oppLean && Date.now()<d.oppLeanUntil) cls+=(d.oppLean<0?' lean-l':' lean-r');
+    }
+    if(g.className!==cls) g.className=cls;
+  }
+  // Die Schraeglage rechnet das eigene Geraet aus der Bewegung aus – dafuer muss nichts
+  // zusaetzlich uebertragen werden.
+  function raceGhostUpdate(snap){
+    if(!raceDuel) return;
+    const x=(snap && snap.x!=null) ? +snap.x : null;
+    if(x!=null && raceDuel.oppX!=null && x!==raceDuel.oppX){
+      raceDuel.oppLean = x>raceDuel.oppX ? 1 : -1;
+      raceDuel.oppLeanUntil = Date.now()+240;
+      clearTimeout(raceDuel.leanT);
+      raceDuel.leanT=setTimeout(()=>{ if(raceDuel){ raceDuel.oppLean=0; raceGhostRender(); } }, 250);
+    }
+    raceDuel.oppX=x;
+    raceDuel.oppAir=!!(snap && snap.air);
+    if(snap && snap.fig) raceDuel.oppFig=snap.fig;
+    raceGhostRender();
   }
   // Lokales Duell: nacheinander auf einem Geraet
   function raceStartLocalDuel(diffKey, ov){
@@ -6137,6 +6201,7 @@
     const cb=oRef.on('value', s=>{
       const snap=s.val(); if(!snap || (snap.m!=null && snap.m!==onl.matchSeq)) return;
       raceDuel.oppScore=snap.score||0; raceDuel.oppAlive=!snap.dead;
+      raceGhostUpdate(snap);                          // Geist nachziehen (rein informativ)
       raceRenderDuel();
       if(onl.role==='host') raceOnlineReferee();
       if(snap.dead) raceScheduleResultFallback();      // Gegner ist durch – Ergebnis notfalls selbst anzeigen
@@ -6151,9 +6216,14 @@
   function raceOnlinePublish(force){
     if(!onl || onl.roomGone || !raceDuel || raceDuel.kind!=='online' || !race) return;
     const dead=!race.alive, now=Date.now();
-    if(!force && !dead && race.publishAt && now<race.publishAt) return;
-    race.publishAt=now+350;
-    try{ onl.roomRef.child('state/'+onl.role).set(clean({ m:onl.matchSeq, score:race.score, coins:race.coins, dead })); }catch(e){}
+    const x=Math.round(race.carX*100)/100;
+    // Eine Bewegung darf frueher raus als ein reiner Punktestand – sonst ruckelt der Geist beim
+    // Gegner sichtbar. Steht das Auto still, bleibt es beim alten, sparsamen Takt.
+    if(!force && !dead && race.publishT && now-race.publishT < (x!==race.publishX ? 180 : 350)) return;
+    race.publishT=now; race.publishX=x;
+    // x/air/fig braucht nur der Geist auf der Gegenseite – auf das Rennen wirken sie nirgends.
+    try{ onl.roomRef.child('state/'+onl.role).set(clean({ m:onl.matchSeq, score:race.score, coins:race.coins, dead,
+      x, air:race.airborne>0?1:0, fig:gartenBlume()?'blume':'auto' })); }catch(e){}
     if(onl.role==='host') raceOnlineReferee();
   }
   // Wenn beide durch sind, darf jedes Geraet das Ergebnis selbst anzeigen – gleiche Daten, gleiche Regel.
