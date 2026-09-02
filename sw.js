@@ -1,5 +1,5 @@
 ﻿/* Regel-Detektiv – Service Worker (Offline-Cache) */
-const CACHE = 'regel-detektiv-v65';
+const CACHE = 'regel-detektiv-v66';
 const ASSETS = [
   './',
   './index.html',

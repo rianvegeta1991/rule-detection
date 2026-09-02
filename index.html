@@ -13,6 +13,16 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<script>
+/* Den Installationsdialog frueh mitschneiden: Chrome feuert ihn unter Umstaenden,
+   bevor das Hauptskript weiter unten seine Zuhoerer setzt. */
+window.__pwaPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault();
+  window.__pwaPrompt = e;
+  window.dispatchEvent(new Event('pwa-bereit'));
+});
+</script>
 <style>
   :root{
     --bg:#0f172a; --panel:#1e293b; --cell-border:#334155;
@@ -236,6 +246,17 @@
   #lang-pick button:hover{opacity:0.85;}
   #lang-pick button.active{opacity:1; border-color:var(--gold); box-shadow:0 0 0 2px rgba(212,175,55,0.25);}
   #lang-pick svg{width:26px; height:19px; display:block; border-radius:2px;}
+  /* Installieren-Knopf sitzt in derselben Reihe, ist aber kein Sprachknopf: volle Deckkraft, eigenes Mass */
+  #pwa-btn{opacity:1; color:var(--gold); border-color:var(--gold);}
+  #pwa-btn svg{width:21px; height:21px; border-radius:0;}
+  #pwa-btn:hover{opacity:1; background:rgba(212,175,55,0.14);}
+  /* Anleitung „Zum Startbildschirm“ */
+  .pwa-schritte{margin:12px 0 0; padding-left:22px; line-height:1.9; color:var(--text); font-size:0.92rem;}
+  .pwa-schritte li{margin-bottom:4px;}
+  .pwa-schritte li::marker{color:var(--gold); font-weight:700;}
+  .pwa-ikon{display:inline-grid; place-items:center; width:24px; height:24px; vertical-align:-6px;
+    border-radius:6px; background:#0b1220; border:1px solid var(--cell-border); margin-left:3px;}
+  .pwa-ikon svg{width:15px; height:15px;}
   @media (max-width: 560px){
     #lang-pick{top:calc(8px + env(safe-area-inset-top)); right:52px; gap:4px;}
     #lang-pick button{width:32px; height:32px;}
@@ -1009,6 +1030,12 @@
 </div>
 
 <div id="lang-pick">
+  <button id="pwa-btn" class="hidden" aria-label="Als App auf den Startbildschirm legen"
+          data-en-aria="Add to home screen as an app" title="Als App installieren" data-en-title="Install as app">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3v10M8.4 9.6 12 13.2l3.6-3.6"/><path d="M4.5 15v3.2a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15"/>
+    </svg>
+  </button>
   <button id="lang-de" data-lang="de" aria-label="Deutsch" title="Deutsch">
     <svg viewBox="0 0 5 3" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <rect width="5" height="1" y="0" fill="#000"/><rect width="5" height="1" y="1" fill="#d00"/><rect width="5" height="1" y="2" fill="#ffce00"/>
@@ -1525,6 +1552,8 @@
     </label>
     <div class="opt-hilfe" data-en="Off: the &#8220;?&#8221; button only explains the controls. On: it also reveals the hidden rules &ndash; and turns orange as a warning.">Aus: Der „?"-Knopf erkl&auml;rt nur die Steuerung. An: Er verr&auml;t zus&auml;tzlich die verborgenen Regeln &ndash; und wird zur Warnung orange.</div>
     <button class="action" id="sound-test" style="width:100%; margin-top:14px;" data-en="&#128264; Test sound">&#128264; Ton testen</button>
+    <button class="action" id="opt-pwa" style="width:100%; margin-top:8px;" data-en="&#128241; Add to home screen">&#128241; Auf den Startbildschirm</button>
+    <div class="opt-hilfe" data-en="Own icon, no browser frame &ndash; and it works without an internet connection.">Eigenes Symbol, kein Browser-Rahmen &ndash; und es l&auml;uft auch ohne Internet.</div>
 
     <div class="nur-menue-hinweis opt-hilfe" style="margin:16px 0 0 0;" data-en="Rule options are hidden while a round is running &ndash; they only take effect from the next round anyway.">Regel-Optionen sind w&auml;hrend einer laufenden Partie ausgeblendet &ndash; sie gelten ohnehin erst ab der n&auml;chsten Runde.</div>
 
@@ -1588,6 +1617,47 @@
     </div>
     <div class="intro" id="ab-wahl-txt" data-en="Pick the part you want to play first. After each win you choose again from what is left.">W&auml;hle, mit welchem Teil du anfangen willst. Nach jedem Sieg w&auml;hlst du erneut aus dem, was &uuml;brig ist.</div>
     <div class="footer-row" style="justify-content:center; margin-top:12px;" id="ab-wahl-actions"></div>
+  </div>
+</div>
+
+<div id="pwa-modal" class="modal-overlay hidden">
+  <div class="modal-card" style="max-width:420px;">
+    <div class="modal-head">
+      <h2 data-en="Add to home screen">Auf den Startbildschirm</h2>
+      <button class="modal-close" id="pwa-close" aria-label="Schlie&szlig;en" data-en-aria="Close">&times;</button>
+    </div>
+    <div class="intro" data-en="Regelsuche can sit on your home screen like a real app: its own icon, no browser frame around it &ndash; and it still works without an internet connection.">
+      Regelsuche l&auml;sst sich wie eine echte App ablegen: eigenes Symbol, kein Browser-Rahmen
+      ringsum &ndash; und es l&auml;uft danach auch ohne Internet.
+    </div>
+
+    <!-- Chrome/Edge: echter Installationsdialog -->
+    <div id="pwa-direkt" class="hidden" style="margin-top:14px;">
+      <button class="action primary" id="pwa-los" style="width:100%; padding:11px;" data-en="Install now">Jetzt installieren</button>
+    </div>
+
+    <!-- iPhone/iPad: Safari hat keinen Dialog, nur den Weg ueber „Teilen“ -->
+    <div id="pwa-ios" class="hidden">
+      <ol class="pwa-schritte">
+        <li><span data-en="Tap <b>Share</b> in the bar below">Unten in der Leiste auf <b>Teilen</b> tippen</span> <span class="pwa-ikon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3.2v11M8.6 6.6 12 3.2l3.4 3.4"/><path d="M7 10.5H5.6v9.3h12.8v-9.3H17"/>
+          </svg></span></li>
+        <li data-en="Scroll down to <b>&#8220;Add to Home Screen&#8221;</b>">Nach unten wischen zu <b>&bdquo;Zum Home-Bildschirm&ldquo;</b></li>
+        <li data-en="Confirm with <b>Add</b> at the top right">Oben rechts <b>Hinzuf&uuml;gen</b> best&auml;tigen</li>
+      </ol>
+      <div class="intro" style="margin-top:10px;" data-en="Chrome and Firefox on the iPhone do not offer this entry &ndash; open the page in Safari first.">
+        In Chrome oder Firefox auf dem iPhone fehlt dieser Eintrag &ndash; dort erst Safari &ouml;ffnen.
+      </div>
+    </div>
+
+    <!-- sonstige Browser -->
+    <div id="pwa-allg" class="hidden">
+      <div class="intro" style="margin-top:12px;" data-en="Open your browser menu (&#8942; or &#8943;) and pick <b>&#8220;Install app&#8221;</b> or <b>&#8220;Add to home screen&#8221;</b>.">
+        &Ouml;ffne das Men&uuml; deines Browsers (&#8942; oder &#8943;) und w&auml;hle dort
+        <b>&bdquo;App installieren&ldquo;</b> bzw. <b>&bdquo;Zum Startbildschirm hinzuf&uuml;gen&ldquo;</b>.
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2286,7 +2356,7 @@
 
   // Laufende Versionsnummer: major.minor. Major = großer Umbau, minor = jedes Update.
   // Bei jedem veröffentlichten Update die minor-Zahl um 1 erhöhen (siehe CLAUDE.md).
-  const APP_VERSION = "1.63";
+  const APP_VERSION = "1.64";
   (function(){ const v=$('app-version'); if(v) v.textContent = 'Version ' + APP_VERSION; })();
 
   // ===================== SPRACHE =====================
@@ -2318,7 +2388,7 @@
     localStorage.setItem(LANG_KEY, lang);
     document.documentElement.setAttribute('lang', lang);
     applyLangTo(document);
-    document.querySelectorAll('#lang-pick button').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+    document.querySelectorAll('#lang-pick button[data-lang]').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
     langHooks.forEach(fn=>{ try{ fn(); }catch(e){ console.warn('Sprachwechsel:', e); } });
   }
 
@@ -3525,6 +3595,57 @@
     $('guide-modal').classList.add('hidden');
     if(warOffen) resumeAfterReveal();
   }
+  // ---- Als App auf den Startbildschirm ----
+  // Chrome/Edge ueberlassen uns ihren Installationsdialog ueber 'beforeinstallprompt'
+  // (frueh mitgeschnitten im Kopf der Seite). Safari auf dem iPhone kennt so etwas nicht –
+  // dort bleibt nur die Anleitung ueber „Teilen“.
+  let pwaEreignis = null;   // der aufgehobene Dialog
+  let pwaMoeglich = false;  // gab es ihn schon einmal? (nach Abbruch kommt er nicht wieder)
+  function pwaSchonApp(){
+    return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone===true;
+  }
+  function pwaIos(){
+    const ua=navigator.userAgent;
+    // iPadOS meldet sich seit 13 als Mac – am Touch erkennbar
+    const ios=/iPad|iPhone|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+    return ios && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  }
+  function pwaKnopf(){
+    // Ohne Dialog nur auf iOS anbieten: anderswo wuessten wir nicht, ob es ueberhaupt geht
+    const zeigen = !pwaSchonApp() && (pwaEreignis || pwaMoeglich || pwaIos());
+    $('pwa-btn').classList.toggle('hidden', !zeigen);
+  }
+  function openPwa(){
+    const direkt=!!pwaEreignis, ios=!direkt && pwaIos();
+    $('pwa-direkt').classList.toggle('hidden', !direkt);
+    $('pwa-ios').classList.toggle('hidden', !ios);
+    $('pwa-allg').classList.toggle('hidden', direkt || ios);
+    pauseForReveal();                                  // wie bei Einstellungen und Kurzanleitung
+    $('pwa-modal').classList.remove('hidden');
+  }
+  function closePwa(){
+    const warOffen=!$('pwa-modal').classList.contains('hidden');
+    $('pwa-modal').classList.add('hidden');
+    if(warOffen) resumeAfterReveal();
+  }
+  pwaEreignis = window.__pwaPrompt || null;
+  pwaMoeglich = !!pwaEreignis;
+  window.addEventListener('pwa-bereit', ()=>{ pwaEreignis=window.__pwaPrompt; pwaMoeglich=true; pwaKnopf(); });
+  window.addEventListener('appinstalled', ()=>{ pwaEreignis=window.__pwaPrompt=null; pwaMoeglich=false; closePwa(); pwaKnopf(); });
+  $('pwa-btn').addEventListener('click', openPwa);
+  // Zweiter Weg fuer Browser, die uns keinen Dialog anbieten (der Knopf oben bleibt dort verborgen)
+  $('opt-pwa').addEventListener('click', ()=>{ closeSettings(); openPwa(); });
+  $('pwa-close').addEventListener('click', closePwa);
+  $('pwa-modal').addEventListener('click', e=>{ if(e.target===$('pwa-modal')) closePwa(); });
+  $('pwa-los').addEventListener('click', ()=>{
+    const e=pwaEreignis;
+    if(!e){ openPwa(); return; }
+    pwaEreignis=window.__pwaPrompt=null;               // jeder Dialog gilt nur einmal
+    closePwa();
+    e.prompt();
+  });
+  pwaKnopf();
+
   $('gear-btn').addEventListener('click', openSettings);
   $('settings-close').addEventListener('click', closeSettings);
   $('settings-modal').addEventListener('click', e=>{ if(e.target===$('settings-modal')) closeSettings(); });
@@ -3550,7 +3671,7 @@
 
   // Das Zahnrad bleibt ueberall erreichbar – im Spiel zeigt es die abgespeckten Einstellungen.
   // Die Sprachwahl dagegen nur im Menue: mitten im Spiel wuerde sie die laufende Partie nicht neu beschriften.
-  function hideAllScreens(){ ['start-screen','editor-screen','sp-grid','sp-circle','mp-grid','mp-circle','mpcg','online','racing'].forEach(id=>$(id).classList.add('hidden')); $('lang-pick').classList.add('hidden'); $('fahrt-bg').classList.add('hidden'); document.body.classList.remove('playing','schau'); closeSettings(); closeGuide(); closeReveal(); closeLog(); closeMini(); $('ab-modal').classList.add('hidden'); }
+  function hideAllScreens(){ ['start-screen','editor-screen','sp-grid','sp-circle','mp-grid','mp-circle','mpcg','online','racing'].forEach(id=>$(id).classList.add('hidden')); $('lang-pick').classList.add('hidden'); $('fahrt-bg').classList.add('hidden'); document.body.classList.remove('playing','schau'); closeSettings(); closeGuide(); closePwa(); closeReveal(); closeLog(); closeMini(); $('ab-modal').classList.add('hidden'); }
   function teardownActive(){
     if(race){ race.mounted=false; race.alive=false; raceClearTimers(); }
     spcUhrStop();
@@ -7512,7 +7633,7 @@
   wireModeOpts();
 
   // Sprachwahl aktivieren. Die Menue-Ansichten bauen sich nach dem Wechsel neu auf.
-  document.querySelectorAll('#lang-pick button').forEach(b=>{
+  document.querySelectorAll('#lang-pick button[data-lang]').forEach(b=>{
     b.addEventListener('click',()=>{ if(b.dataset.lang===lang) return; setLang(b.dataset.lang); });
   });
   onLangChange(()=>{ updateMenuVisibility(); refreshPreviews(); edRefresh(); onlPopulateProfiles(); onlLobbyRefresh(); });
