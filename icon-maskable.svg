@@ -6,8 +6,10 @@
     </radialGradient>
   </defs>
   <rect width="512" height="512" fill="url(#bgm)"/>
-  <!-- Inhalt im sicheren Bereich (zentriert, ~62%) -->
-  <g transform="translate(256 256) scale(0.62) translate(-256 -256)">
+  <!-- Inhalt im sicheren Bereich: 90 % fuellen den Sicherheitskreis (Radius 40 % = 205)
+       fast aus, der Griff endet bei Radius ~181. Vorher standen hier 62 % – auf dem
+       Startbildschirm wirkte das Icon dadurch winzig. -->
+  <g transform="translate(256 256) scale(0.90) translate(-256 -256)">
     <circle cx="256" cy="256" r="150" fill="none" stroke="#22d3ee" stroke-width="8" opacity="0.3"/>
     <circle cx="256" cy="256" r="108" fill="none" stroke="#22d3ee" stroke-width="8" opacity="0.45"/>
     <g transform="translate(196 188)">
