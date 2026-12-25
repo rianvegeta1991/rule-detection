@@ -247,7 +247,6 @@ window.addEventListener('beforeinstallprompt', function(e){
   .hilfe-abschnitt.verraet > summary{color:#fbbf24;}
 
   /* Ohne Deathless bleibt die erwischte Figur als Schatten liegen */
-  .fig.fig-tot{filter:grayscale(1) brightness(0.55); opacity:0.5;}
 
   /* ===== Optionen je Spielmodus (Einstellungen) ===== */
   .opt-gruppe{margin-top:12px; padding:13px 14px; border-radius:16px; background:rgba(9,14,26,0.42); border:1px solid rgba(148,163,184,0.13);}
@@ -1034,6 +1033,58 @@ window.addEventListener('beforeinstallprompt', function(e){
   .kampf-ansage b{display:block; font-family:'Palatino Linotype','Book Antiqua',Georgia,serif; font-size:1.3rem;} .kampf-ansage span{font-size:0.82rem; color:#cbd5e1;}
   .kampf-ansage .kampf-leben{display:block; font-size:1.7rem; margin:4px 0 2px; color:inherit;}
   @keyframes ansage{ from{transform:translate(-50%,-50%) scale(0.7); opacity:0;} to{transform:translate(-50%,-50%); opacity:1;} }
+  /* Getroffen: kurz geblendet, in die Knie, dann zur Seite weg. --seit ist die bereits vergangene Zeit – das Brett
+     wird waehrenddessen neu gezeichnet, und der Sturz soll weiterlaufen statt von vorn zu beginnen. --seite: 1 rechts, -1 links */
+  .fig.faellt svg{transform-origin:50% 92%; animation:figFall 1s linear var(--seit,0ms) both;}
+  .fig.faellt.tot svg{animation:figFall 1s linear var(--seit,0ms) both, figErlischt 0.5s ease-out calc(var(--seit,0ms) + 0.95s) both;}
+  .fig.faellt::after{content:''; position:absolute; left:50%; bottom:-4%; width:130%; height:34%; margin-left:-65%; border-radius:50%; pointer-events:none;
+    background:radial-gradient(ellipse, rgba(226,232,240,0.6), rgba(226,232,240,0) 68%); animation:figStaub 0.5s ease-out calc(var(--seit,0ms) + 0.66s) both;}
+  .cell .fig.faellt::before{opacity:0.22 !important; transition:none;}
+  @keyframes figFall{
+    0%{transform:none; filter:brightness(1);}
+    7%{transform:translateX(calc(var(--seite,1) * 8%)) rotate(calc(var(--seite,1) * -7deg)); filter:brightness(2.6);}
+    20%{transform:translateX(calc(var(--seite,1) * 4%)) rotate(calc(var(--seite,1) * 5deg)); filter:brightness(1);}
+    44%{transform:translateY(5%) rotate(calc(var(--seite,1) * 9deg)) scaleY(0.86); animation-timing-function:cubic-bezier(.6,0,.9,.5);}
+    70%{transform:translate(calc(var(--seite,1) * -24%), 2%) rotate(calc(var(--seite,1) * 92deg));}
+    80%{transform:translate(calc(var(--seite,1) * -24%), 0) rotate(calc(var(--seite,1) * 81deg));}
+    90%,100%{transform:translate(calc(var(--seite,1) * -24%), 3%) rotate(calc(var(--seite,1) * 90deg)); filter:brightness(1);} }
+  @keyframes figErlischt{ to{filter:grayscale(0.85) brightness(0.62);} }
+  @keyframes figStaub{ 0%{opacity:0; transform:scale(0.35);} 25%{opacity:1;} 100%{opacity:0; transform:scale(1.25);} }
+  /* Der Sieger springt vor Freude */
+  .fig.jubelt svg{transform-origin:50% 100%; animation:figJubel 0.46s ease-in-out 0.38s 4;}
+  @keyframes figJubel{ 0%,100%{transform:none;} 14%{transform:scale(1.09,0.88);} 50%{transform:translateY(-30%) scale(0.96,1.06);} 86%{transform:scale(1.07,0.91);} }
+  .race-car.ins-ziel svg{animation:insZiel 0.95s cubic-bezier(.55,0,.9,.55) forwards;}
+  @keyframes insZiel{ to{transform:translateY(-1300%);} }
+
+  /* ---- Schlussbild: GEWONNEN / VERLOREN ---- ein Band quer ueber dem Brett, danach erst das Fenster */
+  .finale{position:fixed; inset:0; z-index:40; overflow:hidden; cursor:pointer; user-select:none; -webkit-user-select:none; animation:finDa 0.25s ease-out;}
+  .finale::before{content:''; position:absolute; inset:0; background:radial-gradient(ellipse 90% 55% at 50% var(--mitte,42%), rgba(250,222,150,0.16), rgba(4,8,18,0.42) 72%);}
+  .finale.aus::before{background:radial-gradient(ellipse 90% 60% at 50% var(--mitte,42%), rgba(4,8,18,0.34), rgba(2,4,10,0.8) 78%);}
+  .finale.weg{opacity:0; transition:opacity 0.2s ease-in;}
+  .fin-band{position:absolute; left:0; right:0; top:var(--mitte,42%); transform:translateY(-50%); padding:20px 0 22px; text-align:center; overflow:hidden;
+    background:linear-gradient(90deg, rgba(8,13,27,0), rgba(8,13,27,0.94) 16%, rgba(8,13,27,0.94) 84%, rgba(8,13,27,0));}
+  .fin-band::before, .fin-band::after{content:''; position:absolute; left:6%; right:6%; height:1.5px; background:linear-gradient(90deg, transparent, var(--fin,#e3c987) 25%, var(--fin,#e3c987) 75%, transparent);
+    animation:finStrich 0.6s cubic-bezier(.2,.8,.2,1) both;}
+  .fin-band::before{top:0;} .fin-band::after{bottom:0;}
+  .fin-oben{font-size:0.86rem; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:#e2e8f0; margin-bottom:4px; animation:finDa 0.4s ease-out 0.15s both;}
+  .fin-wort{font-family:'Palatino Linotype','Book Antiqua',Georgia,serif; font-weight:700; line-height:1.12; white-space:nowrap; letter-spacing:0.07em; margin-right:-0.07em;
+    font-size:min(calc(84vw / (var(--n,8) * 0.93)), 4.6rem);}
+  .fin-wort span{display:inline-block; color:#fbeabf; text-shadow:0 2px 0 rgba(120,82,20,0.75), 0 0 22px rgba(250,214,130,0.42);
+    animation:finRein 0.5s cubic-bezier(.2,1.1,.4,1) calc(0.1s + var(--i) * 0.05s) both;}
+  .finale.aus .fin-wort span{color:#c9d2e0; text-shadow:0 2px 0 rgba(15,23,42,0.9); animation:finSinkt 0.75s cubic-bezier(.3,.6,.4,1) calc(0.1s + var(--i) * 0.07s) both;}
+  .finale.remis .fin-wort span{color:#e2e8f0; text-shadow:0 2px 0 rgba(15,23,42,0.9);}
+  .fin-glanz{position:absolute; top:-20%; bottom:-20%; left:0; width:22%; background:linear-gradient(90deg, transparent, rgba(255,250,230,0.3), transparent); animation:finGlanz 0.9s ease-in-out 0.7s both;}
+  .fin-funke{position:absolute; top:var(--mitte,42%); left:var(--x); width:var(--g); height:var(--g); border-radius:50%; background:#fbe3a4; opacity:0; animation:finFunke 1.25s ease-out var(--v) both;}
+  .fin-funke.eck{border-radius:1px; background:#fffaf0;}
+  .finale.aus .fin-funke{background:#94a3b8; animation-name:finAsche;}
+  @keyframes finDa{ from{opacity:0;} }
+  @keyframes finStrich{ from{transform:scaleX(0);} }
+  @keyframes finRein{ from{opacity:0; transform:translateY(38%) scale(1.5);} }
+  @keyframes finSinkt{ from{opacity:0; transform:translateY(-55%) rotate(calc((var(--i) - var(--n) / 2) * 2.5deg));} }
+  @keyframes finGlanz{ from{transform:translateX(-120%) skewX(-18deg);} to{transform:translateX(560%) skewX(-18deg);} }
+  @keyframes finFunke{ 0%{opacity:0; transform:translate(0,0) rotate(0);} 12%{opacity:1;} 100%{opacity:0; transform:translate(var(--dx),var(--dy)) rotate(220deg);} }
+  @keyframes finAsche{ 0%{opacity:0; transform:translate(0,-60px);} 25%{opacity:0.7;} 100%{opacity:0; transform:translate(var(--dx),110px);} }
+  @media (prefers-reduced-motion: reduce){ .fin-wort span, .finale.aus .fin-wort span{animation:finDa 0.3s both;} .fin-funke, .fin-glanz{display:none;} .fig.jubelt svg{animation:none;} .race-car.ins-ziel svg{animation:none;} }
   .fund.schmerz{color:#fecaca;} .fund.schmerz::before{border-color:#fecaca;}
   .kampf-leben{letter-spacing:0.02em; font-size:1.12rem; line-height:1; vertical-align:-0.06em;} .kampf-leben .aus{color:#475569;}
   @media (prefers-reduced-motion: reduce){ .pad-frame.kampf .pad-mitte.bereit{animation:none; box-shadow:0 0 18px 4px rgba(250,204,21,0.9);} }
@@ -2719,7 +2770,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Laufende Versionsnummer: major.minor. Major = großer Umbau, minor = jedes Update.
   // Bei jedem veröffentlichten Update die minor-Zahl um 1 erhöhen (siehe CLAUDE.md).
-  const APP_VERSION = "1.72";
+  const APP_VERSION = "1.73";
   (function(){ const v=$('app-version'); if(v) v.textContent = 'Version ' + APP_VERSION; })();
 
   // ===================== WILLKOMMEN =====================
@@ -2938,7 +2989,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   // ---- Feld-Kampf: Werte je Grad ----
   // Hunde: Anzahl und Takt (ms je Schritt). KI: Takt je Handlung, Fehlerquote, wie oft sie Hunde
   // wegschlaegt und ob sie deren Naehe meidet. Verletzlich sind beide gleich (KAMPF_LEBEN).
-  const KAMPF_LEBEN=3, KAMPF_PAUSE=2000, SCHLAG_PAUSE=700, SCHLAG_DOPPEL=650, HUND_WIEDER=7000;
+  const KAMPF_LEBEN=3, KAMPF_FALL=1000, KAMPF_STEHT=1800, KAMPF_PAUSE=2700, SCHLAG_PAUSE=700, SCHLAG_DOPPEL=650, HUND_WIEDER=7000;
   const KAMPF_FELD={ leicht:{size:11,hunde:3,takt:1900}, mittel:{size:11,hunde:4,takt:1500}, schwer:{size:13,hunde:5,takt:1200},
                      experte:{size:13,hunde:6,takt:1000}, verrueckt:{size:15,hunde:6,takt:667} };
   // `schon`: so lange streift sie zu Beginn nur umher – Zeit, die eigenen Tasten zu erkunden.
@@ -3228,7 +3279,10 @@ window.addEventListener('beforeinstallprompt', function(e){
     b.figs.forEach(f=>{
       const pi=f.y*s.cols+f.x; const fig=el('div','fig'+(f.colorClass?' '+f.colorClass:''));
       if(now<f.blinkUntil) fig.classList.add('blink');
-      if(f.dead) fig.classList.add('fig-tot');
+      if(f.fallAb){
+        fig.classList.add('faellt'); if(f.dead) fig.classList.add('tot');
+        fig.style.setProperty('--seit', (f.fallAb-now)+'ms'); fig.style.setProperty('--seite', f.fallSeite||1);
+      } else if(f.done && !f.dead && (b.figs.length===1 || b.figs.some(o=>o.dead))) fig.classList.add('jubelt');
       // Laufanimation: ~0,15 s je Feld, ueber das Animationstempo mitskaliert
       if(f.walkSteps>0 && now<f.walkUntil){
         fig.classList.add('walking');
@@ -3308,36 +3362,45 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Anstossen ist kein Schritt: man kann sich also drehen, ohne die Ladung zu verlieren.
   function schlagLaden(f, r){ f.ladung = f.letzteR===r ? 'doppelschritt' : f.letzteR===(r+2)%4 ? 'hinher' : null; f.letzteR=r; f.tippAt=0; }
   // Nach Ablauf einer Frist neu zeichnen: das Leuchten geht dann an oder aus
-  function kampfPuls(b, ms){ setTimeout(()=>{ if(b.outer.isConnected && !b.figs.some(f=>f.dead)) kampfZeigen(b); }, ms+30); }
+  // (nach dem letzten Treffer nur noch das Brett – das Ende ist dann schon gemeldet)
+  function kampfPuls(b, ms){ setTimeout(()=>{ if(!b.outer.isConnected) return; if(b.figs.some(f=>f.dead)) renderGridBoard(b); else kampfZeigen(b); }, ms+30); }
   function kampfZeigen(b){
     renderGridBoard(b); if(b.onChange) b.onChange();
     if(b.onDead && b.figs.some(f=>f.dead)) b.onDead();
   }
   // Ein Treffer (Hund oder Schlag). Ohne Kampf bleibt alles wie gehabt: zurueck zum Start
   // oder – ohne Deathless – das Ende. Rueckgabe: ist die Figur ausgeschieden?
-  function figErwischt(b, f){
+  // `von` ist die Schlagrichtung – danach richtet sich, zu welcher Seite die Figur kippt.
+  function figErwischt(b, f, von){
     if(!b.shared.kampf){ if(boardDeathless(b)){ resetFig(b,f); return false; } killFig(b,f); return true; }
     if(kampfPause(b)) return false;                         // das Feld wird schon neu aufgestellt
     fundImFeld(b, f.x, f.y, '\u2212\u2665', 'schmerz');
     f.leben--;
+    figFaellt(b, f, von);
     if(f.leben<=0){ killFig(b,f); b.figs.forEach(o=>{ o.done=true; o.doneAtMove=o.moves; }); return true; }
     b.pauseBis=Date.now()+KAMPF_PAUSE;
     kampfAnsage(b, f);
-    setTimeout(()=>{ if(b.outer.isConnected){ kampfAufstellen(b); kampfZeigen(b); } }, KAMPF_PAUSE*0.4);   // erst den Treffer zeigen, dann aufstellen
+    setTimeout(()=>{ if(b.outer.isConnected){ kampfAufstellen(b); kampfZeigen(b); } }, KAMPF_STEHT);   // erst faellt die Figur, dann wird aufgestellt
     kampfPuls(b, KAMPF_PAUSE);
     return false;
+  }
+  // Die Figur bricht zusammen. Am Rand kippt sie nach innen, sonst laege sie halb ausserhalb des Bretts.
+  function figFaellt(b, f, von){
+    if(f.fallAb) return;
+    f.fallSeite = f.x>=b.shared.cols-1 ? -1 : f.x<=0 ? 1 : von===3 ? -1 : von===1 ? 1 : (f.idx ? -1 : 1);
+    f.fallAb=Date.now()+(von==null?160:40); sfx('fall');         // in einen Hund gelaufen: erst ankommen, dann fallen
   }
   // Alles auf Anfang: Figuren, Hunde, Ladungen. Regeln, Leben und Protokoll bleiben.
   function kampfAufstellen(b){
     b.hazards=b.shared.hazards.map(h=>({x:h.x,y:h.y,gross:!!h.gross})); b.hazardSet=hazardSetOf(b.hazards); b.hundeKommen=[];
-    b.figs.forEach(f=>{ f.x=f.startX; f.y=f.startY; f.facing=f.startBlick; f.renderedAt=null; f.animTo=null; f.walkSteps=0; f.lastFlash=null;
+    b.figs.forEach(f=>{ f.x=f.startX; f.y=f.startY; f.facing=f.startBlick; f.renderedAt=null; f.animTo=null; f.walkSteps=0; f.lastFlash=null; f.fallAb=0;
       f.ladung=null; f.letzteR=null; f.tippAt=0; f.sperre=0; f.mem={}; });
   }
   function kampfAnsage(b, f){
     const alt=b.outer.querySelector('.kampf-ansage'); if(alt) alt.remove();
     const d=el('div','kampf-ansage'); d.style.color=f.idx===0?'var(--p1)':'var(--p2)';
     d.innerHTML=`<b>${(b.namen||['',''])[f.idx]}</b>${kampfLeben(f)}<span>${T('Das Feld startet neu','The board starts over')}</span>`;
-    b.outer.appendChild(d); setTimeout(()=>d.remove(), KAMPF_PAUSE);
+    setTimeout(()=>{ if(b.outer.isConnected) b.outer.appendChild(d); }, KAMPF_FALL); setTimeout(()=>d.remove(), KAMPF_PAUSE);   // sie wuerde den Sturz verdecken
   }
   // Schwerthieb: die Klinge schwingt vor der Figur durch, dahinter ein Lichtbogen
   function hiebZeigen(b, f){
@@ -3364,7 +3427,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       fundImFeld(b, ziel.x, ziel.y, '\u2605');
     });
     b.hazardSet=hazardSetOf(b.hazards);
-    b.figs.forEach(o=>{ if(o!==f && !o.done && o.x===ziel.x && o.y===ziel.y){ sfx('crash'); figErwischt(b,o); } });
+    b.figs.forEach(o=>{ if(o!==f && !o.done && o.x===ziel.x && o.y===ziel.y){ sfx('crash'); figErwischt(b,o,f.facing); } });
     kampfPuls(b, 300); kampfPuls(b, SCHLAG_PAUSE); kampfZeigen(b);
     return 'schlag';
   }
@@ -3512,7 +3575,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Nach einer Kollision setzt die Figur zurueck – dabei nicht ueber das halbe Brett gleiten
   function resetFig(b,f){ f.x=f.startX; f.y=f.startY; f.renderedAt=null; f.animTo=null; f.walkSteps=0; const ms=3000; f.blinkUntil=Date.now()+ms; setTimeout(()=>{ if(b.figs.includes(f)){ renderGridBoard(b); if(b.onChange) b.onChange(); } }, ms+50); }
   // Ohne Deathless ist die Beruehrung das Ende: die Figur bleibt liegen und zieht nicht mehr.
-  function killFig(b,f){ f.dead=true; f.done=true; f.doneAtMove=f.moves; f.walkSteps=0; f.animTo=null; }
+  function killFig(b,f){ figFaellt(b,f); f.dead=true; f.done=true; f.doneAtMove=f.moves; f.walkSteps=0; f.animTo=null; }
   function boardDeathless(b){ return b.shared.deathless!==false; }
   // returns event object {type} | null
   // `direkt` ueberspringt Grundregel und Zone – so zieht der Computergegner
@@ -4372,6 +4435,43 @@ window.addEventListener('beforeinstallprompt', function(e){
   }
   // ---- Rundenende ----
   function endeTitel(t, aus){ return `<div class="ende-titel${aus?' aus':''}">${t}</div>`; }
+  // Das Schlussbild steht zwischen dem letzten Zug und dem Fenster: ein Band mit GEWONNEN oder VERLOREN quer
+  // ueber dem Brett. `warte` laesst vorher den Zug, den Sturz oder die Explosion zu Ende laufen. Ein Tipp kuerzt ab.
+  // Zwischen Sieg und Niederlage unterscheiden Wort, Helligkeit und Bewegung – nicht nur die Farbe.
+  let finaleUhr=0;
+  function finaleWeg(){ clearTimeout(finaleUhr); finaleUhr=0; document.querySelectorAll('.finale').forEach(d=>d.remove()); }
+  function schlussbild(o){
+    finaleWeg();
+    const art=o.art||'sieg', wort=o.wort||(art==='sieg'?T('GEWONNEN','VICTORY'):art==='aus'?T('VERLOREN','DEFEAT'):T('UNENTSCHIEDEN','DRAW'));
+    finaleUhr=setTimeout(()=>{
+      const d=el('div','finale '+art), n=wort.length, r=o.brett && o.brett.getBoundingClientRect(), hoch=window.innerHeight||800;
+      const mitte = r && r.height ? Math.max(hoch*0.2, Math.min(hoch*0.62, r.top+r.height/2)) : hoch*0.42;
+      d.setAttribute('role','status'); d.style.setProperty('--mitte', Math.round(mitte)+'px'); if(o.farbe) d.style.setProperty('--fin', o.farbe); else if(art!=='sieg') d.style.setProperty('--fin', art==='aus'?'#b4576a':'#94a3b8');
+      let h='';
+      if(art!=='remis') for(let i=0;i<(art==='sieg'?26:14);i++){
+        const x=8+Math.random()*84, w=(x-50)*1.6+(Math.random()-0.5)*60;
+        h+=`<i class="fin-funke${i%3?'':' eck'}" style="--x:${x.toFixed(1)}%;--g:${(3+Math.random()*4).toFixed(1)}px;--v:${(0.25+Math.random()*0.75).toFixed(2)}s;--dx:${w.toFixed(0)}px;--dy:${((i%2?-1:1)*(50+Math.random()*110)).toFixed(0)}px"></i>`;
+      }
+      d.innerHTML=h+`<div class="fin-band">${o.oben?`<div class="fin-oben"${o.farbe?` style="color:${o.farbe}"`:''}>${o.oben}</div>`:''}<div class="fin-wort" style="--n:${n}" aria-label="${wort}">${[...wort].map((b,i)=>`<span aria-hidden="true" style="--i:${i}">${b===' '?'&nbsp;':b}</span>`).join('')}</div>${art==='sieg'?'<div class="fin-glanz"></div>':''}</div>`;
+      document.body.appendChild(d);
+      musikLeise(2200); if(art==='aus') sfx('aus'); else if(!o.stumm) sfx('win');
+      const seit=Date.now(); let zu=false;
+      const schluss=()=>{ if(zu) return; zu=true; clearTimeout(finaleUhr); d.classList.add('weg'); setTimeout(()=>d.remove(), 200); o.fertig(); };
+      d.addEventListener('pointerdown', e=>{ e.preventDefault(); if(Date.now()-seit>500) schluss(); });   // wer noch drueckt, soll es nicht aus Versehen wegtippen
+      finaleUhr=setTimeout(schluss, art==='aus'?1900:2100);
+    }, o.warte||0);
+  }
+  // Fuer Anzeigen, die mehrfach gezeichnet werden: beim ersten Mal startet das Schlussbild, danach geht es weiter.
+  // `st` ist der Zustand der Partie; true heisst: noch nicht so weit, der Aufrufer hoert auf.
+  function finaleVor(st, o){
+    if(st.finale==='fertig') return false;
+    if(!st.finale){ st.finale='laeuft'; schlussbild(Object.assign({}, o, { fertig:()=>{ st.finale='fertig'; o.fertig(); } })); }
+    return true;
+  }
+  function abOben(){ return abenteuer ? T('Teil','Part')+' '+(abenteuer.idx+1)+' / 3' : ''; }
+  // Zu zweit an einem Geraet nennt die obere Zeile den Sieger, online geht es um einen selbst
+  function finaleDuell(w){ return w==='tie' ? { art:'remis' } : { art:'sieg', oben:T('Spieler ','Player ')+(w+1), wort:T('GEWINNT','WINS'), farbe:`var(--p${w+1})` }; }
+  function finaleOnline(){ const w=onl.winner; return w==='tie' ? { art:'remis' } : { art:w===onl.myIdx?'sieg':'aus' }; }
   // Nach der Partie verraet niemand mehr etwas: wer mag, klappt auf und vergleicht.
   function loesungAnhaengen(msgEl, html){
     const d=el('details','ende-loesung');
@@ -4577,8 +4677,9 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Das Zahnrad bleibt ueberall erreichbar – im Spiel zeigt es die abgespeckten Einstellungen.
   // Die Sprachwahl dagegen nur im Menue: mitten im Spiel wuerde sie die laufende Partie nicht neu beschriften.
-  function hideAllScreens(){ ['start-screen','editor-screen','sp-grid','sp-circle','mp-grid','mp-circle','mpcg','online','racing'].forEach(id=>$(id).classList.add('hidden')); $('lang-pick').classList.add('hidden'); $('fahrt-bg').classList.add('hidden'); document.body.classList.remove('playing','schau','menue-bg'); document.body.classList.toggle('im-abenteuer', !!abenteuer); closeSettings(); closeGuide(); closePwa(); closeReveal(); closeLog(); closeMini(); $('ab-modal').classList.add('hidden'); updateSoundFab(); }
+  function hideAllScreens(){ finaleWeg(); ['start-screen','editor-screen','sp-grid','sp-circle','mp-grid','mp-circle','mpcg','online','racing'].forEach(id=>$(id).classList.add('hidden')); $('lang-pick').classList.add('hidden'); $('fahrt-bg').classList.add('hidden'); document.body.classList.remove('playing','schau','menue-bg'); document.body.classList.toggle('im-abenteuer', !!abenteuer); closeSettings(); closeGuide(); closePwa(); closeReveal(); closeLog(); closeMini(); $('ab-modal').classList.add('hidden'); updateSoundFab(); }
   function teardownActive(){
+    finaleWeg();
     if(race){ race.mounted=false; race.alive=false; raceClearTimers(); }
     spcUhrStop();
     if(spcState) spcState.mounted=false;
@@ -4854,7 +4955,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   let sfxVol=1.0, musicVol=0.55;                 // 0..1, unabhängig skalierbar (wie das Animationstempo)
   let tonAus=false;                              // Hauptschalter: laesst die beiden Regler, wie sie sind
   function tonWunsch(){ return !tonAus && (sfxVol>0||musicVol>0); }
-  let musicTimer=null, musicData=null, musicLoopStart=0, musicIdx=0;
+  let musicTimer=null;
   (function(){ try{ const p=JSON.parse(localStorage.getItem(AUDIO_KEY)||'{}');
     if(typeof p.sfxVol==='number') sfxVol=Math.max(0,Math.min(1,p.sfxVol)); else if(p.sfx===false) sfxVol=0;      // Migration alter Bool-Werte
     if(typeof p.musicVol==='number') musicVol=Math.max(0,Math.min(1,p.musicVol)); else if(p.music===false) musicVol=0;
@@ -4911,99 +5012,218 @@ window.addEventListener('beforeinstallprompt', function(e){
       case 'pose': tone(560,0.09,'sine',t,0.18,760); break;
       case 'click': tone(440,0.05,'square',t,0.12); break;
       case 'win': [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,0.17,'triangle',t+i*0.1,0.24)); break;
+      case 'aus': tone(392,0.26,'triangle',t,0.2); tone(329.63,0.28,'triangle',t+0.24,0.19); tone(261.63,0.9,'triangle',t+0.5,0.2,246.94); tone(130.81,1.0,'sine',t+0.5,0.2); break;
+      case 'fall': tone(210,0.3,'triangle',t+0.12,0.16,80); tone(95,0.22,'sine',t+0.68,0.4,45); tone(1900,0.09,'triangle',t+0.7,0.05); tone(2650,0.14,'triangle',t+0.75,0.035); break;
       case 'crash': noiseBurst(0.42,0.7); tone(90,0.42,'sawtooth',t,0.38,40); break;
     }
   }
-  // Eigene, fröhliche Hintergrundmelodie (F-Dur, entspannt – im Geist von Wii Sports, aber originär).
-  const MUSIC_TEMPO=112;
-  const N={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392.00,A4:440.00,Bb4:466.16,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,
-           F3:174.61,G3:196.00,A3:220.00,Bb3:233.08,C4b:261.63,D3:146.83,C3:130.81,E3:164.81,
-           F2:87.31,Ab2:103.83,Bb2:116.54,Db3:138.59,Eb3:155.56,Ab4:415.30,Eb5:622.25};
-  const MUSIC_MELODY=[  // [Frequenz|0=Pause, Schläge]
-    [N.A4,0.5],[N.C5,0.5],[N.F5,1],[N.A4,0.5],[N.G4,0.5],[N.F4,1],
-    [N.A4,0.5],[N.D5,0.5],[N.A4,1],[N.F4,0.5],[N.E4,0.5],[N.D4,1],
-    [N.D5,0.5],[N.F5,0.5],[N.D5,1],[N.C5,0.5],[N.Bb4,0.5],[N.A4,1],
-    [N.C5,0.5],[N.E5,0.5],[N.G5,1],[N.E5,0.5],[N.C5,0.5],[N.C5,1]
-  ];
-  const MUSIC_BASS=[
-    [N.F3,2],[N.C4,2], [N.D3,2],[N.A3,2], [N.Bb3,2],[N.F3,2], [N.C4,2],[N.G3,2]
-  ];
-  // Jeder Modus bekommt ein eigenes Stueck – alles selbst gesetzt und im Browser erzeugt,
-  // wie schon die Menuemusik. Melodie und Bass sind je Stueck gleich lang (in Schlaegen),
-  // sonst faellt der Bass mitten in der Schleife aus.
-  const MUSIC_TRACKS={
-    // Menue: die bisherige entspannte F-Dur-Melodie
-    menu:{ tempo:MUSIC_TEMPO, mel:MUSIC_MELODY, bass:MUSIC_BASS, melTyp:'triangle', bassTyp:'sine', melVol:0.16, bassVol:0.20 },
-    // Feld: neugierig und schlendernd, wie ein Ermittler beim Absuchen
-    grid:{ tempo:104, melTyp:'triangle', bassTyp:'sine', melVol:0.15, bassVol:0.20,
-      mel:[ [N.C4,0.5],[N.E4,0.5],[N.G4,1],[N.E4,0.5],[N.F4,0.5],[N.E4,1],
-            [N.D4,0.5],[N.F4,0.5],[N.A4,1],[N.F4,0.5],[N.E4,0.5],[N.D4,1],
-            [N.E4,0.5],[N.G4,0.5],[N.C5,1],[N.A4,0.5],[N.G4,0.5],[N.E4,1],
-            [N.D4,0.5],[N.G4,0.5],[N.F4,1],[N.E4,0.5],[N.D4,0.5],[N.C4,1] ],
-      bass:[ [N.C3,2],[N.G3,2],[N.A3,2],[N.E3,2],[N.F3,2],[N.C3,2],[N.G3,2],[N.G3,2] ] },
-    // Kreis: langsamer Dreiertakt in Moll – grueblerisch, passend zum Raetseln
-    circle:{ tempo:92, melTyp:'sine', bassTyp:'sine', melVol:0.17, bassVol:0.19,
-      mel:[ [N.D4,1],[N.F4,0.5],[N.A4,0.5],[N.G4,1],
-            [N.F4,1],[N.E4,0.5],[N.D4,0.5],[N.C4,1],
-            [N.A4,1],[N.C5,0.5],[N.Bb4,0.5],[N.A4,1],
-            [N.G4,1],[N.F4,0.5],[N.E4,0.5],[N.D4,1] ],
-      bass:[ [N.D3,2],[N.A3,2],[N.Bb3,2],[N.F3,2],[N.G3,2],[N.A3,2] ] },
-    // Strecke: f-Moll-Pentatonik, synkopiert und mit Luft dazwischen. Der Bass stampft in
-    // Achteln, die Leadstimme sitzt auf Saegezahn, und zweimal je Schleife zieht ein
-    // Laser-Sweep durch. Bewusst nicht auf jedem Achtel eine Melodienote – das war das Nervige.
-    racing:{ tempo:150, melTyp:'sawtooth', bassTyp:'square', melVol:0.10, bassVol:0.15,
-      zapTyp:'sawtooth', zapVol:0.075,
-      mel:[ [N.F5,0.5],[N.Eb5,0.5],[N.C5,1],[0,0.5],[N.Bb4,0.5],[N.C5,1],
-            [N.Ab4,0.5],[N.C5,0.5],[N.Eb5,1],[N.C5,0.5],[N.Bb4,0.5],[N.Ab4,1],
-            [N.F5,0.5],[N.F5,0.5],[N.Eb5,0.5],[N.C5,0.5],[N.Bb4,1],[0,1],
-            [N.Eb5,0.5,1244.5],[0,0.5],[N.C5,0.5],[N.Bb4,0.5],[N.F4,1],[0,1] ],
-      bass:[ [N.F2,0.5],[N.F2,0.5],[N.F2,0.5],[N.Ab2,0.5],[N.F2,0.5],[N.F2,0.5],[N.C3,0.5],[N.Bb2,0.5],
-             [N.Ab2,0.5],[N.Ab2,0.5],[N.Ab2,0.5],[N.C3,0.5],[N.Ab2,0.5],[N.Ab2,0.5],[N.Eb3,0.5],[N.C3,0.5],
-             [N.Db3,0.5],[N.Db3,0.5],[N.Db3,0.5],[N.F2,0.5],[N.Db3,0.5],[N.Db3,0.5],[N.Ab2,0.5],[N.F2,0.5],
-             [N.C3,0.5],[N.C3,0.5],[N.Bb2,0.5],[N.C3,0.5],[N.F2,0.5],[N.F2,0.5],[N.F2,0.5],[N.C3,0.5] ],
-      zap:[ [1600,0.3,240],[0,7.7],[1150,0.3,200],[0,7.7] ] }
+  // ---------------------------------------------------------------- MUSIK ----------------------------------------------------------------
+  // Je Modus ein eigenes Stueck, alles selbst gesetzt und im Browser erzeugt. Ein Stueck ist keine Schleife,
+  // sondern ein Ablauf aus Abschnitten zu acht Takten (drei bis vier Minuten): die Hauptmelodie kehrt wieder,
+  // dazwischen liegen Gegenthema, ruhige Strecken und Abschnitte ganz ohne Melodie. Jeder Abschnitt nennt seine Ebenen:
+  //   p Flaeche   b Bass   k Akkordtupfer   a gebrochene Akkorde   m Melodie   g Gegenstimme   d Schlagwerk   h feines Schlagwerk
+  // Was gleich notiert ist, klingt trotzdem nicht gleich: Instrument, Begleitmuster, Verzierungen und nach jedem Durchlauf
+  // die Tonart werden neu gewaehlt. Noten: Name, dann Schlaege; „-" ist eine Pause. Ein Takt je „|".
+  const MUSIK={
+    // Menue: warm und entspannt; die ersten drei Toene (a c f) sind das Erkennungszeichen seit der ersten Version
+    menu:{ pegel:0.36, bpm:82, takt:4, swing:0.10, leiter:[0,2,4,5,7,9,10], tonarten:[0,-2,3,0,-4], solo:['tasten','glocke','floete'], arp:'zupf', arpSchritt:0.5,
+      akk:{ A:'Fmaj7 Dm7 Bbmaj7 C7 Fmaj7 Am7 Bbmaj7 C7', B:'Dm7 Gm7 C7 Fmaj7 Dm7 Gm7 Bbmaj7 C7', C:'Bbmaj7 Am7 Gm7 Fmaj7 Bbmaj7 Am7 Gm7 C7' },
+      mel:{ a1:'a4 .5 c5 .5 f5 1.5 e5 .5 c5 1|d5 1.5 c5 .5 a4 2|bb4 .5 d5 .5 f5 1 d5 1 c5 .5 bb4 .5|c5 1.5 bb4 .5 g4 2|a4 .5 c5 .5 f5 1.5 g5 .5 a5 1|g5 1.5 e5 .5 c5 2|d5 1 f5 .5 d5 .5 c5 1 bb4 1|g4 1 bb4 1 c5 2',
+            a2:'- 1 a4 .5 c5 .5 e5 2|f5 1 d5 1 a4 2|- 1 d5 .5 f5 .5 a5 2|g5 1 e5 1 c5 2|- 1 c5 .5 e5 .5 a5 2|g5 1 e5 1 c5 2|d5 1.5 c5 .5 bb4 1 d5 1|c5 3 - 1',
+            b1:'f5 1.5 e5 .5 d5 1 a4 1|bb4 1.5 d5 .5 g5 2|e5 1.5 d5 .5 c5 1 g4 1|a4 1.5 c5 .5 f5 2|f5 1 a5 1 f5 1 d5 1|d5 1.5 bb4 .5 g4 2|bb4 1 d5 1 f5 1 a5 1|g5 2 e5 1 - 1',
+            c1:'d5 3 f5 1|e5 3 c5 1|d5 3 bb4 1|a4 3 - 1|f5 3 d5 1|e5 2 g5 2|f5 2 d5 2|e5 3 - 1' },
+      form:'A:-:pk/4 A:a1:pbk A:a2:pbkmah B:b1:pbkdh A:-:pbkadh A:a1:pbkgdh C:c1:pba B:b1:pbkgdh A:a2:pba C:-:pbad A:a1:pbkagdh A:-:pk/4',
+      bass:['0r2 2.5f.5 3r1','0r1.5 1.5r.5 2f2','0r3 3f1'], tupfer:['1:.4 2.5:.4','.5:.3 1.5:.3 3:.4','1:.4 3:.4'],
+      bum:['x.......x.......','x.........x.....'], schnipp:['....x.......x...'], hut:['..x...x...x...x.','x.x.x.x.x.x.x.x.'] },
+    // Feld: der Ermittler schleicht durchs Raster – gehender Bass, Fingerschnippen, viel Luft
+    grid:{ pegel:0.42, bpm:94, takt:4, swing:0.17, leiter:[2,4,5,7,9,10,0], tonarten:[0,3,-2,0,-4], solo:['zupf','tasten','glocke'], arp:'zupf', arpSchritt:0.5,
+      akk:{ A:'Dm7 G7 Dm7 G7 Bbmaj7 A7 Dm7 A7', B:'Gm7 C7 Fmaj7 Bbmaj7 Em7b5 A7 Dm7 Dm7', C:'Dm7 Dm7 Gm7 Gm7 Bbmaj7 Bbmaj7 A7 A7' },
+      mel:{ a1:'d5 .5 - .5 a4 .5 c5 .5 d5 1 - 1|f5 .5 d5 .5 b4 1 - 2|d5 .5 - .5 a4 .5 c5 .5 d5 1 f5 1|g5 1 f5 .5 d5 .5 b4 1 - 1|f5 1 d5 .5 bb4 .5 a4 1 - 1|g4 .5 a4 .5 c#5 1 e5 1 - 1|f5 .5 e5 .5 d5 1 a4 1 - 1|c#5 1 e5 1 a4 1 - 1',
+            a2:'- 2 f5 .5 d5 .5 a4 1|- 2 b4 .5 d5 .5 g5 1|f5 1 d5 1 - 2|f5 .5 d5 .5 b4 .5 g4 .5 - 2|d5 1 f5 1 a5 1 - 1|g5 1 e5 1 c#5 1 - 1|d5 1 - 1 a4 .5 c5 .5 d5 1|e5 1 c#5 1 a4 1 - 1',
+            b1:'bb4 1 d5 1 f5 1.5 d5 .5|e5 1 c5 1 g4 2|a4 1 c5 1 e5 1.5 c5 .5|d5 1 bb4 1 a4 2|g4 1 bb4 1 d5 1.5 bb4 .5|c#5 1 a4 1 e5 2|d5 1 f5 .5 e5 .5 d5 1 a4 1|d5 2 - 2',
+            c1:'a4 3 - 1|d5 3 - 1|bb4 3 - 1|d5 3 - 1|f5 3 - 1|d5 3 - 1|c#5 3 - 1|e5 2 a4 1 - 1' },
+      form:'A:-:bd/4 A:a1:bkd A:a2:bkdh B:b1:pbkdh A:-:bkadh A:a1:bkgdh C:c1:pbd B:b1:pbkgdh A:a2:bkad C:-:pbah A:a1:pbkdh A:-:bkd/4',
+      bass:['geh','geh','0r1 1.5f.5 2r1 3f.5 3.5f.5'], tupfer:['1.5:.25 3.5:.25','.5:.2 2.5:.3','1:.2 1.5:.2 3.5:.3'],
+      bum:['x...............','x.........x.....'], schnipp:['....x.......x...'], hut:['x...x.x.x...x.x.','....x.......x.x.'] },
+    // Kampf: gedaempfte Trommeln und ein ritterliches Thema, das nie drueckt
+    kampf:{ pegel:0.33, bpm:102, takt:4, swing:0, leiter:[2,4,5,7,9,10,0], tonarten:[0,-2,2,0,3], solo:['horn','floete','tasten'], arp:'zupf', arpSchritt:0.5,
+      akk:{ A:'Dm Bb F C Dm Bb Gm A7', B:'Gm Dm Gm Dm Bb F Gm A7', C:'Dm Dm Bb Bb Gm Gm A7 A7' },
+      mel:{ a1:'d5 1.5 e5 .5 f5 1 d5 1|bb4 2 d5 1 f5 1|a4 1.5 c5 .5 f5 2|e5 2 c5 1 g4 1|d5 1.5 e5 .5 f5 1 a5 1|f5 2 d5 2|bb4 1 d5 1 g5 1 f5 1|e5 2 c#5 1 - 1',
+            a2:'a4 1 d5 1 f5 1.5 e5 .5|d5 2 bb4 2|c5 1 f5 1 a5 1.5 f5 .5|g5 2 e5 2|f5 1 d5 1 a4 2|bb4 1 d5 1 f5 2|g5 1.5 f5 .5 d5 1 bb4 1|a4 3 - 1',
+            b1:'g5 2 d5 2|f5 2 a4 2|bb4 1 d5 1 g5 2|f5 3 - 1|d5 1 f5 1 bb5 2|a5 2 f5 2|g5 1 d5 1 bb4 2|c#5 2 e5 2',
+            c1:'a4 3 d5 1|a4 3 - 1|bb4 3 d5 1|f5 3 - 1|d5 3 g5 1|bb4 3 - 1|c#5 3 e5 1|a4 3 - 1' },
+      form:'C:-:bd/4 A:a1:pbd A:a2:pbkd B:b1:pbkdh C:-:bad A:a1:pbkgdh C:c1:pbd B:b1:pbkagdh A:-:pbad A:a2:pbkgd C:-:pbd/4',
+      bass:['0r1 1.5r.5 2f1 3r1','0r.75 1r.75 2r.75 3f.5 3.5f.5','0r2 2f2'], tupfer:['0:.3 1.5:.3 3:.3','1:.25 3:.25','0:.3 2:.3 3.5:.2'],
+      bum:['x.....x.x.......','x...x...x...x.x.','x.......x..x....'], schnipp:['....x.......x...'], hut:['..x...x...x...x.','x.xxx.x.x.xxx.x.'] },
+    // Kreis: ein vertraeumter Walzer zum Gruebeln
+    circle:{ pegel:0.36, bpm:80, takt:3, swing:0, leiter:[0,2,4,5,7,9,11], tonarten:[0,2,-3,0,-5], solo:['glocke','floete','tasten'], arp:'glocke', arpSchritt:0.5,
+      akk:{ A:'Am7 Fmaj7 Cmaj7 G Am7 Fmaj7 Dm7 E7', B:'Fmaj7 G Em7 Am7 Fmaj7 G Cmaj7 E7', C:'Dm7 Am7 Dm7 Am7 Fmaj7 Cmaj7 Dm7 E7' },
+      mel:{ a1:'e5 2 c5 1|a4 2 c5 1|e5 2 g5 1|d5 3|e5 2 a5 1|c5 1 f5 1 e5 1|d5 2 a4 1|b4 3',
+            a2:'a4 1 c5 1 e5 1|f5 2 e5 1|g5 1 e5 1 b4 1|d5 2 b4 1|c5 1 e5 1 a5 1|a5 2 f5 1|f5 1 d5 1 a4 1|g#4 1 b4 2',
+            b1:'c5 1 f5 1 a5 1|g5 2 d5 1|b4 1 e5 1 g5 1|e5 3|a5 1 f5 1 c5 1|b4 1 d5 1 g5 1|e5 3|d5 2 b4 1',
+            c1:'f5 3|e5 3|d5 3|c5 3|a4 3|b4 2 c5 1|a4 3|g#4 2 - 1' },
+      form:'A:-:pa/4 A:a1:pb A:a2:pbk B:b1:pbkh A:-:pba A:a1:pbkgh C:c1:pb B:b1:pbkagh C:-:pa A:a2:pbkh B:-:pbk A:a1:pbagh A:-:pa/4',
+      bass:['0r2.8','0r1.8 2f.9','0r2.8'], tupfer:['1:.5 2:.5','1:.8','1:.5 2:.5'],
+      bum:['x...........'], schnipp:['............'], hut:['....x...x...','....x.......'] },
+    // Racing: gleichmaessiger Puls, weiche Synthesizer – traegt das Tempo, ohne zu haemmern
+    racing:{ pegel:0.38, bpm:120, takt:4, swing:0, leiter:[5,7,8,10,0,1,3], tonarten:[0,2,-3,0,-1], solo:['synth','glocke','synth','tasten'], arp:'zupf', arpSchritt:0.5,
+      akk:{ A:'Fm Db Ab Eb Fm Db Ab Eb', B:'Dbmaj7 Eb Fm Fm Dbmaj7 Eb Ab C7', C:'Fm7 Fm7 Dbmaj7 Dbmaj7 Bbm7 Bbm7 C7 C7' },
+      mel:{ a1:'c5 1 - .5 ab4 .5 c5 .5 eb5 .5 c5 1|ab4 1.5 f4 .5 ab4 2|c5 1 - .5 ab4 .5 c5 .5 eb5 .5 ab5 1|g5 1.5 eb5 .5 bb4 2|c5 1 - .5 ab4 .5 c5 .5 eb5 .5 f5 1|f5 1.5 eb5 .5 db5 1 ab4 1|eb5 1 c5 1 ab4 1 c5 1|bb4 3 - 1',
+            a2:'f5 2 - .5 eb5 .5 c5 1|ab4 2 - 2|eb5 2 - .5 c5 .5 ab4 1|bb4 2 - 2|f5 1 ab5 1 g5 .5 f5 .5 c5 1|f5 2 db5 1 ab4 1|c5 1 eb5 1 ab5 2|g5 2 bb4 1 - 1',
+            b1:'f5 2 ab5 1 f5 1|g5 2 eb5 1 bb4 1|c5 3 ab4 1|c5 2 - 2|f5 1 ab5 2 f5 1|g5 1 bb5 1 g5 1 eb5 1|eb5 2 c5 2|e5 2 g5 1 - 1',
+            c1:'c5 4|- 4|ab4 4|- 4|db5 4|- 4|e5 2 c5 2|bb4 3 - 1' },
+      form:'A:-:bh/4 A:-:pbdh A:a1:pbdh A:a2:pbkdh B:b1:pbadh C:-:pba A:a1:pbkagdh A:-:pbkadh C:c1:pbd B:b1:pbkgdh A:a2:pbadh C:-:pah A:a1:pbkgdh A:-:pbdh B:-:pbadh/8',
+      bass:['puls','puls','0r.4 .5r.4 1.5r.4 2r.4 3r.4 3.5f.4'], tupfer:['.5:.2 1.5:.2 2.5:.2 3.5:.2','0:.3 1.5:.3 3:.3','.5:.2 2:.3 3.5:.2'],
+      bum:['x...x...x...x...','x.......x.x.....'], schnipp:['....x.......x...'], hut:['..x...x...x...x.','x.x.x.x.x.x.x.x.','..x...x...x..xx.'] }
   };
-  let musicTrack='menu';
-  function buildMusicEvents(){
-    const t=MUSIC_TRACKS[musicTrack]||MUSIC_TRACKS.menu;
-    const spb=60/t.tempo; const ev=[];
-    // Eine Note ist [Frequenz|0=Pause, Schlaege] – optional folgt ein Ziel, auf das die Tonhoehe
-    // gleitet. Damit lassen sich Sirenen und Laser-Sweeps schreiben.
-    const lege=(liste, typ, vol, kurz)=>{ let tb=0;
-      (liste||[]).forEach(([f,b,gleitZu])=>{ if(f) ev.push({t:tb*spb, f, dur:b*spb*kurz, type:typ, vol, slide:gleitZu||null}); tb+=b; });
-      return tb; };
-    const loopBeats=lege(t.mel, t.melTyp, t.melVol, 0.9);
-    lege(t.bass, t.bassTyp, t.bassVol, 0.95);
-    if(t.zap) lege(t.zap, t.zapTyp||'sawtooth', t.zapVol||0.09, 1);
-    ev.sort((a,b)=>a.t-b.t);
-    return { ev, loopLen:loopBeats*spb };
+  const TON={c:0,d:2,e:4,f:5,g:7,a:9,b:11}, AKKORD={'':[0,4,7],m:[0,3,7],'7':[0,4,7,10],m7:[0,3,7,10],maj7:[0,4,7,11],m7b5:[0,3,6,10]};
+  function tonhoehe(n){ const m=/^([a-g])([#b]?)(\d)$/.exec(n); return 12*(+m[3]+1)+TON[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0); }
+  function akkordLesen(n){ const m=/^([A-G])([#b]?)(.*)$/.exec(n), r=(TON[m[1].toLowerCase()]+(m[2]==='#'?1:m[2]==='b'?11:0))%12; return { r, t:AKKORD[m[3]].map(i=>(r+i)%12), i:AKKORD[m[3]] }; }
+  // Ergebnis: je Takt eine Liste {b:Schlag, d:Laenge, m:Tonhoehe}
+  function melodieLesen(s){ return s.split('|').map(t=>{ const w=t.trim().split(/\s+/), l=[]; let b=0; for(let i=0;i<w.length;i+=2){ const d=+w[i+1]; if(w[i]!=='-') l.push({ b, d, m:tonhoehe(w[i]) }); b+=d; } return l; }); }
+  const eins=l=>l[Math.floor(Math.random()*l.length)], hz=m=>440*Math.pow(2,(m-69)/12);
+  // Kleine Veraenderungen, die die Melodie erkennbar lassen: Durchgangsnoten auf dem Weg zur naechsten, ab und zu eine Luecke.
+  // Der erste Ton jedes Takts bleibt immer stehen – an ihm haengt die Wiedererkennung.
+  function verzieren(takte, leiter, mass){
+    return takte.map(t=>{ const neu=[];
+      t.forEach((n,i)=>{ const z=t[i+1];
+        if(i>0 && n.d<=0.5 && Math.random()<mass*0.35) return;
+        if(z && n.d>=1 && Math.abs(z.m-n.m)>2 && Math.random()<mass){
+          let p=z.m+(n.m>z.m?1:-1); while(leiter.indexOf(((p%12)+12)%12)<0) p+=n.m>z.m?1:-1;
+          if(p!==n.m){ neu.push({ b:n.b, d:n.d-0.5, m:n.m }, { b:n.b+n.d-0.5, d:0.5, m:p }); return; }
+        }
+        neu.push(n);
+      });
+      return neu; });
   }
-  // Modus wechseln: das Stueck faengt von vorn an, aber nur wenn es sich wirklich aendert.
-  function musicSetTrack(key){
-    if(!MUSIC_TRACKS[key] || musicTrack===key) return;
-    musicTrack=key; musicData=null;
-    if(musicTimer){ musicStop(); musicStart(); }
+  // Ein Abschnitt als Liste von Klaengen {t:Schlag seit Abschnittsbeginn, art, m:Tonhoehe (Akkorde: Liste), d:Schlaege, v}
+  function musikAbschnitt(st, teil, lage){
+    const [akkName, melName, rest]=teil.split(':'), [ebenen, wieviel]=rest.split('/'), T4=st.takt, takte=+(wieviel||8), hat=c=>ebenen.indexOf(c)>=0, ton=lage.ton;
+    const akk=st.akk[akkName].split(' ').map(akkordLesen), ev=[], leg=(b,art,m,d,v)=>ev.push({ t:b, art, m, d, v:v*(0.9+Math.random()*0.2) });
+    // Umkehrungen: jeder Akkordton liegt im selben Fenster, so wandern die Stimmen kaum
+    const fenster=(pc,unten)=>unten+((pc+ton-unten)%12+12)%12;
+    const lagen=akk.map(a=>(a.t.length>3?a.t.slice(1):a.t).map(pc=>fenster(pc,55)).sort((x,y)=>x-y));
+    const grund=akk.map(a=>fenster(a.r,36)), quint=akk.map((a,i)=>grund[i]+a.i[2]);
+    const bass=eins(st.bass), tupfer=eins(st.tupfer).split(' ').map(x=>x.split(':').map(Number)), muster=eins([[0,1,2,1],[0,2,1,2],[2,1,0,1],[0,1,2,3],[3,2,1,2]]);
+    const bum=eins(st.bum), schnipp=eins(st.schnipp), hut=eins(st.hut), arpLuecke=0.12+Math.random()*0.2;
+    for(let i=0;i<takte;i++){
+      const o=i*T4, a=lagen[i%8], naechst=grund[(i+1)%8], g=grund[i%8], letzter=i===takte-1;
+      if(hat('p')) leg(o,'flaeche',a,T4,0.044);
+      if(hat('b')){
+        if(bass==='geh'){ const terz=g+akk[i%8].i[1], vor=naechst+(Math.random()<0.5?-1:1)*(Math.random()<0.6?1:2);
+          [g, Math.random()<0.5?terz:quint[i%8], Math.random()<0.7?quint[i%8]:g+12, vor].forEach((m,k)=>leg(o+k,'bass',m,0.85,k?0.15:0.18)); }
+        else if(bass==='puls') for(let k=0;k<T4*2;k++) leg(o+k/2,'bass',(k%8===7&&Math.random()<0.5)?quint[i%8]:g,0.36,k%2?0.10:0.135);
+        else bass.split(' ').forEach(x=>{ const m=/^([\d.]+)([rf])([\d.]+)$/.exec(x); leg(o+(+m[1]),'bass',m[2]==='r'?g:quint[i%8],+m[3],0.17); });
+      }
+      if(hat('k')) tupfer.forEach(([b,d])=>{ if(Math.random()<0.9) leg(o+b,'tupfer',a,d,0.045); });
+      if(hat('a')){ const w=a.concat(a[0]+12); for(let k=0;k*st.arpSchritt<T4;k++) if(k===0||Math.random()>arpLuecke) leg(o+k*st.arpSchritt, st.arp, w[muster[k%4]%w.length]+12, st.arpSchritt, 0.030); }
+      // Gegenstimme: lange Terzen und Septimen unter der Melodie
+      if(hat('g')){ const m=fenster(akk[i%8].t[i%2?akk[i%8].t.length-1:1],60); leg(o,'strich',m,T4*0.95,0.036); }
+      const N=T4*4; for(let k=0;k<N;k++){ const b=o+k/4;
+        if(hat('d')){ if(bum[k%bum.length]==='x') leg(b,'bum',0,0,0.17); if(schnipp[k%schnipp.length]==='x') leg(b,'schnipp',0,0,0.055); if(letzter && takte===8 && k>=N-3 && Math.random()<0.6) leg(b,'besen',0,0,0.035); }
+        if(hat('h') && hut[k%hut.length]==='x') leg(b,'hut',0,0,k%4===0?0.022:0.015); }
+    }
+    if(melName!=='-'){
+      // Zweimal hintereinander dasselbe Instrument waere langweilig
+      const wahl=st.solo.filter(x=>x!==lage.solo), solo=lage.solo=eins(wahl.length?wahl:st.solo), tief=solo!=='glocke' && Math.random()<0.22 ? -12 : 0;
+      verzieren(melodieLesen(st.mel[melName]), st.leiter, lage.durchlauf?0.3:0.14).slice(0,takte).forEach((t,i)=>t.forEach(n=>leg(i*T4+n.b, solo, n.m+ton+tief, n.d*0.94, n.b===0?0.125:0.105)));
+    }
+    return { ev:ev.sort((x,y)=>x.t-y.t), schlaege:takte*T4 };
+  }
+  // Der Klangweg eines Stuecks: eigener Ausgang (zum Ausblenden), zwei Filter, ein weiches Echo
+  function musikWeg(c, ziel, st){
+    const W={ c, aus:c.createGain() }, filter=(f)=>{ const b=c.createBiquadFilter(); b.type='lowpass'; b.frequency.value=f; b.Q.value=0.4; b.connect(W.aus); return b; };
+    W.aus.gain.value=st.pegel; W.aus.connect(ziel);
+    W.warm=filter(1100); W.weich=filter(2300); W.tief=filter(620);
+    const band=(typ,f)=>{ const b=filter(f); b.type=typ; b.Q.value=0.8; return b; };       // feste Filter fuers Schlagwerk statt je Schlag einen neuen
+    W.schnipp=band('bandpass',1900); W.besen=band('bandpass',3200); W.hut=band('highpass',7200);
+    const warte=c.createDelay(1.5), zurueck=c.createGain(), dumpf=c.createBiquadFilter(), menge=c.createGain();
+    warte.delayTime.value=Math.min(1.4, 0.75*60/st.bpm); zurueck.gain.value=0.34; dumpf.type='lowpass'; dumpf.frequency.value=1900; menge.gain.value=0.3;
+    W.echo=c.createGain(); W.echo.connect(warte); warte.connect(dumpf); dumpf.connect(zurueck); zurueck.connect(warte); dumpf.connect(menge); menge.connect(W.aus);
+    const n=Math.floor(c.sampleRate*0.25), buf=c.createBuffer(1,n,c.sampleRate), d=buf.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1; W.rausch=buf;
+    return W;
+  }
+  // Gemessener Ausgleich: ohne ihn waere das Horn rund 10 dB lauter als die gezupfte Saite
+  const KLANG_PEGEL={ tasten:1.5, glocke:1.55, zupf:2.1, horn:0.62, synth:1.2, flaeche:0.7, bass:0.82, tupfer:1.6, strich:0.9 };
+  function klang(W, art, f, t, d, v){
+    const c=W.c; v*=KLANG_PEGEL[art]||1;
+    const osz=(typ,fr,ende,ziel,verstimmt)=>{ const o=c.createOscillator(); o.type=typ; o.frequency.setValueAtTime(fr,t); if(verstimmt) o.detune.value=verstimmt; o.connect(ziel); o.start(t); o.stop(ende); return o; };
+    const huelle=(ziel)=>{ const g=c.createGain(); g.gain.setValueAtTime(0,t); g.connect(ziel); return g; };
+    const gehalten=(g,spitze,an,aus)=>{ g.gain.linearRampToValueAtTime(spitze,t+an); g.gain.setValueAtTime(spitze,t+Math.max(an,d)); g.gain.linearRampToValueAtTime(0,t+Math.max(an,d)+aus); return t+Math.max(an,d)+aus+0.02; };
+    const geschlagen=(g,spitze,laenge)=>{ g.gain.linearRampToValueAtTime(spitze,t+0.006); g.gain.exponentialRampToValueAtTime(0.0004,t+laenge); return t+laenge+0.02; };
+    const geraeusch=(filter,laenge)=>{ const q=c.createBufferSource(), g=huelle(filter); q.buffer=W.rausch; q.connect(g); geschlagen(g,v,laenge); q.start(t, Math.random()*0.1, laenge+0.02); };
+    let g, e;
+    switch(art){
+      case 'flaeche': g=huelle(W.warm); e=gehalten(g,v,Math.min(0.7,d*0.35),0.9); f.forEach((x,i)=>osz('triangle',x,e,g,i%2?5:-4)); break;
+      case 'strich':  g=huelle(W.warm); e=gehalten(g,v,0.25,0.5); osz('triangle',f,e,g); g.connect(W.echo); break;
+      case 'bass':    g=huelle(W.tief); g.gain.linearRampToValueAtTime(v,t+0.012); g.gain.exponentialRampToValueAtTime(v*0.45,t+Math.max(0.05,d)); g.gain.linearRampToValueAtTime(0,t+Math.max(0.05,d)+0.09); osz('triangle',f,t+d+0.16,g); break;
+      case 'tupfer':  g=huelle(W.weich); e=geschlagen(g,v,d+0.35); f.forEach(x=>osz('triangle',x,e,g)); break;
+      case 'tasten': { // E-Piano: ein Sinus faerbt den anderen, die Faerbung verklingt schneller als der Ton
+        g=huelle(W.aus); e=geschlagen(g,v,Math.max(0.55,d)+0.55); const traeger=osz('sine',f,e,g), hub=c.createGain(); hub.gain.setValueAtTime(f*1.3,t); hub.gain.exponentialRampToValueAtTime(f*0.08,t+0.5); hub.connect(traeger.frequency); osz('sine',f,e,hub); g.connect(W.echo); break; }
+      case 'glocke':  g=huelle(W.aus); e=geschlagen(g,v*0.85,Math.max(1.1,d+0.7)); osz('sine',f,e,g); { const h=huelle(W.aus); osz('sine',f*4,geschlagen(h,v*0.13,0.3),h); } g.connect(W.echo); break;
+      case 'zupf':    g=huelle(W.weich); e=geschlagen(g,v*1.15,0.5); osz('triangle',f,e,g); { const h=huelle(W.aus); osz('sine',f*2,geschlagen(h,v*0.25,0.16),h); } g.connect(W.echo); break;
+      case 'floete':
+      case 'horn': {
+        g=huelle(art==='horn'?W.warm:W.weich); e=gehalten(g,v*(art==='horn'?1.05:0.8),art==='horn'?0.07:0.05,0.14); const o=osz('triangle',f,e,g); if(art==='horn') osz('sawtooth',f,e,g,3).detune.value=4;
+        if(d>0.5){ const h=c.createGain(); h.gain.setValueAtTime(0,t+0.2); h.gain.linearRampToValueAtTime(f*0.006,t+0.55); h.connect(o.frequency); osz('sine',5.1,e,h); } g.connect(W.echo); break; }
+      case 'synth':   g=huelle(W.warm); e=gehalten(g,v*0.62,0.02,0.16); osz('sawtooth',f,e,g,-7); osz('sawtooth',f,e,g,7); g.connect(W.echo); break;
+      case 'bum':     g=huelle(W.aus); e=geschlagen(g,v,0.24); osz('sine',118,e,g).frequency.exponentialRampToValueAtTime(46,t+0.11); break;
+      case 'schnipp': geraeusch(W.schnipp,0.085); break;
+      case 'besen':   geraeusch(W.besen,0.12); break;
+      case 'hut':     geraeusch(W.hut,0.05); break;
+    }
+  }
+  let musicTrack='menu', musikJetzt=null;
+  // Neuer Abschnitt ans Ende der Liste; nach dem letzten beginnt der Durchlauf in einer anderen Tonart von vorn –
+  // ohne die Einleitung und mit vertauschten Mittelteilen
+  function musikWeiter(M){
+    const st=M.st; let form=M.form;
+    if(M.idx>=form.length){
+      M.durchlauf++; M.idx=0; M.ton=st.tonarten[M.durchlauf%st.tonarten.length];
+      const alle=st.form.split(' ').slice(1), kopf=alle[0], mitte=shuffle(alle.slice(1,-1)); form=M.form=[kopf].concat(mitte, alle.slice(-1));
+    }
+    const a=musikAbschnitt(st, form[M.idx++], M), sek=60/st.bpm;
+    const zeit=b=>{ const ganz=Math.floor(b), r=b-ganz; return (ganz + (r===0.5 ? 0.5+st.swing : r))*sek; };   // die zweite Achtel kommt etwas spaeter
+    a.ev.forEach(e=>M.liste.push({ t:M.ende+zeit(e.t)+(e.t%1?Math.random()*0.008:0), art:e.art, f:Array.isArray(e.m)?e.m.map(hz):hz(e.m), d:e.d*sek, v:e.v }));
+    M.ende+=a.schlaege*sek;
+  }
+  function musikNeu(c, ziel, key, ab){
+    const st=MUSIK[key]; return { st, W:musikWeg(c,ziel,st), form:st.form.split(' '), idx:0, durchlauf:0, ton:0, solo:null, liste:[], n:0, ende:ab };
+  }
+  function musikSpielen(M, bis, jetzt){
+    for(let schutz=0; schutz<600; schutz++){
+      if(M.n>=M.liste.length){ if(M.ende>bis+0.5 && M.liste.length) return; M.liste=[]; M.n=0; if(M.ende<jetzt) M.ende=jetzt+0.1; musikWeiter(M); }
+      const e=M.liste[M.n]; if(e.t>bis) return;
+      M.n++; if(e.t>=jetzt-0.05) klang(M.W, e.art, e.f, Math.max(e.t,jetzt), e.d, e.v);     // verpasste Noten nicht nachholen
+    }
   }
   function musicTick(){
-    if(!musicOn || !audioCtx || audioCtx.state!=='running'){ return; }
-    const ahead=0.3;
-    // Nach einer Pause nicht alle verpassten Noten auf einen Schlag nachholen
-    if(musicData.ev[musicIdx] && musicLoopStart+musicData.ev[musicIdx].t < audioCtx.currentTime-1){ musicLoopStart=audioCtx.currentTime+0.1; musicIdx=0; }
-    for(let guard=0; guard<200; guard++){
-      if(musicIdx>=musicData.ev.length){ musicIdx=0; musicLoopStart+=musicData.loopLen; }
-      const e=musicData.ev[musicIdx]; const when=musicLoopStart+e.t;
-      if(when > audioCtx.currentTime + ahead) break;
-      tone(e.f, e.dur, e.type, when, e.vol, e.slide, musicGain);
-      musicIdx++;
-    }
+    if(!musicOn || !audioCtx || audioCtx.state!=='running' || !musikJetzt) return;
+    musikSpielen(musikJetzt, audioCtx.currentTime+0.35, audioCtx.currentTime);
   }
   function musicStart(){
     if(!musicOn || !audioResume() || musicTimer) return;
-    if(!musicData) musicData=buildMusicEvents();
-    musicLoopStart=audioCtx.currentTime+0.12; musicIdx=0;
-    musicTimer=setInterval(musicTick, 60); musicTick();
+    musikJetzt=musikNeu(audioCtx, musicGain, musicTrack, audioCtx.currentTime+0.15);
+    musicTimer=setInterval(musicTick, 80); musicTick();
   }
-  function musicStop(){ if(musicTimer){ clearInterval(musicTimer); musicTimer=null; } }
+  // Das alte Stueck klingt kurz aus, statt abzureissen
+  function musicStop(){
+    if(musicTimer){ clearInterval(musicTimer); musicTimer=null; }
+    const M=musikJetzt; musikJetzt=null; if(!M) return;
+    try{ M.W.aus.gain.setTargetAtTime(0, M.W.c.currentTime, 0.18); }catch(e){}
+    setTimeout(()=>{ try{ M.W.aus.disconnect(); M.W.echo.disconnect(); }catch(e){} }, 2500);
+  }
+  // Modus wechseln: ein neues Stueck beginnt nur, wenn es wirklich ein anderes ist
+  function musicSetTrack(key){
+    if(!MUSIK[key] || musicTrack===key) return;
+    musicTrack=key;
+    if(musicTimer){ musicStop(); musicStart(); }
+  }
+  // Im Schlussbild tritt die Musik zurueck
+  function musikLeise(ms){
+    const M=musikJetzt; if(!M) return; const g=M.W.aus.gain, t=M.W.c.currentTime;
+    try{ g.setTargetAtTime(M.st.pegel*0.35, t, 0.12); g.setTargetAtTime(M.st.pegel, t+ms/1000, 0.6); }catch(e){}
+  }
   // Wer an einem Regler zieht, will etwas hoeren – das hebt die Stummschaltung auf
   function reglerWeckt(v){ if(v>0 && tonAus){ tonAus=false; if(masterGain) masterGain.gain.value=MASTER_VOL; sfxOn=sfxVol>0; musicOn=musicVol>0; if(musicOn) musicStart(); } }
   function setSfxVol(v){ reglerWeckt(v); sfxVol=Math.max(0,Math.min(1,v)); sfxOn=!tonAus&&sfxVol>0; if(sfxGain) sfxGain.gain.value=sfxVol; saveAudioPrefs(); audioSitzung(); if(sfxOn){ audioResume(); sfx('click'); } updateSoundFab(); }
@@ -5747,7 +5967,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     let lean='';
     if(race.free){ const vx=raceFreeVx(Date.now()); lean = vx>0?' lean-r':(vx<0?' lean-l':''); }
     else lean = race.leanDir && Date.now()<race.leanUntil ? (race.leanDir<0?' lean-l':' lean-r') : '';
-    return 'race-car'+(race.free?' free':'')+(race.airborne>0?' air':'')
+    return 'race-car'+(race.free?' free':'')+(race.imZiel?' ins-ziel':'')+(race.airborne>0?' air':'')
       +((race.skid>0||race.skidUntil)?' skid':'')
       +(race.bubble>0?' bubbled':'')+(flash?' bub-flash':'')+(race.wrack?' wrack':lean);
   }
@@ -6147,7 +6367,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(raceDuel){ raceDuelEnde(700); return; }
     // Der Rekord zaehlt sofort, das Fenster wartet einen Moment: sonst verdeckt es die Explosion
     const text=endeTitel('Crash!', true)+racePunkteText()+rekordZeile(race, raceRekordArt(race), race.diffKey, race.score);
-    raceEndeSpaeter(700, ()=>raceCrashFenster(text));
+    raceEndeSpaeter(700, ()=>schlussbild({ art:'aus', wort:race.endless?'CRASH!':'', brett:sicht, oben:abOben(), fertig:()=>raceEndeSpaeter(0, ()=>raceCrashFenster(text)) }));
   }
   function raceEndeSpaeter(ms, fn){ const r=race; setTimeout(()=>{ if(race===r && r.mounted && !$('racing').classList.contains('hidden')) fn(); }, ms); }
   function raceCrashFenster(text){
@@ -6165,12 +6385,12 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Ziellinie durchfahren: dasselbe Ende wie ein Crash, nur gewonnen. Im Duell zaehlt danach
   // weiterhin der Punktestand – beide fahren dieselbe Strecke bis zur selben Linie.
   function raceZiel(){
-    race.alive=false; raceClearTimers();
+    race.alive=false; race.imZiel=true; raceClearTimers();
     raceRender(); raceRenderStats();
     sfx('win');
     if(raceDuel){ raceDuelEnde(450); return; }
     const text=endeTitel(T('Ziel!','Finish!'))+racePunkteText()+rekordZeile(race, raceRekordArt(race), race.diffKey, race.score);
-    raceEndeSpaeter(450, ()=>raceZielFenster(text));
+    raceEndeSpaeter(650, ()=>schlussbild({ art:'sieg', brett:race.carEl.closest('.race-view'), oben:abOben(), stumm:true, fertig:()=>raceEndeSpaeter(0, ()=>raceZielFenster(text)) }));
   }
   function raceZielFenster(text){
     const ov=$('race-overlay'); ov.classList.remove('hidden');
@@ -6276,6 +6496,10 @@ window.addEventListener('beforeinstallprompt', function(e){
   }
   function raceDuelFinish(winner){
     const s=raceDuel.scores;
+    schlussbild(Object.assign(finaleDuell(winner), { brett:race.carEl && race.carEl.closest('.race-view'), stumm:true, warte:250, fertig:()=>raceEndeSpaeter(0, ()=>raceDuelFenster(winner, s)) }));
+  }
+  function raceDuelFenster(winner, s){
+    if(!raceDuel) return;
     raceOverlay(T(`<div class="win-line">Spieler ${winner+1} gewinnt!</div>Spieler 1: <b>${s[0]}</b> Punkte &middot; Spieler 2: <b>${s[1]==null?'&ndash;':s[1]}</b> Punkte.`,
                   `<div class="win-line">Player ${winner+1} wins!</div>Player 1: <b>${s[0]}</b> points &middot; Player 2: <b>${s[1]==null?'&ndash;':s[1]}</b> points.`),
       [{label:T('Nochmal','Again'), primary:true, fn:()=>raceStartLocalDuel(raceDuel.diffKey, raceDuel.ov)},
@@ -6369,8 +6593,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     return fitCell(base, shared.cols, shared.rows); }
   function spgStart(diffKey, variant, ov){
     teardownActive(); hideAllScreens(); $('sp-grid').classList.remove('hidden'); document.body.classList.add('playing');
-    musicSetTrack('grid');
-    const shared=buildGridShared(diffKey, variant, false, ov);
+    const shared=buildGridShared(diffKey, variant, false, ov); musicSetTrack(shared.kampf?'kampf':'grid');
     const st=shared.starts;
     const board=createGridBoard($('spg-host'), shared, cellSizeFor(shared), shared.kampf
       ? [{startX:st[1].x, startY:st[1].y, colorClass:'p1', blick:0}, {startX:st[0].x, startY:st[0].y, colorClass:'p2 ki', blick:2}]   // du unten, die KI oben
@@ -6470,8 +6693,11 @@ window.addEventListener('beforeinstallprompt', function(e){
     const ov=$('spg-overlay');
     if(f.done){
       if(spgState.endeSteht) return;                  // einmal gebaut genuegt – sonst zaehlt das Abenteuer doppelt
-      spgState.endeSteht=true;
       stopDogTimer(board);
+      const st=spgState;
+      if(finaleVor(st, { art:f.dead?'aus':'sieg', brett:board.outer, oben:abOben(), stumm:!shared.kampf,
+          warte: f.dead||shared.kampf ? KAMPF_FALL+250 : 450, fertig:()=>{ if(spgState===st) spgRender(); } })){ ov.classList.add('hidden'); return; }
+      spgState.endeSteht=true;
       ov.classList.remove('hidden');
       const acts=$('spg-overlay-actions'); acts.innerHTML='';
       const note=spgState.revealed
@@ -6479,7 +6705,6 @@ window.addEventListener('beforeinstallprompt', function(e){
         : T('Ohne Aufl&ouml;sung gel&ouml;st &ndash; stark!','Solved without the solution &ndash; nice!');
       if(shared.kampf){
         const ki=board.figs[1];
-        if(!f.dead) sfx('win');
         $('spg-overlay-msg').innerHTML = f.dead
           ? endeTitel(T('Geschlagen!','Defeated!'), true)+T(`Der Computergegner hatte noch ${ki.leben} Leben. Du hast ${f.hunde} ${f.hunde===1?'Hund':'Hunde'} besiegt.`,`The computer opponent had ${ki.leben} ${ki.leben===1?'life':'lives'} left. You beat ${f.hunde} dog${f.hunde===1?'':'s'}.`)
           : endeTitel(T('Kampf gewonnen!','Fight won!'))+T(`In <b>${f.moves}</b> Z&uuml;gen, mit ${f.leben} Leben &uuml;brig und ${f.hunde} besiegten ${f.hunde===1?'Hund':'Hunden'}.`,`In <b>${f.moves}</b> moves, with ${f.leben} ${f.leben===1?'life':'lives'} left and ${f.hunde} dog${f.hunde===1?'':'s'} beaten.`)+`<br>${note}`+rekordZeile(spgState, 'kampf', shared.diffKey, f.moves);
@@ -6564,6 +6789,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     $('sp-circle').classList.toggle('vorbei', cs.phase!=='playing');
     document.querySelectorAll('#circle-steps button').forEach(b=>b.disabled=cs.phase!=='playing'||cs.animating);
     const ov=$('spc-overlay');
+    if(cs.phase!=='playing' && finaleVor(cs, { art:cs.phase==='won'?'sieg':'aus', brett:$('spc-host'), oben:abOben(), stumm:true, warte:350, fertig:()=>{ if(spcState===cs && cs.mounted) spcRender(); } })){ ov.classList.add('hidden'); return; }
     if(cs.phase==='won'){
       ov.classList.remove('hidden');
       const note=cs.revealed
@@ -6773,6 +6999,12 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(winCond==='fastest'){ mp.finished=true; mp.winner=idx; freezeAll(); mpShowResult(); }
     else if(mpDone(0)&&mpDone(1)){ mp.finished=true; const a=mpMoves(0),b=mpMoves(1); mp.winner = a<b?0 : b<a?1 : 'tie'; mpShowResult(); }
   }
+  // Erst das Schlussbild, dann die Zeile mit dem Ergebnis
+  function mpSchluss(resEl, html){
+    const m=mp, gefallen=[].concat(m.board?m.board.figs:[], (m.players||[]).reduce((l,p)=>l.concat(p.board?p.board.figs:[]),[])).some(f=>f.dead);
+    schlussbild(Object.assign(finaleDuell(m.winner), { brett:m.board && m.board.outer, warte:gefallen?KAMPF_FALL+250:400,
+      fertig:()=>{ if(mp===m){ resEl.innerHTML=html; resEl.classList.remove('hidden'); } } }));
+  }
   function mpShowResult(){
     const isGrid = mp.mode==='grid';
     const resEl = $(isGrid?'mpg-result':'mpc-result');
@@ -6798,8 +7030,7 @@ window.addEventListener('beforeinstallprompt', function(e){
         `First to the goal in ${mpMoves(mp.winner)} moves (opponent: ${mpMoves(1-mp.winner)}${mpDone(1-mp.winner)?'':', still going'}).`);
       else line=sieg(mp.winner) + T(`Weniger Z&uuml;ge: ${mpMoves(mp.winner)} gegen ${mpMoves(1-mp.winner)}.`, `Fewer moves: ${mpMoves(mp.winner)} against ${mpMoves(1-mp.winner)}.`);
     }
-    resEl.innerHTML=line; resEl.classList.remove('hidden'); sfx('win');
-    mpUpdateHeads();
+    mpUpdateHeads(); mpSchluss(resEl, line);
   }
   function mpUpdateHeads(){
     if(!mp.players) return;
@@ -6871,17 +7102,16 @@ window.addEventListener('beforeinstallprompt', function(e){
         ? remis + T(`Beide ${s0} Punkte.`, `${s0} points each.`)
         : sieg(mp.winner) + T(`${s0} : ${s1} Punkte.`, `${s0} : ${s1} points.`);
     }
-    res.classList.remove('hidden'); sfx('win');
+    const html=res.innerHTML; res.innerHTML=''; mpSchluss(res, html);
   }
 
   function mpStartGrid(diffKey, ov, variant){
     $('mp-grid').classList.remove('hidden'); document.body.classList.add('playing');
-    musicSetTrack('grid');
     // Eine Quelle der Wahrheit: sonst baut das Brett die eine Variante, waehrend die Oberflaeche
     // auf die andere verzweigt (trat beim Wiederholen einer Editor-Partie auf).
     const vari = variant || gridVariant;
     const gerangel = vari!=='spurensuche';              // ein gemeinsames Brett: Gerangel und Kampf
-    const shared=buildGridShared(diffKey, vari, gerangel, ov); setThemeBg(shared.theme);
+    const shared=buildGridShared(diffKey, vari, gerangel, ov); setThemeBg(shared.theme); musicSetTrack(shared.kampf?'kampf':'grid');
     $('mpg-result').classList.add('hidden'); closeReveal();
     if(gerangel){
       $('mpg-twocol').classList.add('hidden'); $('mpg-shared-wrap').classList.remove('hidden');
@@ -7190,8 +7420,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       line=sieg(w) + T(`Zuerst im Zentrum in ${gs.players[w].doneAtMove} Z&uuml;gen (Gegner: ${gs.players[1-w].moves} Z&uuml;ge).`,
                        `First to the centre in ${gs.players[w].doneAtMove} moves (opponent: ${gs.players[1-w].moves} moves).`);
     }
-    $('mpcg-result').innerHTML=line;
-    $('mpcg-result').classList.remove('hidden'); sfx('win');
+    mpSchluss($('mpcg-result'), line);
   }
   function mpcgShowReveal(){
     if(!mp||mp.mode!=='circleGer') return;
@@ -7384,9 +7613,9 @@ window.addEventListener('beforeinstallprompt', function(e){
   }
   // Baut die Partie frisch auf – auch beim Rematch (alte Instanz wird abgeräumt).
   function onlEnterGame(cfg){
-    onl.mode=onlModeOf(cfg); onl.variant=onlVariantOf(cfg); onl.shared=onlSharedOf(cfg); onl.winCond=cfg.winCond||'fastest'; onl.ov=cfg.ov||{}; onl.resultSfx=false;
+    onl.mode=onlModeOf(cfg); onl.variant=onlVariantOf(cfg); onl.shared=onlSharedOf(cfg); onl.winCond=cfg.winCond||'fastest'; onl.ov=cfg.ov||{}; onl.finaleSt=null; finaleWeg();
     onl.reason=null; onl.myOut=false; onl.myRing=99;
-    musicSetTrack(onl.mode==='racing'?'racing':(onl.mode==='circle'?'circle':'grid'));
+    musicSetTrack(onl.mode==='racing'?'racing':(onl.mode==='circle'?'circle':(onl.variant==='kampf'?'kampf':'grid')));
     if(onl.board){ stopDogTimer(onl.board); onl.board=null; }
     if(onl.cs){ onl.cs.mounted=false; onl.cs=null; }
     if(onl.gs) onl.gs.mounted=false;
@@ -7493,9 +7722,9 @@ window.addEventListener('beforeinstallprompt', function(e){
   function raceOnlineCrashed(){
     raceRenderDuel(); raceOnlinePublish(true); raceScheduleResultFallback();
     if(!onl.finished){
-      raceOverlay(`<b>Crash!</b><br>Deine Punktzahl: <b>${race.score}</b>.<br>`
-        +(raceDuel.oppAlive?'Dein Gegner f&auml;hrt noch &ndash; er muss dich jetzt &uuml;bertreffen.':'Warte auf das Ergebnis &hellip;'),
-        [{label:'Raum verlassen', fn:onlLeave}]);
+      raceOverlay(`<b>${race.imZiel?T('Ziel!','Finish!'):'Crash!'}</b><br>${T('Deine Punktzahl','Your score')}: <b>${race.score}</b>.<br>`
+        +(raceDuel.oppAlive?T('Dein Gegner f&auml;hrt noch &ndash; er muss dich jetzt &uuml;bertreffen.','Your opponent is still driving &ndash; they have to beat you now.'):T('Warte auf das Ergebnis &hellip;','Waiting for the result &hellip;')),
+        [{label:T('Raum verlassen','Leave room'), fn:onlLeave}]);
     }
   }
   function raceOnlineReferee(){
@@ -7514,11 +7743,11 @@ window.addEventListener('beforeinstallprompt', function(e){
   function raceOnlineShowResult(){
     if(race){ race.alive=false; raceClearTimers(); }
     const w=onl.winner, mine=race?race.score:0, op=(raceDuel&&raceDuel.oppScore)||0;
-    let line;
-    if(w==='tie') line='<div class="win-line">Unentschieden!</div>';
-    else if(w===onl.myIdx){ line='<div class="win-line">Du gewinnst!</div>'; if(!onl.resultSfx){ onl.resultSfx=true; sfx('win'); } }
-    else line='<div class="win-line">Gegner gewinnt!</div>';
-    raceOverlay(line+`Du: <b>${mine}</b> Punkte &middot; Gegner: <b>${op}</b> Punkte.`,
+    if(!onl.finaleSt) onl.finaleSt={};
+    const o=onl, st=onl.finaleSt;
+    if(finaleVor(st, Object.assign(finaleOnline(), { brett:race && race.carEl && race.carEl.closest('.race-view'), warte:race&&race.wrack?700:400, fertig:()=>{ if(onl===o && onl.finaleSt===st) raceOnlineShowResult(); } }))){ $('race-overlay').classList.add('hidden'); raceRenderDuel(); return; }
+    const line=`<div class="win-line">${w==='tie'?T('Unentschieden!','Draw!'):w===onl.myIdx?T('Du gewinnst!','You win!'):T('Gegner gewinnt!','Opponent wins!')}</div>`;
+    raceOverlay(line+T(`Du: <b>${mine}</b> Punkte &middot; Gegner: <b>${op}</b> Punkte.`,`You: <b>${mine}</b> points &middot; opponent: <b>${op}</b> points.`),
       [{label:T('Zur&uuml;ck zur Lobby','Back to the lobby'), primary:true, fn:onlLeave}]);
     raceRenderDuel();
   }
@@ -7931,7 +8160,7 @@ window.addEventListener('beforeinstallprompt', function(e){
         // deshalb die Restdauer schicken, die der Gast auf seine eigene Uhr umrechnet.
         figs: b.figs.map(f=>({ x:f.x, y:f.y, score:f.score, moves:f.moves, done:!!f.done, dead:!!f.dead,
                                blink: Math.max(0, f.blinkUntil-now), flash: f.lastFlash||'', blick:f.facing,
-                               leben:f.leben, hunde:f.hunde, hiebe:f.hiebe, bereit: !!b.shared.kampf && schlagBereit(b,f) })),
+                               leben:f.leben, hunde:f.hunde, hiebe:f.hiebe, bereit: !!b.shared.kampf && schlagBereit(b,f), sturz: f.fallAb ? f.fallSeite : 0 })),
         coins: (b.coins||[]).map(c=>({x:c.x,y:c.y})),
         hazards: (b.hazards||[]).map(h=>({x:h.x,y:h.y,gross:h.gross?1:0,hund:h.hund?1:0})),
         centerTaken: !!(b.centerItem && b.centerItem.taken)
@@ -7964,6 +8193,7 @@ window.addEventListener('beforeinstallprompt', function(e){
         if(act>=0 || p.flash==='good') f.spuren.push({ nr:p.moves, req:onl.letzteDir, act:act>=0?act:onl.letzteDir, zone:onl.board.shared.zoneOf(f.x,f.y), weit:1 });
         onl.letzteDir=null;
       }
+      if(!p.sturz) f.fallAb=0; else if(!f.fallAb){ f.fallAb=now+40; f.fallSeite=p.sturz; sfx('fall'); }
       f.x=p.x; f.y=p.y; f.score=p.score||0; f.moves=p.moves||0; f.done=!!p.done; f.dead=!!p.dead;
       f.blinkUntil = p.blink>0 ? now+p.blink : 0;
       f.lastFlash = p.flash || null;
@@ -8136,7 +8366,9 @@ window.addEventListener('beforeinstallprompt', function(e){
   }
   function onlShowResult(){
     const w=onl.winner; if(w==null) return;
-    if(!onl.resultSfx){ onl.resultSfx=true; sfx('win'); }   // nur einmal pro Match
+    if(!onl.finaleSt) onl.finaleSt={};                         // je Match ein Schlussbild
+    const o=onl, st=onl.finaleSt, gefallen=!!(onl.board && onl.board.figs.some(f=>f.dead));
+    if(finaleVor(st, Object.assign(finaleOnline(), { brett:onl.board && onl.board.outer, warte:gefallen?KAMPF_FALL+250:400, fertig:()=>{ if(onl===o && onl.finaleSt===st) onlShowResult(); } }))) return;
     if(!onl.shared){
       const meMoves = onl.mode==='grid' ? (onl.board?onl.board.figs[0].moves:0) : (onl.cs?onl.cs.moves:0);
       const oppMoves = onl.oppSnap?onl.oppSnap.moves:0;
