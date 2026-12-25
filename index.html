@@ -139,10 +139,12 @@ window.addEventListener('beforeinstallprompt', function(e){
   @keyframes nachtGlimmen{ 0%,100%{opacity:0.05;} 50%{opacity:0.40;} }
   /* Im Kreis sind die Felder SVG-Pfade: dort atmet die Fuellung selbst. Die Grundfarbe wird
      dafuer angehoben, damit der Tiefpunkt dem normalen Aussehen entspricht. */
-  .nacht .ring-field{fill:rgba(var(--accent-rgb),0.22); animation:nachtRing 3s ease-in-out infinite;}
-  .nacht .ring-field.star{fill:rgba(var(--accent-rgb),0.76);}
-  .nacht .ring-field.heart{fill:rgba(244,114,182,0.58);}
-  .nacht .ring-field.wall{fill:#0b1220; animation:none;}
+  .nacht .ring-field{fill:rgba(var(--feld-rgb),0.40); animation:nachtRing 3s ease-in-out infinite;}
+  .nacht .ring-field.wechsel{fill:rgba(var(--feld-rgb),0.24);}
+  .nacht .ring-field.star{fill:rgba(250,190,10,0.72);}
+  .nacht .ring-field.star.tor{fill:#fde047;}
+  .nacht .ring-field.heart{fill:rgba(236,72,153,0.66);}
+  .nacht .ring-field.wall{fill:rgba(148,163,184,0.20); animation:none;}
   @keyframes nachtRing{ 0%,100%{fill-opacity:0.72;} 50%{fill-opacity:1;} }
   /* Gespeicherte Farbregel (B) im Racing: dieselbe Aura, nur weiter und heller */
   .nacht .race-car.bubbled::before{inset:-46%;
@@ -762,19 +764,29 @@ window.addEventListener('beforeinstallprompt', function(e){
   @keyframes dogBob{0%,100%{transform:translateY(0);} 35%{transform:translateY(-7%);} 75%{transform:translateY(-2%);}}
 
   .rings-svg{display:block; max-width:100%; height:auto;}
-  .ring-field{fill:rgba(var(--accent-rgb),0.16); stroke:#0b1220; stroke-width:1.5;}
-  .ring-field.star{fill:rgba(var(--accent-rgb),0.55);}
+  /* Felder im Wechsel heller und dunkler – so lassen sich Schritte abzaehlen */
+  .rings-svg{--feld-rgb:var(--accent-rgb);}
+  body[data-theme="space"] .rings-svg{--feld-rgb:129,140,248;}      /* Gelb gehoert den Sternenfeldern */
+  .ring-field{fill:rgba(var(--feld-rgb),0.30); transition:fill .18s;}
+  .ring-field.wechsel{fill:rgba(var(--feld-rgb),0.17);}
+  .ring-field.star{fill:rgba(245,184,0,0.56); stroke:#fde047; stroke-width:1.6;}
+  .ring-bahn{fill:none; stroke:rgba(2,6,14,0.55);}
+  .ring-glut{fill:none; stroke:rgb(var(--accent-rgb)); opacity:0; transition:opacity .25s;}      /* leuchtet, waehrend der Ring dreht */
+  .ring-gruppe.dreht .ring-glut{opacity:0.38;}
+  .ring-field.geholt{animation:feldBlitz .75s ease-out;}
+  @keyframes feldBlitz{ 0%{fill:#fffbeb;} 100%{fill:rgba(245,184,0,0.56);} }
+  .fz-stern{fill:#fde047; stroke:#713f12; stroke-width:0.8; stroke-linejoin:round;}
+  .fz-herz{fill:#fbcfe8; stroke:#831843; stroke-width:0.8; stroke-linejoin:round;}
   /* Herzfeld: hebt den Schrittvorrat wieder an */
-  .ring-field.heart{fill:rgba(244,114,182,0.42);}
-  .ring-field.heart + .field-label, .field-label.herz{fill:#fce7f3;}
+  .ring-field.heart{fill:rgba(219,39,119,0.50);}
   .m-erschoepft{opacity:0.35; filter:grayscale(1);}
   .herz-anzeige{display:inline-flex; align-items:center; gap:3px; color:#f9a8d4; font-weight:700;}
   .herz-anzeige.knapp{color:#fca5a5; animation:pulse 0.8s infinite alternate;}
   /* Grosse Lebensanzeige: sitzt im Kreis-Modus zwischen Brett und Steuerung, wo der Blick ohnehin ist */
   .leben-bar{display:flex; align-items:center; gap:9px; width:100%; max-width:440px; margin:0 auto; flex:0 0 auto;
     padding:6px 12px; border-radius:14px; box-sizing:border-box;
-    background:linear-gradient(180deg, rgba(157,23,77,0.34), rgba(11,18,32,0.8));
-    border:1px solid rgba(244,114,182,0.55); box-shadow:0 3px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.07);}
+    background:linear-gradient(180deg, rgba(157,23,77,0.30), rgba(11,18,32,0.82));
+    border:1px solid rgba(244,114,182,0.32); box-shadow:0 6px 18px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.10);}
   .leben-bar .lb-txt{flex:0 0 auto; color:#f9a8d4; font-size:0.8rem; font-weight:700; white-space:nowrap;}
   .leben-bar .lb-num{font-size:1.7rem; font-weight:800; color:#fbcfe8; font-variant-numeric:tabular-nums; margin-right:3px;}
   .leben-bar .lb-pips{display:flex; flex-wrap:wrap; gap:2px; justify-content:flex-end; align-items:center; flex:1 1 auto; min-width:0;}
@@ -804,9 +816,11 @@ window.addEventListener('beforeinstallprompt', function(e){
   .leben-bar.kompakt .lb-pips{gap:1px;} .leben-bar.kompakt .lb-herz{font-size:1.05rem;}
   /* Protokoll: neun Zuege passen nicht mehr auf einen Blick – also scrollen lassen */
   .log-scroll{max-height:62vh; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;}
-  .ring-field.wall{fill:#0b1220; stroke:rgba(148,163,184,0.14); pointer-events:none;}
-  .ring-field.current{stroke:var(--good); stroke-width:3;}
-  .field-label{fill:#e2e8f0; text-anchor:middle; dominant-baseline:middle; pointer-events:none; font-family:inherit;}
+  .ring-field.wall{fill:rgba(148,163,184,0.20); pointer-events:none;}
+  .ring-field.tor{fill:#fde047; stroke:#fffbeb;}
+  .ring-field.tor + .fz, .fz-tor{fill:#713f12; stroke:none;}
+  .ring-field.current{stroke:#f8fafc; stroke-width:3;}
+  .field-label{fill:#e2e8f0; opacity:0.82; font-weight:600; text-anchor:middle; dominant-baseline:middle; pointer-events:none; font-family:inherit;}
   /* Kreiszentrum glüht in der Pose-Farbe (Standard Gold), damit es sich mit der Detektiv-Aura deckt */
   .svg-goal{fill:rgb(var(--pose,250,204,21)); filter:drop-shadow(0 0 9px rgba(var(--pose,250,204,21),0.95)); animation:pulse 1s infinite alternate;}
   circle.ring-marker{fill:var(--accent); stroke:transparent; stroke-width:4; filter:drop-shadow(0 0 4px rgba(var(--accent-rgb),0.9));}
@@ -875,14 +889,22 @@ window.addEventListener('beforeinstallprompt', function(e){
   /* Kreis-Schrittknöpfe thematisch: Motiv (per JS als background-image) + Farbe des Schwierigkeitsgrads */
   /* Die Zahl steckt im Motiv (SVG) – der Button-Text selbst bleibt nur für Screenreader. */
   #circle-steps button[data-step], .mp-steps button[data-step]{
-    background-color:rgba(var(--accent-rgb,148,163,184),0.18);
-    background-repeat:no-repeat; background-position:center; background-size:contain;
-    border:1px solid rgba(var(--accent-rgb,148,163,184),0.75);
+    background-color:#131c2e;
+    background-image:var(--motiv, none), radial-gradient(120% 70% at 50% 100%, rgba(var(--accent-rgb,148,163,184),0.50), rgba(var(--accent-rgb,148,163,184),0) 72%), linear-gradient(180deg, rgba(71,85,105,0.62), rgba(17,25,41,0.30) 55%);
+    background-repeat:no-repeat; background-position:center; background-size:contain, cover, cover;
+    border:1px solid rgba(255,255,255,0.16);
+    box-shadow:0 6px 16px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -2px 0 rgba(0,0,0,0.28);
     display:flex; align-items:center; justify-content:center; padding:3px;
-    font-size:0; color:transparent;}
-  #circle-steps button[data-step]:hover:not(:disabled), .mp-steps button[data-step]:hover:not(:disabled){
-    background-color:rgba(var(--accent-rgb,148,163,184),0.34); border-color:rgb(var(--accent-rgb,148,163,184));}
-  #circle-steps button[data-step]:active:not(:disabled), .mp-steps button[data-step]:active:not(:disabled){transform:scale(0.94);}
+    font-size:0; color:transparent; transition:transform .09s, filter .18s, opacity .18s, border-color .12s, box-shadow .12s;}
+  #circle-steps{height:100%; min-height:64px; max-height:128px; align-items:stretch;}
+  #circle-steps button[data-step]{border-radius:18px; background-origin:content-box, border-box, border-box; background-clip:content-box, border-box, border-box; padding:5px 4px;}
+  .mp-steps.p1 button[data-step]{border-color:rgba(56,189,248,0.7);} .mp-steps.p2 button[data-step]{border-color:rgba(244,114,182,0.7);}
+  #circle-steps button[data-step]:hover:not(:disabled), .mp-steps button[data-step]:hover:not(:disabled){filter:brightness(1.12);}
+  #circle-steps button[data-step]:active:not(:disabled), .mp-steps button[data-step]:active:not(:disabled), #circle-steps button.gewaehlt:disabled{
+    transform:translateY(2px) scale(0.96); border-color:rgb(var(--accent-rgb,148,163,184)); box-shadow:0 2px 6px rgba(0,0,0,0.4), 0 0 16px rgba(var(--accent-rgb,148,163,184),0.55), inset 0 1px 0 rgba(255,255,255,0.2);}
+  /* Waehrend der Zug laeuft: die gedrueckte Taste bleibt an, die anderen treten zurueck */
+  #circle-steps button[data-step]:disabled{opacity:0.5; filter:saturate(0.6);}
+  #circle-steps button.gewaehlt:disabled{opacity:1; filter:none;}
   /* Feld-Steuerkreuz unter dem Brett: vier Trapez-Tasten um eine tote Mitte, füllt den Raum. */
   /* Der Rahmen trägt das Themen-Artwork (per JS gesetzt); die Tasten liegen halbtransparent darüber. */
   .pad-frame{position:relative; width:100%; flex:1 1 auto; min-height:210px; touch-action:manipulation; -webkit-tap-highlight-color:transparent; overflow:hidden;
@@ -975,7 +997,6 @@ window.addEventListener('beforeinstallprompt', function(e){
   .letzter-zug .lz-reihe{display:flex; flex-wrap:wrap; gap:5px;}
   @media (min-height:760px){
     #sp-circle .letzter-zug{display:block;}
-    #sp-circle .btn-row.big button{min-height:92px;}
   }
   /* Rundenende */
   #sp-circle.vorbei .letzter-zug, #sp-circle.vorbei .uhr-bar, #sp-circle.vorbei .control-area{display:none;}
@@ -1214,6 +1235,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     #mpcg .mp-col{order:1; flex:1 1 46%; max-width:47% !important; width:47%; min-width:0;}
     #mpcg .mp-steps{gap:4px;}
     #mpcg .mp-steps button{min-width:38px; min-height:40px; padding:5px 6px; font-size:0.9rem;}
+    #mpcg .mp-steps button[data-step]{flex:0 0 calc(33.3% - 4px); min-height:44px; padding:2px;}      /* drei oben, zwei unten statt vier und eine */
+    #mpcg .leben-bar.kompakt .lb-herz{font-size:0.9rem;}
     /* Online-Kreis: eigener Kreis oben, meine Steuerung darunter, Gegner-Kopf kompakt. */
     #onl-circle-wrap{flex-wrap:wrap; justify-content:center; gap:8px;}
     #onl-host{order:-1; flex:0 0 100%; display:flex; justify-content:center;}
@@ -1803,6 +1826,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     </label>
     <div class="opt-hilfe" data-en="Off: the &#8220;?&#8221; button only explains the controls. On: it also reveals the hidden rules &ndash; and turns orange as a warning. Never in adventure mode.">Aus: Der „?"-Knopf erkl&auml;rt nur die Steuerung. An: Er verr&auml;t zus&auml;tzlich die verborgenen Regeln &ndash; und wird zur Warnung orange. Im Abenteuer nie.</div>
     <button class="action" id="sound-test" style="width:100%; margin-top:14px;" data-en="&#128264; Test sound">&#128264; Ton testen</button>
+    <div class="opt-hilfe hidden" id="sound-info" role="status"></div>
     <button class="action" id="opt-pwa" style="width:100%; margin-top:8px;" data-en="&#128241; Add to home screen">&#128241; Auf den Startbildschirm</button>
     <div class="opt-hilfe" data-en="Own icon, no browser frame &ndash; and it works without an internet connection.">Eigenes Symbol, kein Browser-Rahmen &ndash; und es l&auml;uft auch ohne Internet.</div>
 
@@ -1920,8 +1944,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     </div>
     <details class="ed-adv" open>
       <summary data-en="Field mode">Feld-Modus</summary>
-      <div class="intro" style="margin-top:8px;" data-en="Press up, right, down or left &ndash; the figure does not always obey. The <b>middle of the pad</b> shows your last move: what you pressed on the left, what happened on the right; a tick means your command went through. <b>Log</b> remembers everything you have observed, sorted by zone and direction &ndash; without giving the rule away. Zones differ in colour and ground: sand (yellow), grass (green), water (blue), road (grey). The coloured zones of the crime scene twist the effect on top of that. In the <b>Scramble</b> variant you collect every coin on one large board (the middle one is usually walled in with a single gap) &ndash; in a duel both players share the same board. In <b>Trail</b> you work your way up from milestone to milestone. <b>Letter bombs</b> (garden/office) and <b>dogs</b> (nightlife/graveyard) lurk everywhere: on contact your figure blinks for 3&nbsp;seconds and returns to the start. With <b>Deathless</b> switched off in the settings, that contact ends the round instead.">
-        Dr&uuml;cke Oben, Rechts, Unten oder Links &ndash; die Figur folgt nicht immer deinem Befehl. Die <b>Mitte des Steuerkreuzes</b> zeigt deinen letzten Zug: links, was du gedr&uuml;ckt hast, rechts, was passiert ist; ein Haken hei&szlig;t, dein Befehl kam durch. Das <b>Protokoll</b> merkt sich alles Beobachtete, sortiert nach Zone und Richtung &ndash; ohne die Regel zu verraten. Die Zonen unterscheiden sich in Farbe und Boden: Sand (gelb), Gras (gr&uuml;n), Wasser (blau), Stra&szlig;e (grau). Die farbigen Zonen des Tatorts ver&auml;ndern den Effekt zus&auml;tzlich. In der Variante <b>Gerangel</b> sammelst du auf einem gro&szlig;en Feld alle M&uuml;nzen ein (die mittlere ist meist von einer Wand mit nur einer L&uuml;cke gesch&uuml;tzt) &ndash; im Duell teilen sich beide dasselbe Feld. In der <b>Spurensuche</b> arbeitest du dich von Zwischenziel zu Zwischenziel nach oben. &Uuml;berall lauern <b>Briefbomben</b> (Garten/B&uuml;ro) bzw. <b>Hunde</b> (Nachtleben/Friedhof): Bei Kontakt blinkt deine Figur 3&nbsp;Sekunden und kehrt zum Start zur&uuml;ck. Schaltest du in den Einstellungen <b>Deathless</b> ab, ist die Partie bei Kontakt sofort vorbei.
+      <div class="intro" style="margin-top:8px;" data-en="Press up, right, down or left &ndash; the figure does not always obey. The <b>middle of the pad</b> shows your last move: what you pressed on the left, what happened on the right; a tick means your command went through. <b>Log</b> remembers everything you have observed, sorted by zone and direction &ndash; without giving the rule away. Zones differ in colour and ground: sand (yellow), grass (green), water (blue), road (grey). The coloured zones of the crime scene twist the effect on top of that. In the <b>Scramble</b> variant you collect every coin on one large board (the middle one is usually walled in with a single gap) &ndash; in a duel both players share the same board. In <b>Trail</b> you work your way up from milestone to milestone. Danger lurks everywhere: <b>letter bombs</b> and a single slow <b>dog</b> in the garden and the office, a whole pack of <b>dogs</b> from nightlife on: on contact your figure blinks for 3&nbsp;seconds and returns to the start. With <b>Deathless</b> switched off in the settings, that contact ends the round instead.">
+        Dr&uuml;cke Oben, Rechts, Unten oder Links &ndash; die Figur folgt nicht immer deinem Befehl. Die <b>Mitte des Steuerkreuzes</b> zeigt deinen letzten Zug: links, was du gedr&uuml;ckt hast, rechts, was passiert ist; ein Haken hei&szlig;t, dein Befehl kam durch. Das <b>Protokoll</b> merkt sich alles Beobachtete, sortiert nach Zone und Richtung &ndash; ohne die Regel zu verraten. Die Zonen unterscheiden sich in Farbe und Boden: Sand (gelb), Gras (gr&uuml;n), Wasser (blau), Stra&szlig;e (grau). Die farbigen Zonen des Tatorts ver&auml;ndern den Effekt zus&auml;tzlich. In der Variante <b>Gerangel</b> sammelst du auf einem gro&szlig;en Feld alle M&uuml;nzen ein (die mittlere ist meist von einer Wand mit nur einer L&uuml;cke gesch&uuml;tzt) &ndash; im Duell teilen sich beide dasselbe Feld. In der <b>Spurensuche</b> arbeitest du dich von Zwischenziel zu Zwischenziel nach oben. &Uuml;berall lauert Gefahr: im Garten und im B&uuml;ro <b>Briefbomben</b> und ein einzelner, langsamer <b>Hund</b>, ab dem Nachtleben ein ganzes Rudel <b>Hunde</b>: Bei Kontakt blinkt deine Figur 3&nbsp;Sekunden und kehrt zum Start zur&uuml;ck. Schaltest du in den Einstellungen <b>Deathless</b> ab, ist die Partie bei Kontakt sofort vorbei.
       </div>
     </details>
     <details class="ed-adv">
@@ -2631,7 +2655,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Laufende Versionsnummer: major.minor. Major = großer Umbau, minor = jedes Update.
   // Bei jedem veröffentlichten Update die minor-Zahl um 1 erhöhen (siehe CLAUDE.md).
-  const APP_VERSION = "1.70";
+  const APP_VERSION = "1.71";
   (function(){ const v=$('app-version'); if(v) v.textContent = 'Version ' + APP_VERSION; })();
 
   // ===================== WILLKOMMEN =====================
@@ -2885,6 +2909,10 @@ window.addEventListener('beforeinstallprompt', function(e){
     // Weltraum: die Hunde laufen noch einmal 50 % schneller als auf Experte (1000 → 667 ms)
     shared.hazardTick = ov.hazardTick!=null ? ov.hazardTick
       : (shared.hazardType==='dog' ? (diffKey==='schwer'?2000:(diffKey==='verrueckt'?667:1000)) : 0);
+    // Garten und Buero: neben den Briefbomben streunt dort ein einzelner, gemuetlicher Hund.
+    // Wer Hindernisse selbst vorgibt (Editor), bekommt genau die.
+    const streuner = shared.hazardType==='bomb' && !ov.bg && ov.hazardType==null && ov.hazardCount==null;
+    if(streuner) shared.hazardTick = diffKey==='leicht' ? 2800 : 2400;
     let hazardCount = ov.hazardCount!=null ? ov.hazardCount : HAZARD_COUNT[diffKey];
     const milestones = clamp(ov.milestones!=null?ov.milestones:3, 1, 3);
     const coinCount = ov.coins!=null ? ov.coins : 6;
@@ -2982,8 +3010,20 @@ window.addEventListener('beforeinstallprompt', function(e){
         }
       }
     }
+    if(streuner){
+      // Zu zweit auf einem Brett startet er in der mittleren Reihe – von beiden Seiten gleich weit weg
+      const mitte = twoPlayers && variant==='gerangel';
+      for(let tr4=0; tr4<800; tr4++){
+        const x=randInt(cols), y=mitte ? Math.floor(rows/2) : randInt(rows);
+        if(!hazFree(x,y) || shared.starts.some(q=>Math.abs(q.x-x)+Math.abs(q.y-y)<4)) continue;
+        if(shared.hazards.some(h=>Math.abs(h.x-x)+Math.abs(h.y-y)<2)) continue;
+        shared.hazards.push({x,y,hund:true}); occ2.add(x+','+y); break;
+      }
+    }
     return shared;
   }
+  // Auf den unteren Graden stehen Bomben und ein Hund auf demselben Brett – darum je Hindernis fragen
+  function istHund(s,h){ return s.hazardType==='dog' || !!(h&&h.hund); }
 
   function gridExplain(shared){
     const jump = shared.stepPattern
@@ -3066,7 +3106,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     const figs=figDefs.map((d,i)=>({ x:d.startX,y:d.startY,startX:d.startX,startY:d.startY, moves:0,mem:{},blinkUntil:0,checkpointIdx:0,reached:[],score:0,done:false,doneAtMove:null,lastFlash:null,colorClass:d.colorClass||'',idx:i, facing:d.blick==null?2:d.blick, walkSteps:0, walkUntil:0, renderedAt:null, spuren:[], nabe:null, stossUntil:0,
       leben:KAMPF_LEBEN, hunde:0, hiebe:0, hiebBis:0, startBlick:d.blick==null?2:d.blick, ladung:null, letzteR:null, tippAt:0, sperre:0, fern:null, schlaege:{} }));
     return { ki:false, kiAb:0, pauseBis:0, namen:null, kiTimer:null, hundeKommen:[], outer, cells, figs, shared, cellSize, onChange:null, dogTimer:null,
-      hazards: shared.hazards.map(hh=>({x:hh.x,y:hh.y,gross:!!hh.gross})), hazardSet:hazardSetOf(shared.hazards),
+      hazards: shared.hazards.map(hh=>({x:hh.x,y:hh.y,gross:!!hh.gross,hund:!!hh.hund})), hazardSet:hazardSetOf(shared.hazards),
       coins: shared.coins ? shared.coins.map(c=>({x:c.x,y:c.y})) : null,
       centerItem: shared.centerItem ? {x:shared.centerItem.x,y:shared.centerItem.y,type:shared.centerItem.type,taken:false} : null };
   }
@@ -3101,10 +3141,10 @@ window.addEventListener('beforeinstallprompt', function(e){
     b.cells.forEach(c=>{ c.innerHTML=''; c.classList.remove('flash-good','flash-bad'); });
     // Hunde: gleiten zum Nachbarfeld und blicken in ihre Laufrichtung
     const dogMs=Math.max(80, Math.min(Math.round(dur(300)), Math.round((s.hazardTick||900)*0.6)));
-    b.hazards.forEach(hh=>{ const hz=el('div', (s.hazardType==='dog'?'dog':'bomb')+(hh.gross?' riese':'')); const pi=hh.y*s.cols+hh.x;
-      if(s.hazardType==='dog'){ hz.innerHTML=dogSvg(hh.face||1); hz.style.filter=`drop-shadow(0 0 1px rgba(248,250,252,0.95)) drop-shadow(0 0 3px rgba(${s.theme.accent||'148,163,184'},0.9))`; } else { hz.innerHTML=bombSvg(); }
+    b.hazards.forEach(hh=>{ const hund=istHund(s,hh), hz=el('div', (hund?'dog':'bomb')+(hh.gross?' riese':'')); const pi=hh.y*s.cols+hh.x;
+      if(hund){ hz.innerHTML=dogSvg(hh.face||1); hz.style.filter=`drop-shadow(0 0 1px rgba(248,250,252,0.95)) drop-shadow(0 0 3px rgba(${s.theme.accent||'148,163,184'},0.9))`; } else { hz.innerHTML=bombSvg(); }
       b.cells[pi].appendChild(hz);
-      if(s.hazardType==='dog' && glideFromCell(b, hz, hh, pi, dogMs, pend)){ hz.classList.add('walking'); hz.style.setProperty('--walk', dogMs+'ms'); }
+      if(hund && glideFromCell(b, hz, hh, pi, dogMs, pend)){ hz.classList.add('walking'); hz.style.setProperty('--walk', dogMs+'ms'); }
     });
     if(b.coins) b.coins.forEach(c=>{ b.cells[c.y*s.cols+c.x].appendChild(el('div','coin')); });
     // Die Mittel-Muenze ist eine normale Muenze, nur groesser und mit drei Sternen – sie bringt drei Punkte.
@@ -3440,11 +3480,13 @@ window.addEventListener('beforeinstallprompt', function(e){
     f.moves++;
     if(collide){
       const zelle=b.cells[collide.y*s.cols+collide.x];
-      if(s.hazardType==='bomb') removeHazard(b,collide.x,collide.y);
-      if(s.hazardType==='dog' || !boardDeathless(b)) sfx('crash');
+      const hund=istHund(s, b.hazards.find(h=>hazardFelder(h).some(p=>p.x===collide.x&&p.y===collide.y)));
+      f.vomHund=hund;
+      if(!hund) removeHazard(b,collide.x,collide.y);
+      if(hund || !boardDeathless(b)) sfx('crash');
       figErwischt(b,f);
       renderGridBoard(b);
-      if(s.hazardType==='bomb') spawnExplosion(zelle);
+      if(!hund) spawnExplosion(zelle);
       return {type: f.dead ? 'dead' : 'collide'};
     }
     if(b.coins){ const ci=b.coins.findIndex(c=>c.x===f.x&&c.y===f.y); if(ci>=0){ b.coins.splice(ci,1); f.score++; fundImFeld(b,f.x,f.y,'+1'); if(gerangelDone(b)){ f.done=true; f.doneAtMove=f.moves; renderGridBoard(b); sfx('win'); return {type:'won'}; } renderGridBoard(b); sfx('coin'); return {type:'coin'}; } }
@@ -3456,7 +3498,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     renderGridBoard(b); return {type:null};
   }
   // Hunde-Timer
-  function startDogTimer(b){ const s=b.shared; stopDogTimer(b); if(s.hazardType!=='dog'||!s.hazardTick||b.figs.every(f=>f.done)) return; b.dogTimer=setInterval(()=>moveDogs(b), s.hazardTick); if(b.ki) b.kiTimer=setInterval(()=>kiZug(b), KI_STUFEN[s.ki].takt); }
+  function startDogTimer(b){ const s=b.shared; stopDogTimer(b); if(!(s.hazardType==='dog'||b.hazards.some(h=>h.hund))||!s.hazardTick||b.figs.every(f=>f.done)) return; b.dogTimer=setInterval(()=>moveDogs(b), s.hazardTick); if(b.ki) b.kiTimer=setInterval(()=>kiZug(b), KI_STUFEN[s.ki].takt); }
   function stopDogTimer(b){ if(b&&b.kiTimer){ clearInterval(b.kiTimer); b.kiTimer=null; } if(b&&b.dogTimer){ clearInterval(b.dogTimer); b.dogTimer=null; } }
   function moveDogs(b){
     const s=b.shared;
@@ -3467,6 +3509,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(s.layoutKind==='bands') b.figs.forEach(f=>{ const g=s.checkpoints[f.checkpointIdx]; forbid.add(g.x+','+g.y); });
     const occ=hazardSetOf(b.hazards);
     b.hazards.forEach(h=>{
+      if(!istHund(s,h)) return;                              // Briefbomben bleiben liegen
       hazardFelder(h).forEach(p=>occ.delete(p.x+','+p.y));
       const opts=shuffle(VECS.slice());
       for(const v of opts){ const nx=h.x+v[0], ny=h.y+v[1];
@@ -3483,7 +3526,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     const now=Date.now();
     let gerissen=false;
     b.figs.forEach(f=>{ if(!f.done && now>=f.blinkUntil && b.hazardSet.has(f.x+','+f.y)){
-      sfx('crash'); if(figErwischt(b,f)) gerissen=true;
+      f.vomHund=true; sfx('crash'); if(figErwischt(b,f)) gerissen=true;
     } });
     renderGridBoard(b); if(b.onChange) b.onChange();
     if(gerissen && b.onDead) b.onDead();
@@ -3725,6 +3768,25 @@ window.addEventListener('beforeinstallprompt', function(e){
     return html;
   }
 
+  // Feld mit Fuge und runden Ecken. fuge/eck in Bildeinheiten.
+  function zellPfad(cx,cy,rIn,rOut,a0,a1,fuge,eck){
+    const g=180/Math.PI, wa=(r,d)=>d/r*g, P=(r,a)=>{ const p=polarToXY(cx,cy,r,a); return p.x.toFixed(2)+' '+p.y.toFixed(2); };
+    const f=fuge/2, oA=a0+wa(rOut,f), oE=a1-wa(rOut,f), iA=a0+wa(rIn,f), iE=a1-wa(rIn,f);
+    const sA=r=>a0+wa(r,f), sE=r=>a1-wa(r,f);
+    return `M ${P(rOut,oA+wa(rOut,eck))} A ${rOut} ${rOut} 0 0 1 ${P(rOut,oE-wa(rOut,eck))} Q ${P(rOut,oE)} ${P(rOut-eck,sE(rOut-eck))}`
+      +` L ${P(rIn+eck,sE(rIn+eck))} Q ${P(rIn,iE)} ${P(rIn,iE-wa(rIn,eck))} A ${rIn} ${rIn} 0 0 0 ${P(rIn,iA+wa(rIn,eck))}`
+      +` Q ${P(rIn,iA)} ${P(rIn+eck,sA(rIn+eck))} L ${P(rOut-eck,sA(rOut-eck))} Q ${P(rOut,oA)} ${P(rOut,oA+wa(rOut,eck))} Z`;
+  }
+  // Was auf einem Feld steht: Stern, Herz oder die Nummer. Stern und Herz sind gezeichnet statt
+  // geschrieben – als Schriftzeichen macht das iPhone daraus gern ein buntes Emoji.
+  function feldZeichen(art, nr, x, y, s){
+    const t=`transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${s.toFixed(3)})"`;
+    if(art==='stern'||art==='tor'){ const k=art==='tor'?5.4:11.5; let d='';
+      for(let i=0;i<10;i++){ const q=i%2?k*0.45:k, a=i*Math.PI/5; d+=(i?'L':'M')+(q*Math.sin(a)).toFixed(2)+' '+(-q*Math.cos(a)).toFixed(2)+' '; }
+      return `<path class="${art==='tor'?'fz-tor':'fz-stern'}" ${t} d="${d}Z"/>`; }
+    if(art==='herz') return `<path class="fz-herz" ${t} d="M0 8.6 C-3 5.6 -9.6 1.8 -9.6 -3.2 C-9.6 -6.6 -7.2 -8.6 -4.7 -8.6 C-2.6 -8.6 -0.9 -7.4 0 -5.6 C0.9 -7.4 2.6 -8.6 4.7 -8.6 C7.2 -8.6 9.6 -6.6 9.6 -3.2 C9.6 1.8 3 5.6 0 8.6 Z"/>`;
+    return `<text class="field-label" x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-size="${(14.5*s).toFixed(1)}">${nr}</text>`;
+  }
   function circleBuildRings(cs, host, scale){
     const s=scale||1;
     // Radien pro Ring: der Tor-Ring (gate) ist deutlich dünner. innerStart etwas kleiner als früher,
@@ -3736,28 +3798,44 @@ window.addEventListener('beforeinstallprompt', function(e){
     const size=(outerR+22*s)*2; const cx=size/2, cy=size/2;
     cs.geo={ rIn, rOut, mid, gap, cx, cy, scale:s };
     const svg=elNS('svg'); svg.setAttribute('viewBox',`0 0 ${size} ${size}`); svg.setAttribute('class','rings-svg'); svg.style.width=size+'px'; svg.style.maxWidth='100%';
-    const bg=elNS('circle'); bg.setAttribute('cx',cx); bg.setAttribute('cy',cy); bg.setAttribute('r',outerR+10*s); bg.setAttribute('fill','#0b1220'); svg.appendChild(bg);
+    // Fassung: dunkle Scheibe, Metallrand mit Teilstrichen. Verlaeufe brauchen je Bild eigene Kennungen.
+    const kn='kr'+(++bildNr), rund=(rr,attr)=>`<circle cx="${cx}" cy="${cy}" r="${rr}" ${attr}/>`;
+    let striche=''; for(let i=0;i<72;i++){ const a=i*5, p=polarToXY(cx,cy,outerR+(i%6?12:10)*s,a), q=polarToXY(cx,cy,outerR+16*s,a); striche+=`M${p.x.toFixed(1)} ${p.y.toFixed(1)}L${q.x.toFixed(1)} ${q.y.toFixed(1)}`; }
+    const fassung=elNS('g');
+    fassung.innerHTML=`<defs><linearGradient id="${kn}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset="0.45" stop-color="#334155"/><stop offset="1" stop-color="#1e293b"/></linearGradient>`
+      +`<radialGradient id="${kn}g"><stop offset="0" stop-color="#1b2740"/><stop offset="1" stop-color="#070c17"/></radialGradient>`
+      +`<linearGradient id="${kn}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.13"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.26"/></linearGradient>`
+      +cs.rings.map((q,ri)=>{ const a=rIn[ri]/rOut[ri]; return `<radialGradient id="${kn}w${ri}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${rOut[ri]}"><stop offset="${a.toFixed(3)}" stop-color="#000" stop-opacity="0.34"/><stop offset="${(a+(1-a)*0.45).toFixed(3)}" stop-color="#000" stop-opacity="0"/><stop offset="${(a+(1-a)*0.7).toFixed(3)}" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0.20"/></radialGradient>`; }).join('')
+      +`</defs>`+rund(outerR+18*s, `fill="url(#${kn}m)"`)+rund(outerR+8.5*s, `fill="url(#${kn}g)" stroke="#020617" stroke-width="${1.5*s}"`)
+      +`<path d="${striche}" stroke="rgb(var(--accent-rgb))" stroke-width="${1.3*s}" stroke-linecap="round" style="stroke:rgb(var(--accent-rgb)); filter:brightness(1.6);"/>`;
+    svg.appendChild(fassung);
     cs.fieldPaths=[]; cs.ringGroups=[]; cs.ringLabels=[];
     cs.rings.forEach((ring,ri)=>{
       const rInR=rIn[ri], rOutR=rOut[ri], fc=ring.fieldCount, sa=360/fc;
-      const group=elNS('g'); const arr=[]; const labs=[];
+      const group=elNS('g'); group.setAttribute('class','ring-gruppe'); const arr=[]; const labs=[], zeichen=[];
+      const band=rOutR-rInR;
+      group.innerHTML=rund(mid[ri], `class="ring-bahn" stroke-width="${band+2*s}"`)+rund(mid[ri], `class="ring-glut" stroke-width="${band}"`);
       for(let i=0;i<fc;i++){
         const a0=i*sa, a1=(i+1)*sa, isStar=ring.starIndices.includes(i);
-        const path=elNS('path'); path.setAttribute('d',donutSlicePath(cx,cy,rInR,rOutR,a0,a1)); group.appendChild(path);
+        const path=elNS('path'); path.setAttribute('d',zellPfad(cx,cy,rInR,rOutR,a0,a1,3.2*s,(ring.gate?2.5:5.5)*s)); group.appendChild(path);
         // Tor-Ring: nur das Sternenfeld ist echt, der Rest ist eine undurchdringliche Wand ohne Label.
         if(ring.gate && !isStar){
           path.setAttribute('class','ring-field wall');
           arr.push(path); labs.push({el:null, px:0, py:0});
         } else {
           const isHeart=!isStar && (ring.hearts||[]).includes(i);
-          path.setAttribute('class','ring-field'+(isStar?' star':'')+(isHeart?' heart':''));
+          path.setAttribute('class','ring-field'+(i%2?' wechsel':'')+(isStar?' star':'')+(isStar&&ring.gate?' tor':'')+(isHeart?' heart':''));
           const pos=polarToXY(cx,cy,(rInR+rOutR)/2,a0+sa/2);
-          const label=elNS('text'); label.setAttribute('x',pos.x); label.setAttribute('y',pos.y); label.setAttribute('class','field-label'); label.setAttribute('font-size',13*s); label.textContent=isStar?'★':(isHeart?'♥':String(i+1)); group.appendChild(label);
+          const label=elNS('g'); label.setAttribute('class','fz'); label.innerHTML=feldZeichen(isStar?(ring.gate?'tor':'stern'):(isHeart?'herz':'nr'), i+1, pos.x, pos.y, s); zeichen.push(label);
           arr.push(path); labs.push({el:label, px:pos.x, py:pos.y});
         }
       }
+      // Woelbung: aussen Licht, innen Schatten. Rund, darf also mitdrehen; die Zeichen liegen darueber.
+      const w=elNS('circle'); w.setAttribute('cx',cx); w.setAttribute('cy',cy); w.setAttribute('r',mid[ri]); w.setAttribute('fill','none'); w.setAttribute('stroke',`url(#${kn}w${ri})`); w.setAttribute('stroke-width',band); w.setAttribute('pointer-events','none'); group.appendChild(w);
+      zeichen.forEach(z=>group.appendChild(z));
       svg.appendChild(group); cs.fieldPaths.push(arr); cs.ringGroups.push(group); cs.ringLabels.push(labs);
     });
+    const licht=elNS('g'); licht.setAttribute('pointer-events','none'); licht.innerHTML=rund(outerR+18*s, `fill="url(#${kn}l)"`); svg.appendChild(licht);
     const goal=elNS('circle'); goal.setAttribute('cx',cx); goal.setAttribute('cy',cy); goal.setAttribute('r',Math.max(6,rIn[0]-8*s)); goal.setAttribute('class','svg-goal'); svg.appendChild(goal);
     // Rotationsanzeigen je Ring (ausserhalb der drehenden Gruppen, damit sie lesbar bleiben)
     cs.rotLabels=[];
@@ -3770,6 +3848,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     cs.svg=svg; cs.marker=marker;
     host.innerHTML=''; host.appendChild(svg);
     applyRingTransforms(cs); positionMarker(cs);
+    if(!cs.players) updateHighlight(cs);              // eigenes Feld von Anfang an markiert (Gerangel macht das selbst)
   }
   // Herzfelder wandern im Spiel – Beschriftung und Farbe danach nachziehen
   function refreshHearts(cs){
@@ -3784,7 +3863,7 @@ window.addEventListener('beforeinstallprompt', function(e){
         if(p.classList.contains('wall')) continue;
         p.classList.toggle('heart', isHeart);
         const l=labs&&labs[i]&&labs[i].el;
-        if(l && !isStar) l.textContent = isHeart ? '♥' : String(i+1);
+        if(l && !isStar) l.innerHTML = feldZeichen(isHeart?'herz':'nr', i+1, labs[i].px, labs[i].py, cs.geo.scale);
       }
     });
   }
@@ -3822,8 +3901,9 @@ window.addEventListener('beforeinstallprompt', function(e){
   function markerMoving(m, on){ if(m && m.classList) m.classList.toggle('moving', !!on); }
   function showStepLabel(m, delta){ if(!m) return; const t=m.querySelector('.step-label'); if(!t) return; t.textContent=fmtDelta(delta); t.classList.add('show'); }
   function hideStepLabel(m){ if(!m) return; const t=m.querySelector('.step-label'); if(t) setTimeout(()=>t.classList.remove('show'), Math.max(700, dur(1100))); }
-  function showRotLabels(cs, rots){ (cs.rotLabels||[]).forEach((t,i)=>{ const d=rots[i]||0; if(!d){ t.classList.remove('show'); return; } t.textContent=fmtDelta(d); t.classList.add('show'); }); }
-  function hideRotLabels(cs){ setTimeout(()=>{ (cs.rotLabels||[]).forEach(t=>t.classList.remove('show')); }, Math.max(700, dur(1100))); }
+  function feldBlitz(cs, ri, i){ const p=cs.fieldPaths&&cs.fieldPaths[ri]&&cs.fieldPaths[ri][i]; if(!p) return; p.classList.remove('geholt'); void p.getBoundingClientRect(); p.classList.add('geholt'); setTimeout(()=>p.classList.remove('geholt'), 800); }
+  function showRotLabels(cs, rots){ (cs.ringGroups||[]).forEach((g,i)=>g.classList.toggle('dreht', !!rots[i])); (cs.rotLabels||[]).forEach((t,i)=>{ const d=rots[i]||0; if(!d){ t.classList.remove('show'); return; } t.textContent=fmtDelta(d); t.classList.add('show'); }); }
+  function hideRotLabels(cs){ (cs.ringGroups||[]).forEach(g=>g.classList.remove('dreht')); setTimeout(()=>{ (cs.rotLabels||[]).forEach(t=>t.classList.remove('show')); }, Math.max(700, dur(1100))); }
   function setMarkerPos(m, x, y){
     if(!m) return;
     if(m.tagName==='circle'){ m.setAttribute('cx',x); m.setAttribute('cy',y); }
@@ -3915,7 +3995,7 @@ window.addEventListener('beforeinstallprompt', function(e){
         await animateHop(cs,cs.ringIdx,cs.index,target,targetStar);
         if(!cs.mounted) return false;
         hopInfo={ from:cs.ringIdx, to:target, randomTie:dirRandom };
-        cs.ringIdx=target; cs.index=targetStar; updateHighlight(cs); positionMarker(cs);
+        cs.ringIdx=target; cs.index=targetStar; updateHighlight(cs); positionMarker(cs); feldBlitz(cs,target,targetStar);
         if(cs.ringIdx===0 && cs.rings[0].starIndices.includes(cs.index)) won=true;
       }
     }
@@ -4671,8 +4751,12 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(typeof p.musicVol==='number') musicVol=Math.max(0,Math.min(1,p.musicVol)); else if(p.music===false) musicVol=0;
   }catch(e){} sfxOn=sfxVol>0; musicOn=musicVol>0; })();
   function saveAudioPrefs(){ try{ localStorage.setItem(AUDIO_KEY, JSON.stringify({sfxVol, musicVol})); }catch(e){} }
+  // iPhone/iPad: Web-Audio zaehlt dort von Haus aus als Beiwerk und verstummt, sobald der
+  // Stummschalter an ist – obwohl alles „laeuft". Als Wiedergabe angemeldet ist der Ton zu hoeren.
+  function audioSitzung(){ try{ if(navigator.audioSession) navigator.audioSession.type=(sfxVol>0||musicVol>0)?'playback':'auto'; }catch(e){} }
   function audioInit(){
     if(audioCtx) return audioCtx;
+    audioSitzung();
     try{ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; audioCtx=new AC(); }catch(e){ return null; }
     masterGain=audioCtx.createGain(); masterGain.gain.value=0.45; masterGain.connect(audioCtx.destination);
     musicGain=audioCtx.createGain(); musicGain.gain.value=musicVol; musicGain.connect(masterGain);
@@ -4680,7 +4764,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     audioCtx.onstatechange=updateSoundFab;
     return audioCtx;
   }
-  function audioResume(){ const c=audioInit(); if(c && c.state==='suspended'){ try{ c.resume(); }catch(e){} } return c; }
+  // Nicht nur 'suspended': nach Anruf, Sperrbildschirm oder App-Wechsel meldet das iPhone 'interrupted'.
+  function audioResume(){ const c=audioInit(); if(c && c.state!=='running' && c.state!=='closed' && !document.hidden){ try{ const p=c.resume(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} } return c; }
   function tone(freq, dur, type, when, vol, slideTo, dest){
     if(!audioCtx) return; const t0=when||audioCtx.currentTime;
     const o=audioCtx.createOscillator(), g=audioCtx.createGain();
@@ -4790,8 +4875,10 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(musicTimer){ musicStop(); musicStart(); }
   }
   function musicTick(){
-    if(!musicOn || !audioCtx){ return; }
+    if(!musicOn || !audioCtx || audioCtx.state!=='running'){ return; }
     const ahead=0.3;
+    // Nach einer Pause nicht alle verpassten Noten auf einen Schlag nachholen
+    if(musicData.ev[musicIdx] && musicLoopStart+musicData.ev[musicIdx].t < audioCtx.currentTime-1){ musicLoopStart=audioCtx.currentTime+0.1; musicIdx=0; }
     for(let guard=0; guard<200; guard++){
       if(musicIdx>=musicData.ev.length){ musicIdx=0; musicLoopStart+=musicData.loopLen; }
       const e=musicData.ev[musicIdx]; const when=musicLoopStart+e.t;
@@ -4807,25 +4894,55 @@ window.addEventListener('beforeinstallprompt', function(e){
     musicTimer=setInterval(musicTick, 60); musicTick();
   }
   function musicStop(){ if(musicTimer){ clearInterval(musicTimer); musicTimer=null; } }
-  function setSfxVol(v){ sfxVol=Math.max(0,Math.min(1,v)); sfxOn=sfxVol>0; if(sfxGain) sfxGain.gain.value=sfxVol; saveAudioPrefs(); if(sfxOn){ audioResume(); sfx('click'); } updateSoundFab(); }
-  function setMusicVol(v){ musicVol=Math.max(0,Math.min(1,v)); musicOn=musicVol>0; if(musicGain) musicGain.gain.value=musicVol; saveAudioPrefs(); if(musicOn){ audioResume(); musicStart(); } else musicStop(); updateSoundFab(); }
+  function setSfxVol(v){ sfxVol=Math.max(0,Math.min(1,v)); sfxOn=sfxVol>0; if(sfxGain) sfxGain.gain.value=sfxVol; saveAudioPrefs(); audioSitzung(); if(sfxOn){ audioResume(); sfx('click'); } updateSoundFab(); }
+  function setMusicVol(v){ musicVol=Math.max(0,Math.min(1,v)); musicOn=musicVol>0; if(musicGain) musicGain.gain.value=musicVol; saveAudioPrefs(); audioSitzung(); if(musicOn){ audioResume(); musicStart(); } else musicStop(); updateSoundFab(); }
   // Ton-Freigabe (mobile Autoplay-Sperre): Kontext im Nutzer-Gesture entsperren
-  function updateSoundFab(){ const fab=$('sound-fab'); if(!fab) return; const wantSound=(sfxVol>0||musicVol>0); const running=!!audioCtx && audioCtx.state==='running'; fab.classList.toggle('hidden', !(wantSound && !running)); }
+  function updateSoundFab(){ const fab=$('sound-fab'); if(!fab||document.hidden) return; const wantSound=(sfxVol>0||musicVol>0); const running=!!audioCtx && audioCtx.state==='running'; fab.classList.toggle('hidden', !(wantSound && !running)); }
+  // Ein Kontext kann „running" melden und trotzdem tot sein (iPhone nach laengerer Pause): dann steht
+  // seine Uhr. Das wird nach einer Geste geprueft, und die naechste Geste baut ihn neu auf.
+  let audioTot=false, audioGeprueft=0;
+  function audioNeubau(){
+    const alt=audioCtx; audioTot=false; musicStop(); audioCtx=null;
+    if(alt){ alt.onstatechange=null; try{ const p=alt.close(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
+  }
+  function audioPruefen(){
+    const c=audioCtx, jetzt=Date.now(); if(!c || c.state!=='running' || jetzt-audioGeprueft<3000) return;
+    audioGeprueft=jetzt; const t=c.currentTime;
+    setTimeout(()=>{ if(c===audioCtx && c.state==='running' && !document.hidden && c.currentTime===t) audioTot=true; }, 600);
+  }
   function unlockAudio(){
+    if(audioTot) audioNeubau();
     const c=audioInit(); if(!c){ updateSoundFab(); return; }
-    if(c.state==='suspended'){ try{ c.resume(); }catch(e){} }
-    try{ const b=c.createBuffer(1,1,22050), s=c.createBufferSource(); s.buffer=b; s.connect(c.destination); s.start(0); }catch(e){}   // iOS-Stups
+    if(c.state!=='running'){
+      audioResume();
+      try{ const b=c.createBuffer(1,1,22050), s=c.createBufferSource(); s.buffer=b; s.connect(c.destination); s.start(0); }catch(e){}   // iOS-Stups
+    }
     if(musicOn) musicStart();
+    audioPruefen();
     updateSoundFab(); setTimeout(updateSoundFab, 80);
   }
+  // Bei JEDER Geste, nicht nur bei der ersten: ein blosses pointerdown gibt den Ton auf Touchgeraeten noch
+  // nicht frei, und das System kann ihn spaeter jederzeit wieder anhalten. Laeuft er, kostet das nichts.
   const AUDIO_GESTURES=['pointerdown','touchend','click','keydown'];
-  function audioFirstGesture(){ unlockAudio(); AUDIO_GESTURES.forEach(ev=>document.removeEventListener(ev, audioFirstGesture)); }
-  AUDIO_GESTURES.forEach(ev=>document.addEventListener(ev, audioFirstGesture, {passive:true}));
+  function audioGeste(){ if((sfxVol>0||musicVol>0) && (audioTot || !audioCtx || audioCtx.state!=='running' || Date.now()-audioGeprueft>15000)) unlockAudio(); }
+  AUDIO_GESTURES.forEach(ev=>document.addEventListener(ev, audioGeste, {passive:true, capture:true}));
+  // Im Hintergrund schweigt das Spiel; beim Zurueckkommen laeuft es weiter – oder bei der ersten Beruehrung
+  function audioSicht(){
+    if(!audioCtx) return;
+    if(document.hidden){ if(audioCtx.state==='running'){ try{ const p=audioCtx.suspend(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} } return; }
+    audioGeprueft=0; if(sfxVol>0||musicVol>0) audioResume(); setTimeout(updateSoundFab, 500);
+  }
+  document.addEventListener('visibilitychange', audioSicht); window.addEventListener('pageshow', audioSicht);
   $('sound-fab').addEventListener('click', unlockAudio);
   updateSoundFab();
   // Diagnose: klarer Testton + Anzeige des AudioContext-Zustands (hilft, Software- von Hardware-Ursachen zu trennen)
   function soundTest(){
     unlockAudio(); audioResume();
+    const c=audioCtx, start=c?c.currentTime:0, info=$('sound-info');
+    setTimeout(()=>{ if(!info) return; info.classList.remove('hidden');
+      info.innerHTML = c && c===audioCtx && c.state==='running' && c.currentTime>start
+        ? T('&#10003; Das Spiel gibt Ton aus. H&ouml;rst du nichts, liegt es am Ger&auml;t: Medienlautst&auml;rke, Stummschalter und verbundene Kopfh&ouml;rer pr&uuml;fen.','&#10003; The game is playing sound. If you hear nothing, check the device: media volume, silent switch and connected headphones.')
+        : T('&#10007; Der Browser h&auml;lt den Ton noch an. Tippe noch einmal auf &#8222;Ton testen&#8220;; hilft das nicht, die App ganz schlie&szlig;en und neu &ouml;ffnen.','&#10007; The browser is still holding the sound back. Tap &#8220;Test sound&#8221; again; if that fails, close the app completely and reopen it.'); }, 700);
     if(audioCtx){ const t=audioCtx.currentTime;
       // laut & klar, direkt über den Master-Bus (unabhängig vom SFX-Regler)
       tone(660,0.18,'triangle',t,0.7,null,masterGain);
@@ -4837,29 +4954,51 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Themen-Motiv für die Steuerung: Garten=Blume, Büro=Uhr, Nachtleben=Flasche, Friedhof=Totenkopf.
   function mixWhite(rgb, f){ const p=(rgb||'148,163,184').split(',').map(Number); const m=v=>Math.round(v+(255-v)*f); return `${m(p[0])},${m(p[1])},${m(p[2])}`; }
-  // Die Schrittzahl steckt IM Motiv: Blumenmitte, Zifferblatt, Flaschenetikett, Totenkopf-Mund.
-  function motifSvg(key, rgb, label){
-    const c=`rgb(${mixWhite(rgb,0.4)})`;
-    const slot='rgba(10,16,28,0.9)';                       // dunkles Feld, auf dem die Zahl steht
-    const txt=(x,y,s)=>label==null?'':`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="800" font-size="${s}" fill="#fff">${label}</text>`;
+  // Die Schrittzahl steckt IM Motiv: Bluetenmitte, Zifferblatt, Flaschenetikett, Stirn des Totenkopfs, Planet.
+  // Mit `pfeil` (grosse Tasten) kommt darunter der Drehsinn: Bogen rechts- oder linksherum, zwei Spitzen fuer 2.
+  function motifSvg(key, rgb, label, pfeil){
+    const n=label==null?0:(parseInt(String(label).replace('−','-'),10)||0);
+    const V=(id,a,b,mehr)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/>${mehr||''}<stop offset="1" stop-color="${b}"/></linearGradient>`;
+    const txt=(y,g,f,rand)=>label==null?'':`<text x="32" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="800" font-size="${g}" letter-spacing="-0.5" fill="${f}"${rand?` stroke="${rand}" stroke-width="3" stroke-linejoin="round" paint-order="stroke"`:''}>${label}</text>`;
+    const kranz=(anz,start,rx,ry,cy,f,st)=>Array.from({length:anz},(_,i)=>`<ellipse cx="32" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}"${st||''} transform="rotate(${start+i*360/anz} 32 32)"/>`).join('');
     const M={
-      // Blume: Blütenblätter außen, Zahl in der Blütenmitte
-      garden:[0,60,120,180,240,300].map(a=>`<ellipse cx="24" cy="10.5" rx="5" ry="8.6" fill="${c}" transform="rotate(${a} 24 24)"/>`).join('')
-        +`<circle cx="24" cy="24" r="10.5" fill="${slot}"/><circle cx="24" cy="24" r="10.5" fill="none" stroke="${c}" stroke-width="1.6"/>`+txt(24,24,12),
-      // Uhr: Ring mit Markern, Zahl auf dem Zifferblatt
-      office:`<circle cx="24" cy="24" r="17.5" fill="none" stroke="${c}" stroke-width="3"/>`
-        +[0,90,180,270].map(a=>`<line x1="24" y1="8.5" x2="24" y2="12.5" stroke="${c}" stroke-width="2.6" stroke-linecap="round" transform="rotate(${a} 24 24)"/>`).join('')
-        +`<circle cx="24" cy="24" r="12" fill="${slot}"/>`+txt(24,24,12),
-      // Flasche: Zahl auf dem Etikett
-      night:`<path d="M20.5 3 h7 v6 l3 6.5 v25 a3 3 0 0 1 -3 3 h-7 a3 3 0 0 1 -3 -3 v-25 l3 -6.5 z" fill="${c}"/>`
-        +`<rect x="16.5" y="24" width="15" height="13" rx="2" fill="${slot}"/>`+txt(24,30.5,9.5),
-      // Totenkopf: Zahl im Mund
-      graveyard:`<path d="M24 4 c10 0 15 6.5 15 16 c0 5 -2 8.6 -4.5 10.9 v6.6 c0 1.6 -1.3 2.9 -2.9 2.9 h-15.2 c-1.6 0 -2.9 -1.3 -2.9 -2.9 v-6.6 c-2.5 -2.3 -4.5 -5.9 -4.5 -10.9 c0 -9.5 5 -16 15 -16 z" fill="${c}"/>`
-        +`<circle cx="17.5" cy="18.5" r="3.8" fill="${slot}"/><circle cx="30.5" cy="18.5" r="3.8" fill="${slot}"/>`
-        +`<path d="M24 23 l-2.3 4 h4.6 z" fill="${slot}"/>`
-        +`<rect x="14.5" y="30.5" width="19" height="10" rx="3" fill="${slot}"/>`+txt(24,35.5,9)
+      // Margerite: zwei Blaetterkraenze, Zahl in der gelben Mitte
+      garden:()=>V('a','#ffffff','#d5e6cf')+V('b','#fef08a','#eab308')+V('c','#86efac','#15803d')+'</defs>'
+        +`<path d="M30 50 C20 48 9 52 5 61 C17 63 27 60 32 52 Z M34 50 C44 48 55 52 59 61 C47 63 37 60 32 52 Z" fill="url(#c)"/>`
+        +kranz(9,20,5.6,11,13.5,'#b9d3b0')+kranz(9,0,5.8,11.6,13.2,'url(#a)',' stroke="#7fa577" stroke-width="0.6"')
+        +`<circle cx="32" cy="32" r="14" fill="url(#b)" stroke="#a16207" stroke-width="1.2"/>`+txt(32.5,18,'#3b2503'),
+      // Wecker: Glocken, Fuesse, helles Zifferblatt
+      office:()=>V('a','#e2ecf9','#6f8db3')+V('b','#ffffff','#dbe6f4')+'</defs>'
+        +`<path d="M15 53 L10 60 M49 53 L54 60" stroke="#8aa4c6" stroke-width="4.2" stroke-linecap="round"/><path d="M32 3.5 V9" stroke="#8aa4c6" stroke-width="3.2" stroke-linecap="round"/>`
+        +`<path d="M7.5 20 A11 11 0 0 1 23.5 7.5 Z M56.500 20 A11 11 0 0 0 40.500 7.500 Z" fill="url(#a)" stroke="#33496a" stroke-width="1"/>`
+        +`<circle cx="32" cy="34" r="24" fill="url(#a)" stroke="#33496a" stroke-width="1"/><circle cx="32" cy="34" r="19.500" fill="url(#b)" stroke="#33496a" stroke-width="0.800"/>`
+        +Array.from({length:12},(_,i)=>`<path d="M32 16.300 V${i%3?18.2:19.6}" stroke="#33496a" stroke-width="${i%3?1:2}" stroke-linecap="round" transform="rotate(${i*30} 32 34)"/>`).join('')+txt(34.5,20,'#14233b'),
+      // Flasche hinter der Bar: Glas mit Gegenlicht, Zahl auf dem Etikett
+      night:()=>V('a','#fcd34d','#92400e')+V('b','#fffaf0','#f3dfbd')+V('c','#b91c1c','#7f1d1d')+'</defs>'
+        +`<path d="M27.500 9 H36.500 V18 C36.500 22 52 22 52 32 V57 A5 5 0 0 1 47 62 H17 A5 5 0 0 1 12 57 V32 C12 22 27.500 22 27.500 18 Z" fill="url(#a)" stroke="#fecaca" stroke-width="1.400" stroke-linejoin="round"/>`
+        +`<rect x="26" y="2.500" width="12" height="8.500" rx="2" fill="url(#c)" stroke="#fecaca" stroke-width="0.900"/><path d="M16.500 34 C16.500 29.500 21 27.500 25 26" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="2.200" stroke-linecap="round"/>`
+        +`<rect x="14.500" y="34" width="35" height="22" rx="2.500" fill="url(#b)" stroke="#7c2d12" stroke-width="0.800"/><path d="M18 37 H46 M18 53 H46" stroke="#b91c1c" stroke-width="0.900"/>`+txt(45.3,17.5,'#450a0a'),
+      // Totenkopf: Zahl auf der Stirn, darunter Augen, Nase und Zaehne
+      graveyard:()=>V('a','#fbfdf8','#98a597')+'</defs>'
+        +`<path d="M32 3 C48 3 57.500 13 57.500 27 C57.500 36 54 41.500 48.500 44.500 V54 C48.500 58 46 60.500 42.500 60.500 H21.500 C18 60.500 15.500 58 15.500 54 V44.500 C10 41.500 6.500 36 6.500 27 C6.500 13 16 3 32 3 Z" fill="url(#a)" stroke="#3f4a40" stroke-width="1.200"/>`
+        +`<ellipse cx="21.500" cy="38" rx="6.200" ry="5.600" fill="#0d1510"/><ellipse cx="42.500" cy="38" rx="6.200" ry="5.600" fill="#0d1510"/><circle cx="22.500" cy="38" r="1.500" fill="#d9f99d"/><circle cx="41.500" cy="38" r="1.500" fill="#d9f99d"/>`
+        +`<path d="M32 41 L28.800 47 H35.200 Z" fill="#0d1510"/><path d="M24.500 51.500 V60 M29.500 51.500 V60 M34.500 51.500 V60 M39.500 51.500 V60" stroke="#3f4a40" stroke-width="1.500" stroke-linecap="round"/>`+txt(20,19.5,'#141c15'),
+      // Ringplanet: der Ring laeuft hinten herum und vorne unter der Zahl durch
+      space:()=>V('a','#a5b4fc','#312e81','<stop offset="0.500" stop-color="#6366f1"/>')+V('b','#fef9c3','#f59e0b')+'</defs>'
+        +`<g fill="#fef9c3"><circle cx="8" cy="12" r="1.400"/><circle cx="55" cy="9" r="1.800"/><circle cx="58" cy="52" r="1.200"/><circle cx="12" cy="56" r="1.600"/></g>`
+        +`<g transform="rotate(-16 32 32)"><path d="M2.500 38 A29.500 8.500 0 0 1 61.500 38" fill="none" stroke="#b45309" stroke-width="4"/></g><circle cx="32" cy="31" r="21" fill="url(#a)" stroke="#1e1b4b" stroke-width="1"/>`
+        +`<path d="M14 21 Q32 27 50 20 M12 38 Q30 45 51 39" fill="none" stroke="#c7d2fe" stroke-opacity="0.400" stroke-width="3" stroke-linecap="round"/>`
+        +`<g transform="rotate(-16 32 32)"><path d="M2.500 38 A29.500 9.500 0 0 0 61.500 38" fill="none" stroke="url(#b)" stroke-width="4.200" stroke-linecap="round"/></g>`+txt(28.5,21,'#fff','#1e1b4b')
     };
-    return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">${M[key]||M.office}</svg>`);
+    const c=`rgb(${mixWhite(rgb,0.72)})`;
+    let bogen='';
+    if(pfeil){
+      // Uhrzeigersinn gezeichnet, fuer Minus gespiegelt: ein Bogen, an dessen Ende ein oder zwei Spitzen sitzen
+      const spitze=(x,y,w)=>`<path d="M-4.6 -4.6 L1.6 0 L-4.6 4.6" transform="translate(${x} ${y}) rotate(${w})"/>`;
+      bogen = n===0 ? `<circle cx="32" cy="80" r="3.4" fill="none" stroke="${c}" stroke-opacity="0.7" stroke-width="2.6"/>`
+        : `<g fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"${n<0?' transform="translate(64 0) scale(-1 1)"':''}><path d="M14 86 A24 24 0 0 1 ${Math.abs(n)===2?'41.5 76.4':'47.5 82'}"/>${Math.abs(n)===2 ? spitze(41.5,76.4,24)+spitze(49.8,82.5,44) : spitze(48.4,82.6,40)}</g>`;
+    }
+    return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 ${pfeil?92:64}"><defs>${(M[key]||M.office)()}${bogen}</svg>`);
   }
   function applyControlTheme(theme){
     const key=theme.svg||'office';
@@ -4869,7 +5008,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       const n=parseInt(b.dataset.step,10);
       const lbl = n>0 ? '+'+n : (n<0 ? '−'+Math.abs(n) : '0');
       if(!b.getAttribute('aria-label')) b.setAttribute('aria-label', lbl+(Math.abs(n)===1?' Feld':' Felder'));
-      b.style.backgroundImage=`url("${motifSvg(key, theme.accent, lbl)}")`;
+      b.style.setProperty('--motiv', `url("${motifSvg(key, theme.accent, lbl, !!b.closest('#circle-steps'))}")`);
     });
     // Jedes Steuerkreuz zeigt das Themen-Artwork hinter den halbtransparenten Tasten.
     const art=`url("${svgUrl(theme.svg)}")`;
@@ -4889,7 +5028,8 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Stufen um ein Viertel (Zeit mal 0,8), dann noch einmal um 20 % (Zeit durch 1,2).
   // Das Editor-Tempo hat eigene Regler und bleibt davon unberuehrt.
   // Weltraum: 30 % schneller als Experte (Intervall also durch 1,3)
-  const RACE_SPEED={ leicht:{s:533,e:133}, mittel:{s:467,e:120}, schwer:{s:400,e:93}, experte:{s:333,e:67}, verrueckt:{s:256,e:52} };
+  // Der Start auf den unteren Graden war zu gemuetlich: Leicht, Mittel und Schwer beginnen flotter, das Endtempo bleibt.
+  const RACE_SPEED={ leicht:{s:430,e:133}, mittel:{s:390,e:120}, schwer:{s:360,e:93}, experte:{s:333,e:67}, verrueckt:{s:256,e:52} };
   // Wie viele verschiedene Farbzonen (= Regeln) eine Strecke benutzt
   const RACE_ZONES={ leicht:2, mittel:3, schwer:4, experte:4, verrueckt:4 };
   // Weltraum: 20 % mehr Bomben/Raketen als Experte
@@ -6204,7 +6344,7 @@ window.addEventListener('beforeinstallprompt', function(e){
           : endeTitel(T('Kampf gewonnen!','Fight won!'))+T(`In <b>${f.moves}</b> Z&uuml;gen, mit ${f.leben} Leben &uuml;brig und ${f.hunde} besiegten ${f.hunde===1?'Hund':'Hunden'}.`,`In <b>${f.moves}</b> moves, with ${f.leben} ${f.leben===1?'life':'lives'} left and ${f.hunde} dog${f.hunde===1?'':'s'} beaten.`)+`<br>${note}`+rekordZeile(spgState, 'kampf', shared.diffKey, f.moves);
       }
       else if(f.dead){
-        const was = shared.hazardType==='dog' ? T('Ein Hund','A dog') : T('Eine Briefbombe','A letter bomb');
+        const was = f.vomHund ? T('Ein Hund','A dog') : T('Eine Briefbombe','A letter bomb');
         $('spg-overlay-msg').innerHTML=endeTitel(T('Erwischt!','Caught!'), true)
           + T(`${was} hat dich in Zug <b>${f.moves}</b> gestellt.`, `${was} got you on move <b>${f.moves}</b>.`);
       }
@@ -6755,7 +6895,7 @@ window.addEventListener('beforeinstallprompt', function(e){
         await animateHopG(gs,pl,pl.ringIdx,pl.index,target,targetStar);
         if(!gs.mounted) return null;
         hopInfo={from:pl.ringIdx,to:target,randomTie:dirRandom};
-        pl.ringIdx=target; pl.index=targetStar; positionMarkerG(gs,pl);
+        pl.ringIdx=target; pl.index=targetStar; positionMarkerG(gs,pl); feldBlitz(gs,target,targetStar);
         if(pl.ringIdx===0 && gs.rings[0].starIndices.includes(pl.index)) won=true;
       }
     }
@@ -7652,7 +7792,7 @@ window.addEventListener('beforeinstallprompt', function(e){
                                blink: Math.max(0, f.blinkUntil-now), flash: f.lastFlash||'', blick:f.facing,
                                leben:f.leben, hunde:f.hunde, hiebe:f.hiebe, bereit: !!b.shared.kampf && schlagBereit(b,f) })),
         coins: (b.coins||[]).map(c=>({x:c.x,y:c.y})),
-        hazards: (b.hazards||[]).map(h=>({x:h.x,y:h.y,gross:h.gross?1:0})),
+        hazards: (b.hazards||[]).map(h=>({x:h.x,y:h.y,gross:h.gross?1:0,hund:h.hund?1:0})),
         centerTaken: !!(b.centerItem && b.centerItem.taken)
       }));
       return;
@@ -7700,7 +7840,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     const inHz=(st.hazards||[]);
     if(b.hazards && b.hazards.length===inHz.length){
       inHz.forEach((h,i)=>{ const o=b.hazards[i]; if(h.x!==o.x) o.face=h.x<o.x?-1:1; o.x=h.x; o.y=h.y; });
-    } else b.hazards=inHz.map(h=>({x:h.x,y:h.y,gross:!!h.gross}));
+    } else b.hazards=inHz.map(h=>({x:h.x,y:h.y,gross:!!h.gross,hund:!!h.hund}));
     b.hazardSet=hazardSetOf(b.hazards);
     if(b.centerItem) b.centerItem.taken=!!st.centerTaken;
     onl.finished=!!st.finished;
@@ -8457,7 +8597,8 @@ window.addEventListener('beforeinstallprompt', function(e){
   $('race-back').addEventListener('click',()=>{ if(raceDuel && raceDuel.kind==='online'){ onlLeave(); return; } backToMenu(); });
 
   // SP circle controls
-  document.querySelectorAll('#circle-steps button[data-step]').forEach(btn=>{ btn.addEventListener('click',()=>spcMove(parseInt(btn.dataset.step,10))); });
+  document.querySelectorAll('#circle-steps button[data-step]').forEach(btn=>{ btn.addEventListener('click',()=>{ document.querySelectorAll('#circle-steps button').forEach(o=>o.classList.toggle('gewaehlt', o===btn)); });
+    btn.addEventListener('click',()=>spcMove(parseInt(btn.dataset.step,10))); });
   $('spc-reveal').addEventListener('click',()=>{ if(!spcState) return;
     const gezeigt=openHelp('circle', false, ()=>circleExplain(spcState.rings, spcState.poseEffects, spcState.figRule));
     if(gezeigt && !spcState.revealed){ spcState.revealed=true; spcState.revealedAtMove=spcState.moves; } });
