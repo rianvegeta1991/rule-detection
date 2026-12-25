@@ -894,12 +894,22 @@ window.addEventListener('beforeinstallprompt', function(e){
   @keyframes schlagLeer{ 0%,100%{transform:none;} 25%{transform:translateX(-5px);} 75%{transform:translateX(5px);} }
   .mp-pad.kampf .schlag-ic{width:30px; height:30px;} .mp-pad.kampf .pad-mitte.hat-spur .pad-spur{display:none;}
   #onl-pad .mp-pad.kampf .schlag-ic{width:44px; height:44px;} #onl-pad .mp-pad.kampf .pad-mitte.hat-spur .pad-spur{display:flex;}
-  /* Reichweite: ein Feld rundum. Der Ring steht nur, solange der Schlag bereit ist – auch beim Gegner */
-  .cell .fig.schlagbereit::after{content:''; position:absolute; inset:-108%; border-radius:26%; border:2px dashed currentColor; pointer-events:none; opacity:0.85;}
-  .cell .fig.ki svg{filter:grayscale(1) brightness(0.62) contrast(1.35);}
-  .hieb{position:absolute; z-index:5; pointer-events:none; border-radius:26%; transform:translate(-50%,-50%); border:4px solid currentColor;
-    background:radial-gradient(circle, rgba(255,255,255,0.75), rgba(255,255,255,0.12) 70%); animation:hieb 0.32s ease-out forwards;}
-  @keyframes hieb{ from{transform:translate(-50%,-50%) scale(0.3); opacity:1;} 60%{opacity:0.9;} to{transform:translate(-50%,-50%) scale(1.06); opacity:0;} }
+  /* Der Hieb trifft nur das Feld vor der Figur. Es ist umrandet, solange der Schlag bereit ist – auch beim Gegner */
+  .cell .fig.schlagbereit::after{content:''; position:absolute; inset:5%; border-radius:18%; border:2px dashed currentColor; pointer-events:none;
+    background:rgba(255,255,255,0.14); transform:translate(calc(var(--bx) * (89.3% + 3px) * 1.11), calc(var(--by) * (89.3% + 3px) * 1.11));}
+  .cell .fig.schlaegt .ritter-schwert{visibility:hidden;}      /* das Schwert ist gerade in der Luft */
+  .hieb{position:absolute; z-index:5; pointer-events:none; transform:translate(-50%,-50%) rotate(var(--grad));}
+  .hieb svg{width:100%; height:100%; display:block; overflow:visible;}
+  .hieb .klinge{transform-origin:50px 50px; animation:schwertHieb 0.27s cubic-bezier(.3,.1,.3,1) forwards;}
+  .hieb .bogen{animation:hiebBogen 0.36s ease-out forwards;}
+  @keyframes schwertHieb{ from{transform:rotate(-82deg);} to{transform:rotate(78deg);} }
+  @keyframes hiebBogen{ 0%{opacity:0;} 35%{opacity:0.95;} 100%{opacity:0;} }
+  /* Nach einem Treffer: kurze Ansage, dann steht das Feld wieder auf Anfang */
+  .kampf-ansage{position:absolute; z-index:6; left:50%; top:50%; transform:translate(-50%,-50%); padding:12px 22px; text-align:center; white-space:nowrap; pointer-events:none;
+    background:rgba(9,14,26,0.93); border:2px solid currentColor; border-radius:14px; box-shadow:0 12px 40px rgba(0,0,0,0.6); animation:ansage 0.25s ease-out;}
+  .kampf-ansage b{display:block; font-family:'Palatino Linotype','Book Antiqua',Georgia,serif; font-size:1.3rem;} .kampf-ansage span{font-size:0.82rem; color:#cbd5e1;}
+  .kampf-ansage .kampf-leben{display:block; font-size:1.7rem; margin:4px 0 2px; color:inherit;}
+  @keyframes ansage{ from{transform:translate(-50%,-50%) scale(0.7); opacity:0;} to{transform:translate(-50%,-50%); opacity:1;} }
   .fund.schmerz{color:#fecaca;} .fund.schmerz::before{border-color:#fecaca;}
   .kampf-leben{letter-spacing:0.02em; font-size:1.12rem; line-height:1; vertical-align:-0.06em;} .kampf-leben .aus{color:#475569;}
   @media (prefers-reduced-motion: reduce){ .pad-frame.kampf .pad-mitte.bereit{animation:none; box-shadow:0 0 18px 4px rgba(250,204,21,0.9);} }
@@ -1872,10 +1882,11 @@ window.addEventListener('beforeinstallprompt', function(e){
     </details>
     <details class="ed-adv">
       <summary data-en="Field mode: fight">Feld-Modus: Kampf</summary>
-      <div class="intro" style="margin-top:8px;" data-en="Two figures, one board full of dogs, <b>three lives</b> each. In single player you fight a computer opponent that gets faster and smarter with the difficulty; in a duel or online you fight each other.<br><br><b>Strike:</b> tap the middle of the pad. It hits everything within <b>one cell</b> around you, diagonals included. A hit costs your opponent a life, dogs disappear and come back elsewhere after a few seconds. Walking into a dog costs you a life. Whoever is hit starts again away from the opponent and cannot be hurt for a moment.<br><br><b>What the strike needs</b> depends on the colour zone you stand in, and it stays hidden: it works right away, only with a <b>double tap</b>, after <b>two steps in the same direction</b> or after a step <b>back and forth</b>. When it is ready the fist <b>glows</b> and a dashed ring shows your reach. Once charged, it stays charged until you strike. The computer has to charge its strike just like you do. The <b>log</b> has its own column for the strike.">
-        Zwei Figuren, ein Brett voller Hunde, je <b>drei Leben</b>. Allein k&auml;mpfst du gegen einen Computergegner, der mit dem Schwierigkeitsgrad schneller und kl&uuml;ger wird; im Duell und online k&auml;mpft ihr gegeneinander.<br><br>
-        <b>Schlag:</b> Tippe auf die Mitte des Steuerkreuzes. Er trifft alles im Umkreis von <b>einem Feld</b>, auch schr&auml;g. Ein Treffer kostet den Gegner ein Leben, Hunde verschwinden und tauchen nach einigen Sekunden anderswo wieder auf. L&auml;ufst du in einen Hund, verlierst du ein Leben. Wer getroffen wird, beginnt mit Abstand zum Gegner neu und ist kurz unverwundbar.<br><br>
-        <b>Was der Schlag verlangt</b>, h&auml;ngt von der Farbzone ab, in der du stehst, und bleibt verborgen: Er geht sofort, nur mit <b>Doppelklick</b>, nach <b>zwei Schritten in dieselbe Richtung</b> oder nach einem <b>Hin und Her</b>. Ist er bereit, <b>leuchtet</b> die Faust, und ein gestrichelter Ring zeigt deine Reichweite. Einmal geladen, bleibt er es, bis du zuschl&auml;gst. Der Computer muss seinen Schlag genauso laden wie du. Im <b>Protokoll</b> hat der Schlag eine eigene Spalte.
+      <div class="intro" style="margin-top:8px;" data-en="Two knights, one board full of dogs, <b>three lives</b> each. In single player you fight a computer opponent that gets faster and smarter with the difficulty; in a duel or online you fight each other.<br><br><b>Strike:</b> tap the middle of the pad. The sword hits only the <b>one cell your knight is facing</b>. Pressing against your opponent or a wall turns you without a step. Beaten dogs come back elsewhere after a few seconds.<br><br><b>Losing a life:</b> whoever is hit or runs into a dog loses one of three lives. After a short pause the whole board starts over: both knights and all dogs return to their places. The hidden rules stay the same, so what you have worked out still counts.<br><br><b>What the strike needs</b> depends on the colour zone you stand in, and it stays hidden: it works right away, only with a <b>double tap</b>, after <b>two steps in the same direction</b> or after a step <b>back and forth</b>. This is judged anew after <b>every step</b>: one step can charge the strike, the next can discharge it. When it is ready the sword <b>glows</b> and the cell it would hit is outlined. The computer has to turn and charge just like you do. The <b>log</b> has its own column for the strike.">
+        Zwei Ritter, ein Brett voller Hunde, je <b>drei Leben</b>. Allein k&auml;mpfst du gegen einen Computergegner, der mit dem Schwierigkeitsgrad schneller und kl&uuml;ger wird; im Duell und online k&auml;mpft ihr gegeneinander.<br><br>
+        <b>Schlag:</b> Tippe auf die Mitte des Steuerkreuzes. Das Schwert trifft nur das <b>eine Feld, in das dein Ritter schaut</b>. Dr&uuml;ckst du gegen den Gegner oder eine Wand, drehst du dich, ohne zu gehen. Besiegte Hunde tauchen nach einigen Sekunden anderswo wieder auf.<br><br>
+        <b>Leben verlieren:</b> Wer getroffen wird oder in einen Hund l&auml;uft, verliert eines von drei Leben. Nach einer kurzen Pause startet das ganze Feld neu: Beide Ritter und alle Hunde stehen wieder am Anfang. Die verborgenen Regeln bleiben gleich &ndash; was du herausgefunden hast, gilt also weiter.<br><br>
+        <b>Was der Schlag verlangt</b>, h&auml;ngt von der Farbzone ab, in der du stehst, und bleibt verborgen: Er geht sofort, nur mit <b>Doppelklick</b>, nach <b>zwei Schritten in dieselbe Richtung</b> oder nach einem <b>Hin und Her</b>. Das wird nach <b>jedem Schritt neu</b> bewertet: Ein Schritt kann den Schlag laden, der n&auml;chste ihn wieder entladen. Ist er bereit, <b>leuchtet</b> das Schwert, und das getroffene Feld ist umrandet. Der Computer muss sich genauso drehen und laden wie du. Im <b>Protokoll</b> hat der Schlag eine eigene Spalte.
       </div>
     </details>
     <details class="ed-adv">
@@ -2445,7 +2456,7 @@ window.addEventListener('beforeinstallprompt', function(e){
         try{ shared=buildGridShared('mittel',vari,false,{}); } finally{ unseedRng(); }
         const kf=!!shared.kampf;
         const b=createGridBoard(inner, shared, 22, kf ? [
-          {startX:shared.starts[0].x, startY:shared.starts[0].y+3, colorClass:'p1'}, {startX:shared.starts[1].x, startY:shared.starts[1].y-3, colorClass:'p2 ki'} ]
+          {startX:shared.starts[0].x, startY:shared.starts[0].y+3, colorClass:'p1', blick:2}, {startX:shared.starts[1].x, startY:shared.starts[1].y-3, colorClass:'p2 ki', blick:0} ]
           : [{startX:shared.starts[0].x, startY:shared.starts[0].y, colorClass:''}]);
         renderGridBoard(b);
         // Echte Zuege: dieselbe Funktion wie im Spiel, nur ohne Ton
@@ -2568,7 +2579,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Laufende Versionsnummer: major.minor. Major = großer Umbau, minor = jedes Update.
   // Bei jedem veröffentlichten Update die minor-Zahl um 1 erhöhen (siehe CLAUDE.md).
-  const APP_VERSION = "1.67";
+  const APP_VERSION = "1.68";
   (function(){ const v=$('app-version'); if(v) v.textContent = 'Version ' + APP_VERSION; })();
 
   // ===================== WILLKOMMEN =====================
@@ -2787,11 +2798,11 @@ window.addEventListener('beforeinstallprompt', function(e){
   // ---- Feld-Kampf: Werte je Grad ----
   // Hunde: Anzahl und Takt (ms je Schritt). KI: Takt je Handlung, Fehlerquote, wie oft sie Hunde
   // wegschlaegt und ob sie deren Naehe meidet. Verletzlich sind beide gleich (KAMPF_LEBEN).
-  const KAMPF_LEBEN=3, SCHLAG_PAUSE=900, SCHLAG_DOPPEL=650, HUND_WIEDER=7000;
+  const KAMPF_LEBEN=3, KAMPF_PAUSE=2000, SCHLAG_PAUSE=700, SCHLAG_DOPPEL=650, HUND_WIEDER=7000;
   const KAMPF_FELD={ leicht:{size:11,hunde:3,takt:1900}, mittel:{size:11,hunde:4,takt:1500}, schwer:{size:13,hunde:5,takt:1200},
                      experte:{size:13,hunde:6,takt:1000}, verrueckt:{size:15,hunde:6,takt:667} };
   // `schon`: so lange streift sie zu Beginn nur umher – Zeit, die eigenen Tasten zu erkunden.
-  const KI_STUFEN={ leicht:{takt:1800,fehler:0.50,hund:0.25,vorsicht:false,schon:12000}, mittel:{takt:1300,fehler:0.30,hund:0.5,vorsicht:false,schon:8000},
+  const KI_STUFEN={ leicht:{takt:2000,fehler:0.55,hund:0.25,vorsicht:false,schon:12000}, mittel:{takt:1350,fehler:0.25,hund:0.5,vorsicht:true,schon:8000},
                     schwer:{takt:930,fehler:0.15,hund:0.75,vorsicht:true,schon:5000}, experte:{takt:680,fehler:0.06,hund:0.9,vorsicht:true,schon:3000},
                     verrueckt:{takt:480,fehler:0.01,hund:1,vorsicht:true,schon:1500} };
   // Was der Schlag je Farbzone verlangt. Auf Leicht sind zwei Zonen frei, sonst genau eine.
@@ -3000,9 +3011,9 @@ window.addEventListener('beforeinstallprompt', function(e){
       grid.appendChild(c); cells.push(c);
     }
     host.innerHTML=''; host.appendChild(outer);
-    const figs=figDefs.map((d,i)=>({ x:d.startX,y:d.startY,startX:d.startX,startY:d.startY, moves:0,mem:{},blinkUntil:0,checkpointIdx:0,reached:[],score:0,done:false,doneAtMove:null,lastFlash:null,colorClass:d.colorClass||'',idx:i, facing:2, walkSteps:0, walkUntil:0, renderedAt:null, spuren:[], nabe:null, stossUntil:0,
-      leben:KAMPF_LEBEN, hunde:0, hiebe:0, ladung:{}, letzteR:null, tippAt:0, sperre:0, fern:null, schlaege:{} }));
-    return { ki:false, kiAb:0, kiTimer:null, hundeKommen:[], outer, cells, figs, shared, cellSize, onChange:null, dogTimer:null,
+    const figs=figDefs.map((d,i)=>({ x:d.startX,y:d.startY,startX:d.startX,startY:d.startY, moves:0,mem:{},blinkUntil:0,checkpointIdx:0,reached:[],score:0,done:false,doneAtMove:null,lastFlash:null,colorClass:d.colorClass||'',idx:i, facing:d.blick==null?2:d.blick, walkSteps:0, walkUntil:0, renderedAt:null, spuren:[], nabe:null, stossUntil:0,
+      leben:KAMPF_LEBEN, hunde:0, hiebe:0, hiebBis:0, startBlick:d.blick==null?2:d.blick, ladung:null, letzteR:null, tippAt:0, sperre:0, fern:null, schlaege:{} }));
+    return { ki:false, kiAb:0, pauseBis:0, namen:null, kiTimer:null, hundeKommen:[], outer, cells, figs, shared, cellSize, onChange:null, dogTimer:null,
       hazards: shared.hazards.map(hh=>({x:hh.x,y:hh.y,gross:!!hh.gross})), hazardSet:hazardSetOf(shared.hazards),
       coins: shared.coins ? shared.coins.map(c=>({x:c.x,y:c.y})) : null,
       centerItem: shared.centerItem ? {x:shared.centerItem.x,y:shared.centerItem.y,type:shared.centerItem.type,taken:false} : null };
@@ -3068,13 +3079,17 @@ window.addEventListener('beforeinstallprompt', function(e){
         fig.style.setProperty('--walk', Math.max(40, Math.round(dur(250)))+'ms');
         fig.style.setProperty('--walkN', String(f.walkSteps));
       }
-      if(s.kampf && !f.done && schlagBereit(b,f)) fig.classList.add('schlagbereit');
+      if(s.kampf){
+        if(!f.done && schlagBereit(b,f)){ fig.classList.add('schlagbereit'); fig.style.setProperty('--bx', VECS[f.facing][0]); fig.style.setProperty('--by', VECS[f.facing][1]); }
+        if(now<f.hiebBis) fig.classList.add('schlaegt');
+      }
       if(now<f.stossUntil){
         fig.classList.add('stoss');
         fig.style.setProperty('--sx', (VECS[f.facing][0]*26)+'%'); fig.style.setProperty('--sy', (VECS[f.facing][1]*26)+'%');
       }
       const blickt=f.facing==null?2:f.facing;
-      fig.innerHTML = gartenBlume() ? blumeSvg(blickt) : sherlockSvg(blickt);
+      const kiFig=/\bki\b/.test(f.colorClass);
+      fig.innerHTML = gartenBlume() && !kiFig ? blumeSvg(blickt) : (s.kampf ? ritterSvg(blickt, kiFig) : sherlockSvg(blickt));
       b.cells[pi].appendChild(fig);
       glideFromCell(b, fig, f, pi, Math.max(70, Math.round(dur(230))), pend);
       if(f.lastFlash) b.cells[pi].classList.add(f.lastFlash==='good'?'flash-good':'flash-bad');
@@ -3082,21 +3097,60 @@ window.addEventListener('beforeinstallprompt', function(e){
     glideCommit(pend, b.cells[0]);
     b.figs.forEach(f=>{ nabeZeigen(f); if(s.kampf && f.nabe) f.nabe.classList.toggle('bereit', !f.done && schlagBereit(b,f)); });
   }
+  // Ritter fuer den Kampf: Blickrichtung wie bei Sherlock (0 = von hinten, 1 = rechts, 2 = vorn,
+  // 3 = links gespiegelt). Helmbusch, Wappenrock und Schild tragen currentColor, also die
+  // Spielerfarbe. Der Computergegner ist der schwarze Ritter.
+  function ritterSvg(dir, dunkel){
+    const st=dunkel?'#475569':'#e2e8f0', sd=dunkel?'#1e293b':'#94a3b8', li=dunkel?'#0b1220':'#334155', na='#0b1220';
+    const bein=(x,k)=>`<rect class="fig-leg ${k}" x="${x}" y="17" width="3.4" height="6.4" rx="1.3" fill="${sd}" stroke="${li}" stroke-width="0.5"/>`;
+    const busch=d=>`<path d="${d}" fill="currentColor" stroke="${na}" stroke-width="0.6" stroke-linejoin="round"/>`;
+    const schwert=(x,y,w)=>`<g class="ritter-schwert" transform="rotate(${w} ${x} ${y})"><path d="M${x-0.95} ${y-1} V${y-9.6} L${x} ${y-11.4} L${x+0.95} ${y-9.6} V${y-1} Z" fill="#f8fafc" stroke="${na}" stroke-width="0.5"/><path d="M${x-2.4} ${y-0.7} H${x+2.4}" stroke="#eab308" stroke-width="1.5" stroke-linecap="round"/><path d="M${x} ${y-0.4} V${y+2}" stroke="#78350f" stroke-width="1.5" stroke-linecap="round"/></g>`;
+    let k;
+    if(dir===1||dir===3){
+      k=bein(9.2,'l')+bein(11.6,'r')
+       +`<path d="M8.2 18.4 V12.6 Q8.2 10 11.6 10 Q15.4 10 15.4 12.8 V18.4 Z" fill="${st}" stroke="${li}" stroke-width="0.6"/>`
+       +`<path d="M9.7 11.6 H13.9 V19.4 L11.8 18.2 L9.7 19.4 Z" fill="currentColor" stroke="${na}" stroke-width="0.4"/>`
+       +busch('M10.6 2.6 Q6 0.6 3.6 4.4 Q3.2 7.4 5.2 9 Q5 5.6 10.8 4.6 Z')
+       +`<path d="M7.6 10 V6.6 Q7.8 2.4 12 2.4 Q15.8 2.6 16.4 5.8 L18 7.6 L16.2 10 Z" fill="${st}" stroke="${li}" stroke-width="0.6"/>`
+       +`<path d="M12.6 6.4 H17" stroke="${na}" stroke-width="1.1" stroke-linecap="round"/><path d="M13.6 8.4 H16" stroke="${na}" stroke-width="0.6" stroke-linecap="round"/>`
+       +schwert(17,14.2,38)+`<circle cx="16.4" cy="14.4" r="1.5" fill="${sd}" stroke="${li}" stroke-width="0.5"/>`;
+      if(dir===3) k=`<g transform="translate(24,0) scale(-1,1)">${k}</g>`;
+    } else {
+      const hinten=dir===0;
+      k=bein(7.9,'l')+bein(12.7,'r')
+       +schwert(hinten?4.4:19.6,14.4,hinten?-10:10)
+       +`<path d="M6.4 18.4 V12.8 Q6.4 10 9.4 10 H14.6 Q17.6 10 17.6 12.8 V18.4 Z" fill="${st}" stroke="${li}" stroke-width="0.6"/>`
+       +(hinten ? `<path d="M7.4 10.6 H16.6 L18 20.2 H6 Z" fill="currentColor" stroke="${na}" stroke-width="0.5"/>`
+                : `<path d="M9.2 10.6 H14.8 V19.6 L12 18.2 L9.2 19.6 Z" fill="currentColor" stroke="${na}" stroke-width="0.4"/>`)
+       +busch('M10.6 2.8 Q10 -0.6 12 -0.8 Q14 -0.6 13.4 2.8 Z')
+       +`<path d="M7.2 10 V6.8 Q7.2 2.2 12 2.2 Q16.8 2.2 16.8 6.8 V10 Q12 11.6 7.2 10 Z" fill="${st}" stroke="${li}" stroke-width="0.6"/>`
+       +(hinten ? '' : `<path d="M8.8 6.4 H15.2" stroke="${na}" stroke-width="1.3" stroke-linecap="round"/><path d="M12 6.4 V10" stroke="${na}" stroke-width="0.8"/><path d="M9.8 8.4 H10.6 M13.4 8.4 H14.2" stroke="${na}" stroke-width="0.6" stroke-linecap="round"/>`
+           +'<path d="M2.2 11.6 L5.2 10.8 L8.2 11.6 V15 Q8.2 17.8 5.2 19 Q2.2 17.8 2.2 15 Z" fill="currentColor" stroke="'+na+'" stroke-width="0.6"/><path d="M5.2 12.2 V17.4 M3.4 14 H7" stroke="#f8fafc" stroke-width="0.9" stroke-linecap="round"/>');
+    }
+    return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">${k}</svg>`;
+  }
+
   // ===================== FELD-KAMPF =====================
-  // Beide Figuren teilen sich ein Brett voller Hunde. Der Schlag (Mitte des Steuerkreuzes) trifft
-  // alles im Umkreis von einem Feld: Hunde verschwinden fuer eine Weile, der Gegner verliert ein
-  // Leben. Wer keines mehr hat, verliert. Was der Schlag verlangt, haengt an der Farbzone, in der
-  // man steht (shared.schlag); eine erfuellte Bedingung bleibt geladen, bis zugeschlagen wird.
-  const FAUST='<svg viewBox="0 0 24 24" class="faust"><g fill="currentColor"><rect x="4" y="5" width="4" height="9" rx="2"/><rect x="8.4" y="4" width="4" height="10" rx="2"/><rect x="12.8" y="4.4" width="4" height="9.6" rx="2"/><rect x="17" y="5.8" width="3.6" height="8" rx="1.8"/><path d="M4 12.2h12.4c1.6 0 2.6 1 2.6 2.4s-1 2.3-2.6 2.3H11l-.6 1.1h8.2v1.2c0 1.6-1.2 2.8-2.8 2.8H8.6C6 22 4 20 4 17.400z"/></g></svg>';
-  const nahDran=(a,p)=>Math.max(Math.abs(a.x-p.x),Math.abs(a.y-p.y))<=1;
+  // Zwei Ritter teilen sich ein Brett voller Hunde. Der Schlag (Mitte des Steuerkreuzes) trifft nur
+  // das eine Feld in Blickrichtung. Was er verlangt, haengt an der Farbzone, in der man steht
+  // (shared.schlag), und wird nach JEDEM Schritt neu bewertet: ein Schritt kann ihn laden oder
+  // entladen. Wer in einen Hund laeuft oder getroffen wird, verliert ein Leben – dann beginnt das
+  // ganze Feld von vorn, mit denselben Regeln.
+  const SCHWERT='<svg viewBox="0 0 24 24" class="faust"><g fill="currentColor"><path d="M20.8 2.2 L21.8 3.2 L20.9 7.2 L11.4 16.7 L7.3 12.6 L16.8 3.1 Z"/><path d="M5.2 11.2 L12.8 18.800 L11.2 20.4 L8.9 18.1 L5.5 21.5 Q4.1 22.300 2.9 21.1 Q1.700 19.9 2.500 18.500 L5.900 15.100 L3.600 12.800 Z"/></g></svg>';
   function schlagRegel(b,f){ return b.shared.schlag[b.shared.zoneOf(f.x,f.y)]; }
+  function vorFeld(f){ return { x:f.x+VECS[f.facing][0], y:f.y+VECS[f.facing][1] }; }
+  function kampfPause(b){ return Date.now()<b.pauseBis; }
   function schlagBereit(b,f){
+    if(kampfPause(b)) return false;
     if(f.fern!=null) return f.fern;                        // online: der Gast erfaehrt es vom Host
     const now=Date.now(), r=schlagRegel(b,f);
-    if(now<f.sperre || now<f.blinkUntil) return false;
+    if(now<f.sperre) return false;
     if(r==='doppelklick') return !!f.tippAt && now-f.tippAt<SCHLAG_DOPPEL;
-    return r==='frei' || !!f.ladung[r];
+    return r==='frei' || f.ladung===r;
   }
+  // Nach jedem Schritt neu: dieselbe Richtung wie zuvor, genau zurueck – oder nichts davon.
+  // Anstossen ist kein Schritt: man kann sich also drehen, ohne die Ladung zu verlieren.
+  function schlagLaden(f, r){ f.ladung = f.letzteR===r ? 'doppelschritt' : f.letzteR===(r+2)%4 ? 'hinher' : null; f.letzteR=r; f.tippAt=0; }
   // Nach Ablauf einer Frist neu zeichnen: das Leuchten geht dann an oder aus
   function kampfPuls(b, ms){ setTimeout(()=>{ if(b.outer.isConnected && !b.figs.some(f=>f.dead)) kampfZeigen(b); }, ms+30); }
   function kampfZeigen(b){
@@ -3107,39 +3161,55 @@ window.addEventListener('beforeinstallprompt', function(e){
   // oder – ohne Deathless – das Ende. Rueckgabe: ist die Figur ausgeschieden?
   function figErwischt(b, f){
     if(!b.shared.kampf){ if(boardDeathless(b)){ resetFig(b,f); return false; } killFig(b,f); return true; }
+    if(kampfPause(b)) return false;                         // das Feld wird schon neu aufgestellt
     fundImFeld(b, f.x, f.y, '\u2212\u2665', 'schmerz');
-    f.leben--; f.ladung={}; f.letzteR=null; f.tippAt=0;
+    f.leben--;
     if(f.leben<=0){ killFig(b,f); b.figs.forEach(o=>{ o.done=true; o.doneAtMove=o.moves; }); return true; }
-    // Neu anfangen dort, wo der Gegner weiter weg ist – niemand soll am Startfeld lauern koennen
-    const g=b.figs[1-f.idx], w=p=>Math.abs(p.x-g.x)+Math.abs(p.y-g.y);
-    const st=b.shared.starts.slice().sort((p,q)=>w(q)-w(p))[0]; f.startX=st.x; f.startY=st.y;
-    resetFig(b,f);
+    b.pauseBis=Date.now()+KAMPF_PAUSE;
+    kampfAnsage(b, f);
+    setTimeout(()=>{ if(b.outer.isConnected){ kampfAufstellen(b); kampfZeigen(b); } }, KAMPF_PAUSE*0.4);   // erst den Treffer zeigen, dann aufstellen
+    kampfPuls(b, KAMPF_PAUSE);
     return false;
   }
+  // Alles auf Anfang: Figuren, Hunde, Ladungen. Regeln, Leben und Protokoll bleiben.
+  function kampfAufstellen(b){
+    b.hazards=b.shared.hazards.map(h=>({x:h.x,y:h.y,gross:!!h.gross})); b.hazardSet=hazardSetOf(b.hazards); b.hundeKommen=[];
+    b.figs.forEach(f=>{ f.x=f.startX; f.y=f.startY; f.facing=f.startBlick; f.renderedAt=null; f.animTo=null; f.walkSteps=0; f.lastFlash=null;
+      f.ladung=null; f.letzteR=null; f.tippAt=0; f.sperre=0; f.mem={}; });
+  }
+  function kampfAnsage(b, f){
+    const alt=b.outer.querySelector('.kampf-ansage'); if(alt) alt.remove();
+    const d=el('div','kampf-ansage'); d.style.color=f.idx===0?'var(--p1)':'var(--p2)';
+    d.innerHTML=`<b>${(b.namen||['',''])[f.idx]}</b>${kampfLeben(f)}<span>${T('Das Feld startet neu','The board starts over')}</span>`;
+    b.outer.appendChild(d); setTimeout(()=>d.remove(), KAMPF_PAUSE);
+  }
+  // Schwerthieb: die Klinge schwingt vor der Figur durch, dahinter ein Lichtbogen
   function hiebZeigen(b, f){
-    const z=b.cellSize, d=el('div','hieb'), breite=3*z+2*GAP;
-    d.style.width=d.style.height=breite+'px'; d.style.left=(PAD+1+f.x*(z+GAP)+z/2)+'px'; d.style.top=(PAD+1+f.y*(z+GAP)+z/2)+'px';
-    d.style.color=f.idx===0?'var(--p1)':'var(--p2)';
-    b.outer.appendChild(d); setTimeout(()=>d.remove(), 340);
+    const z=b.cellSize, d=el('div','hieb'), x=PAD+1+f.x*(z+GAP)+z/2, y=PAD+1+f.y*(z+GAP)+z/2;
+    d.style.width=d.style.height=(3.3*z)+'px'; d.style.left=x+'px'; d.style.top=y+'px'; d.style.setProperty('--grad', (f.facing*90)+'deg');
+    d.innerHTML=`<svg viewBox="0 0 100 100"><path class="bogen" d="M10 38 A42 42 0 0 1 90 38 L72 44 A24 24 0 0 0 28 44 Z" fill="${f.idx===0?'#7dd3fc':'#fdba74'}"/>`
+      +'<g class="klinge"><path d="M46.6 39 V11 L50 4 L53.4 11 V39 Z" fill="#f8fafc" stroke="#0b1220" stroke-width="1.4"/><path d="M50 12 V37" stroke="#94a3b8" stroke-width="1.2"/><path d="M42 39.500 H58" stroke="#eab308" stroke-width="4" stroke-linecap="round"/><path d="M50 41 V47" stroke="#78350f" stroke-width="4" stroke-linecap="round"/></g></svg>';
+    b.outer.appendChild(d); setTimeout(()=>d.remove(), 370);
   }
   // Rueckgabe: null (gesperrt), 'armiert', 'leer' oder 'schlag'
   function schlagen(b, fi){
     const s=b.shared, f=b.figs[fi], now=Date.now();
-    if(!s.kampf || f.done || now<f.blinkUntil || now<f.sperre) return null;
+    if(!s.kampf || f.done || kampfPause(b) || now<f.sperre) return null;
     const zone=s.zoneOf(f.x,f.y), regel=s.schlag[zone];
     const buch=f.schlaege[zone]=f.schlaege[zone]||{ ging:0, leer:0 };
     if(regel==='doppelklick' && !schlagBereit(b,f)){ f.tippAt=now; buch.leer++; kampfPuls(b,SCHLAG_DOPPEL); kampfZeigen(b); return 'armiert'; }
     if(!schlagBereit(b,f)){ buch.leer++; return 'leer'; }
-    buch.ging++; f.ladung={}; f.letzteR=null; f.tippAt=0; f.sperre=now+SCHLAG_PAUSE; f.hiebe++;
+    buch.ging++; f.ladung=null; f.letzteR=null; f.tippAt=0; f.sperre=now+SCHLAG_PAUSE; f.hiebe++; f.hiebBis=now+300;
     hiebZeigen(b,f); sfx('schlag');
-    b.hazards.filter(h=>hazardFelder(h).some(p=>nahDran(f,p))).forEach(h=>{
+    const ziel=vorFeld(f);
+    b.hazards.filter(h=>hazardFelder(h).some(p=>p.x===ziel.x&&p.y===ziel.y)).forEach(h=>{
       b.hazards.splice(b.hazards.indexOf(h),1); f.hunde++;
       b.hundeKommen.push({ ab:now+HUND_WIEDER, gross:!!h.gross });
-      fundImFeld(b, h.x, h.y, '\u2605');
+      fundImFeld(b, ziel.x, ziel.y, '\u2605');
     });
     b.hazardSet=hazardSetOf(b.hazards);
-    b.figs.forEach(o=>{ if(o!==f && !o.done && now>=o.blinkUntil && nahDran(f,o)){ sfx('crash'); figErwischt(b,o); } });
-    kampfPuls(b, SCHLAG_PAUSE); kampfZeigen(b);
+    b.figs.forEach(o=>{ if(o!==f && !o.done && o.x===ziel.x && o.y===ziel.y){ sfx('crash'); figErwischt(b,o); } });
+    kampfPuls(b, 300); kampfPuls(b, SCHLAG_PAUSE); kampfZeigen(b);
     return 'schlag';
   }
   // Der Spieler tippt auf die Mitte: hier kommt die Rueckmeldung dazu, wenn der Schlag nicht geht
@@ -3149,8 +3219,6 @@ window.addEventListener('beforeinstallprompt', function(e){
     return r;
   }
   function schlagDaneben(f){ sfx('stoss'); const m=f.nabe; if(m){ m.classList.remove('daneben'); void m.offsetWidth; m.classList.add('daneben'); setTimeout(()=>m.classList.remove('daneben'),300); } }
-  // Schritte laden den Schlag: zweimal dieselbe Richtung, oder hin und zurueck
-  function schlagLaden(f, r){ if(f.letzteR===r) f.ladung.doppelschritt=true; if(f.letzteR===(r+2)%4) f.ladung.hinher=true; f.letzteR=r; }
   // Besiegte Hunde kommen nach einer Weile an anderer Stelle wieder – ganz sicher ist man nie
   function hundeZurueck(b){
     const s=b.shared, now=Date.now(), belegt=hazardSetOf(b.hazards);
@@ -3165,60 +3233,60 @@ window.addEventListener('beforeinstallprompt', function(e){
     });
   }
   // ---- Computergegner ----
-  // Er kennt die Regeln und lenkt ohne Verzerrung, muss den Schlag aber genauso laden wie der
-  // Spieler. Die Stufe bestimmt Tempo, Patzer und wie klug er mit Hunden umgeht.
+  // Er kennt die Regeln und lenkt ohne Verzerrung, muss aber wie der Spieler richtig stehen, in die
+  // richtige Richtung schauen und den Schlag geladen haben. Die Stufe bestimmt Tempo, Patzer, den
+  // Umgang mit Hunden und wie weit er vorausplant.
   function kiZug(b){
     const s=b.shared, f=b.figs[1], g=b.figs[0], now=Date.now(), st=KI_STUFEN[s.ki];
-    if(f.done || g.done || now<f.blinkUntil) return;
-    const schon=now<b.kiAb, regel=schlagRegel(b,f), gegnerDa=!schon && nahDran(f,g) && now>=g.blinkUntil;
-    const hundDa=b.hazards.some(h=>hazardFelder(h).some(p=>nahDran(f,p)));
-    if((gegnerDa || (hundDa && Math.random()<st.hund)) && now>=f.sperre && (regel==='doppelklick' || schlagBereit(b,f))){
+    if(f.done || g.done || kampfPause(b)) return;
+    const schon=now<b.kiAb, v=vorFeld(f), kann=now>=f.sperre && (schlagRegel(b,f)==='doppelklick' || schlagBereit(b,f));
+    const gegnerVorn=v.x===g.x && v.y===g.y, hundVorn=b.hazardSet.has(v.x+','+v.y);
+    if(kann && ((gegnerVorn && !schon) || (hundVorn && Math.random()<st.hund))){
       schlagen(b,1);
-      if(regel==='doppelklick') setTimeout(()=>{ if(b.kiTimer && !f.done) schlagen(b,1); }, 260);
+      if(schlagRegel(b,f)==='doppelklick' && f.tippAt) setTimeout(()=>{ if(b.kiTimer && !f.done) schlagen(b,1); }, 260);
       return;
     }
-    const hundeNah=new Set(); if(st.vorsicht) b.hazards.forEach(h=>hazardFelder(h).forEach(p=>VECS.forEach(v=>hundeNah.add((p.x+v[0])+','+(p.y+v[1])))));
+    const hundeNah=new Set(); if(st.vorsicht) b.hazards.forEach(h=>hazardFelder(h).forEach(p=>VECS.forEach(w=>hundeNah.add((p.x+w[0])+','+(p.y+w[1])))));
     const begehbar=(x,y)=>x>=0&&y>=0&&x<s.cols&&y<s.rows&&!s.wallSet.has(x+','+y)&&!(g.x===x&&g.y===y);
     const frei=(x,y,streng)=>begehbar(x,y)&&!b.hazardSet.has(x+','+y)&&!(streng&&hundeNah.has(x+','+y));
-    const nachbar=d=>[f.x+VECS[d][0], f.y+VECS[d][1]];
-    const offen=[0,1,2,3].filter(d=>frei(...nachbar(d),true)), notfalls=[0,1,2,3].filter(d=>frei(...nachbar(d),false));
-    const wahl=offen.length?offen:notfalls, zufall=l=>l[Math.floor(Math.random()*l.length)];
-    const dist=Math.max(Math.abs(f.x-g.x),Math.abs(f.y-g.y));
-    let d=null;
-    if(schon) d=wahl.length?zufall(wahl):null;
+    const nachbar=d=>[f.x+VECS[d][0], f.y+VECS[d][1]], zufall=l=>l.length?l[Math.floor(Math.random()*l.length)]:null;
+    const offen=[0,1,2,3].filter(d=>frei(...nachbar(d),true)), wahl=offen.length?offen:[0,1,2,3].filter(d=>frei(...nachbar(d),false));
+    let d;
+    if(schon) d=zufall(wahl);
     else if(Math.random()<st.fehler) d=zufall([0,1,2,3].filter(k=>begehbar(...nachbar(k))));       // Patzer: laeuft auch in Hunde
-    else if(now<g.blinkUntil && dist<=3) d=wahl.slice().sort((p,q)=>{ const w=k=>{ const [x,y]=nachbar(k); return Math.abs(x-g.x)+Math.abs(y-g.y); }; return w(q)-w(p); })[0];
-    else if((regel==='doppelschritt'||regel==='hinher') && !f.ladung[regel] && dist<=4 && wahl.length){
-      const soll=f.letzteR==null?null:(regel==='hinher'?(f.letzteR+2)%4:f.letzteR);
-      d = soll!=null && wahl.includes(soll) ? soll
-        : zufall(regel==='hinher' ? wahl : (wahl.filter(k=>frei(f.x+2*VECS[k][0], f.y+2*VECS[k][1], false)).length ? wahl.filter(k=>frei(f.x+2*VECS[k][0], f.y+2*VECS[k][1], false)) : wahl));
-    }
-    else if(!gegnerDa) d=kiWeg(b, f, g, frei, wahl);
+    else { d=kiPlan(b, f, g, frei, true); if(d==null) d=kiPlan(b, f, g, frei, false); if(d==null) d=zufall(wahl); }
     if(d==null) return;
     gridBoardSubmit(b, 1, d, true);
     kampfZeigen(b);
   }
-  // Kuerzester Weg bis neben den Gegner; erst mit Abstand zu Hunden, zur Not ohne
-  function kiWeg(b, f, g, frei, wahl){
-    for(const streng of [true,false]){
-      const her=new Map([[f.x+','+f.y,null]]), q=[[f.x,f.y]];
-      while(q.length){
-        const [x,y]=q.shift();
-        if((x!==f.x||y!==f.y) && nahDran({x,y},g)){ let k=x+','+y, e=her.get(k); while(e.von!==f.x+','+f.y){ k=e.von; e=her.get(k); } return e.d; }
-        for(let d=0;d<4;d++){ const nx=x+VECS[d][0], ny=y+VECS[d][1], k=nx+','+ny; if(her.has(k)||!frei(nx,ny,streng)) continue; her.set(k,{von:x+','+y,d}); q.push([nx,ny]); }
+  // Breitensuche ueber Ort, Blick, letzten Schritt und Ladung: gesucht ist der kuerzeste Weg zu
+  // einem Stand, in dem der Gegner genau vor der Klinge steht UND der Schlag bereit ist.
+  // Rueckgabe: erste Richtung, oder null, wenn es keinen gibt (oder er schon so steht).
+  function kiPlan(b, f, g, frei, streng){
+    const s=b.shared, start={ x:f.x, y:f.y, b:f.facing, r:f.letzteR, l:f.ladung, d:null }, q=[start], gesehen=new Set();
+    const key=z=>z.x+','+z.y+','+z.b+','+z.r+','+z.l; gesehen.add(key(start));
+    for(let i=0;i<q.length && i<9000;i++){
+      const z=q[i], regel=s.schlag[s.zoneOf(z.x,z.y)];
+      if(z.x+VECS[z.b][0]===g.x && z.y+VECS[z.b][1]===g.y && (regel==='frei'||regel==='doppelklick'||z.l===regel)) return z.d;
+      for(let d=0;d<4;d++){
+        const nx=z.x+VECS[d][0], ny=z.y+VECS[d][1]; let nz=null;
+        if(nx===g.x&&ny===g.y) nz={ x:z.x, y:z.y, b:d, r:z.r, l:z.l };                  // vor dem Gegner: nur drehen
+        else if(frei(nx,ny,streng)) nz={ x:nx, y:ny, b:d, r:d, l: z.r===d?'doppelschritt':z.r===(d+2)%4?'hinher':null };
+        if(!nz || gesehen.has(key(nz))) continue;
+        gesehen.add(key(nz)); nz.d=z.d==null?d:z.d; q.push(nz);
       }
     }
-    return wahl.length ? wahl[Math.floor(Math.random()*wahl.length)] : null;
+    return null;
   }
   // Kreuz fuer den Kampf umruesten: die Mitte wird zur Schlagtaste
   function kampfKreuz(frame, an){
     if(!frame) return;
     frame.classList.toggle('kampf', !!an);
     const m=frame.querySelector('.pad-mitte'); m.classList.remove('bereit');
-    if(an){ m.querySelector('.schlag-ic').innerHTML=FAUST; m.setAttribute('role','button'); m.setAttribute('aria-label',T('Schlag','Strike')); m.removeAttribute('aria-hidden'); }
+    if(an){ m.querySelector('.schlag-ic').innerHTML=SCHWERT; m.setAttribute('role','button'); m.setAttribute('aria-label',T('Schlag','Strike')); m.removeAttribute('aria-hidden'); }
     else { m.removeAttribute('role'); m.removeAttribute('aria-label'); m.setAttribute('aria-hidden','true'); }
   }
-  function kampfLeben(f){ let h=''; for(let i=0;i<KAMPF_LEBEN;i++) h+=i<f.leben?'&#9829;':'<span class="aus">&#9825;</span>'; return `<span class="kampf-leben">${h}</span>`; }
+  function kampfLeben(f){ let h=''; for(let i=0;i<KAMPF_LEBEN;i++) h+=i<f.leben?'&#9829;':'<span class="aus">&#9829;</span>'; return `<span class="kampf-leben">${h}</span>`; }
   // ---- Der letzte Zug in der Nabe des Steuerkreuzes ----
   // Darum geht es im ganzen Spiel: was habe ich gedrueckt, was ist passiert? f.nabe ist das
   // Mittelstueck des Kreuzes, das zu dieser Figur gehoert (setzt der jeweilige Bildschirm).
@@ -3254,7 +3322,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   // was bisher beobachtet wurde. Zwei Pfeile in einem Kaestchen heissen: da ist noch mehr im Spiel.
   function feldHeftHtml(shared, f){
     const hier=shared.zoneOf(f.x,f.y);
-    let h=`<table class="sp-tab"><tr><th>${T('Gedr&uuml;ckt','Pressed')}</th>${[0,1,2,3].map(d=>`<th>${pfeil(d)}</th>`).join('')}${shared.kampf?`<th>${FAUST}</th>`:''}</tr>`;
+    let h=`<table class="sp-tab"><tr><th>${T('Gedr&uuml;ckt','Pressed')}</th>${[0,1,2,3].map(d=>`<th>${pfeil(d)}</th>`).join('')}${shared.kampf?`<th>${SCHWERT}</th>`:''}</tr>`;
     shared.zones.forEach((z,i)=>{
       h+=`<tr class="${i===hier?'hier':''}"><td>${zonenFleck(i)}${zoneName(z)}</td>`;
       for(let d=0;d<4;d++){
@@ -3268,7 +3336,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     });
     h+=`</table><div class="sp-notiz">${T('Links die Zone, oben deine Eingabe, im Kasten das Ergebnis. Zwei Ergebnisse in einem Kasten? Dann mischt au&szlig;er der Zone noch die <b>Grundregel</b> mit.',
       'Zone on the left, your input on top, the outcome in the box. Two outcomes in one box? Then the <b>base rule</b> is at work besides the zone.')}</div>`;
-    if(shared.kampf) h+=`<div class="sp-notiz">${T('Faust: &#10003; dein Schlag ging in dieser Zone, &#10007; er ging (noch) nicht. Dann braucht er dort einen Doppelklick, zwei Schritte in dieselbe Richtung oder ein Hin und Her.','Fist: &#10003; your strike worked in this zone, &#10007; it did not (yet). Then it needs a double tap, two steps in the same direction or a step back and forth.')}</div>`;
+    if(shared.kampf) h+=`<div class="sp-notiz">${T('Schwert: &#10003; dein Schlag ging in dieser Zone, &#10007; er ging (noch) nicht. Dann braucht er dort einen Doppelklick, zwei Schritte in dieselbe Richtung oder ein Hin und Her.','Sword: &#10003; your strike worked in this zone, &#10007; it did not (yet). Then it needs a double tap, two steps in the same direction or a step back and forth.')}</div>`;
     const zuletzt=f.spuren.slice(-12).reverse();
     h+= zuletzt.length ? '<div class="sp-zuege">'+zuletzt.map(s=>`<span class="sp-zug"><span class="nr">${s.nr}</span>${zonenFleck(s.zone)}${pfeil(s.req)}&rarr;${pfeil(s.act)}${s.weit>1?`<span class="weit">&times;${s.weit}</span>`:''}</span>`).join('')+'</div>'
       : `<div class="zk-leer">${T('Noch keine Z&uuml;ge.','No moves yet.')}</div>`;
@@ -3286,7 +3354,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(i>=0) b.hazards.splice(i,1); b.hazardSet=hazardSetOf(b.hazards);
   }
   // Nach einer Kollision setzt die Figur zurueck – dabei nicht ueber das halbe Brett gleiten
-  function resetFig(b,f){ f.x=f.startX; f.y=f.startY; f.renderedAt=null; f.animTo=null; f.walkSteps=0; const ms=b.shared.kampf?2200:3000; f.blinkUntil=Date.now()+ms; setTimeout(()=>{ if(b.figs.includes(f)){ renderGridBoard(b); if(b.onChange) b.onChange(); } }, ms+50); }
+  function resetFig(b,f){ f.x=f.startX; f.y=f.startY; f.renderedAt=null; f.animTo=null; f.walkSteps=0; const ms=3000; f.blinkUntil=Date.now()+ms; setTimeout(()=>{ if(b.figs.includes(f)){ renderGridBoard(b); if(b.onChange) b.onChange(); } }, ms+50); }
   // Ohne Deathless ist die Beruehrung das Ende: die Figur bleibt liegen und zieht nicht mehr.
   function killFig(b,f){ f.dead=true; f.done=true; f.doneAtMove=f.moves; f.walkSteps=0; f.animTo=null; }
   function boardDeathless(b){ return b.shared.deathless!==false; }
@@ -3294,7 +3362,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   // `direkt` ueberspringt Grundregel und Zone – so zieht der Computergegner
   function gridBoardSubmit(b, fi, reqDir, direkt){
     const s=b.shared, f=b.figs[fi], now=Date.now();
-    if(f.done || now<f.blinkUntil) return null;
+    if(f.done || now<f.blinkUntil || kampfPause(b)) return null;
     const zone=s.zones[s.zoneOf(f.x,f.y)];
     const ctx={ x:f.x, y:f.y, tick:f.moves, goal:figGoal(b,f), movesUsed:f.moves, mem:f.mem };
     let actual=direkt ? reqDir : s.rule.raw(reqDir,ctx);
@@ -3340,6 +3408,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   function stopDogTimer(b){ if(b&&b.kiTimer){ clearInterval(b.kiTimer); b.kiTimer=null; } if(b&&b.dogTimer){ clearInterval(b.dogTimer); b.dogTimer=null; } }
   function moveDogs(b){
     const s=b.shared;
+    if(kampfPause(b)) return;
     const forbid=new Set(); s.starts.forEach(st=>forbid.add(st.x+','+st.y));
     if(b.coins) b.coins.forEach(c=>forbid.add(c.x+','+c.y));
     if(b.centerItem && !b.centerItem.taken) forbid.add(b.centerItem.x+','+b.centerItem.y);
@@ -3878,8 +3947,8 @@ window.addEventListener('beforeinstallprompt', function(e){
   // eingeschaltet hat, will sie auch sehen. Die ausfuehrliche Fassung steht in der Anleitung.
   function kurzHtml(modus, duell){
     if(modus==='kampf') return T(
-      'Besiege deinen Gegner, bevor er dich besiegt: jeder hat <b>drei Leben</b>. Der <b>Schlag</b> in der Mitte des Steuerkreuzes trifft alles im Umkreis von <b>einem Feld</b> &ndash; auch Hunde, die sonst ein Leben kosten und nach einer Weile wiederkommen. Die <b>Farbzonen</b> ver&auml;ndern deine Richtung und bestimmen, was der Schlag verlangt: gar nichts, einen <b>Doppelklick</b>, <b>zwei Schritte in dieselbe Richtung</b> oder ein <b>Hin und Her</b>. <b>Leuchtet</b> die Faust, ist er bereit. Der gestrichelte Ring zeigt dasselbe auf dem Brett, auch bei deinem Gegner.',
-      'Beat your opponent before they beat you: each of you has <b>three lives</b>. The <b>strike</b> in the middle of the pad hits everything within <b>one cell</b> &ndash; including dogs, which otherwise cost a life and come back after a while. The <b>colour zones</b> change your direction and decide what the strike needs: nothing, a <b>double tap</b>, <b>two steps in the same direction</b> or a step <b>back and forth</b>. When the fist <b>glows</b>, it is ready. The dashed ring shows the same on the board, for your opponent too.');
+      'Besiege deinen Gegner, bevor er dich besiegt: jeder hat <b>drei Leben</b>. Der <b>Schwerthieb</b> in der Mitte des Steuerkreuzes trifft das <b>eine Feld, in das dein Ritter schaut</b> &ndash; den Gegner oder einen Hund. Wer getroffen wird oder in einen Hund l&auml;uft, verliert ein Leben, und das <b>Feld startet neu</b>. Die <b>Farbzonen</b> ver&auml;ndern deine Richtung und bestimmen, was der Schlag verlangt: gar nichts, einen <b>Doppelklick</b>, <b>zwei Schritte in dieselbe Richtung</b> oder ein <b>Hin und Her</b>. Das z&auml;hlt nach <b>jedem Schritt neu</b>. <b>Leuchtet</b> das Schwert, ist er bereit; auf dem Brett ist dann das getroffene Feld umrandet, auch bei deinem Gegner.',
+      'Beat your opponent before they beat you: each of you has <b>three lives</b>. The <b>sword strike</b> in the middle of the pad hits the <b>one cell your knight is facing</b> &ndash; opponent or dog. Whoever is hit or runs into a dog loses a life, and the <b>board starts over</b>. The <b>colour zones</b> change your direction and decide what the strike needs: nothing, a <b>double tap</b>, <b>two steps in the same direction</b> or a step <b>back and forth</b>. This is judged anew after <b>every step</b>. When the sword <b>glows</b>, it is ready; the cell it would hit is then outlined on the board, for your opponent too.');
     if(modus==='racing') return T(
       'Dein Auto f&auml;hrt am unteren Rand, die Strecke kommt dir entgegen. <b>Bomben und Raketen</b> bedeuten das Aus, <b>M&uuml;nzen</b> bringen Punkte. Die <b>Farbzonen</b> verzerren deine Steuerung &ndash; und zwar verborgen: Das herauszufinden ist die eigentliche Aufgabe. Getroffen wirst du erst, wenn sich Auto und Hindernis deutlich &uuml;berdecken.',
       'Your car drives along the bottom edge while the road rushes at you. <b>Bombs and rockets</b> end the run, <b>coins</b> score points. The <b>colour zones</b> twist your steering &ndash; in secret: working that out is the actual job. A hit only counts once car and obstacle clearly overlap.');
@@ -5903,9 +5972,10 @@ window.addEventListener('beforeinstallprompt', function(e){
     const shared=buildGridShared(diffKey, variant, false, ov);
     const st=shared.starts;
     const board=createGridBoard($('spg-host'), shared, cellSizeFor(shared), shared.kampf
-      ? [{startX:st[1].x, startY:st[1].y, colorClass:'p1'}, {startX:st[0].x, startY:st[0].y, colorClass:'p2 ki'}]   // du unten, die KI oben
+      ? [{startX:st[1].x, startY:st[1].y, colorClass:'p1', blick:0}, {startX:st[0].x, startY:st[0].y, colorClass:'p2 ki', blick:2}]   // du unten, die KI oben
       : [{startX:st[0].x, startY:st[0].y, colorClass:''}]);
     board.onChange=spgRender; board.ki=!!shared.kampf;
+    if(board.ki) board.namen=[T('Du','You'), T('KI','AI')];
     if(board.ki) board.kiAb=Date.now()+KI_STUFEN[shared.ki].schon;
     kampfKreuz($('spg-frame'), shared.kampf);
     spgState={ shared, board, ov, revealed:false, revealedAtMove:null };
@@ -6417,11 +6487,12 @@ window.addEventListener('beforeinstallprompt', function(e){
       const cell=fitCell(Math.max(20, Math.round(500/shared.cols)), shared.cols, shared.rows);
       const board=createGridBoard($('mpg-shared-host'), shared, cell, [
         {startX:shared.starts[0].x,startY:shared.starts[0].y,colorClass:'p1'},
-        {startX:shared.starts[1].x,startY:shared.starts[1].y,colorClass:'p2'} ]);
+        {startX:shared.starts[1].x,startY:shared.starts[1].y,colorClass:'p2',blick:shared.kampf?0:2} ]);
+      board.namen=[T('Spieler 1','Player 1'), T('Spieler 2','Player 2')];
       board.onChange=mpgRenderScores; board.onDead=mpGerangelEnd;
       mp={ mode:'grid', variant:vari, shared, board, ov, finished:false, winner:null };
       renderGridBoard(board); startDogTimer(board);
-      $('mpg-title').innerHTML=`${themeTitle(shared.theme)} &middot; ${shared.kampf ? T('Kampf','Fight') : T('Gerangel','Scramble')} &middot; <small>${shared.kampf ? T('Drei Leben, ein Feld Reichweite','Three lives, one cell of reach') : T('Sammle die meisten Punkte &ndash; M&uuml;nze 1, Mittel-M&uuml;nze 3','Collect the most points &ndash; coin 1, centre coin 3')}</small>`;
+      $('mpg-title').innerHTML=`${themeTitle(shared.theme)} &middot; ${shared.kampf ? T('Kampf','Fight') : T('Gerangel','Scramble')} &middot; <small>${shared.kampf ? T('Drei Leben, Hieb nach vorn','Three lives, strike ahead') : T('Sammle die meisten Punkte &ndash; M&uuml;nze 1, Mittel-M&uuml;nze 3','Collect the most points &ndash; coin 1, centre coin 3')}</small>`;
       mountMpPads(true);
       mpgRenderScores();
     } else {
@@ -6939,7 +7010,8 @@ window.addEventListener('beforeinstallprompt', function(e){
       const cell=fitCell(Math.max(20, Math.round(500/shared.cols)), shared.cols, shared.rows);
       onl.board=createGridBoard($('onl-grid-host'), shared, cell, [
         {startX:shared.starts[0].x, startY:shared.starts[0].y, colorClass:'p1'},
-        {startX:shared.starts[1].x, startY:shared.starts[1].y, colorClass:'p2'} ]);
+        {startX:shared.starts[1].x, startY:shared.starts[1].y, colorClass:'p2', blick:shared.kampf?0:2} ]);
+      onl.board.namen=[0,1].map(i=>i===onl.myIdx ? T('Du','You') : T('Gegner','Opponent'));
       renderGridBoard(onl.board);
       // Steuerkreuz wie im Einzelspieler – eigene Farbe, damit klar ist, welche Figur man fuehrt
       const pad=$('onl-pad'); pad.innerHTML='';
@@ -7457,7 +7529,7 @@ window.addEventListener('beforeinstallprompt', function(e){
         // blinkUntil ist ein lokaler Date.now()-Stempel und ueber zwei Geraete hinweg wertlos –
         // deshalb die Restdauer schicken, die der Gast auf seine eigene Uhr umrechnet.
         figs: b.figs.map(f=>({ x:f.x, y:f.y, score:f.score, moves:f.moves, done:!!f.done, dead:!!f.dead,
-                               blink: Math.max(0, f.blinkUntil-now), flash: f.lastFlash||'',
+                               blink: Math.max(0, f.blinkUntil-now), flash: f.lastFlash||'', blick:f.facing,
                                leben:f.leben, hunde:f.hunde, hiebe:f.hiebe, bereit: !!b.shared.kampf && schlagBereit(b,f) })),
         coins: (b.coins||[]).map(c=>({x:c.x,y:c.y})),
         hazards: (b.hazards||[]).map(h=>({x:h.x,y:h.y,gross:h.gross?1:0})),
@@ -7494,10 +7566,11 @@ window.addEventListener('beforeinstallprompt', function(e){
       f.x=p.x; f.y=p.y; f.score=p.score||0; f.moves=p.moves||0; f.done=!!p.done; f.dead=!!p.dead;
       f.blinkUntil = p.blink>0 ? now+p.blink : 0;
       f.lastFlash = p.flash || null;
+      if(p.blick!=null) f.facing=p.blick;                  // sonst schauten beim Gast alle Figuren nach vorn
       if(b.shared.kampf){                                  // Lebensverlust und Schlaege zeigt der Gast selbst
-        if(p.leben<f.leben){ fundImFeld(b, f.x, f.y, '\u2212\u2665', 'schmerz'); sfx('crash'); }
-        f.leben=p.leben; f.hunde=p.hunde||0; f.fern=!!p.bereit;
-        if((p.hiebe||0)>f.hiebe){ hiebZeigen(b,f); sfx('schlag'); }
+        const verloren=p.leben<f.leben; f.leben=p.leben;
+        if(verloren){ fundImFeld(b, f.x, f.y, '\u2212\u2665', 'schmerz'); sfx('crash'); if(f.leben>0){ b.pauseBis=now+KAMPF_PAUSE; kampfAnsage(b,f); kampfPuls(b,KAMPF_PAUSE); } } f.hunde=p.hunde||0; f.fern=!!p.bereit;
+        if((p.hiebe||0)>f.hiebe){ f.hiebBis=now+300; kampfPuls(b,300); hiebZeigen(b,f); sfx('schlag'); }
         f.hiebe=p.hiebe||0;
       }
     });
@@ -7597,7 +7670,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   }
   function onlSchlag(){
     if(!onl || !onl.board || onl.finished) return;
-    const f=onl.board.figs[onl.myIdx]; if(f.done || Date.now()<f.blinkUntil) return;
+    const f=onl.board.figs[onl.myIdx]; if(f.done || kampfPause(onl.board)) return;
     if(onl.role==='guest'){ const z=onl.board.shared.zoneOf(f.x,f.y), k=f.schlaege[z]=f.schlaege[z]||{ging:0,leer:0}; if(f.fern) k.ging++; else { k.leer++; schlagDaneben(f); } }
     onlSend({ kind:'schlag' });
   }
