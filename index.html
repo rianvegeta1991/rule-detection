@@ -411,6 +411,31 @@ window.addEventListener('beforeinstallprompt', function(e){
   .zone-label{position:absolute; top:3px; left:6px; font-size:0.6rem; font-weight:700; color:#f8fafc; text-shadow:0 1px 3px rgba(0,0,0,0.95); pointer-events:none; max-width:92%;}
   .board-grid{position:absolute; inset:0; display:grid; gap:3px; padding:6px; border-radius:10px; border:1px solid rgba(var(--accent-rgb),0.55); box-shadow:0 0 26px rgba(var(--accent-rgb),0.22);}
   .cell{background:rgba(15,23,42,0.58); border-radius:4px; position:relative;}
+  /* Feldboden: eine gemalte Ebene unter den Kaestchen (feldBoden). Dieselben vier Boeden wie
+     auf der Strecke – Sand, Gras, Wasser, Strasse. Sie unterscheiden sich in Helligkeit UND
+     Muster, die Zonen sind also auch ohne sicheres Rot-Gruen-Sehen auseinanderzuhalten. */
+  .feld-boden{position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; border-radius:9px;}
+  .zfleck{display:inline-block; width:0.95em; height:0.95em; border-radius:3px; vertical-align:-0.12em; margin-right:0.35em;
+    box-shadow:0 0 0 1px rgba(226,232,240,0.35);}
+  .zfleck.z0{background:radial-gradient(circle at 30% 30%, #f6e3b4 0 16%, transparent 18%) 0 0/50% 50%, #b38b45;}
+  .zfleck.z1{background:repeating-linear-gradient(105deg,#2f5c38 0 2px,#5d9a62 2px 3px);}
+  .zfleck.z2{background:repeating-linear-gradient(0deg,#4a86c4 0 3px,#a9d0f2 3px 4px);}
+  .zfleck.z3{background:linear-gradient(90deg,transparent 42%,#f1f5f9 42% 58%,transparent 58%) 0 0/100% 100%, #5c6270;}
+  /* Dunkler Saum: Gold auf Sand waere sonst kaum zu sehen */
+  .board-grid .cell .coin:not(.genommen){outline:2px solid rgba(20,14,4,0.62); outline-offset:0;}
+  /* Kleine Einblendung am Fundort: +1, +3, +5 */
+  .fund{position:absolute; z-index:5; pointer-events:none; transform:translate(-50%,-50%); font-weight:800; font-size:1.05rem;
+    color:#fef08a; text-shadow:0 1px 3px #000, 0 0 8px rgba(0,0,0,0.9); animation:fundHoch 0.85s cubic-bezier(.2,.7,.3,1) forwards;}
+  .fund::before{content:''; position:absolute; left:50%; top:50%; width:30px; height:30px; margin:-15px 0 0 -15px; border-radius:50%;
+    border:2px solid rgba(254,240,138,0.9); animation:fundRing 0.5s ease-out forwards;}
+  @keyframes fundHoch{ 0%{opacity:0; transform:translate(-50%,-30%) scale(0.6);} 20%{opacity:1; transform:translate(-50%,-75%) scale(1.15);} 100%{opacity:0; transform:translate(-50%,-190%) scale(1);} }
+  @keyframes fundRing{ from{transform:scale(0.3); opacity:1;} to{transform:scale(1.5); opacity:0;} }
+  /* Vor Wand oder Rand: die Figur stoesst an, statt einfach nichts zu tun */
+  .fig.stoss svg{animation:figStoss 0.24s ease-out;}
+  @keyframes figStoss{ 0%,100%{transform:translate(0,0);} 40%{transform:translate(var(--sx,0),var(--sy,0));} }
+  .race-view.beben{animation:beben 0.36s linear;}
+  @keyframes beben{ 0%,100%{transform:translate(0,0);} 15%{transform:translate(-6px,3px);} 35%{transform:translate(5px,-4px);} 55%{transform:translate(-4px,-2px);} 75%{transform:translate(3px,2px);} }
+  @media (prefers-reduced-motion: reduce){ .fig.stoss svg, .race-view.beben{animation:none;} .fund{animation-duration:0.5s;} .fund::before{display:none;} }
   .cell .dot{position:absolute; inset:14%; border-radius:50%; background:var(--accent); box-shadow:0 0 6px rgba(var(--accent-rgb),0.8); transition:box-shadow .15s;}
   /* Sherlock als Spielfigur: blickt in die zuletzt gelaufene Richtung, kurze Laufanimation je Feld */
   /* Figur fuellt das Feld nahezu aus */
@@ -659,11 +684,19 @@ window.addEventListener('beforeinstallprompt', function(e){
   .dot.blink{animation:blink 0.35s steps(2,end) infinite;}
   .fig.p1{color:var(--p1); filter:drop-shadow(0 0 4px var(--p1));}
   .fig.p2{color:var(--p2); filter:drop-shadow(0 0 4px var(--p2));}
+  /* Duell: jede Figur steht auf einer Scheibe in ihrer Farbe – das Gluehen allein ueberschreibt sich */
+  .cell .fig.p1::before, .cell .fig.p2::before{content:''; position:absolute; inset:6%; border-radius:50%; background:currentColor; opacity:0.6; box-shadow:0 0 0 1.5px #0b1220;}
+  .cell .fig.p1 svg, .cell .fig.p2 svg{position:relative;}
   .fig.blink{animation:blink 0.35s steps(2,end) infinite;}
   .flash-good .fig{filter:drop-shadow(0 0 5px var(--good));}
   .flash-bad .fig{filter:drop-shadow(0 0 5px var(--bad));}
   @keyframes blink{50%{opacity:0.12;}}
-  .cell.wall{background:#2b3444 !important; box-shadow:inset 0 0 0 2px #0b1220, inset 0 0 6px rgba(0,0,0,0.6);}
+  /* Mauer: heller Backstein mit Fugen – hebt sich in Helligkeit und Muster von der Strasse ab */
+  .cell.wall{background:
+      linear-gradient(90deg, transparent 45%, rgba(40,28,16,0.75) 45% 53%, transparent 53%) 0 0/100% 46% no-repeat,
+      linear-gradient(180deg, transparent 45%, rgba(40,28,16,0.75) 45% 54%, transparent 54%),
+      linear-gradient(160deg,#ddd3bf,#a99c84) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -2px 0 rgba(0,0,0,0.5), 0 1px 3px rgba(0,0,0,0.7);}
   /* nur Lage/Groesse – das Aussehen der Muenze steht weiter oben (gepraegte Goldmuenze) */
   .cell .coin{position:absolute; inset:20%; border-radius:50%;}
   /* Mittel-Muenze: dieselbe Muenze, nur groesser und mit drei Sternen (drei Punkte) */
@@ -787,7 +820,11 @@ window.addEventListener('beforeinstallprompt', function(e){
   /* Einzelspieler-Ansichten (Feld & Kreis): Spalte, Steuerung füllt den Raum unter dem Brett. */
   .game-screen{display:flex; flex-direction:column; align-items:center; gap:12px; width:100%; max-width:560px; margin:0 auto;}
   .game-head{width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;}
-  .game-head .stats-row{font-size:0.82rem;}
+  /* Immer genau eine Zeile: braeche der Kopf bei wachsenden Zahlen um, spraenge das Brett darunter. */
+  .game-head .stats-row{font-size:0.82rem; flex-wrap:nowrap; white-space:nowrap; gap:0 12px; overflow:hidden; line-height:1.4;}
+  .stats-row .st b{font-variant-numeric:tabular-nums;}
+  .stats-row .st.ab{color:var(--gold);} .stats-row .st.ab b{color:inherit;}
+  .stats-row > span:empty{display:none;}
   .head-actions{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;}
   button.action.mini{padding:6px 10px; font-size:0.78rem;}
   .control-area{width:100%; display:flex; align-items:center; justify-content:center;}
@@ -827,6 +864,57 @@ window.addEventListener('beforeinstallprompt', function(e){
   .pad-stay-dot{width:clamp(14px,5vw,22px); height:clamp(14px,5vw,22px); border-radius:50%; border:2px solid rgba(var(--accent-rgb,203,210,218),0.75); background:radial-gradient(circle at 50% 38%, rgba(var(--accent-rgb,107,112,121),0.7),#33363b); box-shadow:0 0 5px rgba(var(--accent-rgb,0,0,0),0.5);}
   .pad-frame.done .pad-zone{pointer-events:none; opacity:0.3;}
   .pad-frame.done .pad-mitte{opacity:0.3;}
+  /* Die Nabe zeigt den letzten Zug: links gedrueckt, rechts passiert. Haken = ist gleich. */
+  .pad-spur{display:none; align-items:center; justify-content:center; gap:7px;}
+  .pad-mitte.hat-spur .pad-spur{display:flex;} .pad-mitte.hat-spur .pad-stay-dot{display:none;}
+  .pad-mitte.hat-spur{border-width:2px; background:rgba(9,14,26,0.86);}
+  .pad-mitte.gleich{border-color:#bbf7d0;} .pad-mitte.anders{border-color:#f59e0b; border-style:dashed;}
+  .pad-spur .pf{width:22px; height:22px;} .pad-spur .pf.gedrueckt{opacity:0.55;}
+  .pad-spur .zw{color:#f59e0b; font-weight:800; font-size:1rem;} .pad-spur .ok{color:#bbf7d0; font-weight:800; font-size:1.2rem;}
+  .pad-mitte.neu .pad-spur{animation:spurNeu 0.22s ease-out;}
+  @keyframes spurNeu{ from{transform:scale(1.35);} to{transform:none;} }
+  .mp-pad .pad-spur{gap:3px;} .mp-pad .pad-spur .pf{width:14px; height:14px;} .mp-pad .pad-spur .zw, .mp-pad .pad-spur .ok{font-size:0.75rem;}
+  #onl-pad .pad-spur{gap:7px;} #onl-pad .pad-spur .pf{width:22px; height:22px;} #onl-pad .pad-spur .zw, #onl-pad .pad-spur .ok{font-size:1.1rem;}
+  .pf{display:inline-block; width:1em; height:1em; vertical-align:-0.14em; fill:currentColor; color:#f8fafc;}
+  .pf.nichts{fill:none; stroke:currentColor; stroke-width:3;}
+  /* Protokoll im Feld: was jede Richtung in welcher Zone bewirkt hat */
+  .sp-tab{width:100%; border-collapse:separate; border-spacing:4px; table-layout:fixed;}
+  .sp-tab th{font-size:0.7rem; font-weight:600; color:var(--muted); padding:0 0 2px; text-align:center;}
+  .sp-tab th:first-child{text-align:left; width:29%;}
+  .sp-tab td{height:42px; text-align:center; background:#0b1220; border:1px solid var(--cell-border); border-radius:9px; font-size:1.05rem;}
+  .sp-tab td:first-child{background:none; border:none; text-align:left; font-size:0.86rem; font-weight:600; white-space:nowrap;}
+  .sp-tab tr.hier td:first-child{color:var(--gold);}
+  .sp-tab td.leer{color:#64748b; border-style:dashed;} .sp-tab td.gleich{border-color:#bbf7d0;} .sp-tab td.mehr{border-color:#f59e0b; border-style:dashed;}
+  .sp-tab td .pf + .pf{margin-left:4px;}
+  .sp-notiz{font-size:0.78rem; color:var(--muted); line-height:1.5; margin:8px 2px 12px;}
+  .sp-zuege{display:flex; flex-wrap:wrap; gap:6px;}
+  .sp-zug{display:inline-flex; align-items:center; gap:4px; background:#0b1220; border:1px solid var(--cell-border); border-radius:8px; padding:4px 8px; font-size:0.82rem;}
+  .sp-zug .zfleck{margin:0;} .sp-zug .nr{color:var(--muted); font-size:0.68rem; font-variant-numeric:tabular-nums;} .sp-zug .weit{color:#fbbf24; font-weight:700;}
+  /* Kreis: der letzte Zug auf einen Blick, zwischen Leben und Schrittknoepfen */
+  .letzter-zug{display:none; width:100%; max-width:440px; margin:0 auto; padding:8px 12px; min-height:86px; box-sizing:border-box; cursor:pointer;
+    background:rgba(11,18,32,0.72); border:1px solid var(--cell-border); border-radius:14px; color:var(--muted); font:inherit; font-size:0.78rem; text-align:left;}
+  .letzter-zug .lz-titel{display:block; font-size:0.66rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:5px;}
+  .letzter-zug .lz-reihe{display:flex; flex-wrap:wrap; gap:5px;}
+  @media (min-height:760px){
+    #sp-circle .letzter-zug{display:block;}
+    #sp-circle .btn-row.big button{min-height:92px;}
+  }
+  /* Rundenende */
+  #sp-circle.vorbei .letzter-zug, #sp-circle.vorbei .uhr-bar, #sp-circle.vorbei .control-area{display:none;}
+  .ende-titel{font-family:'Palatino Linotype','Book Antiqua',Georgia,serif; font-size:1.55rem; font-weight:700; color:var(--gold); line-height:1.2; margin-bottom:4px;}
+  .ende-titel.aus{color:#fecaca;}
+  .ende-rekord{display:inline-block; margin-top:8px; padding:3px 11px; border-radius:999px; font-size:0.8rem; border:1px solid var(--cell-border); color:var(--muted);}
+  .ende-rekord.neu{border-color:var(--gold); color:#1c1917; background:var(--gold); font-weight:700;}
+  .ende-loesung{margin:10px 0 2px; text-align:left; border:1px solid var(--cell-border); border-radius:10px; background:rgba(11,18,32,0.75);}
+  .ende-loesung summary{cursor:pointer; padding:9px 12px; font-weight:600; color:var(--gold); font-size:0.88rem;}
+  .ende-loesung .inhalt{padding:0 12px 10px; font-size:0.8rem; line-height:1.5; max-height:min(23dvh,190px); overflow-y:auto;}
+  .ende-loesung ul{margin:4px 0 0; padding-left:18px;}
+  .game-screen .panel{box-shadow:0 18px 50px rgba(0,0,0,0.6);}
+  /* Rekord auf der Schwierigkeitskarte */
+  .diff-card .dc-rekord{position:absolute; right:12px; bottom:11px; font-size:0.74rem; color:#f8fafc; background:rgba(9,14,26,0.72);
+    border:1px solid rgba(250,204,21,0.5); border-radius:999px; padding:3px 10px;}
+  /* Im Abenteuer gibt es kein „Neu": eine Etappe laesst sich nicht folgenlos neu wuerfeln */
+  body.im-abenteuer #spg-reset, body.im-abenteuer #spc-reset, body.im-abenteuer #race-reset{display:none;}
   /* Online mit getrennten Brettern: Gegner-Minikarte links vom Steuerfeld */
   .onl-solo{display:flex; flex-direction:column; align-items:center; gap:8px; width:100%;}
   .onl-solo-head{width:100%; font-size:0.82rem; color:var(--muted); text-align:center;}
@@ -1012,9 +1100,11 @@ window.addEventListener('beforeinstallprompt', function(e){
     .mode-tabs{padding:3px; gap:3px;}
     .mode-tab{padding:7px 8px; font-size:0.8rem;}
     .game-screen{gap:10px;}
+    .game-head .stats-row{width:100%; padding-right:44px; font-size:0.79rem; gap:0 10px;}   /* rechts sitzt das Zahnrad */
     .sidebar{min-width:0; width:100%; max-width:100%;}
     .board-wrap{width:100%;}
     .mp-screen{max-width:100%;}
+    .mp-title{padding-right:44px;}
     .mp-wrap{gap:14px;}
     .mp-col{max-width:100% !important; width:100%;}
     /* Feld-Duell: beide Bretter samt Steuerkreuz nebeneinander statt untereinander */
@@ -1165,12 +1255,12 @@ window.addEventListener('beforeinstallprompt', function(e){
     </div>
     <div class="mode-card" data-mode="adventure">
       <div class="mc-preview" data-prev="adventure"></div>
-      <div class="mc-body"><b class="mc-title" data-en="Adventure">Abenteuer</b><span class="mc-desc" data-en="Three rounds in a row &ndash; trail, race, circle. One defeat and the whole run starts over.">Drei Partien am St&uuml;ck &ndash; Spurensuche, Strecke, Kreis. Eine Niederlage, und der ganze Lauf beginnt von vorn.</span></div>
+      <div class="mc-body"><b class="mc-title" data-en="Adventure">Abenteuer</b><span class="mc-desc" data-en="Three rounds in a row &ndash; field, racing, circle. One defeat and the whole run starts over.">Drei Partien am St&uuml;ck &ndash; Feld, Racing, Kreis. Eine Niederlage, und der ganze Lauf beginnt von vorn.</span></div>
     </div>
   </div>
   <div class="mode-dots" id="mode-dots"></div>
 
-  <div class="tab-caption" id="diff-caption">Schwierigkeit <span class="cap-hint">&ndash; wischen, dann antippen</span></div>
+  <div class="tab-caption" id="diff-caption">Schwierigkeit <span class="cap-hint">&ndash; wischen zum W&auml;hlen</span></div>
   <div class="diff-carousel" id="diff-grid"></div>
   <div class="mode-dots" id="diff-dots"></div>
 
@@ -1206,7 +1296,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     </div>
   </div>
   <div style="text-align:center; margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-    <button class="action" id="open-online" style="background:#0e7490; border-color:#22d3ee; padding:10px 16px;" data-en="&#128241; Play online &ndash; two phones">&#128241; Online spielen &ndash; Gerangel auf 2 Handys</button>
+    <button class="action" id="open-online" style="background:#0e7490; border-color:#22d3ee; padding:10px 16px;" data-en="&#128241; Play online &ndash; two phones">&#128241; Online spielen &ndash; auf zwei Handys</button>
     <button class="action" id="open-editor" style="background:#4c1d95; border-color:#a78bfa; padding:10px 16px;" data-en="&#128295; Editor mode &ndash; build your own rules">&#128295; Editor-Modus &ndash; eigene Regeln erstellen</button>
   </div>
 </div>
@@ -1311,6 +1401,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   <div class="game-head">
     <div class="stats-row" id="spg-stats"></div>
     <div class="head-actions">
+      <button class="action mini" id="spg-log-btn" data-en="Log">Protokoll</button>
       <button class="action mini hilfe-btn" id="spg-reveal" aria-label="Hilfe" data-en-aria="Help" title="Steuerung &amp; Regeln" data-en-title="Controls &amp; rules">?</button>
       <button class="action mini" id="spg-reset" data-en="New">Neu</button>
       <button class="action mini" id="spg-back" data-en="Back">Zur&uuml;ck</button>
@@ -1330,7 +1421,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     <div class="pad-zone right" data-dir="1"><span class="pad-ic">&#9654;</span></div>
     <div class="pad-zone down"  data-dir="2"><span class="pad-ic">&#9660;</span></div>
     <div class="pad-zone left"  data-dir="3"><span class="pad-ic">&#9664;</span></div>
-    <div class="pad-mitte" aria-hidden="true"><span class="pad-stay-dot"></span></div>
+    <div class="pad-mitte" aria-hidden="true"><span class="pad-stay-dot"></span><span class="pad-spur"></span></div>
   </div>
 </div>
 
@@ -1366,6 +1457,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     <span class="uhr-txt">&#9203; <b id="spc-uhr">7</b>&nbsp;s</span>
     <span class="uhr-spur"><i id="spc-uhr-fill"></i></span>
   </div>
+  <button class="letzter-zug" id="spc-letzter"></button>
   <div class="control-area">
     <div class="btn-row big" id="circle-steps">
       <button class="action" data-step="-2">&minus;2</button>
@@ -1579,7 +1671,7 @@ window.addEventListener('beforeinstallprompt', function(e){
           <div class="pad-zone right" data-dir="1"><span class="pad-ic">&#9654;</span></div>
           <div class="pad-zone down"  data-dir="2"><span class="pad-ic">&#9660;</span></div>
           <div class="pad-zone left"  data-dir="3"><span class="pad-ic">&#9664;</span></div>
-          <div class="pad-mitte" aria-hidden="true"><span class="pad-stay-dot"></span></div>
+          <div class="pad-mitte" aria-hidden="true"><span class="pad-stay-dot"></span><span class="pad-spur"></span></div>
         </div>
       </div>
     </div>
@@ -1618,6 +1710,10 @@ window.addEventListener('beforeinstallprompt', function(e){
     <input type="range" id="opt-sfx" min="0" max="100" step="5" value="100" style="width:100%;">
     <label class="small" style="margin:12px 0 2px;"><span data-en="&#127925; Background music">&#127925; Hintergrundmusik</span>: <b id="music-val">55%</b></label>
     <input type="range" id="opt-music" min="0" max="100" step="5" value="55" style="width:100%;">
+    <label class="opt-zeile" id="opt-haptik-zeile">
+      <input type="checkbox" id="opt-haptik" checked>
+      <span data-en="&#128243; Vibration">&#128243; Vibration</span>
+    </label>
     <label class="opt-zeile">
       <input type="checkbox" id="opt-reveal" checked>
       <span data-en="&#128269; Put the solution in the &#8220;?&#8221; panel">&#128269; Aufl&ouml;sung im „?"-Fenster zeigen</span>
@@ -1741,8 +1837,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     </div>
     <details class="ed-adv" open>
       <summary data-en="Field mode">Feld-Modus</summary>
-      <div class="intro" style="margin-top:8px;" data-en="Press up/right/down/left/stay &ndash; the figure does not always obey. Green = your command went through, red = the trail leads elsewhere. The coloured zones of the crime scene twist the effect on top of that. In the <b>Scramble</b> variant you collect every coin on one large board (the middle one is usually walled in with a single gap) &ndash; in a duel both players share the same board. In <b>Trail</b> you work your way up from milestone to milestone. <b>Letter bombs</b> (garden/office) and <b>dogs</b> (nightlife/graveyard) lurk everywhere: on contact your figure blinks for 3&nbsp;seconds and returns to the start. With <b>Deathless</b> switched off in the settings, that contact ends the round instead.">
-        Dr&uuml;cke Oben/Rechts/Unten/Links/Bleibt &ndash; die Figur folgt nicht immer deinem Befehl. Gr&uuml;n = Befehl ausgef&uuml;hrt, rot = die Spur f&uuml;hrt woanders hin. Die farbigen Zonen des Tatorts ver&auml;ndern den Effekt zus&auml;tzlich. In der Variante <b>Gerangel</b> sammelst du auf einem gro&szlig;en Feld alle M&uuml;nzen ein (die mittlere ist meist von einer Wand mit nur einer L&uuml;cke gesch&uuml;tzt) &ndash; im Duell teilen sich beide dasselbe Feld. In der <b>Spurensuche</b> arbeitest du dich von Zwischenziel zu Zwischenziel nach oben. &Uuml;berall lauern <b>Briefbomben</b> (Garten/B&uuml;ro) bzw. <b>Hunde</b> (Nachtleben/Friedhof): Bei Kontakt blinkt deine Figur 3&nbsp;Sekunden und kehrt zum Start zur&uuml;ck. Schaltest du in den Einstellungen <b>Deathless</b> ab, ist die Partie bei Kontakt sofort vorbei.
+      <div class="intro" style="margin-top:8px;" data-en="Press up, right, down or left &ndash; the figure does not always obey. The <b>middle of the pad</b> shows your last move: what you pressed on the left, what happened on the right; a tick means your command went through. <b>Log</b> remembers everything you have observed, sorted by zone and direction &ndash; without giving the rule away. Zones differ in colour and ground: sand (yellow), grass (green), water (blue), road (grey). The coloured zones of the crime scene twist the effect on top of that. In the <b>Scramble</b> variant you collect every coin on one large board (the middle one is usually walled in with a single gap) &ndash; in a duel both players share the same board. In <b>Trail</b> you work your way up from milestone to milestone. <b>Letter bombs</b> (garden/office) and <b>dogs</b> (nightlife/graveyard) lurk everywhere: on contact your figure blinks for 3&nbsp;seconds and returns to the start. With <b>Deathless</b> switched off in the settings, that contact ends the round instead.">
+        Dr&uuml;cke Oben, Rechts, Unten oder Links &ndash; die Figur folgt nicht immer deinem Befehl. Die <b>Mitte des Steuerkreuzes</b> zeigt deinen letzten Zug: links, was du gedr&uuml;ckt hast, rechts, was passiert ist; ein Haken hei&szlig;t, dein Befehl kam durch. Das <b>Protokoll</b> merkt sich alles Beobachtete, sortiert nach Zone und Richtung &ndash; ohne die Regel zu verraten. Die Zonen unterscheiden sich in Farbe und Boden: Sand (gelb), Gras (gr&uuml;n), Wasser (blau), Stra&szlig;e (grau). Die farbigen Zonen des Tatorts ver&auml;ndern den Effekt zus&auml;tzlich. In der Variante <b>Gerangel</b> sammelst du auf einem gro&szlig;en Feld alle M&uuml;nzen ein (die mittlere ist meist von einer Wand mit nur einer L&uuml;cke gesch&uuml;tzt) &ndash; im Duell teilen sich beide dasselbe Feld. In der <b>Spurensuche</b> arbeitest du dich von Zwischenziel zu Zwischenziel nach oben. &Uuml;berall lauern <b>Briefbomben</b> (Garten/B&uuml;ro) bzw. <b>Hunde</b> (Nachtleben/Friedhof): Bei Kontakt blinkt deine Figur 3&nbsp;Sekunden und kehrt zum Start zur&uuml;ck. Schaltest du in den Einstellungen <b>Deathless</b> ab, ist die Partie bei Kontakt sofort vorbei.
       </div>
     </details>
     <details class="ed-adv">
@@ -1777,10 +1873,14 @@ window.addEventListener('beforeinstallprompt', function(e){
       </div>
     </details>
     <details class="ed-adv">
+      <summary data-en="Records and solution">Rekorde und L&ouml;sung</summary>
+      <div class="intro" style="margin-top:8px;" data-en="Your best result per mode and difficulty is shown on the difficulty card. Only standard single-player rounds without the solution count; the editor and adventure keep their own rules. In field and circle mode fewer moves are better, in trail the efficiency counts, in racing the points. Once a round is over you can unfold <b>What the rules were</b> and compare.">Dein bestes Ergebnis je Modus und Grad steht auf der Schwierigkeitskarte. Es z&auml;hlen nur Standardpartien allein und ohne Aufl&ouml;sung; Editor und Abenteuer haben eigene Regeln. Im Feld und im Kreis sind weniger Z&uuml;ge besser, in der Spurensuche z&auml;hlt die Effizienz, im Racing die Punkte. Ist eine Runde vorbei, kannst du <b>Des R&auml;tsels L&ouml;sung</b> aufklappen und vergleichen.</div>
+    </details>
+    <details class="ed-adv">
       <summary data-en="Controls">Steuerung</summary>
       <div class="intro" style="margin-top:8px; color:var(--muted);" data-en="The <b>?</b> button in every game screen carries a quick guide to that mode &ndash; collapsed, so it stays out of the way. Switch on &#8222;put the solution in the ? panel&#8221; in the settings and that button also reveals the hidden rules; it turns orange as a reminder.">Der <b>?</b>-Knopf in jedem Spielbildschirm tr&auml;gt eine Kurzanleitung zum jeweiligen Modus &ndash; eingeklappt, damit sie nicht im Weg steht. Schaltest du in den Einstellungen „Aufl&ouml;sung im ?-Fenster zeigen" ein, verr&auml;t derselbe Knopf zus&auml;tzlich die verborgenen Regeln &ndash; und wird zur Erinnerung orange.</div>
-      <div class="intro" style="margin-top:8px;" data-en="<b>Field mode:</b> the D-pad sits under the board &ndash; tap one of the four trapezoid keys for up, right, down or left. The middle is only a hub and takes no input. In a <b>duel</b> each player gets their own pad; online you steer only your own figure.<br><br><b>Circle mode:</b> the step buttons <b>&minus;2 &hellip; +2</b> sit under the circle; that number is how far the cat is meant to travel. Tap the <b>detective</b> in the centre to change his pose &ndash; that costs no move. In a <b>duel</b> each side has its own row of buttons.<br><br><b>Racing mode:</b> four keys under the track: <b>&#9664;</b> and <b>&#9654;</b> steer, <b>A</b> jumps, <b>B</b> keeps the current colour rule for two rows. With <b>free driving</b> hold a direction key and the car keeps going.">
-        <b>Feld-Modus:</b> Unter dem Brett liegt das Steuerkreuz &ndash; tippe eine der vier Trapez-Tasten f&uuml;r oben, rechts, unten oder links. Die Mitte ist nur eine Nabe und nimmt keine Eingabe an. Im <b>Duell</b> hat jeder sein eigenes Kreuz; online steuerst du damit nur deine eigene Figur.<br><br>
+      <div class="intro" style="margin-top:8px;" data-en="<b>Field mode:</b> the D-pad sits under the board &ndash; tap one of the four trapezoid keys for up, right, down or left. The middle takes no input, it shows your last move. In a <b>duel</b> each player gets their own pad; online you steer only your own figure.<br><br><b>Circle mode:</b> the step buttons <b>&minus;2 &hellip; +2</b> sit under the circle; that number is how far the cat is meant to travel. Tap the <b>detective</b> in the centre to change his pose &ndash; that costs no move. In a <b>duel</b> each side has its own row of buttons.<br><br><b>Racing mode:</b> four keys under the track: <b>&#9664;</b> and <b>&#9654;</b> steer, <b>A</b> jumps, <b>B</b> keeps the current colour rule for two rows. With <b>free driving</b> hold a direction key and the car keeps going.">
+        <b>Feld-Modus:</b> Unter dem Brett liegt das Steuerkreuz &ndash; tippe eine der vier Trapez-Tasten f&uuml;r oben, rechts, unten oder links. Die Mitte nimmt keine Eingabe an, sie zeigt deinen letzten Zug. Im <b>Duell</b> hat jeder sein eigenes Kreuz; online steuerst du damit nur deine eigene Figur.<br><br>
         <b>Kreis-Modus:</b> Unter dem Kreis liegen die Schrittknöpfe <b>&minus;2 &hellip; +2</b> &ndash; die Zahl ist die Schrittweite, die die Katze zur&uuml;cklegen soll. Ein Tipp auf den <b>Detektiv</b> in der Mitte wechselt seine Pose; das kostet keinen Zug. Im <b>Duell</b> hat jede Seite ihre eigene Knopfreihe.<br><br>
         <b>Racing-Modus:</b> Vier Tasten unter der Strecke: <b>&#9664;</b> und <b>&#9654;</b> lenken, <b>A</b> hebt ab, <b>B</b> h&auml;lt die aktuelle Farbregel zwei Reihen lang fest. In der <b>freien Fahrt</b> h&auml;ltst du eine Richtungstaste gedr&uuml;ckt, dann f&auml;hrt das Auto weiter.
       </div>
@@ -2428,7 +2528,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Laufende Versionsnummer: major.minor. Major = großer Umbau, minor = jedes Update.
   // Bei jedem veröffentlichten Update die minor-Zahl um 1 erhöhen (siehe CLAUDE.md).
-  const APP_VERSION = "1.65";
+  const APP_VERSION = "1.66";
   (function(){ const v=$('app-version'); if(v) v.textContent = 'Version ' + APP_VERSION; })();
 
   // ===================== WILLKOMMEN =====================
@@ -2752,9 +2852,58 @@ window.addEventListener('beforeinstallprompt', function(e){
       ? T(` Au&szlig;erdem geht die Figur pro Zug nach dem festen, sich wiederholenden Muster [${shared.stepPattern.join(', ')}] Felder (statt immer 1).`,
           ` On top of that the figure moves by the fixed, repeating pattern [${shared.stepPattern.join(', ')}] cells per move (instead of always 1).`) : '';
     let html = `<b>${T('Grundregel','Base rule')}:</b> ${shared.rule.explain({movesUsed:0})}${jump}<br><br><b>${T('Zonen-Einfluss (nach Farbe)','Zone effect (by colour)')}:</b><ul>`;
-    shared.zones.forEach(z => html += `<li><b>${zoneName(z)}</b>: ${zoneEffectLabel(z.effect)}</li>`);
+    shared.zones.forEach((z,i) => html += `<li>${zonenFleck(i)}<b>${zoneName(z)}</b>: ${zoneEffectLabel(z.effect)}</li>`);
     // Nur das Verborgene – wie die Runde funktioniert, steht in der Kurzanleitung darueber.
     return html+`</ul>`;
+  }
+
+  // ---- Zonenboden ----
+  function zonenFleck(i){ return `<i class="zfleck z${i}"></i>`; }
+  function zonenIndex(z){ return Math.max(0, ZONE_COLORS.findIndex(c=>c.name===z.name)); }
+  // Malt den Boden aller Kaestchen in EINE Leinwand unter dem Gitter. Gemalt wird in Brett-
+  // koordinaten und nur auf die Kaestchen einer Zone zugeschnitten – so laeuft das Muster von
+  // Feld zu Feld weiter. Eigener Zufall: der Spielzufall ist online aus einem Seed und darf
+  // hier nicht verbraucht werden.
+  function feldBoden(shared, cell, W, H){
+    const k=Math.min(3, window.devicePixelRatio||1);
+    const cv=el('canvas','feld-boden'); cv.width=Math.round(W*k); cv.height=Math.round(H*k);
+    const g=cv.getContext('2d'); if(!g) return null;
+    g.scale(k,k);
+    const zf=mulberry32(4711), r=(a,b)=>a+zf()*(b-a), flaeche=W*H, st=cell/22;
+    const zellen=[[],[],[],[]];
+    for(let y=0;y<shared.rows;y++) for(let x=0;x<shared.cols;x++) zellen[shared.zoneOf(x,y)].push([PAD+x*(cell+GAP), PAD+y*(cell+GAP)]);
+    const ton=['#a37d3b','#2c5835','#3f76b0','#50566a'];
+    zellen.forEach((liste,z)=>{
+      if(!liste.length) return;
+      g.save(); g.beginPath();
+      liste.forEach(([x,y])=>{ const e=Math.min(4,cell/4);
+        g.moveTo(x+e,y); g.arcTo(x+cell,y,x+cell,y+cell,e); g.arcTo(x+cell,y+cell,x,y+cell,e); g.arcTo(x,y+cell,x,y,e); g.arcTo(x,y,x+cell,y,e); g.closePath(); });
+      g.clip();
+      g.fillStyle=ton[z]; g.fillRect(0,0,W,H);
+      g.lineCap='round';
+      if(cell>=10){
+        if(z===0){                                         // Sand: Koerner und flache Duenenbogen
+          for(let i=0;i<flaeche/60;i++){ g.fillStyle=zf()<0.6?'rgba(250,226,170,0.42)':'rgba(84,56,16,0.45)'; const q=r(0.5,1.1)*st; g.fillRect(r(0,W),r(0,H),q,q); }
+          g.strokeStyle='rgba(255,238,190,0.28)'; g.lineWidth=1.2*st;
+          for(let i=0;i<flaeche/1500;i++){ const x=r(0,W),y=r(0,H),b=r(8,16)*st; g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(x+b/2,y-4*st,x+b,y); g.stroke(); }
+        } else if(z===1){                                  // Gras: schraege Halme
+          for(let i=0;i<flaeche/38;i++){ const x=r(0,W),y=r(0,H),l=r(3,6)*st; g.strokeStyle=zf()<0.5?'rgba(146,206,140,0.5)':'rgba(10,34,18,0.55)'; g.lineWidth=0.9*st;
+            g.beginPath(); g.moveTo(x,y); g.lineTo(x+l*0.35,y-l); g.stroke(); }
+        } else if(z===2){                                  // Wasser: waagerechte Wellen
+          g.lineWidth=1.3*st;
+          for(let i=0;i<flaeche/190;i++){ const x=r(-8,W),y=r(0,H),b=r(6,11)*st; g.strokeStyle=zf()<0.6?'rgba(222,240,255,0.55)':'rgba(24,62,108,0.45)';
+            g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(x+b*0.25,y-2.4*st,x+b*0.5,y); g.quadraticCurveTo(x+b*0.75,y+2.4*st,x+b,y); g.stroke(); }
+        } else {                                           // Strasse: Asphalt mit Mittelstrich
+          for(let i=0;i<flaeche/45;i++){ g.fillStyle=zf()<0.5?'rgba(226,232,240,0.20)':'rgba(8,11,17,0.42)'; const q=r(0.5,1.2)*st; g.fillRect(r(0,W),r(0,H),q,q); }
+          g.fillStyle='rgba(241,245,249,0.55)';
+          liste.forEach(([x,y])=>g.fillRect(x+cell/2-0.9*st, y+cell*0.24, 1.8*st, cell*0.52));
+        }
+      }
+      // Licht von oben, damit die Kaestchen koerperlich wirken
+      liste.forEach(([x,y])=>{ g.fillStyle='rgba(255,255,255,0.13)'; g.fillRect(x,y,cell,Math.max(1,st)); g.fillStyle='rgba(0,0,0,0.28)'; g.fillRect(x,y+cell-Math.max(1,1.4*st),cell,Math.max(1,1.4*st)); });
+      g.restore();
+    });
+    return cv;
   }
 
   // ===================== GRID BOARD =====================
@@ -2767,15 +2916,17 @@ window.addEventListener('beforeinstallprompt', function(e){
     const grid=el('div','board-grid'); grid.style.gridTemplateColumns=`repeat(${shared.cols}, ${cellSize}px)`;
     if(shared.theme.boardBg) grid.style.background=`rgb(${shared.theme.boardBg})`; // Brett leicht an das Thema angepasst
     outer.appendChild(grid);
+    const boden=feldBoden(shared, cellSize, w-2, h-2);   // ohne den 1px-Rahmen des Gitters
+    if(boden){ boden.style.width=(w-2)+'px'; boden.style.height=(h-2)+'px'; grid.appendChild(boden); }
     const cells=[];
     for(let y=0;y<shared.rows;y++) for(let x=0;x<shared.cols;x++){
-      const c=el('div','cell'); const z=shared.zones[shared.zoneOf(x,y)]; c.style.background=`rgba(${z.tint},0.5)`;
+      const c=el('div','cell'); c.style.background = boden ? 'transparent' : `rgba(${shared.zones[shared.zoneOf(x,y)].tint},0.5)`;
       if(shared.wallSet && shared.wallSet.has(x+','+y)) c.classList.add('wall');
       grid.appendChild(c); cells.push(c);
     }
     host.innerHTML=''; host.appendChild(outer);
-    const figs=figDefs.map((d,i)=>({ x:d.startX,y:d.startY,startX:d.startX,startY:d.startY, moves:0,mem:{},blinkUntil:0,checkpointIdx:0,reached:[],score:0,done:false,doneAtMove:null,lastFlash:null,colorClass:d.colorClass||'',idx:i, facing:2, walkSteps:0, walkUntil:0, renderedAt:null }));
-    return { cells, figs, shared, cellSize, onChange:null, dogTimer:null,
+    const figs=figDefs.map((d,i)=>({ x:d.startX,y:d.startY,startX:d.startX,startY:d.startY, moves:0,mem:{},blinkUntil:0,checkpointIdx:0,reached:[],score:0,done:false,doneAtMove:null,lastFlash:null,colorClass:d.colorClass||'',idx:i, facing:2, walkSteps:0, walkUntil:0, renderedAt:null, spuren:[], nabe:null, stossUntil:0 }));
+    return { outer, cells, figs, shared, cellSize, onChange:null, dogTimer:null,
       hazards: shared.hazards.map(hh=>({x:hh.x,y:hh.y,gross:!!hh.gross})), hazardSet:hazardSetOf(shared.hazards),
       coins: shared.coins ? shared.coins.map(c=>({x:c.x,y:c.y})) : null,
       centerItem: shared.centerItem ? {x:shared.centerItem.x,y:shared.centerItem.y,type:shared.centerItem.type,taken:false} : null };
@@ -2812,7 +2963,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     // Hunde: gleiten zum Nachbarfeld und blicken in ihre Laufrichtung
     const dogMs=Math.max(80, Math.min(Math.round(dur(300)), Math.round((s.hazardTick||900)*0.6)));
     b.hazards.forEach(hh=>{ const hz=el('div', (s.hazardType==='dog'?'dog':'bomb')+(hh.gross?' riese':'')); const pi=hh.y*s.cols+hh.x;
-      if(s.hazardType==='dog'){ hz.innerHTML=dogSvg(hh.face||1); hz.style.filter=`drop-shadow(0 0 3px rgba(${s.theme.accent||'148,163,184'},0.9))`; } else { hz.innerHTML=bombSvg(); }
+      if(s.hazardType==='dog'){ hz.innerHTML=dogSvg(hh.face||1); hz.style.filter=`drop-shadow(0 0 1px rgba(248,250,252,0.95)) drop-shadow(0 0 3px rgba(${s.theme.accent||'148,163,184'},0.9))`; } else { hz.innerHTML=bombSvg(); }
       b.cells[pi].appendChild(hz);
       if(s.hazardType==='dog' && glideFromCell(b, hz, hh, pi, dogMs, pend)){ hz.classList.add('walking'); hz.style.setProperty('--walk', dogMs+'ms'); }
     });
@@ -2841,6 +2992,10 @@ window.addEventListener('beforeinstallprompt', function(e){
         fig.style.setProperty('--walk', Math.max(40, Math.round(dur(250)))+'ms');
         fig.style.setProperty('--walkN', String(f.walkSteps));
       }
+      if(now<f.stossUntil){
+        fig.classList.add('stoss');
+        fig.style.setProperty('--sx', (VECS[f.facing][0]*26)+'%'); fig.style.setProperty('--sy', (VECS[f.facing][1]*26)+'%');
+      }
       const blickt=f.facing==null?2:f.facing;
       fig.innerHTML = gartenBlume() ? blumeSvg(blickt) : sherlockSvg(blickt);
       b.cells[pi].appendChild(fig);
@@ -2848,6 +3003,59 @@ window.addEventListener('beforeinstallprompt', function(e){
       if(f.lastFlash) b.cells[pi].classList.add(f.lastFlash==='good'?'flash-good':'flash-bad');
     });
     glideCommit(pend, b.cells[0]);
+    b.figs.forEach(f=>nabeZeigen(f));
+  }
+  // ---- Der letzte Zug in der Nabe des Steuerkreuzes ----
+  // Darum geht es im ganzen Spiel: was habe ich gedrueckt, was ist passiert? f.nabe ist das
+  // Mittelstueck des Kreuzes, das zu dieser Figur gehoert (setzt der jeweilige Bildschirm).
+  function pfeil(d, cls){
+    if(d==null) return `<svg class="pf nichts${cls?' '+cls:''}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg>`;
+    return `<svg class="pf${cls?' '+cls:''}" viewBox="0 0 24 24"><path d="M12 3 L21.5 20.5 H2.5 Z" transform="rotate(${d*90} 12 12)"/></svg>`;
+  }
+  function nabeZeigen(f){
+    const m=f.nabe; if(!m) return;
+    const sp=f.spuren[f.spuren.length-1], nr=sp?String(sp.nr):'';
+    if(m.dataset.nr===nr) return;                          // schon gezeigt (Hunde zeichnen staendig neu)
+    m.dataset.nr=nr;
+    m.classList.toggle('hat-spur', !!sp); m.classList.remove('gleich','anders','neu');
+    if(!sp) return;
+    const gleich=sp.act===sp.req;
+    m.querySelector('.pad-spur').innerHTML = gleich ? pfeil(sp.act)+'<span class="ok">&#10003;</span>'
+      : pfeil(sp.req,'gedrueckt')+'<span class="zw">&rarr;</span>'+pfeil(sp.act);
+    void m.offsetWidth; m.classList.add(gleich?'gleich':'anders','neu');
+  }
+  function nabeAn(frame, f){
+    const m=frame && frame.querySelector('.pad-mitte'); if(!m||!f) return;
+    f.nabe=m; m.dataset.nr='-'; nabeZeigen(f);
+  }
+  // Fundstueck: die Punkte steigen kurz vom Feld auf
+  function fundZeigen(host, x, y, txt){
+    if(!host) return;
+    const d=el('div','fund'); d.textContent=txt; d.style.left=x+'px'; d.style.top=y+'px'; host.appendChild(d);
+    setTimeout(()=>d.remove(), 900);
+  }
+  function fundImFeld(b, x, y, txt){ const s=b.cellSize; fundZeigen(b.outer, PAD+1+x*(s+GAP)+s/2, PAD+1+y*(s+GAP)+s/2, txt); }
+  // ---- Protokoll im Feld ----
+  // Keine Aufloesung, nur das Gedaechtnis des Spielers: je Farbzone und gedrueckter Richtung,
+  // was bisher beobachtet wurde. Zwei Pfeile in einem Kaestchen heissen: da ist noch mehr im Spiel.
+  function feldHeftHtml(shared, f){
+    const hier=shared.zoneOf(f.x,f.y);
+    let h=`<table class="sp-tab"><tr><th>${T('Gedr&uuml;ckt','Pressed')}</th>${[0,1,2,3].map(d=>`<th>${pfeil(d)}</th>`).join('')}</tr>`;
+    shared.zones.forEach((z,i)=>{
+      h+=`<tr class="${i===hier?'hier':''}"><td>${zonenFleck(i)}${zoneName(z)}</td>`;
+      for(let d=0;d<4;d++){
+        const funde=[...new Set(f.spuren.filter(s=>s.zone===i&&s.req===d).map(s=>s.act))];
+        h+= !funde.length ? '<td class="leer">?</td>'
+          : `<td class="${funde.length>1?'mehr':(funde[0]===d?'gleich':'')}">${funde.map(a=>pfeil(a)).join('')}</td>`;
+      }
+      h+='</tr>';
+    });
+    h+=`</table><div class="sp-notiz">${T('Links die Zone, oben deine Eingabe, im Kasten das Ergebnis. Zwei Ergebnisse in einem Kasten? Dann mischt au&szlig;er der Zone noch die <b>Grundregel</b> mit.',
+      'Zone on the left, your input on top, the outcome in the box. Two outcomes in one box? Then the <b>base rule</b> is at work besides the zone.')}</div>`;
+    const zuletzt=f.spuren.slice(-12).reverse();
+    h+= zuletzt.length ? '<div class="sp-zuege">'+zuletzt.map(s=>`<span class="sp-zug"><span class="nr">${s.nr}</span>${zonenFleck(s.zone)}${pfeil(s.req)}&rarr;${pfeil(s.act)}${s.weit>1?`<span class="weit">&times;${s.weit}</span>`:''}</span>`).join('')+'</div>'
+      : `<div class="zk-leer">${T('Noch keine Z&uuml;ge.','No moves yet.')}</div>`;
+    return h;
   }
   // Der Riesenhund im Weltraum belegt vier Felder (2x2) statt einem – alles andere rechnet
   // weiter mit einzelnen Feldern, darum liefert hazardFelder die belegten Felder je Hindernis.
@@ -2885,27 +3093,29 @@ window.addEventListener('beforeinstallprompt', function(e){
         f.x=nx; f.y=ny; walked++;
         if(b.hazardSet.has(nx+','+ny)){ collide={x:nx,y:ny}; break; } }
     }
+    if(reqDir!==null) f.spuren.push({ nr:f.moves+1, req:reqDir, act:actual, zone:s.zoneOf(ctx.x,ctx.y), weit:walked });
+    if(actual!==null && !walked){ f.stossUntil=now+260; sfx('stoss'); }
     f.walkSteps=walked;
     f.walkUntil=walked>0 ? Date.now()+Math.max(40,dur(250))*walked+60 : 0;
     f.moves++;
     if(collide){
       const zelle=b.cells[collide.y*s.cols+collide.x];
       if(s.hazardType==='bomb') removeHazard(b,collide.x,collide.y);
-      if(boardDeathless(b)) resetFig(b,f); else { killFig(b,f); sfx('crash'); }
+      if(boardDeathless(b)){ resetFig(b,f); if(s.hazardType==='dog') sfx('crash'); } else { killFig(b,f); sfx('crash'); }
       renderGridBoard(b);
       if(s.hazardType==='bomb') spawnExplosion(zelle);
       return {type: f.dead ? 'dead' : 'collide'};
     }
-    if(b.coins){ const ci=b.coins.findIndex(c=>c.x===f.x&&c.y===f.y); if(ci>=0){ b.coins.splice(ci,1); f.score++; if(gerangelDone(b)){ f.done=true; f.doneAtMove=f.moves; renderGridBoard(b); sfx('win'); return {type:'won'}; } renderGridBoard(b); sfx('coin'); return {type:'coin'}; } }
-    if(b.centerItem && !b.centerItem.taken && f.x===b.centerItem.x && f.y===b.centerItem.y){ b.centerItem.taken=true; f.score += 3; if(gerangelDone(b)){ f.done=true; f.doneAtMove=f.moves; renderGridBoard(b); sfx('win'); return {type:'won'}; } renderGridBoard(b); sfx('coin'); return {type:b.centerItem.type}; }
+    if(b.coins){ const ci=b.coins.findIndex(c=>c.x===f.x&&c.y===f.y); if(ci>=0){ b.coins.splice(ci,1); f.score++; fundImFeld(b,f.x,f.y,'+1'); if(gerangelDone(b)){ f.done=true; f.doneAtMove=f.moves; renderGridBoard(b); sfx('win'); return {type:'won'}; } renderGridBoard(b); sfx('coin'); return {type:'coin'}; } }
+    if(b.centerItem && !b.centerItem.taken && f.x===b.centerItem.x && f.y===b.centerItem.y){ b.centerItem.taken=true; f.score += 3; fundImFeld(b,f.x,f.y,'+3'); if(gerangelDone(b)){ f.done=true; f.doneAtMove=f.moves; renderGridBoard(b); sfx('win'); return {type:'won'}; } renderGridBoard(b); sfx('coin'); return {type:b.centerItem.type}; }
     if(s.layoutKind==='bands'){
       const g=s.checkpoints[f.checkpointIdx];
-      if(f.x===g.x&&f.y===g.y){ if(f.checkpointIdx<s.checkpoints.length-1){ f.reached.push({x:g.x,y:g.y}); f.checkpointIdx++; renderGridBoard(b); sfx('coin'); return {type:'checkpoint'}; } f.done=true; f.doneAtMove=f.moves; renderGridBoard(b); sfx('win'); return {type:'won'}; }
+      if(f.x===g.x&&f.y===g.y){ if(f.checkpointIdx<s.checkpoints.length-1){ f.reached.push({x:g.x,y:g.y}); f.checkpointIdx++; fundImFeld(b,f.x,f.y,f.checkpointIdx+'/'+s.checkpoints.length); renderGridBoard(b); sfx('coin'); return {type:'checkpoint'}; } f.done=true; f.doneAtMove=f.moves; renderGridBoard(b); sfx('win'); return {type:'won'}; }
     }
     renderGridBoard(b); return {type:null};
   }
   // Hunde-Timer
-  function startDogTimer(b){ const s=b.shared; if(s.hazardType!=='dog'||!s.hazardTick) return; b.dogTimer=setInterval(()=>moveDogs(b), s.hazardTick); }
+  function startDogTimer(b){ const s=b.shared; stopDogTimer(b); if(s.hazardType!=='dog'||!s.hazardTick||b.figs.every(f=>f.done)) return; b.dogTimer=setInterval(()=>moveDogs(b), s.hazardTick); }
   function stopDogTimer(b){ if(b&&b.dogTimer){ clearInterval(b.dogTimer); b.dogTimer=null; } }
   function moveDogs(b){
     const s=b.shared;
@@ -2930,7 +3140,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     const now=Date.now();
     let gerissen=false;
     b.figs.forEach(f=>{ if(!f.done && now>=f.blinkUntil && b.hazardSet.has(f.x+','+f.y)){
-      if(boardDeathless(b)) resetFig(b,f); else { killFig(b,f); sfx('crash'); gerissen=true; }
+      sfx('crash'); if(boardDeathless(b)) resetFig(b,f); else { killFig(b,f); gerissen=true; }
     } });
     renderGridBoard(b); if(b.onChange) b.onChange();
     if(gerissen && b.onDead) b.onDead();
@@ -3413,6 +3623,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(revealPausedAt!==null || onlineLaeuft()) return;
     revealPausedAt=Date.now();
     if(race && race.alive){ raceClearTimers(); raceFreezeShift(); }   // Racing: Uhr anhalten, Welt einfrieren
+    spcUhrRest = spcUhr ? Math.max(0, spcUhrBis-Date.now()) : null;
     spcUhrStop();                                                     // Kreis: Zug-Uhr anhalten
     if(spgState && spgState.board) stopDogTimer(spgState.board);
     if(mp){
@@ -3428,7 +3639,8 @@ window.addEventListener('beforeinstallprompt', function(e){
       race.startTime += pausedMs;                             // Tempo-Rampe nicht vorspulen
       raceSchedule();
     }
-    if(spcState && sichtbar('sp-circle')) spcUhrStart();               // Uhr laeuft frisch weiter
+    if(spcUhrRest!=null && spcState && sichtbar('sp-circle')) spcUhrStart(spcUhrRest);   // mit dem Rest weiter
+    spcUhrRest=null;
     if(spgState && spgState.board && sichtbar('sp-grid')) startDogTimer(spgState.board);
     if(mp && sichtbar('mp-grid')){
       if(mp.board) startDogTimer(mp.board);
@@ -3452,8 +3664,8 @@ window.addEventListener('beforeinstallprompt', function(e){
       'Pick a number each turn: the <b>figure</b> moves exactly that many cells &ndash; no matter which ring. On top of that <b>every ring</b> turns by its own hidden rule. If your cell touches a &starf; on a neighbouring ring, you are pulled onto it. Innermost sits the <b>gate ring</b> with a single &starf; &ndash; from there you enter the centre. The <b>detective</b> in the middle changes pose at the press of a button; two of them switch on secret extra rules. Every turn costs one <b>life</b>, <b>heart fields</b> give two back.'
         + (duell ? ' In <b>scramble</b> you share one circle and take turns &ndash; the red <b>sabotage</b> pose shoves the opponent.' : ''));
     return T(
-      'F&uuml;hre deine Figur durchs Raster &ndash; die verborgene <b>Grundregel</b> verf&auml;lscht deine Eingabe. Gr&uuml;n hei&szlig;t: dein Befehl kam durch, rot: die Spur f&uuml;hrt woanders hin. Die <b>Farbzonen</b> des Tatorts ver&auml;ndern den Effekt zus&auml;tzlich. Im <b>Gerangel</b> sammelst du alle M&uuml;nzen ein &ndash; die gro&szlig;e in der Mitte bringt drei Punkte. In der <b>Spurensuche</b> arbeitest du dich von M&uuml;nze zu M&uuml;nze nach oben, zuletzt zur <b>Zielflagge</b>. Ber&uuml;hrst du eine <b>Briefbombe</b> oder einen <b>Hund</b>, geht es vom Start weiter &ndash; ohne Deathless ist die Partie sofort vorbei.',
-      'Guide your figure across the grid &ndash; the hidden <b>base rule</b> twists what you press. Green means your command went through, red that the trail leads elsewhere. The <b>colour zones</b> of the crime scene change the effect on top of that. In <b>scramble</b> you collect every coin &ndash; the big one in the middle is worth three points. In <b>trail</b> you work your way up from coin to coin, finally to the <b>finish flag</b>. Touch a <b>letter bomb</b> or a <b>dog</b> and you carry on from the start &ndash; with Deathless off the round ends at once.');
+      'F&uuml;hre deine Figur durchs Raster &ndash; die verborgene <b>Grundregel</b> verf&auml;lscht deine Eingabe. Die Mitte des Steuerkreuzes zeigt, was du gedr&uuml;ckt hast und was daraus wurde; das <b>Protokoll</b> sammelt deine Beobachtungen je Zone. Die <b>Farbzonen</b> des Tatorts ver&auml;ndern den Effekt zus&auml;tzlich. Im <b>Gerangel</b> sammelst du alle M&uuml;nzen ein &ndash; die gro&szlig;e in der Mitte bringt drei Punkte. In der <b>Spurensuche</b> arbeitest du dich von M&uuml;nze zu M&uuml;nze nach oben, zuletzt zur <b>Zielflagge</b>. Ber&uuml;hrst du eine <b>Briefbombe</b> oder einen <b>Hund</b>, geht es vom Start weiter &ndash; ohne Deathless ist die Partie sofort vorbei.',
+      'Guide your figure across the grid &ndash; the hidden <b>base rule</b> twists what you press. The middle of the pad shows what you pressed and what came of it; the <b>log</b> collects your observations per zone. The <b>colour zones</b> of the crime scene change the effect on top of that. In <b>scramble</b> you collect every coin &ndash; the big one in the middle is worth three points. In <b>trail</b> you work your way up from coin to coin, finally to the <b>finish flag</b>. Touch a <b>letter bomb</b> or a <b>dog</b> and you carry on from the start &ndash; with Deathless off the round ends at once.');
   }
   // `aufloesung` ist eine Funktion, damit der Text erst gebaut wird, wenn er auch gezeigt wird.
   function openHelp(modus, duell, aufloesung){
@@ -3524,8 +3736,14 @@ window.addEventListener('beforeinstallprompt', function(e){
       + (e.frei?` <span class="zk-gratis">&#9829; ${T('kostenlos','free')}</span>`:'') + '</div>';
     return h+'</div>';
   }
-  function openLog(get){ logView={ get, folgen:true, idx:0, zug:null }; logDraw(); $('log-modal').classList.remove('hidden'); }
-  function closeLog(){ $('log-modal').classList.add('hidden'); logView=null; }
+  function openLog(get){ pauseForReveal(); logView={ get, folgen:true, idx:0, zug:null }; logDraw(); $('log-modal').classList.remove('hidden'); }
+  function closeLog(){ const war=!$('log-modal').classList.contains('hidden'); $('log-modal').classList.add('hidden'); logView=null; if(war) resumeAfterReveal(); }
+  function openFeldHeft(shared, f){
+    pauseForReveal(); logView=null;
+    $('log-pager').classList.add('hidden'); $('log-dots').innerHTML='';
+    $('log-body').innerHTML=feldHeftHtml(shared, f);
+    $('log-modal').classList.remove('hidden');
+  }
   function logRefresh(){ if(logView && !$('log-modal').classList.contains('hidden')) logDraw(); }
   function logDraw(){
     if(!logView) return;
@@ -3579,9 +3797,58 @@ window.addEventListener('beforeinstallprompt', function(e){
     MODE_OPT_BOXES.forEach(([id,key])=>{
       const box=$(id); if(!box) return;
       box.checked=!!modeOpts[key];
-      box.addEventListener('change',()=>{ modeOpts[key]=box.checked; saveModeOpts(); refreshPreviews(); });
+      box.addEventListener('change',()=>{ modeOpts[key]=box.checked; saveModeOpts(); refreshPreviews(); rekordSchilder(); });
     });
   }
+  // ---- Rekorde ----
+  // Je Modus und Schwierigkeitsgrad, nur im Browser. Es zaehlen nur Standardpartien allein und
+  // ohne Aufloesung – Editor-Runden und Abenteuer-Etappen haben eigene Regeln.
+  const REKORD_KEY='regel-detektiv-rekorde';
+  let rekorde={};
+  try{ rekorde=JSON.parse(localStorage.getItem(REKORD_KEY)||'{}')||{}; }catch(e){}
+  const rekordWeniger=art=>art==='gerangel'||art==='kreis';
+  function rekordText(art, w){
+    if(art==='spurensuche') return w+'&nbsp;%';
+    return rekordWeniger(art) ? w+T('&nbsp;Z&uuml;ge','&nbsp;moves') : w+T('&nbsp;Punkte','&nbsp;points');
+  }
+  // `stand` ist der Zustand der Partie; das Ergebnis haengt daran, damit es nur einmal zaehlt.
+  function rekordZeile(stand, art, diffKey, wert){
+    if((stand.ov && Object.keys(stand.ov).length) || abenteuer) return '';
+    if(stand.revealed) return `<br><span class="ende-rekord">${T('Mit Aufl&ouml;sung &ndash; z&auml;hlt nicht als Rekord','Solution used &ndash; no record')}</span>`;
+    const key=art+'|'+diffKey, alt=rekorde[key];
+    const neu = alt==null || (rekordWeniger(art) ? wert<alt : wert>alt);
+    if(neu && wert>0){ rekorde[key]=wert; try{ localStorage.setItem(REKORD_KEY, JSON.stringify(rekorde)); }catch(e){} }
+    if(alt==null) return `<br><span class="ende-rekord">${T('Erster Rekord:','First record:')} ${rekordText(art,wert)}</span>`;
+    return neu ? `<br><span class="ende-rekord neu">${T('Neuer Rekord!','New record!')} (${T('bisher','was')} ${rekordText(art,alt)})</span>`
+               : `<br><span class="ende-rekord">${T('Rekord:','Record:')} ${rekordText(art,alt)}</span>`;
+  }
+  function rekordSchilder(){
+    const art = playerCount!==1 ? null : currentMode==='grid' ? gridVariant : currentMode==='circle' ? 'kreis'
+      : currentMode==='racing' ? raceRekordArt({free:!modeOpts.raceGrid, endless:modeOpts.raceEndless}) : null;
+    document.querySelectorAll('#diff-grid .diff-card').forEach(k=>{
+      let s=k.querySelector('.dc-rekord'); const w=art && rekorde[art+'|'+k.dataset.diffKey];
+      if(!w){ if(s) s.remove(); return; }
+      if(!s){ s=el('span','dc-rekord'); k.appendChild(s); }
+      s.innerHTML=T('Rekord','Record')+' <b>'+rekordText(art,w)+'</b>';
+    });
+  }
+  // ---- Rundenende ----
+  function endeTitel(t, aus){ return `<div class="ende-titel${aus?' aus':''}">${t}</div>`; }
+  // Nach der Partie verraet niemand mehr etwas: wer mag, klappt auf und vergleicht.
+  function loesungAnhaengen(msgEl, html){
+    const d=el('details','ende-loesung');
+    d.innerHTML=`<summary>${T('Des R&auml;tsels L&ouml;sung','What the rules were')}</summary><div class="inhalt">${html}</div>`;
+    msgEl.appendChild(d);
+  }
+  // ---- Vibration (nur wo es sie gibt, also Android) ----
+  const HAPTIK_KEY='regel-detektiv-haptik', HAPTIK={ coin:14, stoss:10, crash:[45,35,80], win:[20,45,20,45,50] };
+  let haptikAn=localStorage.getItem(HAPTIK_KEY)!=='0';
+  function haptik(name){ if(haptikAn && HAPTIK[name] && navigator.vibrate && !(navigator.userActivation && !navigator.userActivation.hasBeenActive)){ try{ navigator.vibrate(HAPTIK[name]); }catch(e){} } }
+  (function(){
+    if(!navigator.vibrate){ $('opt-haptik-zeile').classList.add('hidden'); return; }
+    const box=$('opt-haptik'); box.checked=haptikAn;
+    box.addEventListener('change',()=>{ haptikAn=box.checked; try{ localStorage.setItem(HAPTIK_KEY, haptikAn?'1':'0'); }catch(e){} haptik('coin'); });
+  })();
   // Waehrend einer Partie zeigen die Einstellungen nur, was sofort wirkt: Ton, Tempo, der
   // „?"-Schalter. Die Regel-Optionen greifen erst ab der naechsten Runde und blieben hier
   // wirkungslos – statt sie zu zeigen und nichts zu tun, verschwinden sie samt Hinweis.
@@ -3765,7 +4032,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Das Zahnrad bleibt ueberall erreichbar – im Spiel zeigt es die abgespeckten Einstellungen.
   // Die Sprachwahl dagegen nur im Menue: mitten im Spiel wuerde sie die laufende Partie nicht neu beschriften.
-  function hideAllScreens(){ ['start-screen','editor-screen','sp-grid','sp-circle','mp-grid','mp-circle','mpcg','online','racing'].forEach(id=>$(id).classList.add('hidden')); $('lang-pick').classList.add('hidden'); $('fahrt-bg').classList.add('hidden'); document.body.classList.remove('playing','schau'); closeSettings(); closeGuide(); closePwa(); closeReveal(); closeLog(); closeMini(); $('ab-modal').classList.add('hidden'); }
+  function hideAllScreens(){ ['start-screen','editor-screen','sp-grid','sp-circle','mp-grid','mp-circle','mpcg','online','racing'].forEach(id=>$(id).classList.add('hidden')); $('lang-pick').classList.add('hidden'); $('fahrt-bg').classList.add('hidden'); document.body.classList.remove('playing','schau'); document.body.classList.toggle('im-abenteuer', !!abenteuer); closeSettings(); closeGuide(); closePwa(); closeReveal(); closeLog(); closeMini(); $('ab-modal').classList.add('hidden'); }
   function teardownActive(){
     if(race){ race.mounted=false; race.alive=false; raceClearTimers(); }
     spcUhrStop();
@@ -4042,7 +4309,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     lupe.addEventListener('click', schauUm);
     lupe.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); schauUm(); } });
   })();
-  function backToMenu(){ musicSetTrack('menu'); raceDuel=null; abenteuer=null; teardownActive(); hideAllScreens(); $('start-screen').classList.remove('hidden'); $('lang-pick').classList.remove('hidden'); startBg(); }
+  function backToMenu(){ musicSetTrack('menu'); raceDuel=null; abenteuer=null; teardownActive(); hideAllScreens(); $('start-screen').classList.remove('hidden'); $('lang-pick').classList.remove('hidden'); startBg(); rekordSchilder(); }
   // ===================== SOUND (Web Audio, komplett synthetisiert – keine externen Dateien) =====================
   const AUDIO_KEY='regel-detektiv-audio';
   let audioCtx=null, masterGain=null, musicGain=null, sfxGain=null, sfxOn=true, musicOn=true;
@@ -4086,10 +4353,12 @@ window.addEventListener('beforeinstallprompt', function(e){
   let sfxStumm=0;
   function sfx(name){
     if(sfxStumm) return;
+    haptik(name);
     if(!sfxOn || !audioResume()) return; const t=audioCtx.currentTime;
     switch(name){
       case 'coin': tone(1046,0.09,'square',t,0.22); tone(1568,0.13,'square',t+0.08,0.2); break;
       case 'move': tone(300,0.05,'triangle',t,0.13,250); break;
+      case 'stoss': tone(150,0.08,'triangle',t,0.24,85); break;
       case 'jump': tone(360,0.15,'triangle',t,0.22,780); break;
       case 'pose': tone(560,0.09,'sine',t,0.18,760); break;
       case 'click': tone(440,0.05,'square',t,0.12); break;
@@ -4628,6 +4897,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Eine Muenze zaehlt fuer Punkte, Zaehler und (im endenden Rennen) fuer die Ziellinie
   function raceMuenze(){
     race.coins++; race.score+=5; sfx('coin');
+    if(race.carEl) fundZeigen(race.carEl.parentNode, race.carEl.offsetLeft+race.carEl.offsetWidth/2, race.carEl.offsetTop, '+5');
     if(!race.endless && !race.zielGesetzt) race.zielFrueher+=RACE_ZIEL_BONUS_S;
   }
   // Die Ziellinie faerbt die Kaestchen ihrer Zeile. Weil die Zeilen wandern, wird nur der
@@ -4813,7 +5083,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Der Kopf bleibt fest aufgebaut: kaeme mit der ersten Muenze ein Feld dazu, wuerde die Zeile
   // umbrechen und das Brett darunter springen. Wie viel die Muenzen bringen, steht in der Anleitung.
   function raceRenderStats(){
-    $('race-stats').innerHTML=abPrefix()+`${T('Punkte','Score')} <b>${race.score}</b> &middot; ${T('M&uuml;nzen','Coins')} <b>${race.coins}</b> &middot; <b>${zoneName(ZONE_COLORS[raceCarRowData().zone])}</b>`;
+    $('race-stats').innerHTML=abPrefix()+kopfWert(T('Punkte','Score'), race.score)+kopfWert(T('M&uuml;nzen','Coins'), race.coins)+kopfZone(raceCarRowData().zone);
     raceRenderDuel();
   }
   function raceClearTimers(){ if(race){ clearTimeout(race.timer); cancelAnimationFrame(race.raf); race.raf=null; } }
@@ -5177,16 +5447,26 @@ window.addEventListener('beforeinstallprompt', function(e){
     }
     race.skid=3; raceRender();
   }
+  // Punkte sind Reihen plus fuenf je Muenze – das Ende nennt beides getrennt
+  function racePunkteText(){
+    const reihen=race.score-5*race.coins;
+    return T(`<b>${race.score}</b> Punkte &ndash; ${reihen} Reihen und ${race.coins} ${race.coins===1?'M&uuml;nze':'M&uuml;nzen'}.`,
+             `<b>${race.score}</b> points &ndash; ${reihen} rows and ${race.coins} coin${race.coins===1?'':'s'}.`);
+  }
+  function raceRekordArt(r){ return 'racing'+(r.free?'-frei':'')+(r.endless?'-endlos':''); }
   function raceGameOver(){
     race.alive=false; raceClearTimers();
     raceRender();
     spawnExplosion(race.cells[(race.carRow+1)*RACE_COLS+clamp(Math.round(race.carX),0,RACE_COLS-1)]);
+    const sicht=race.carEl && race.carEl.closest('.race-view');
+    if(sicht){ sicht.classList.remove('beben'); void sicht.offsetWidth; sicht.classList.add('beben'); }
     if(raceDuel){ raceDuelCrashed(); return; }
     const ov=$('race-overlay'); ov.classList.remove('hidden');
-    $('race-overlay-msg').innerHTML=`<b>Crash!</b><br>`+T(`Du hast <b>${race.score}</b> Zeilen geschafft (${race.coins} M&uuml;nzen eingesammelt).`,
-      `You made <b>${race.score}</b> rows (${race.coins} coins collected).`);
+    $('race-overlay-msg').innerHTML=endeTitel('Crash!', true)+racePunkteText()+rekordZeile(race, raceRekordArt(race), race.diffKey, race.score);
     const acts=$('race-overlay-actions'); acts.innerHTML='';
-    if(abAktionen(acts, $('race-overlay-msg'), false)) return;
+    const imLauf=abAktionen(acts, $('race-overlay-msg'), false);
+    loesungAnhaengen($('race-overlay-msg'), raceReveal());
+    if(imLauf) return;
     // race.ov mitgeben, sonst faellt eine Editor-Partie auf die Standardregeln zurueck
     const again=el('button','action primary'); again.textContent=T('Nochmal','Again'); again.onclick=()=>raceStart(race.diffKey, race.ov); acts.appendChild(again);
     const bk=el('button','action'); bk.textContent=T('Zurück zur Auswahl','Back to the menu'); bk.onclick=backToMenu; acts.appendChild(bk);
@@ -5200,11 +5480,11 @@ window.addEventListener('beforeinstallprompt', function(e){
     sfx('win');
     if(raceDuel){ raceDuelCrashed(); return; }
     const ov=$('race-overlay'); ov.classList.remove('hidden');
-    $('race-overlay-msg').innerHTML=`<b>${T('Ziel!','Finish!')}</b><br>`
-      + T(`Du bist durchgekommen &ndash; <b>${race.score}</b> Zeilen und ${race.coins} M&uuml;nzen.`,
-          `You made it through &ndash; <b>${race.score}</b> rows and ${race.coins} coins.`);
+    $('race-overlay-msg').innerHTML=endeTitel(T('Ziel!','Finish!'))+racePunkteText()+rekordZeile(race, raceRekordArt(race), race.diffKey, race.score);
     const acts=$('race-overlay-actions'); acts.innerHTML='';
-    if(abAktionen(acts, $('race-overlay-msg'), true)) return;
+    const imLauf=abAktionen(acts, $('race-overlay-msg'), true);
+    loesungAnhaengen($('race-overlay-msg'), raceReveal());
+    if(imLauf) return;
     const again=el('button','action primary'); again.textContent=T('Nochmal','Again'); again.onclick=()=>raceStart(race.diffKey, race.ov); acts.appendChild(again);
     const bk=el('button','action'); bk.textContent=T('Zurück zur Auswahl','Back to the menu'); bk.onclick=backToMenu; acts.appendChild(bk);
   }
@@ -5320,7 +5600,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     ZONE_COLORS.slice(0, race.zoneCount).forEach((zc,i)=>{ const k=race.zoneDistort[i];
       const tab=(race.free && RACE_DIST_LABEL_FREE[k]) ? (lang==='en'?RACE_DIST_LABEL_FREE_EN:RACE_DIST_LABEL_FREE) : (lang==='en'?RACE_DIST_LABEL_EN:RACE_DIST_LABEL);
       const txt=tab[k] || (lang==='en'?RACE_DIST_LABEL_EN[k]:RACE_DIST_LABEL[k]);
-      html+=`<li><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:rgb(${zc.tint});vertical-align:middle;margin-right:6px;"></span><b>${zoneName(zc)}</b>: ${txt}</li>`; });
+      html+=`<li>${zonenFleck(i)}<b>${zoneName(zc)}</b>: ${txt}</li>`; });
     return html+'</ul>';
   }
   function raceStart(diffKey, opts){
@@ -5395,6 +5675,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     const board=createGridBoard($('spg-host'), shared, cellSizeFor(shared), [{startX:shared.starts[0].x, startY:shared.starts[0].y, colorClass:''}]);
     board.onChange=spgRender;
     spgState={ shared, board, ov, revealed:false, revealedAtMove:null };
+    nabeAn($('spg-frame'), board.figs[0]);
     setThemeBg(shared.theme); renderGridBoard(board); startDogTimer(board); spgRender();
     schedulePadLayout(layoutSpgPad);
   }
@@ -5444,7 +5725,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     });
     // tote Mitte: nur Nabe fuer die Trapez-Zuschnitte, ohne Eingabe
     const mitte=el('div','pad-mitte'); mitte.setAttribute('aria-hidden','true');
-    mitte.appendChild(el('span','pad-stay-dot'));
+    mitte.appendChild(el('span','pad-stay-dot')); mitte.appendChild(el('span','pad-spur'));
     f.appendChild(mitte);
     return f;
   }
@@ -5463,6 +5744,8 @@ window.addEventListener('beforeinstallprompt', function(e){
         slot.appendChild(buildPadFrame(i===0?'p1':'p2', d=>mpGridMove(i,d)));
       });
     }
+    const kreuze=document.querySelectorAll(gerangel ? '#mpg-dual .pad-frame' : '#mpg-twocol .pad-frame');
+    [0,1].forEach(i=>nabeAn(kreuze[i], gerangel ? mp.board.figs[i] : mp.players[i].board.figs[0]));
     // Artwork des Themas auch auf die frisch gebauten Kreuze
     if(mp && mp.shared && mp.shared.theme) applyControlTheme(mp.shared.theme);
     schedulePadLayout(layoutVisiblePads);
@@ -5470,13 +5753,15 @@ window.addEventListener('beforeinstallprompt', function(e){
   function spgRender(){
     const {shared,board}=spgState; const f=board.figs[0];
     let s2;
-    if(shared.layoutKind==='bands'){ const ag=shared.checkpoints[f.checkpointIdx]; s2=`${T('Abstand','Distance')} <b>${Math.abs(f.x-ag.x)+Math.abs(f.y-ag.y)}</b> · ${T('Optimal','Optimum')} <b>${shared.optimal}</b>`; }
-    else { const left=board.coins.length+(board.centerItem&&!board.centerItem.taken?1:0); s2=`${T('Münzen','Coins')} <b>${left}</b>`; }
-    $('spg-stats').innerHTML = abPrefix()+`${T('Züge','Moves')} <b>${f.moves}</b> · ${s2} · <b>${zoneName(shared.zones[shared.zoneOf(f.x,f.y)])}</b>`;
+    if(shared.layoutKind==='bands'){ const ag=shared.checkpoints[f.checkpointIdx]; s2=kopfWert(T('Abstand','Distance'), Math.abs(f.x-ag.x)+Math.abs(f.y-ag.y)) + (abenteuer ? '' : kopfWert(T('Optimal','Optimum'), shared.optimal)); }
+    else { const left=board.coins.length+(board.centerItem&&!board.centerItem.taken?1:0); s2=kopfWert(T('Münzen','Coins'), left); }
+    $('spg-stats').innerHTML = abPrefix()+kopfWert(T('Züge','Moves'), f.moves)+s2+kopfZone(shared.zoneOf(f.x,f.y));
     $('spg-frame').classList.toggle('done', f.done);
     layoutSpgPad();
     const ov=$('spg-overlay');
     if(f.done){
+      if(spgState.endeSteht) return;                  // einmal gebaut genuegt – sonst zaehlt das Abenteuer doppelt
+      spgState.endeSteht=true;
       stopDogTimer(board);
       ov.classList.remove('hidden');
       const acts=$('spg-overlay-actions'); acts.innerHTML='';
@@ -5485,17 +5770,19 @@ window.addEventListener('beforeinstallprompt', function(e){
         : T('Ohne Aufl&ouml;sung gel&ouml;st &ndash; stark!','Solved without the solution &ndash; nice!');
       if(f.dead){
         const was = shared.hazardType==='dog' ? T('Ein Hund','A dog') : T('Eine Briefbombe','A letter bomb');
-        $('spg-overlay-msg').innerHTML=`<b>${T('Erwischt!','Caught!')}</b><br>`
+        $('spg-overlay-msg').innerHTML=endeTitel(T('Erwischt!','Caught!'), true)
           + T(`${was} hat dich in Zug <b>${f.moves}</b> gestellt.`, `${was} got you on move <b>${f.moves}</b>.`);
       }
       else if(shared.layoutKind==='bands'){
         const eff=Math.min(100,Math.round(100*shared.optimal/Math.max(1,f.moves)));
-        $('spg-overlay-msg').innerHTML=T(`Letzte Spur gefunden in <b>${f.moves}</b> Z&uuml;gen (optimal <b>${shared.optimal}</b>) &ndash; Effizienz <b>${eff}%</b>.`,
-          `Last trail found in <b>${f.moves}</b> moves (optimum <b>${shared.optimal}</b>) &ndash; efficiency <b>${eff}%</b>.`)+`<br>${note}`;
+        $('spg-overlay-msg').innerHTML=endeTitel(T('Fall gel&ouml;st!','Case closed!'))+T(`Letzte Spur gefunden in <b>${f.moves}</b> Z&uuml;gen (optimal <b>${shared.optimal}</b>) &ndash; Effizienz <b>${eff}%</b>.`,
+          `Last trail found in <b>${f.moves}</b> moves (optimum <b>${shared.optimal}</b>) &ndash; efficiency <b>${eff}%</b>.`)+`<br>${note}`+rekordZeile(spgState, 'spurensuche', shared.diffKey, eff);
       } else {
-        $('spg-overlay-msg').innerHTML=T(`Alle M&uuml;nzen eingesammelt in <b>${f.moves}</b> Z&uuml;gen!`,`All coins collected in <b>${f.moves}</b> moves!`)+`<br>${note}`;
+        $('spg-overlay-msg').innerHTML=endeTitel(T('Fall gel&ouml;st!','Case closed!'))+T(`Alle M&uuml;nzen eingesammelt in <b>${f.moves}</b> Z&uuml;gen!`,`All coins collected in <b>${f.moves}</b> moves!`)+`<br>${note}`+rekordZeile(spgState, 'gerangel', shared.diffKey, f.moves);
       }
-      if(abAktionen(acts, $('spg-overlay-msg'), !f.dead)) return;
+      const imLauf=abAktionen(acts, $('spg-overlay-msg'), !f.dead);
+      loesungAnhaengen($('spg-overlay-msg'), gridExplain(shared));
+      if(imLauf) return;
       const n=el('button','action primary'); n.textContent=T('Nächste Runde','Next round'); n.onclick=()=>spgStart(shared.diffKey, shared.variant, spgState.ov); acts.appendChild(n);
       const bk=el('button','action'); bk.textContent=T('Zurück zur Auswahl','Back to the menu'); bk.onclick=backToMenu; acts.appendChild(bk);
     } else ov.classList.add('hidden');
@@ -5515,7 +5802,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   function spcCyclePose(){ if(!spcState||spcState.phase!=='playing') return; sfx('pose'); spcState.gandalfPose=(spcState.gandalfPose+1)%3; renderDetectiveCenter($('spc-host'), spcState.gandalfPose, 'W / ↑', ()=>spcCyclePose(), 1); spcUhrStart(); }
   // ---- Zug-Uhr (nur Weltraum): 7 Sekunden je Zug, sonst kostet es ein Leben ----
   const SPC_UHR_S=7;
-  let spcUhr=null, spcUhrBis=0;
+  let spcUhr=null, spcUhrBis=0, spcUhrRest=null;
   function spcUhrAktiv(){ return !!(spcState && spcState.diffKey==='verrueckt' && spcState.hearts!=null && spcState.phase==='playing'); }
   function spcUhrStop(){ if(spcUhr){ clearInterval(spcUhr); spcUhr=null; } }
   function spcUhrAnzeige(){
@@ -5528,10 +5815,11 @@ window.addEventListener('beforeinstallprompt', function(e){
     box.classList.toggle('knapp', rest<=3000);
     box.classList.toggle('pause', !spcUhr);          // eingefroren, solange kein Takt laeuft
   }
-  function spcUhrStart(){
+  function spcUhrStart(rest){
     spcUhrStop();
     if(!spcUhrAktiv()){ spcUhrAnzeige(); return; }
-    spcUhrBis=Date.now()+SPC_UHR_S*1000;
+    spcUhrBis=Date.now()+(rest!=null ? rest : SPC_UHR_S*1000);
+    if(revealPausedAt!==null){ spcUhrRest=spcUhrBis-Date.now(); spcUhrAnzeige(); return; }   // Zug endete bei offenem Fenster
     spcUhrAnzeige();
     spcUhr=setInterval(()=>{
       if(!spcUhrAktiv() || !spcState.mounted){ spcUhrStop(); spcUhrAnzeige(); return; }
@@ -5555,6 +5843,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     $('spc-ring').textContent = cs.phase==='won'?T('Zentrum','Centre'):(cs.ringIdx+1)+' / '+cs.rings.length;
     $('spc-field').textContent = cs.phase==='won'?'–':(cs.index+1);
     logRefresh();                                    // offenes Protokoll live nachziehen
+    letzterZugZeigen(cs);
+    $('sp-circle').classList.toggle('vorbei', cs.phase!=='playing');
     document.querySelectorAll('#circle-steps button').forEach(b=>b.disabled=cs.phase!=='playing'||cs.animating);
     const ov=$('spc-overlay');
     if(cs.phase==='won'){
@@ -5562,21 +5852,34 @@ window.addEventListener('beforeinstallprompt', function(e){
       const note=cs.revealed
         ? T(`Aufl&ouml;sung genutzt (ab Zug ${cs.revealedAtMove}).`, `Solution used (from move ${cs.revealedAtMove}).`)
         : T('Ohne Aufl&ouml;sung gel&ouml;st &ndash; stark!','Solved without the solution &ndash; nice!');
-      $('spc-overlay-msg').innerHTML=T(`Detektiv erreicht in <b>${cs.moves}</b> Z&uuml;gen!`,`Detective reached in <b>${cs.moves}</b> moves!`)+`<br>${note}`;
+      $('spc-overlay-msg').innerHTML=endeTitel(T('Im Zentrum!','In the centre!'))+T(`Detektiv erreicht in <b>${cs.moves}</b> Z&uuml;gen!`,`Detective reached in <b>${cs.moves}</b> moves!`)+`<br>${note}`+rekordZeile(cs, 'kreis', cs.diffKey, cs.moves);
       const acts=$('spc-overlay-actions'); acts.innerHTML='';
-      if(abAktionen(acts, $('spc-overlay-msg'), true)) return;
+      const imLauf=abAktionen(acts, $('spc-overlay-msg'), true);
+      loesungAnhaengen($('spc-overlay-msg'), circleExplain(cs.rings, cs.poseEffects, cs.figRule));
+      if(imLauf) return;
       const n=el('button','action primary'); n.textContent=T('Nächste Runde','Next round'); n.onclick=()=>spcStart(cs.diffKey, cs.ov); acts.appendChild(n);
       const bk=el('button','action'); bk.textContent=T('Zurück zur Auswahl','Back to the menu'); bk.onclick=backToMenu; acts.appendChild(bk);
     } else if(cs.phase==='out'){
       ov.classList.remove('hidden');
-      $('spc-overlay-msg').innerHTML=`<b>${T('Keine Herzen mehr!','Out of lives!')}</b><br>`
+      $('spc-overlay-msg').innerHTML=endeTitel(T('Keine Herzen mehr!','Out of lives!'), true)
         + T(`Die Katze kam bis Ring <b>${cs.ringIdx+1}</b> von ${cs.rings.length} &ndash; in ${cs.moves} Z&uuml;gen.`,
             `The cat got to ring <b>${cs.ringIdx+1}</b> of ${cs.rings.length} &ndash; in ${cs.moves} moves.`);
       const acts=$('spc-overlay-actions'); acts.innerHTML='';
-      if(abAktionen(acts, $('spc-overlay-msg'), false)) return;
+      const imLauf=abAktionen(acts, $('spc-overlay-msg'), false);
+      loesungAnhaengen($('spc-overlay-msg'), circleExplain(cs.rings, cs.poseEffects, cs.figRule));
+      if(imLauf) return;
       const n=el('button','action primary'); n.textContent=T('Nächste Runde','Next round'); n.onclick=()=>spcStart(cs.diffKey, cs.ov); acts.appendChild(n);
       const bk=el('button','action'); bk.textContent=T('Zurück zur Auswahl','Back to the menu'); bk.onclick=backToMenu; acts.appendChild(bk);
     } else ov.classList.add('hidden');
+  }
+  // Was hat der letzte Zug bewirkt? Dieselben Zahlen wie im Protokoll, nur ohne Umweg.
+  function letzterZugZeigen(cs){
+    const box=$('spc-letzter'), e=(cs.log||[])[0];
+    const kopf=`<span class="lz-titel">${e ? T('Letzter Zug','Last move') : T('Beobachte','Watch closely')}</span>`;
+    box.innerHTML = kopf + (e
+      ? '<span class="lz-reihe">'+logChip(T('Auswahl','Pick'), fmtDelta(e.choice), 'choice')+logChip(T('Katze','Cat'), fmtDelta(e.figActual), 'fig')
+        + (e.rotActuals||[]).map((d,i)=>logChip('R'+(i+1), fmtDelta(d), d?'rot':'zero')).join('')+'</span>'
+      : T('Hier steht nach jedem Zug, wie weit die Katze lief und wie sich jeder Ring (R1 innen) gedreht hat.','After each move this shows how far the cat went and how each ring (R1 innermost) turned.'));
   }
   async function spcMove(choice){
     const cs=spcState; if(!cs||cs.phase!=='playing'||cs.animating) return;
@@ -5602,7 +5905,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   function abLaeuft(){ return !!abenteuer; }
   function abStart(diffKey){
     abenteuer={ diffKey, offen:AB_TEILE.slice(), aktuell:null, idx:0, fertig:false };
-    abWahlOeffnen();
+    abWahlOeffnen();                                  // „Neu" blendet hideAllScreens im Lauf aus
   }
   // Die Reihenfolge waehlt der Spieler: vor jedem Teil steht zur Wahl, was noch uebrig ist.
   function abWahlKnoepfe(host, txt){
@@ -5633,7 +5936,9 @@ window.addEventListener('beforeinstallprompt', function(e){
     else                          spcStart(a.diffKey, { deathless:false });
   }
   // Fortschritt im Kopf der jeweiligen Partie, damit man weiss, wo man steht
-  function abPrefix(){ return abenteuer ? T(`Abenteuer ${abenteuer.idx+1}/3 &middot; `, `Adventure ${abenteuer.idx+1}/3 &middot; `) : ''; }
+  function abPrefix(){ return abenteuer ? `<span class="st ab">${T('Teil','Part')} <b>${abenteuer.idx+1}/3</b></span>` : ''; }
+  function kopfWert(name, wert){ return `<span class="st">${name} <b>${wert}</b></span>`; }
+  function kopfZone(i){ return `<span class="st">${zonenFleck(i)}<b>${zoneName(ZONE_COLORS[i])}</b></span>`; }
   // Namen der drei Teile in der Wahl – die Modi, nicht ihre Varianten
   const AB_NAME={ grid:['Feld','Field'], racing:['Racing','Racing'], circle:['Kreis','Circle'] };
   // Haengt sich in die Ende-Overlays der drei Modi. Rueckgabe true = das Abenteuer hat die
@@ -6385,6 +6690,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       // Steuerkreuz wie im Einzelspieler – eigene Farbe, damit klar ist, welche Figur man fuehrt
       const pad=$('onl-pad'); pad.innerHTML='';
       pad.appendChild(buildPadFrame(onl.myIdx===0?'p1':'p2', d=>onlGridMove(d)));
+      nabeAn(pad.querySelector('.pad-frame'), onl.board.figs[onl.myIdx]);
       applyControlTheme(shared.theme);
       schedulePadLayout(layoutVisiblePads);
       // Nur der Host rechnet: Hunde laufen ausschliesslich bei ihm, jeder Tick wird veroeffentlicht.
@@ -6529,6 +6835,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       const cell=fitCell(base, shared.cols, shared.rows, Math.round((window.innerHeight||800)*0.40));
       onl.board=createGridBoard($('onl-gsolo-host'), shared, cell, [{startX:shared.starts[0].x, startY:shared.starts[0].y, colorClass:myCls}]);
       onl.board.onChange=()=>{ onlSoloRenderHead(); onlPublishSolo(); };
+      nabeAn($('onl-gsolo-frame'), onl.board.figs[0]);
       renderGridBoard(onl.board); startDogTimer(onl.board);
       schedulePadLayout(layoutOnlSoloPad);
     } else {
@@ -6923,6 +7230,12 @@ window.addEventListener('beforeinstallprompt', function(e){
     const b=onl.board; if(!b) return;
     const now=Date.now();
     (st.figs||[]).forEach((p,i)=>{ const f=b.figs[i]; if(!f) return;
+      if(i===onl.myIdx && onl.letzteDir!=null && (p.moves||0)>f.moves && !p.blink){
+        // Der Host schickt nur die neue Position; der eigene Druck ist hier bekannt.
+        const dx=Math.sign(p.x-f.x), dy=Math.sign(p.y-f.y), act=VECS.findIndex(v=>v[0]===dx&&v[1]===dy);
+        if(act>=0 || p.flash==='good') f.spuren.push({ nr:p.moves, req:onl.letzteDir, act:act>=0?act:onl.letzteDir, zone:onl.board.shared.zoneOf(f.x,f.y), weit:1 });
+        onl.letzteDir=null;
+      }
       f.x=p.x; f.y=p.y; f.score=p.score||0; f.moves=p.moves||0; f.done=!!p.done; f.dead=!!p.dead;
       f.blinkUntil = p.blink>0 ? now+p.blink : 0;
       f.lastFlash = p.flash || null;
@@ -7023,6 +7336,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(!onl || onl.mode!=='grid' || !onl.board || onl.finished) return;
     const f=onl.board.figs[onl.myIdx];
     if(f.done || Date.now()<f.blinkUntil) return;
+    if(onl.role==='guest') onl.letzteDir=dir;
     onlSend({ kind:'move', dir:(dir==null ? -1 : dir) });
   }
 
@@ -7213,8 +7527,9 @@ window.addEventListener('beforeinstallprompt', function(e){
     $('winmode-block').classList.toggle('hidden', abent || racing || playerCount!==2 || gerangel || circGer);
     $('open-online').classList.toggle('hidden', abent);
     const dc=$('diff-caption');
+    rekordSchilder();
     if(dc) dc.innerHTML = (racing ? T('Strecke','Track') : T('Schwierigkeit','Difficulty'))
-      + ` <span class="cap-hint">${T('&ndash; wischen, dann antippen','&ndash; swipe, then tap')}</span>`;
+      + ` <span class="cap-hint">${T('&ndash; wischen zum W&auml;hlen','&ndash; swipe to choose')}</span>`;
   }
   // Die Vorschau zeigt die gewaehlte Variante – nach einem Wechsel neu aufbauen.
   function refreshPreviews(){
@@ -7651,6 +7966,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(gezeigt && !spgState.revealed){ spgState.revealed=true; spgState.revealedAtMove=spgState.board.figs[0].moves; } });
   $('spg-reset').addEventListener('click',()=>{ if(spgState) spgStart(spgState.shared.diffKey, spgState.shared.variant, spgState.ov); });
   $('spg-back').addEventListener('click',backToMenu);
+  $('spg-log-btn').addEventListener('click',()=>{ if(spgState) openFeldHeft(spgState.shared, spgState.board.figs[0]); });
+  $('spc-letzter').addEventListener('click',()=>{ if(spcState) openLog(()=>[{log:spcState.log}]); });
 
   // Racing controls
   // Halten statt Tippen: in der freien Fahrt faehrt das Auto, solange die Taste unten ist.
@@ -7661,7 +7978,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     b.addEventListener('pointerup',()=>raceRelease(btn));
     b.addEventListener('pointercancel',()=>raceRelease(btn));
   });
-  $('race-reveal').addEventListener('click',()=>{ if(race) openHelp('racing', false, raceReveal); });
+  $('race-reveal').addEventListener('click',()=>{ if(race && openHelp('racing', false, raceReveal)) race.revealed=true; });
   $('race-reset').addEventListener('click',()=>{
     if(!race) return;
     if(raceDuel && raceDuel.kind==='local'){ raceStartLocalDuel(raceDuel.diffKey, raceDuel.ov); return; }
@@ -7748,8 +8065,9 @@ window.addEventListener('beforeinstallprompt', function(e){
   document.addEventListener('keydown',(e)=>{
     // Offene Popups fangen Escape ab und schlucken sonst nichts.
     if(e.key==='Escape'){
-      const m=['reveal-modal','log-modal','settings-modal','guide-modal','mini-modal'].find(id=>!$(id).classList.contains('hidden'));
-      if(m){ e.preventDefault(); $(m).classList.add('hidden'); }
+      const zu={ 'reveal-modal':closeReveal, 'log-modal':closeLog, 'settings-modal':closeSettings, 'guide-modal':closeGuide, 'mini-modal':closeMini, 'ab-modal':abWahlAbbrechen };
+      const m=Object.keys(zu).find(id=>!$(id).classList.contains('hidden'));
+      if(m){ e.preventDefault(); zu[m](); }
       return;
     }
     // Im offenen Protokoll blättern die Pfeiltasten durch die Züge (links = älter)
@@ -7757,7 +8075,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       if(logView && (e.key==='ArrowLeft'||e.key==='ArrowRight')){ e.preventDefault(); logGehe(logView.idx + (e.key==='ArrowLeft'?1:-1)); }
       return;
     }
-    if(!$('reveal-modal').classList.contains('hidden') || !$('mini-modal').classList.contains('hidden')) return;
+    if(document.querySelector('.modal-overlay:not(.hidden)')) return;      // kein Zug hinter einem offenen Fenster
     if(!$('racing').classList.contains('hidden') && race){
       if(e.repeat){ e.preventDefault(); return; }        // Tastenwiederholung ist kein neuer Druck
       const m={ 'ArrowLeft':'L','ArrowRight':'R' };
