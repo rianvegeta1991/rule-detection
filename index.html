@@ -30,13 +30,16 @@ window.addEventListener('beforeinstallprompt', function(e){
     --good:#4ade80; --bad:#f87171; --gold:#facc15;
     --p1:#38bdf8; --p2:#f97316;
     --radius:14px;
+    /* Raender, die das Geraet selbst braucht: oben Statusleiste/Dynamic Island, unten der Home-Balken.
+       Als installierte App liegt der Inhalt auf dem iPhone darunter. Ueberall sonst sind beide 0. */
+    --sat:env(safe-area-inset-top, 0px); --sab:env(safe-area-inset-bottom, 0px);
   }
   *{box-sizing:border-box;}
   button{touch-action:manipulation;}
   body{
     margin:0; min-height:100vh; background-color:var(--bg); color:var(--text);
     font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-    display:flex; align-items:flex-start; justify-content:center; padding:28px 24px;
+    display:flex; align-items:flex-start; justify-content:center; padding:calc(28px + var(--sat)) 24px 28px;
     background-image:radial-gradient(ellipse 90% 55% at 50% -10%, #1e293b 0%, var(--bg) 70%);
     background-size:cover; background-position:center; background-attachment:fixed;
   }
@@ -233,13 +236,13 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   /* ===== gear / settings modal ===== */
   #gear-btn{
-    position:fixed; top:16px; right:16px; z-index:50; width:42px; height:42px; border-radius:50%;
+    position:fixed; top:calc(16px + var(--sat)); right:16px; z-index:50; width:42px; height:42px; border-radius:50%;
     background:var(--panel); border:1px solid var(--cell-border); color:var(--muted);
     font-size:1.15rem; cursor:pointer; transition:all .2s; display:flex; align-items:center; justify-content:center;
   }
   #gear-btn:hover{color:var(--gold); border-color:var(--gold); transform:rotate(40deg);}
   /* Sprachwahl: zwei Flaggen links neben dem Zahnrad */
-  #lang-pick{position:fixed; top:16px; right:66px; z-index:50; display:flex; gap:6px;}
+  #lang-pick{position:fixed; top:calc(16px + var(--sat)); right:66px; z-index:50; display:flex; gap:6px;}
   #lang-pick button{width:38px; height:38px; border-radius:50%; padding:0; cursor:pointer; overflow:hidden;
     background:var(--panel); border:1px solid var(--cell-border); opacity:0.5; transition:all .2s;
     display:flex; align-items:center; justify-content:center;}
@@ -258,19 +261,19 @@ window.addEventListener('beforeinstallprompt', function(e){
     border-radius:6px; background:#0b1220; border:1px solid var(--cell-border); margin-left:3px;}
   .pwa-ikon svg{width:15px; height:15px;}
   @media (max-width: 560px){
-    #lang-pick{top:calc(8px + env(safe-area-inset-top)); right:52px; gap:4px;}
+    #lang-pick{top:calc(8px + var(--sat)); right:52px; gap:4px;}
     #lang-pick button{width:32px; height:32px;}
     #lang-pick svg{width:22px; height:16px;}
   }
   /* Ton-Freigabe (mobile Autoplay-Sperre): sichtbar, bis der Ton entsperrt ist */
-  #sound-fab{position:fixed; top:16px; left:16px; z-index:51; display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:999px;
+  #sound-fab{position:fixed; top:calc(16px + var(--sat)); left:16px; z-index:51; display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:999px;
     background:var(--accent); border:none; color:#0b1220; font-family:inherit; font-weight:700; font-size:0.9rem; cursor:pointer;
     box-shadow:0 4px 14px rgba(var(--accent-rgb),0.5); animation:sfPulse 1.4s infinite;}
   #sound-fab .sf-ic{font-size:1.05rem; line-height:1;}
   #sound-fab:active{transform:scale(0.95);}
   @keyframes sfPulse{0%,100%{box-shadow:0 4px 14px rgba(var(--accent-rgb),0.5);} 50%{box-shadow:0 4px 22px rgba(var(--accent-rgb),0.95);}}
-  @media (max-width:680px){ #sound-fab{top:calc(8px + env(safe-area-inset-top)); left:8px; padding:7px 12px; font-size:0.82rem;} }
-  .modal-card{background:var(--panel); border:1px solid var(--cell-border); border-radius:var(--radius); padding:0 22px 20px; max-width:480px; width:92%; box-shadow:0 20px 60px rgba(0,0,0,0.5); max-height:calc(100dvh - 32px); overflow-y:auto; overscroll-behavior:contain;}
+  @media (max-width:680px){ #sound-fab{top:calc(8px + var(--sat)); left:8px; padding:7px 12px; font-size:0.82rem;} }
+  .modal-card{background:var(--panel); border:1px solid var(--cell-border); border-radius:var(--radius); padding:0 22px 20px; max-width:480px; width:92%; box-shadow:0 20px 60px rgba(0,0,0,0.5); max-height:calc(100dvh - 32px - var(--sat) - var(--sab)); overflow-y:auto; overscroll-behavior:contain;}
   /* Kopfzeile bleibt beim Scrollen bündig oben (× immer erreichbar). */
   .modal-head{display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1; background:var(--panel); margin:0 -22px 12px; padding:16px 22px 10px;}
   .modal-head h2{margin:0; font-size:1.15rem; color:var(--gold);}
@@ -279,7 +282,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   .modal-card label{display:flex; gap:10px; align-items:flex-start; margin-top:14px; line-height:1.45; font-size:0.9rem; cursor:pointer;}
   .modal-card input[type=checkbox]{margin-top:2px; accent-color:var(--gold);}
   .modal-card .hint{color:var(--muted); font-size:0.78rem; margin:4px 0 0 26px; line-height:1.4;}
-  .modal-overlay{position:fixed; inset:0; background:rgba(2,6,23,0.72); z-index:60; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(3px); padding:16px; overflow:auto;}
+  .modal-overlay{position:fixed; inset:0; background:rgba(2,6,23,0.72); z-index:60; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(3px); padding:calc(16px + var(--sat)) 16px calc(16px + var(--sab)); overflow:auto;}
   .modal-overlay.hidden{display:none !important;}
   .ed-adv-item{display:flex; align-items:center; gap:8px; margin-top:8px; font-size:0.85rem; flex-wrap:wrap;}
   .ed-adv-item .lbl{min-width:70px; color:var(--muted); flex:none; font-weight:600;}
@@ -1097,7 +1100,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   .room-item button{padding:8px 14px; min-height:44px;}
   #onl-rooms .empty{color:var(--muted); font-size:0.82rem; padding:8px 2px;}
   /* Verbindungshinweis (unten mittig, nur bei Problemen sichtbar) */
-  #onl-conn{position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:60; max-width:92vw;
+  #onl-conn{position:fixed; left:50%; bottom:calc(14px + var(--sab)); transform:translateX(-50%); z-index:60; max-width:92vw;
     background:rgba(127,29,29,0.95); border:1px solid var(--bad); color:#fee2e2; border-radius:999px;
     padding:7px 14px; font-size:0.8rem; font-weight:600; box-shadow:0 6px 20px rgba(0,0,0,0.5); text-align:center;}
   #onl-conn.ok{background:rgba(19,78,74,0.95); border-color:var(--good); color:#ccfbf1;}
@@ -1118,15 +1121,17 @@ window.addEventListener('beforeinstallprompt', function(e){
   #mpcg-host{max-width:100%;}
   /* Während einer Partie: minimaler Rand. Einzelbrett-Ansichten füllen exakt den Bildschirm (kein
      Scrollen); die seltenen Doppelbrett-Duelle dürfen notfalls scrollen, statt Inhalt abzuschneiden. */
-  body.playing{padding:6px 10px 0; align-items:stretch;}
-  body.playing .game-screen{height:calc(100dvh - 18px); flex-wrap:nowrap;}
+  /* Der obere Rand geht vom Spielfeld ab, nicht unten hinaus. Unten genuegt ein kleiner Abstand: das
+     Steuerkreuz darf an den Home-Balken heranreichen, seine Tasten liegen darueber. */
+  body.playing{--unten:min(var(--sab), 20px); padding:calc(6px + var(--sat)) 10px 0; align-items:stretch;}
+  body.playing .game-screen{height:calc(100dvh - 18px - var(--sat) - var(--unten)); flex-wrap:nowrap;}
   body.playing .game-screen .board-wrap{flex:0 0 auto; min-height:0;}
   body.playing .game-screen .control-area{flex:1 1 auto; min-height:0;}
-  body.playing .mp-screen{min-height:calc(100dvh - 10px); display:flex; flex-direction:column;}
+  body.playing .mp-screen{min-height:calc(100dvh - 10px - var(--sat)); display:flex; flex-direction:column;}
   @media (max-width: 680px){
-    body{padding:14px 10px;}
-    body.playing{padding:8px 10px;}
-    #gear-btn{top:calc(8px + env(safe-area-inset-top)); right:8px; width:38px; height:38px; font-size:1rem;}
+    body{padding:calc(14px + var(--sat)) 10px calc(14px + var(--sab));}
+    body.playing{padding:calc(8px + var(--sat)) 10px 8px;}
+    #gear-btn{top:calc(8px + var(--sat)); right:8px; width:38px; height:38px; font-size:1rem;}
     /* Startbildschirm kompakt: alles ohne Scrollen auf einen Handy-Screen */
     .hero{margin-bottom:8px;}
     .hero h1{font-size:1.5rem;}
@@ -2579,7 +2584,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Laufende Versionsnummer: major.minor. Major = großer Umbau, minor = jedes Update.
   // Bei jedem veröffentlichten Update die minor-Zahl um 1 erhöhen (siehe CLAUDE.md).
-  const APP_VERSION = "1.68";
+  const APP_VERSION = "1.69";
   (function(){ const v=$('app-version'); if(v) v.textContent = 'Version ' + APP_VERSION; })();
 
   // ===================== WILLKOMMEN =====================
@@ -5207,7 +5212,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     const setz=(y,an)=>{ if(y==null||y<0) return; for(let x=0;x<RACE_COLS;x++){ const c=race.cells[y*RACE_COLS+x]; if(c) c.classList.toggle('ziel',an); } };
     setz(race.zielRow,false); setz(idx,true); race.zielRow=idx;
   }
-  function raceCellSize(){ const availW=Math.min(window.innerWidth||400,440)-16; const availH=(window.innerHeight||700)-240; return Math.max(20, Math.min(48, Math.floor(Math.min(availW/RACE_COLS, availH/RACE_ROWS)))); }
+  function raceCellSize(){ const availW=Math.min(window.innerWidth||400,440)-16; const r=geraeteRand(), availH=(window.innerHeight||700)-215-Math.max(25, r.oben+r.unten); return Math.max(20, Math.min(48, Math.floor(Math.min(availW/RACE_COLS, availH/RACE_ROWS)))); }
   const RACE_GAP=2, RACE_PAD=4;                  // muss zum CSS von .race-grid passen
   // Datenzeilen: Index 0 haengt verdeckt ueber dem Feld, 1..RACE_ROWS sind die sichtbaren Zeilen
   function raceCarRowData(){ return race.grid[race.carRow+1]; }
@@ -5962,7 +5967,10 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Die Aussenmasse setzt createGridBoard als cols*cell + (cols-1)*GAP + 2*PAD – Abstaende und Rand
   // muessen also abgezogen werden, sonst wird das Brett breiter als der Bildschirm.
   // Höhen-Budget fürs Brett während einer Partie: Kopfzeile + Steuerung + Ränder bleiben frei.
-  function availBoardHeight(){ const vh=window.innerHeight||800; return Math.max(200, vh-330); }
+  // Platz, den das Geraet oben und unten selbst braucht (iPhone als App), in Pixeln
+  function geraeteRand(){ const st=getComputedStyle(document.documentElement), w=k=>parseFloat(st.getPropertyValue(k))||0; return { oben:w('--sat'), unten:w('--sab') }; }
+  function spielHoehe(){ const r=geraeteRand(); return (window.innerHeight||800)-r.oben-Math.min(r.unten,20); }
+  function availBoardHeight(){ return Math.max(200, spielHoehe()-330); }
   function fitCell(cell, cols, rows, maxH, maxW){ const innerW=(maxW||availBoardWidth())-((cols-1)*GAP+2*PAD); let maxCell=Math.floor(innerW/cols); if(rows){ const innerH=(maxH||availBoardHeight())-((rows-1)*GAP+2*PAD); maxCell=Math.min(maxCell, Math.floor(innerH/rows)); } return Math.max(6, Math.min(cell, maxCell)); }
   function cellSizeFor(shared){ const base = shared.layoutKind==='bands' ? 26 : Math.max(20, Math.round(440/shared.cols));
     return fitCell(base, shared.cols, shared.rows); }
@@ -6499,7 +6507,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       $('mpg-shared-wrap').classList.add('hidden'); $('mpg-twocol').classList.remove('hidden');
       // beide Bretter stehen nebeneinander → je halbe Breite, Höhe lässt Platz fürs Steuerkreuz
       const halfW=Math.floor(availBoardWidth()/2)-6;
-      const cell=fitCell(17, shared.cols, shared.rows, Math.round((window.innerHeight||800)*0.36), halfW);
+      const cell=fitCell(17, shared.cols, shared.rows, Math.round(spielHoehe()*0.36), halfW);
       const b1=createGridBoard($('mpg-host1'), shared, cell, [{startX:shared.starts[0].x,startY:shared.starts[0].y,colorClass:'p1'}]);
       const b2=createGridBoard($('mpg-host2'), shared, cell, [{startX:shared.starts[0].x,startY:shared.starts[0].y,colorClass:'p2'}]);
       b1.onChange=mpUpdateHeads; b2.onChange=mpUpdateHeads;
@@ -7158,7 +7166,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       $('onl-title').innerHTML=`Online &middot; ${themeTitle(shared.theme)} &middot; <small>${T('Spurensuche','Trail')} &middot; ${T('Raum','Room')} ${onl.code}</small>`;
       // kleineres Brett als im Einzelspieler: darunter müssen Minikarte + Steuerkreuz Platz haben
       const base = shared.layoutKind==='bands' ? 26 : Math.max(20, Math.round(440/shared.cols));
-      const cell=fitCell(base, shared.cols, shared.rows, Math.round((window.innerHeight||800)*0.40));
+      const cell=fitCell(base, shared.cols, shared.rows, Math.round(spielHoehe()*0.40));
       onl.board=createGridBoard($('onl-gsolo-host'), shared, cell, [{startX:shared.starts[0].x, startY:shared.starts[0].y, colorClass:myCls}]);
       onl.board.onChange=()=>{ onlSoloRenderHead(); onlPublishSolo(); };
       nabeAn($('onl-gsolo-frame'), onl.board.figs[0]);
