@@ -43,17 +43,26 @@ window.addEventListener('beforeinstallprompt', function(e){
     background-image:radial-gradient(ellipse 90% 55% at 50% -10%, #1e293b 0%, var(--bg) 70%);
     background-size:cover; background-position:center; background-attachment:fixed;
   }
-  h1,h2,.serif{font-family:'Palatino Linotype','Book Antiqua',Georgia,serif;}
+  body.menue-bg{background-size:auto, auto, 28px 28px;}
+  h1,h2,.serif{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;}
+  /* Linien-Symbole aus dem Sprite: Groesse und Farbe kommen vom Text daneben */
+  #symbole{position:absolute;}
+  .ik{width:1.25em; height:1.25em; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; vertical-align:-0.25em;}
   .hidden{display:none !important;}
   #editor-screen{margin:0 auto;}
   .ed-row{display:flex; flex-direction:column; gap:4px; margin-top:10px;}
   .ed-row.hidden{display:none !important;}
-  .ed-sel, .ed-inp{background:#0b1220; color:var(--text); border:1px solid var(--cell-border); border-radius:8px; padding:7px 9px; font-family:inherit; font-size:0.88rem;}
+  .ed-sel, .ed-inp{background-color:rgba(9,14,26,0.72); color:var(--text); border:1px solid rgba(148,163,184,0.22); border-radius:11px; padding:9px 11px; font-family:inherit; font-size:0.88rem; transition:border-color .15s;}
+  .ed-sel{appearance:none; -webkit-appearance:none; padding-right:30px; text-overflow:ellipsis; background-repeat:no-repeat; background-position:right 11px center; background-size:12px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%2394a3b8' stroke-width='1.600' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.500 4.500L6 8l3.500-3.500'/%3E%3C/svg%3E");}
+  .ed-sel option{background:#131c2e; color:var(--text);}
+  .ed-sel:focus-visible, .ed-inp:focus-visible{outline:none; border-color:var(--gold);}
   #editor-screen .ed-row label input[type=checkbox]{accent-color:var(--accent); margin-right:6px;}
   #editor-screen label.small{margin-bottom:0;}
   .ed-adv{margin-top:12px; border-top:1px solid var(--cell-border); padding-top:8px;}
   .ed-adv summary{cursor:pointer; font-size:0.85rem; color:var(--accent); font-weight:600;}
   .ed-adv summary:hover{color:var(--text);}
+  .modal-card .ed-adv summary{color:#f1e6c8;} .modal-card .ed-adv summary::marker{color:#e3c987;}
   #ed-jump-rows select{background:#0b1220; color:var(--text); border:1px solid var(--cell-border); border-radius:8px; padding:5px 7px; font-family:inherit;}
 
   /* ===== Buero-Bonus: Spritztour im Startbildschirm =====
@@ -66,21 +75,26 @@ window.addEventListener('beforeinstallprompt', function(e){
     --f-boden:8%; --f-strasse:12.5%; --f-breite:800vw; --f-weg:-400vw; --f-dauer:48s;}
   /* Schleier: die Kulissen duerfen durchscheinen, aber das Menue muss lesbar bleiben.
      Auto und Requisiten liegen darueber und bleiben dadurch farbig. */
-  #fahrt-bg::after{content:''; position:absolute; inset:0; background:rgba(15,23,42,0.68);}
+  #fahrt-bg::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,15,29,0.86) 0%, rgba(10,15,29,0.66) 55%, rgba(10,15,29,0.42) 100%);}
   .fahrt-band, .fahrt-strasse, .fahrt-boden, .fahrt-vorne{position:absolute; left:0; width:var(--f-breite);
     display:flex; will-change:transform; animation:fahrtRollen var(--f-dauer) linear infinite;}
   .fahrt-band{bottom:calc(var(--f-boden) + var(--f-strasse)); height:100%;}
-  .fahrt-kulisse{width:100vw; height:100%; flex:0 0 100vw; background-size:cover; background-position:center bottom;}
+  /* Jede Zone ragt 26vw in die naechste hinein und laeuft dort weich aus (die fruehere liegt oben) */
+  .fahrt-kulisse, .fahrt-spur{flex:0 0 100vw; width:100vw; height:100%; position:relative;}
+  .fahrt-kulisse i, .fahrt-spur i{position:absolute; left:0; top:0; width:126vw; height:100%; background-size:cover; background-position:center bottom;
+    -webkit-mask-image:linear-gradient(90deg,#000 79.3%,transparent); mask-image:linear-gradient(90deg,#000 79.3%,transparent);}
   @keyframes fahrtRollen{ from{transform:translateX(0);} to{transform:translateX(var(--f-weg));} }
   /* Strasse und naher Boden liegen ueber dem Schleier: sie sind die Buehne, auf der das Auto
      faehrt, und unter ihnen steht kein Text, der lesbar bleiben muesste. */
   .fahrt-strasse{bottom:var(--f-boden); height:var(--f-strasse); z-index:1;}
   .fahrt-boden{bottom:0; height:var(--f-boden); z-index:1;}
   .fahrt-vorne{bottom:0; height:46%; z-index:2;}
-  .fahrt-spur, .fahrt-vfeld{flex:0 0 100vw; width:100vw; height:100%; position:relative;}
-  .fahrt-linie{position:absolute; left:0; right:0; top:44%; height:13%; opacity:0.8;
-    animation:fahrtStriche 1.5s linear infinite;}
-  @keyframes fahrtStriche{ from{background-position-x:0;} to{background-position-x:-12vw;} }
+  .fahrt-strasse::after{content:''; position:absolute; inset:0; z-index:19; pointer-events:none; background:linear-gradient(180deg, rgba(0,0,0,0.32), rgba(0,0,0,0) 26%, rgba(0,0,0,0) 74%, rgba(0,0,0,0.28));}
+  .fahrt-vfeld{flex:0 0 100vw; width:100vw; height:100%; position:relative;}
+  /* Eine Mittellinie ueber alle Zonen. 12,5vw gehen genau achtmal in eine Zone – so springt sie nie. */
+  .fahrt-linie{position:absolute; left:0; width:calc(100% + 12.5vw); top:46%; height:9%; z-index:20; opacity:0.62; will-change:transform;
+    background:repeating-linear-gradient(90deg, #fdf6e0 0 4.5vw, transparent 4.5vw 12.5vw); animation:fahrtStriche 1.5s linear infinite;}
+  @keyframes fahrtStriche{ to{transform:translateX(-12.5vw);} }
   .fahrt-prop{position:absolute; bottom:0;}
   .fahrt-prop svg{width:100%; height:auto; display:block; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.45));}
   /* Betrunkener Sherlock im Nachtleben: er schwankt um seine Fuesse, die Flasche schwankt mit */
@@ -106,22 +120,24 @@ window.addEventListener('beforeinstallprompt', function(e){
   /* Nur Lupe und Untertitel bleiben stehen, der Schleier wird duenner – der Weg zurueck
      ist derselbe Tipp auf die Lupe. */
   /* Kein Rahmen nach dem Antippen, aber einer fuer die Tastatur */
-  .hero-ring{cursor:pointer; outline:none; border-radius:14px;}
-  /* Weltraum-Bonus: der Pokal blinkt golden, sonst ist er die Lupe in jeder Hinsicht */
-  .hero-ring.pokal{animation:pokalBlinken 1.4s ease-in-out infinite alternate;}
-  @keyframes pokalBlinken{
-    from{filter:drop-shadow(0 0 3px rgba(250,204,21,0.55)); transform:scale(0.98);}
-    to{filter:drop-shadow(0 0 14px rgba(250,204,21,1)) drop-shadow(0 0 26px rgba(250,204,21,0.6)); transform:scale(1.04);}
-  }
-  @media (prefers-reduced-motion: reduce){ .hero-ring.pokal{animation:none;} }
+  .hero-ring{cursor:pointer; outline:none; border-radius:14px; -webkit-tap-highlight-color:transparent;}
+  /* Weltraum-Bonus: der Pokal schimmert, und ab und zu laeuft ein Lichtstreif ueber ihn */
+  .hero-ring.pokal{animation:pokalSchein 4.5s ease-in-out infinite;}
+  @keyframes pokalSchein{0%,100%{filter:drop-shadow(0 0 4px rgba(247,201,72,0.25));} 50%{filter:drop-shadow(0 0 11px rgba(247,201,72,0.6));}}
+  .pokal-glanz{animation:pokalGlanz 4.5s ease-in-out infinite;}
+  @keyframes pokalGlanz{0%,45%{transform:translateX(-70px);} 75%,100%{transform:translateX(90px);}}
+  .pokal-funke{transform-box:fill-box; transform-origin:center; animation:pokalFunke 4.5s ease-in-out infinite;}
+  @keyframes pokalFunke{0%,62%,100%{transform:scale(0); opacity:0;} 74%{transform:scale(1) rotate(40deg); opacity:1;}}
+  @media (prefers-reduced-motion: reduce){ .hero-ring.pokal, .pokal-glanz, .pokal-funke{animation:none;} .pokal-glanz{opacity:0;} }
   .hero-ring:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
   /* !important, weil einzelne Bloecke ihr display inline mitbringen (display:flex) */
   body.schau #start-screen > *:not(.hero){display:none !important;}
   body.schau #gear-btn, body.schau #lang-pick, body.schau #sound-fab{display:none;}
-  body.schau #fahrt-bg::after{background:rgba(15,23,42,0.34);}
+  body.schau #fahrt-bg::after{background:linear-gradient(180deg, rgba(10,15,29,0.62) 0%, rgba(10,15,29,0.14) 42%, rgba(10,15,29,0.05) 100%);}
   /* Der Kopf bleibt unberuehrt, steht aber direkt auf der Kulisse – darum ein Schatten,
      damit Titel, Untertitel und Version auch ueber dem hellen Garten lesbar bleiben. */
   body.schau .hero .tagline{color:#f8fafc;}
+  body.schau .hero h1{background:none; color:#fffaf0;}                /* ein Schatten schiene durch den Verlaufstext durch */
   body.schau .hero h1, body.schau .hero .tagline, body.schau .hero .app-version{
     text-shadow:0 1px 6px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9);}
   body.schau .hero .app-version{opacity:0.85;}
@@ -159,38 +175,47 @@ window.addEventListener('beforeinstallprompt', function(e){
   /* --saum kommt aus dem SVG: heller Saum fuer den schwarzen Vogel, dunkler fuer die hellen */
   .nf-vogel svg{width:100%; height:auto; display:block; opacity:0.92;
     filter:drop-shadow(0 0 2px var(--saum,rgba(0,0,0,0.7))) drop-shadow(0 1px 3px rgba(0,0,0,0.5));}
-  .nf-vogel .nf-p1{animation:blumeTanzA 0.42s linear infinite;}
-  .nf-vogel .nf-p2{animation:blumeTanzB 0.42s linear infinite;}
+  /* Ein Fluegelpaar, das um die Schulter schlaegt – der hintere Fluegel laeuft eine Spur nach */
+  .nf-fluegel{transform-box:view-box; transform-origin:25px 14px; animation:nfSchlag 0.36s ease-in-out infinite alternate;}
+  .nf-fluegel.hinten{animation-delay:0.05s;}
+  @keyframes nfSchlag{from{transform:scaleY(1);} to{transform:scaleY(-0.55);}}
+  .nf-vogel svg{animation:nfGleiten 1.9s ease-in-out infinite alternate;}
+  @keyframes nfGleiten{from{translate:0 -4px;} to{translate:0 5px;}}
   /* Sternschnuppe: heller Kopf mit Schweif, der Schweif zeigt entgegen der Flugrichtung */
-  .nf-stern{width:var(--laenge); height:3px; border-radius:2px;
-    background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(191,219,254,0.55) 55%, rgba(255,255,255,0.98) 100%);
-    filter:drop-shadow(0 0 6px rgba(191,219,254,0.95));}
-  .nf-stern::after{content:''; position:absolute; right:-3px; top:-3px; width:9px; height:9px; border-radius:50%;
+  .nf-stern{width:var(--laenge); height:2px; border-radius:2px;
+    background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(203,221,255,0.4) 60%, rgba(255,255,255,0.95) 100%);
+    filter:drop-shadow(0 0 4px rgba(191,219,254,0.8));}
+  .nf-stern::after{content:''; position:absolute; right:-3px; top:-2.5px; width:7px; height:7px; border-radius:50%;
     background:radial-gradient(circle, #ffffff 0%, rgba(191,219,254,0.9) 45%, rgba(191,219,254,0) 75%);}
   @media (prefers-reduced-motion: reduce){
     .nacht .cell::after, .nacht .race-cell::after, .nacht .ring-field, .nf-tier,
-    .nf-vogel .nf-p1, .nf-vogel .nf-p2{animation:none;}
+    .nf-fluegel, .nf-vogel svg{animation:none;}
     #nacht-flug{display:none;}
   }
 
   /* ===== Garten-Bonus: tanzende Blume ===== */
-  /* Beide Posen liegen uebereinander; die Animation blendet im Halbsekundentakt hart um.
-     Ein gemeinsamer Takt statt eines Timers – dadurch tanzen alle Blumen synchron. */
-  @keyframes blumeTanzA{ 0%,49.99%{opacity:1;} 50%,100%{opacity:0;} }
-  @keyframes blumeTanzB{ 0%,49.99%{opacity:0;} 50%,100%{opacity:1;} }
-  .blume-p1{animation:blumeTanzA 1s linear infinite;}
-  .blume-p2{animation:blumeTanzB 1s linear infinite;}
-  @media (prefers-reduced-motion: reduce){
-    .blume-p1{animation:none; opacity:1;} .blume-p2{animation:none; opacity:0;}
-  }
+  /* Sie wiegt sich um ihre Fuesse, der Kopf schwingt entgegen, die Blaetter schlagen den Takt.
+     Alle Blumen laufen am selben Takt von einer Sekunde, tanzen also synchron. */
+  .blume-tanz, .blume-kopf, .blume-blatt{transform-box:fill-box; animation:1s ease-in-out infinite alternate;}
+  .blume-tanz{transform-origin:50% 100%; animation-name:blumeWiegen;}
+  .blume-kopf{transform-origin:50% 62%; animation-name:blumeNicken;}
+  .blume-blatt{transform-origin:100% 80%; animation-name:blumeSchlag; animation-duration:0.5s;} .blume-blatt.r{transform-origin:0 80%; animation-name:blumeSchlagR;}
+  @keyframes blumeWiegen{from{transform:rotate(-7deg);} to{transform:rotate(7deg);}}
+  @keyframes blumeNicken{from{transform:rotate(13deg);} to{transform:rotate(-13deg);}}
+  @keyframes blumeSchlag{from{transform:rotate(14deg);} to{transform:rotate(-12deg);}}
+  @keyframes blumeSchlagR{from{transform:rotate(12deg);} to{transform:rotate(-14deg);}}
+  @media (prefers-reduced-motion: reduce){ .blume-tanz, .blume-kopf, .blume-blatt{animation:none;} }
 
   /* ===== Abenteuer ===== */
   /* Vorschaukachel: die drei Etappen als Kette statt eines Spielbilds */
   .ab-vorschau{display:flex; align-items:center; gap:5px; padding:8px 10px; white-space:nowrap;
-    border-radius:12px; background:rgba(15,23,42,0.55); border:1px solid rgba(212,175,55,0.35);}
-  .ab-vorschau .ab-et{width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center;
-    font-size:1.25rem; line-height:1; background:rgba(148,163,184,0.16); border:1px solid rgba(148,163,184,0.3);}
-  .ab-vorschau .ab-pfeil{color:var(--gold); font-size:1.2rem; opacity:0.9;}
+    }
+  .ab-vorschau .ab-et{width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    font-size:1.05rem; line-height:1; color:#f1e6c8; background:rgba(148,163,184,0.12); border:1px solid rgba(148,163,184,0.22);}
+  .ab-vorschau .ab-pfeil{color:#8492a8; font-size:1.1rem;}
+  #ab-wahl-actions{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:8px;}
+  #ab-wahl-actions .action{display:flex; flex-direction:column; align-items:center; gap:7px; padding:15px 6px 12px; font-size:0.92rem; font-weight:600; border-radius:15px; background:rgba(148,163,184,0.1); border-color:rgba(148,163,184,0.2);}
+  #ab-wahl-actions .ik{width:30px; height:30px; color:#e3c987;}
   /* Passwort nach drei Siegen */
   .pw-box{margin:12px auto 4px; display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;
     padding:10px 14px; border:1px solid var(--gold); border-radius:var(--radius); background:rgba(250,204,21,0.08);}
@@ -225,34 +250,60 @@ window.addEventListener('beforeinstallprompt', function(e){
   .fig.fig-tot{filter:grayscale(1) brightness(0.55); opacity:0.5;}
 
   /* ===== Optionen je Spielmodus (Einstellungen) ===== */
-  .opt-gruppe{margin-top:18px; padding-top:12px; border-top:1px solid rgba(212,175,55,0.22);}
-  .opt-titel{font-family:'Palatino Linotype','Book Antiqua',Georgia,serif; font-size:0.95rem; color:var(--gold); letter-spacing:0.04em; margin-bottom:7px;}
-  .opt-zeile{margin:8px 0 0; display:flex; align-items:center; gap:9px; cursor:pointer; font-size:0.9rem;}
-  .opt-zeile input[type=checkbox]{width:17px; height:17px; accent-color:var(--gold); flex:0 0 auto;}
-  .opt-zeile.gesperrt{opacity:0.45; cursor:default;}
-  .opt-hilfe{margin:5px 0 0 26px; font-size:0.76rem; line-height:1.45; color:var(--muted);}
+  .opt-gruppe{margin-top:12px; padding:13px 14px; border-radius:16px; background:rgba(9,14,26,0.42); border:1px solid rgba(148,163,184,0.13);}
+  .opt-titel{display:flex; align-items:center; gap:9px; font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif; font-size:1rem; color:#f1e6c8; letter-spacing:0.02em; margin-bottom:4px;}
+  .opt-titel .ik{color:#e3c987; width:20px; height:20px;}
+  .opt-regler{display:flex; align-items:center; gap:9px; margin-top:12px; font-size:0.9rem; color:var(--text);}
+  .opt-regler .ik, .opt-zeile .ik{color:#94a3b8; width:19px; height:19px;}
+  .opt-regler b{margin-left:auto; font-weight:600; color:#cbd5e1; font-variant-numeric:tabular-nums;}
+  .modal-card .opt-zeile{margin:12px 0 0; display:flex; align-items:center; gap:9px; cursor:pointer; font-size:0.9rem;}
+  .opt-zeile > span{flex:1;}
+  .opt-hilfe{margin:4px 0 0; font-size:0.76rem; line-height:1.45; color:var(--muted);}
+  .opt-knopf{width:100%; margin-top:12px; padding:10px 12px !important; display:flex; align-items:center; justify-content:center; gap:8px;}
+  /* Schalter: die Stellung traegt die Aussage (rechts, heller Knopf, Haken), nicht die Farbe */
+  .modal-card .schalter[type=checkbox]{appearance:none; -webkit-appearance:none; position:relative; flex:0 0 auto; width:44px; height:26px; margin:0; border-radius:13px; cursor:pointer;
+    background:rgba(148,163,184,0.2); border:1px solid rgba(148,163,184,0.28); transition:background .2s, border-color .2s;}
+  .schalter::before{content:''; position:absolute; left:2px; top:2px; width:20px; height:20px; border-radius:50%; background:#94a3b8; box-shadow:0 1px 3px rgba(0,0,0,0.4); transition:transform .2s cubic-bezier(.3,.8,.4,1), background .2s;}
+  .schalter::after{content:''; position:absolute; left:26px; top:6px; width:5px; height:9px; border:solid #2b2006; border-width:0 2px 2px 0; transform:rotate(42deg); opacity:0; transition:opacity .15s;}
+  .modal-card .schalter[type=checkbox]:checked{background:#c9a552; border-color:#e3c987;}
+  .schalter:checked::before{transform:translateX(18px); background:#fffaf0;}
+  .schalter:checked::after{opacity:1;}
+  .schalter:focus-visible{outline:2px solid #fdf6e0; outline-offset:2px;}
+  /* Freischaltungen: jede eine kleine Karte. Verschlossen zeigt sie nur ihren neutralen Namen. */
+  #bonus-liste{margin-top:10px; display:grid; gap:7px;}
+  .modal-card .bonus-karte{display:flex; align-items:center; gap:11px; margin:0; padding:9px 11px; border-radius:13px; background:rgba(148,163,184,0.08); border:1px solid rgba(148,163,184,0.14); font-size:0.88rem; line-height:1.3; cursor:pointer; position:relative; overflow:hidden;}
+  .bk-bild{width:36px; height:36px; border-radius:11px; flex:0 0 auto; display:grid; place-items:center; color:#fdf6e0; background:linear-gradient(145deg, rgba(227,201,135,0.34), rgba(227,201,135,0.1)); border:1px solid rgba(227,201,135,0.35);}
+  .bk-bild .ik{width:21px; height:21px;}
+  .bk-text{flex:1; min-width:0; display:flex; flex-direction:column;}
+  .bk-text b{font-weight:600;} .bk-text i{font-style:normal; font-size:0.72rem; color:var(--muted);}
+  .modal-card .bonus-karte.zu{cursor:default; background:none; border-style:dashed;}
+  .bonus-karte.zu .bk-bild{color:#8492a8; background:rgba(148,163,184,0.1); border-color:rgba(148,163,184,0.2);}
+  .bonus-karte.zu .bk-text b{color:#a9b6c9; font-weight:500;}
+  /* Frisch eingeloest: ein Lichtstreif zieht einmal darueber */
+  .bonus-karte.neu::after{content:''; position:absolute; inset:0; background:linear-gradient(105deg, transparent 35%, rgba(253,246,224,0.42) 50%, transparent 65%); transform:translateX(-100%); animation:bonusGlanz 1.1s ease-out 0.15s 2; pointer-events:none;}
+  @keyframes bonusGlanz{to{transform:translateX(100%);}}
   /* Waehrend einer Partie bleiben nur die Optionen stehen, die sofort wirken. */
   .nur-menue-hinweis{display:none;}
   body.playing #settings-modal .nur-menue{display:none;}
-  body.playing #settings-modal .nur-menue-hinweis{display:block; margin-left:0;}
+  body.playing #settings-modal .nur-menue-hinweis{display:block;}
 
   /* ===== gear / settings modal ===== */
   #gear-btn{
     position:fixed; top:calc(16px + var(--sat)); right:16px; z-index:50; width:42px; height:42px; border-radius:50%;
-    background:var(--panel); border:1px solid var(--cell-border); color:var(--muted);
-    font-size:1.15rem; cursor:pointer; transition:all .2s; display:flex; align-items:center; justify-content:center;
+    background:rgba(23,32,51,0.78); border:1px solid rgba(148,163,184,0.26); color:#cbd5e1;
+    font-size:1.1rem; padding:0; cursor:pointer; transition:all .2s; display:flex; align-items:center; justify-content:center;
   }
-  #gear-btn:hover{color:var(--gold); border-color:var(--gold); transform:rotate(40deg);}
+  #gear-btn:hover{color:#fdf6e0; border-color:#e3c987; transform:rotate(45deg);}
   /* Sprachwahl: zwei Flaggen links neben dem Zahnrad */
   #lang-pick{position:fixed; top:calc(16px + var(--sat)); right:66px; z-index:50; display:flex; gap:6px;}
   #lang-pick button{width:38px; height:38px; border-radius:50%; padding:0; cursor:pointer; overflow:hidden;
-    background:var(--panel); border:1px solid var(--cell-border); opacity:0.5; transition:all .2s;
+    background:rgba(23,32,51,0.78); border:1px solid rgba(148,163,184,0.26); opacity:0.5; transition:all .2s;
     display:flex; align-items:center; justify-content:center;}
   #lang-pick button:hover{opacity:0.85;}
-  #lang-pick button.active{opacity:1; border-color:var(--gold); box-shadow:0 0 0 2px rgba(212,175,55,0.25);}
-  #lang-pick svg{width:26px; height:19px; display:block; border-radius:2px;}
+  #lang-pick button.active{opacity:1; border-color:#e3c987;}
+  #lang-pick svg{width:22px; height:16px; display:block; border-radius:3px;}
   /* Installieren-Knopf sitzt in derselben Reihe, ist aber kein Sprachknopf: volle Deckkraft, eigenes Mass */
-  #pwa-btn{opacity:1; color:var(--gold); border-color:var(--gold);}
+  #lang-pick #pwa-btn{opacity:1; color:#e3c987;}
   #pwa-btn svg{width:21px; height:21px; border-radius:0;}
   #pwa-btn:hover{opacity:1; background:rgba(212,175,55,0.14);}
   /* Anleitung „Zum Startbildschirm“ */
@@ -265,26 +316,29 @@ window.addEventListener('beforeinstallprompt', function(e){
   @media (max-width: 560px){
     #lang-pick{top:calc(8px + var(--sat)); right:52px; gap:4px;}
     #lang-pick button{width:32px; height:32px;}
-    #lang-pick svg{width:22px; height:16px;}
+    #lang-pick svg{width:19px; height:14px;}
   }
   /* Ton-Freigabe (mobile Autoplay-Sperre): sichtbar, bis der Ton entsperrt ist */
-  #sound-fab{position:fixed; top:calc(16px + var(--sat)); left:16px; z-index:51; display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:999px;
-    background:var(--accent); border:none; color:#0b1220; font-family:inherit; font-weight:700; font-size:0.9rem; cursor:pointer;
-    box-shadow:0 4px 14px rgba(var(--accent-rgb),0.5); animation:sfPulse 1.4s infinite;}
-  #sound-fab .sf-ic{font-size:1.05rem; line-height:1;}
+  #sound-fab{position:fixed; top:calc(16px + var(--sat)); left:16px; z-index:51; display:inline-flex; align-items:center; justify-content:center; gap:7px; min-width:42px; height:42px; padding:0 10px; border-radius:999px;
+    background:rgba(23,32,51,0.78); border:1px solid rgba(148,163,184,0.26); color:#e2e8f0; font-family:inherit; font-weight:600; font-size:0.86rem; cursor:pointer; transition:color .2s, border-color .2s;}
+  #sound-fab .sf-tx{display:none;}
+  /* Der Browser haelt den Ton noch an: dann sagt der Knopf, was ein Tipp bewirkt */
+  #sound-fab.wartet{padding:0 15px 0 11px; border-color:rgba(247,201,72,0.6); animation:sfPulse 2.4s ease-in-out infinite;}
+  #sound-fab.wartet .sf-tx{display:inline;}
+  #sound-fab.aus{color:#8492a8;}
   #sound-fab:active{transform:scale(0.95);}
-  @keyframes sfPulse{0%,100%{box-shadow:0 4px 14px rgba(var(--accent-rgb),0.5);} 50%{box-shadow:0 4px 22px rgba(var(--accent-rgb),0.95);}}
-  @media (max-width:680px){ #sound-fab{top:calc(8px + var(--sat)); left:8px; padding:7px 12px; font-size:0.82rem;} }
-  .modal-card{background:var(--panel); border:1px solid var(--cell-border); border-radius:var(--radius); padding:0 22px 20px; max-width:480px; width:92%; box-shadow:0 20px 60px rgba(0,0,0,0.5); max-height:calc(100dvh - 32px - var(--sat) - var(--sab)); overflow-y:auto; overscroll-behavior:contain;}
+  @keyframes sfPulse{0%,100%{box-shadow:0 0 0 0 rgba(247,201,72,0);} 50%{box-shadow:0 0 0 5px rgba(247,201,72,0.14);}}
+  @media (max-width:680px){ #sound-fab{top:calc(8px + var(--sat)); left:8px; min-width:38px; height:38px; padding:0 8px; font-size:0.82rem;} }
+  .modal-card{--fenster:#172033; background:var(--fenster); border:1px solid rgba(148,163,184,0.2); border-radius:22px; scrollbar-width:thin; scrollbar-color:rgba(148,163,184,0.3) transparent; padding:0 18px 20px; max-width:480px; width:92%; box-shadow:0 20px 60px rgba(0,0,0,0.5); max-height:calc(100dvh - 32px - var(--sat) - var(--sab)); overflow-y:auto; overscroll-behavior:contain;}
   /* Kopfzeile bleibt beim Scrollen bündig oben (× immer erreichbar). */
-  .modal-head{display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1; background:var(--panel); margin:0 -22px 12px; padding:16px 22px 10px;}
-  .modal-head h2{margin:0; font-size:1.15rem; color:var(--gold);}
-  .modal-close{background:none; border:none; color:var(--muted); font-size:1.3rem; cursor:pointer; line-height:1;}
-  .modal-close:hover{color:var(--text);}
+  .modal-head{display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:2; background:var(--fenster); margin:0 -18px 6px; padding:16px 18px 10px;}
+  .modal-head h2{margin:0; font-size:1.25rem; font-weight:600; letter-spacing:0.02em; color:#fdf6e0;}
+  .modal-close{width:34px; height:34px; border-radius:50%; background:rgba(148,163,184,0.13); border:none; color:#cbd5e1; font-size:1.25rem; cursor:pointer; line-height:1; flex:0 0 auto;}
+  .modal-close:hover{color:#fff; background:rgba(148,163,184,0.26);}
   .modal-card label{display:flex; gap:10px; align-items:flex-start; margin-top:14px; line-height:1.45; font-size:0.9rem; cursor:pointer;}
   .modal-card input[type=checkbox]{margin-top:2px; accent-color:var(--gold);}
   .modal-card .hint{color:var(--muted); font-size:0.78rem; margin:4px 0 0 26px; line-height:1.4;}
-  .modal-overlay{position:fixed; inset:0; background:rgba(2,6,23,0.72); z-index:60; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(3px); padding:calc(16px + var(--sat)) 16px calc(16px + var(--sab)); overflow:auto;}
+  .modal-overlay{position:fixed; inset:0; background:rgba(4,8,20,0.7); z-index:60; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(3px); padding:calc(16px + var(--sat)) 16px calc(16px + var(--sab)); overflow:auto;}
   .modal-overlay.hidden{display:none !important;}
   .ed-adv-item{display:flex; align-items:center; gap:8px; margin-top:8px; font-size:0.85rem; flex-wrap:wrap;}
   .ed-adv-item .lbl{min-width:70px; color:var(--muted); flex:none; font-weight:600;}
@@ -306,7 +360,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   #willkommen.fort{animation:wk-zu 0.5s ease-in forwards;}
   @keyframes wk-zu{from{opacity:1;} to{opacity:0;}}
   #willkommen .wk-lupe{
-    width:min(48vw,200px); height:auto; margin-bottom:-4px;
+    width:min(38vw,160px); height:auto; margin-bottom:-2px;
     animation:wk-lupe 1.1s cubic-bezier(0.2,0.85,0.3,1) both;
   }
   @keyframes wk-lupe{
@@ -314,10 +368,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     to{transform:none; opacity:1;}
   }
   #willkommen h1{
-    font-size:clamp(2rem, 9vw, 2.9rem); margin:0; letter-spacing:0.02em;
-    background:linear-gradient(180deg, #fef3c7 15%, #facc15 45%, #b45309 90%);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    text-shadow:0 0 28px rgba(250,204,21,0.18);
+    font-size:clamp(2rem, 9vw, 2.9rem); margin:0;
     animation:wk-text 0.7s ease-out 0.25s both;
   }
   #willkommen .wk-motto{
@@ -332,31 +383,31 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   /* ===== start screen ===== */
   #start-screen{max-width:820px; width:100%;}
-  .hero{text-align:center; margin-bottom:18px;}
-  .hero-ring{width:110px; height:110px; margin:0 auto -6px;}
-  .hero h1{
-    font-size:2.3rem; margin:0; letter-spacing:0.02em;
-    background:linear-gradient(180deg, #fef3c7 15%, #facc15 45%, #b45309 90%);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    text-shadow:0 0 24px rgba(250,204,21,0.15);
-  }
-  .hero .tagline{color:var(--muted); font-style:italic; font-size:0.98rem; margin-top:6px;}
+  .hero{text-align:center; margin-bottom:20px;}
+  .hero-ring{width:96px; height:96px; margin:0 auto 2px; display:block;}
+  .hero h1, #willkommen h1{font-weight:600; letter-spacing:0.055em; background:linear-gradient(180deg,#fffaf0 20%,#dcc692 100%); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .hero h1{font-size:2.2rem; line-height:1.3; margin:0;}
+  .hero .tagline{color:#a9b6c9; font-style:italic; font-size:0.98rem; margin-top:5px;}
+  /* Der Punkt aus der Reihe: ab und zu sitzt er kurz da, wo er hingehoert */
+  .logo-punkt{animation:logoPunkt 7s cubic-bezier(.4,0,.2,1) infinite;}
+  @keyframes logoPunkt{0%,58%,100%{transform:none;} 66%,86%{transform:translate(-7.2px,7px);}}
+  @media (prefers-reduced-motion: reduce){ .logo-punkt{animation:none;} }
   .app-version{color:var(--muted); opacity:0.55; font-size:0.68rem; letter-spacing:0.05em; margin-top:5px;}
   .intro{background:rgba(30,41,59,0.85); border:1px solid var(--cell-border); border-radius:var(--radius); padding:14px 18px; font-size:0.9rem; color:var(--muted); line-height:1.55; margin-top:14px;}
   .intro b{color:var(--text);}
   .tab-caption{font-size:0.7rem; color:#8896ab; text-transform:uppercase; letter-spacing:0.12em; margin:16px 2px 6px;}
-  .mode-tabs{display:flex; gap:4px; background:rgba(11,18,32,0.9); border:1px solid var(--cell-border); border-radius:999px; padding:4px;}
-  /* Moduswahl-Karussell */
-  .cap-hint{text-transform:none; letter-spacing:0; color:#64748b; font-size:0.62rem; font-weight:400;}
-  .mode-carousel{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:2px 0 6px; scrollbar-width:none;}
-  .mode-carousel::-webkit-scrollbar{display:none;}
-  .mode-card{flex:0 0 100%; scroll-snap-align:center; box-sizing:border-box; background:rgba(30,41,59,0.7); border:1px solid var(--cell-border); border-radius:16px; padding:12px; display:flex; flex-direction:column; gap:10px; transition:border-color .15s, box-shadow .15s, opacity .15s; opacity:0.7;}
-  .mode-card.active{border-color:var(--accent); box-shadow:0 0 0 2px rgba(var(--accent-rgb),0.35); opacity:1;}
-  .mc-preview{height:150px; border-radius:12px; overflow:hidden; background:#0b1220; display:flex; align-items:center; justify-content:center; position:relative;}
+  .mode-tabs{display:flex; gap:3px; background:rgba(9,14,26,0.72); border:1px solid rgba(148,163,184,0.16); border-radius:14px; padding:4px;}
+  /* Die Nachbarkarten schauen an beiden Seiten herein – so sieht man, dass es weitergeht. */
+  .mode-carousel, .diff-carousel{display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:2px 7% 4px; margin:0 -10px; scrollbar-width:none;}
+  .mode-carousel::-webkit-scrollbar, .diff-carousel::-webkit-scrollbar{display:none;}
+  /* Auf breiten Schirmen endet die Reihe mitten im Bild – dort laeuft sie weich aus */
+  @media (min-width:681px){ .mode-carousel, .diff-carousel{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6.5%,#000 93.5%,transparent); mask-image:linear-gradient(90deg,transparent,#000 6.5%,#000 93.5%,transparent);} }
+  .mode-card{flex:0 0 100%; scroll-snap-align:center; box-sizing:border-box; background:rgba(23,32,51,0.86); border:1px solid rgba(148,163,184,0.18); border-radius:20px; padding:8px; display:flex; flex-direction:column; gap:8px; transition:border-color .25s, opacity .25s, transform .25s; opacity:0.5; transform:scale(0.965); cursor:pointer;}
+  .mode-card.active{border-color:rgba(227,201,135,0.55); opacity:1; transform:none;}
+  .mc-preview{height:170px; border-radius:14px; overflow:hidden; background:#0b1220; display:flex; align-items:center; justify-content:center; position:relative;}
   /* echtes Spielbild: wird 1:1 mit den Render-Funktionen gebaut und dann passend skaliert */
   .mc-inner{position:absolute; left:50%; top:50%; pointer-events:none; transform-origin:center center;}
   .mc-inner .race-grid{box-shadow:none;}
-  /* "Start" ueber dem Vorschaubild – nur auf der zentrierten Kachel, im 3-s-Takt ein- und ausblendend */
   /* Racing-Vorschau: eine kleine, echte Partie. Eine Zeile mehr als sichtbar haengt oben ueber
      dem Ausschnitt und rutscht herein; verschoben wird das Raster aus der Vorschau-Uhr. */
   .mc-race .race-grid:not(.free) .race-cell{box-shadow:inset -1px -1px 0 rgba(8,12,20,0.32);}
@@ -366,45 +417,54 @@ window.addEventListener('beforeinstallprompt', function(e){
   .mc-race .mc-car{position:absolute; z-index:3; display:flex; align-items:center; justify-content:center;
     /* die Seitwaertsfahrt wird aus der Vorschau-Uhr gesetzt – ein Uebergang wuerde nachhinken */}
   .mc-race .mc-car svg{width:88%; height:88%; display:block; filter:drop-shadow(0 2px 2px rgba(0,0,0,0.6));}
-  .mc-start{position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); z-index:4; text-align:center;
-    font-family:'Palatino Linotype','Book Antiqua',Georgia,serif; font-size:2.7rem; font-weight:700; letter-spacing:0.1em;
-    color:#fff; text-shadow:0 2px 10px rgba(0,0,0,0.9), 0 0 26px rgba(var(--accent-rgb),0.95);
-    pointer-events:none; opacity:0;}
-  .mode-card.active .mc-start{animation:startFade 3s ease-in-out infinite;}
-  @keyframes startFade{0%{opacity:0;} 22%{opacity:1;} 62%{opacity:1;} 100%{opacity:0;}}
-  .mc-body{display:flex; flex-direction:column; gap:3px;}
-  .mc-title{font-size:1.12rem; font-family:'Palatino Linotype','Book Antiqua',Georgia,serif;}
+  /* „Start" neben dem Titel, aber nur auf der zentrierten Kachel */
+  .mc-start{position:absolute; right:2px; top:50%; margin-top:-18px; height:36px; box-sizing:border-box; display:inline-flex; align-items:center; gap:6px; padding:8px 16px 8px 12px; border-radius:999px;
+    font-size:0.95rem; font-weight:700; letter-spacing:0.02em; color:#241a04; background:linear-gradient(180deg,#fdf0c4,#e6c36a); box-shadow:0 2px 10px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.7);
+    pointer-events:none; opacity:0; transition:opacity .25s;}
+  .mc-start .ik{width:15px; height:15px;}
+  .mode-card.active .mc-start{opacity:1; animation:startAtmen 3.2s ease-in-out infinite;}
+  @keyframes startAtmen{0%,100%{transform:none;} 50%{transform:scale(1.045);}}
+  @media (prefers-reduced-motion: reduce){ .mode-card.active .mc-start{animation:none;} }
+  .mc-body{position:relative; display:flex; flex-direction:column; justify-content:center; gap:3px; min-height:40px; padding:0 112px 2px 7px;}
+  .mc-title{font-size:1.15rem; font-weight:600; letter-spacing:0.02em; font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;}
   .mc-desc{font-size:0.8rem; color:var(--muted); line-height:1.4;}
   .mode-dots{display:flex; gap:7px; justify-content:center; margin-top:4px;}
-  .mode-dots .mdot{width:8px; height:8px; border-radius:50%; background:var(--cell-border); cursor:pointer; transition:all .2s;}
-  .mode-dots .mdot.active{background:var(--accent); width:22px; border-radius:4px;}
+  .mode-dots .mdot{width:6px; height:6px; border-radius:3px; background:rgba(148,163,184,0.38); cursor:pointer; transition:all .25s; position:relative;}
+  .mode-dots .mdot::after{content:''; position:absolute; inset:-8px -4px;}
+  .mode-dots .mdot.active{background:#e3c987; width:20px;}
   .mode-tab{
     flex:1; background:transparent; border:none; color:var(--muted); padding:9px 10px;
-    border-radius:999px; cursor:pointer; font-family:inherit; font-size:0.88rem; transition:all .15s;
+    border-radius:10px; cursor:pointer; font-family:inherit; font-size:0.88rem; transition:all .15s;
   }
   .mode-tab:hover:not(.active){color:var(--text);}
-  .mode-tab.active{background:linear-gradient(180deg,#164e63,#0e7490); color:#e0f2fe; box-shadow:0 1px 8px rgba(34,211,238,0.25);}
+  .mode-tab.active{background:rgba(148,163,184,0.24); color:#fff; font-weight:600; box-shadow:inset 0 0 0 1px rgba(226,232,240,0.16), 0 1px 4px rgba(0,0,0,0.3);}
   .intro .p1{color:var(--p1); font-weight:700;} .intro .p2{color:var(--p2); font-weight:700;}
   .diff-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px;}
   /* Schwierigkeit als wischbares Karussell – hoechstens so hoch wie eine einzelne Karte */
-  .diff-carousel{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:2px 0 6px; margin-top:6px; scrollbar-width:none;}
-  .diff-carousel::-webkit-scrollbar{display:none;}
-  .diff-carousel .diff-card{flex:0 0 100%; scroll-snap-align:center; box-sizing:border-box; height:112px; min-height:0; opacity:0.72;}
-  .diff-carousel .diff-card:hover{transform:none;}
-  .diff-carousel .diff-card.active{opacity:1; border-color:var(--gold); box-shadow:0 0 0 2px rgba(250,204,21,0.4);}
+  .diff-carousel .diff-card{flex:0 0 100%; scroll-snap-align:center; box-sizing:border-box; height:112px; min-height:0; opacity:0.4; transform:scale(0.965);}
+  .diff-carousel .diff-card.active{opacity:1; border-color:rgba(227,201,135,0.55); transform:none;}
   .diff-card{
     position:relative; overflow:hidden; min-height:112px; display:flex; flex-direction:column;
     justify-content:flex-end; background-size:cover; background-position:center;
-    border:1px solid var(--cell-border); border-radius:var(--radius);
-    padding:12px 15px; text-align:left; cursor:pointer; color:#fff; font-family:inherit;
-    transition:border-color .18s, transform .18s, box-shadow .18s;
+    border:1px solid rgba(148,163,184,0.18); border-radius:18px;
+    padding:12px 16px; text-align:left; cursor:pointer; color:#fff; font-family:inherit;
+    transition:border-color .25s, transform .25s, opacity .25s;
   }
-  .diff-card::before{content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,23,42,0.1) 0%, rgba(15,23,42,0.9) 100%); transition:background .18s;}
+  .diff-card::before{content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(10,16,30,0.86) 0%, rgba(10,16,30,0.5) 48%, rgba(10,16,30,0.12) 100%);}
   .diff-card > *{ position:relative; z-index:1; }
-  .diff-card:hover{border-color:var(--gold); transform:translateY(-3px); box-shadow:0 10px 26px rgba(0,0,0,0.45);}
   /* Gross die Stufe, klein der Tatort darunter */
   .diff-card b.stufe{font-family:'Palatino Linotype','Book Antiqua',Georgia,serif; font-size:1.85rem; line-height:1.1; display:block; text-shadow:0 1px 5px rgba(0,0,0,0.85);}
-  .diff-card span.ort{display:block; margin-top:2px; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.11em; opacity:0.88; color:#fde68a; text-shadow:0 1px 3px rgba(0,0,0,0.8);}
+  .diff-card span.ort{display:block; margin-top:2px; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.11em; opacity:0.9; color:#f1e6c8; text-shadow:0 1px 3px rgba(0,0,0,0.8);}
+  /* Wie schwer? Fuenf Striche, die Hoehe waechst mit – lesbar ohne Farbe */
+  .diff-card .dc-stufen{position:absolute; right:14px; top:13px; display:flex; align-items:flex-end; gap:3px; padding:5px 7px; border-radius:8px; background:rgba(9,14,26,0.5);}
+  .dc-stufen i{width:4px; border-radius:2px; background:rgba(226,232,240,0.28);} .dc-stufen i.an{background:#fdf0c4;}
+  /* Zwei Wege neben dem Karussell: online und Editor */
+  .start-wege{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px;}
+  .start-wege .weg:only-child, .start-wege .weg.hidden + .weg{grid-column:1 / -1;}
+  .weg{display:flex; align-items:center; gap:11px; padding:11px 13px; border-radius:16px; text-align:left; cursor:pointer; font-family:inherit; color:var(--text); background:rgba(23,32,51,0.86); border:1px solid rgba(148,163,184,0.18); transition:border-color .2s;}
+  .weg:hover{border-color:rgba(227,201,135,0.6);} .weg:active{transform:scale(0.98);}
+  .weg .ik{width:24px; height:24px; color:#e3c987;}
+  .weg b{display:block; font-size:0.92rem; font-weight:600;} .weg i{display:block; font-style:normal; font-size:0.72rem; color:var(--muted); margin-top:1px;}
 
   /* ===== boards ===== */
   .board-outer{position:relative;}
@@ -1035,20 +1095,22 @@ window.addEventListener('beforeinstallprompt', function(e){
   .onl-mini:active{border-color:var(--accent);}
   .board-wrap{display:flex; flex-direction:column; align-items:center; gap:10px; width:100%;}
   .sidebar{flex:1; min-width:290px; max-width:420px; display:flex; flex-direction:column; gap:12px;}
-  .panel{background:rgba(30,41,59,0.92); border:1px solid var(--cell-border); border-radius:var(--radius); padding:12px 14px;}
+  .panel{background:rgba(25,35,54,0.92); border:1px solid rgba(148,163,184,0.18); border-radius:var(--radius); padding:12px 14px;}
   .stats-row{display:flex; flex-wrap:wrap; gap:8px 16px; font-size:0.85rem; color:var(--muted);}
   .stats-row b{color:var(--text);}
   .banner{background:#134e4a; border:1px solid var(--accent); color:#ccfbf1; border-radius:10px; padding:10px 12px; font-size:0.85rem; line-height:1.5;}
   .banner ul{margin:4px 0 0 18px; padding:0;}
-  .btn-row{display:flex; flex-wrap:wrap; gap:6px;}
+  .btn-row{display:flex; flex-wrap:wrap; gap:6px;} .btn-row > .ed-inp, .btn-row > .ed-sel{min-width:0;}
+  #editor-screen .panel + .panel{margin-top:12px;}
+  #ed-user{flex:1 1 100% !important;} #ed-user ~ .action{flex:1;}
   button.action{
-    background:#334155; color:var(--text); border:1px solid #475569; border-radius:9px;
+    background:rgba(59,74,100,0.72); color:var(--text); border:1px solid rgba(148,163,184,0.24); border-radius:11px;
     padding:8px 12px; cursor:pointer; font-size:0.85rem; font-family:inherit; transition:border-color .15s, transform .1s;
   }
   button.action:hover:not(:disabled){border-color:var(--accent); transform:translateY(-1px);}
   button.action:disabled{opacity:0.35; cursor:not-allowed;}
-  button.primary{background:#0e7490; border-color:#22d3ee;}
-  button.warn{background:#78350f; border-color:#f59e0b;}
+  button.primary{background:linear-gradient(180deg,#12809c,#0c6179); border-color:rgba(125,211,252,0.4);}
+  button.warn{background:rgba(120,53,15,0.6); border-color:rgba(245,158,11,0.6);}
   label.small{font-size:0.8rem; color:var(--muted); display:block; margin-bottom:8px;}
   .overlay-msg{font-size:0.95rem; line-height:1.5; margin-bottom:8px;}
   .footer-row{display:flex; gap:8px; margin-top:4px; flex-wrap:wrap; align-items:center;}
@@ -1071,7 +1133,13 @@ window.addEventListener('beforeinstallprompt', function(e){
   .mp-steps button:disabled{opacity:0.4; cursor:not-allowed;}
   .mp-steps.p1 button{border-color:var(--p1);} .mp-steps.p2 button{border-color:var(--p2);}
   .mp-steps button.pose{background:#3f3352; border-color:#7c3aed; min-width:auto; padding:8px 12px;}
-  input[type=range]{width:100%; accent-color:var(--accent);}
+  input[type=range]{width:100%; accent-color:var(--accent); appearance:none; -webkit-appearance:none; height:26px; margin:0; background:none; cursor:pointer;}
+  input[type=range]::-webkit-slider-runnable-track{height:5px; border-radius:3px; background:rgba(148,163,184,0.32);}
+  input[type=range]::-moz-range-track{height:5px; border-radius:3px; background:rgba(148,163,184,0.32);}
+  input[type=range]::-moz-range-progress{height:5px; border-radius:3px; background:#e3c987;}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:20px; height:20px; margin-top:-7.5px; border-radius:50%; background:#fdf6e0; border:none; box-shadow:0 1px 4px rgba(0,0,0,0.5), 0 0 0 4px rgba(227,201,135,0.16);}
+  input[type=range]::-moz-range-thumb{width:20px; height:20px; border-radius:50%; background:#fdf6e0; border:none; box-shadow:0 1px 4px rgba(0,0,0,0.5);}
+  input[type=range]:focus-visible{outline:none;} input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--gold);}
   .mode-sel{flex:1; min-width:0;}
   .mode-sel.active{background:#6d28d9; border-color:#a78bfa;}
 
@@ -1193,14 +1261,14 @@ window.addEventListener('beforeinstallprompt', function(e){
     body.playing{padding:calc(8px + var(--sat)) 10px 8px;}
     #gear-btn{top:calc(8px + var(--sat)); right:8px; width:38px; height:38px; font-size:1rem;}
     /* Startbildschirm kompakt: alles ohne Scrollen auf einen Handy-Screen */
-    .hero{margin-bottom:8px;}
-    .hero h1{font-size:1.5rem;}
-    .hero-ring{width:62px; height:62px; margin-bottom:-4px;}
+    .hero{margin-bottom:6px;}
+    .hero h1{font-size:1.6rem;}
+    .hero-ring{width:68px; height:68px; margin-bottom:0;}
     .hero .tagline{font-size:0.8rem; margin-top:2px;}
     .app-version{font-size:0.62rem; margin-top:2px;}
     .tab-caption{font-size:0.62rem; margin:8px 2px 4px;}
     .mode-tabs{padding:3px; gap:3px;}
-    .mode-tab{padding:7px 8px; font-size:0.8rem;}
+    .mode-tab{padding:8px 6px; font-size:0.82rem;}
     .game-screen{gap:10px;}
     .game-head .stats-row{width:100%; padding-right:44px; font-size:0.79rem; gap:0 10px;}   /* rechts sitzt das Zahnrad */
     .sidebar{min-width:0; width:100%; max-width:100%;}
@@ -1216,9 +1284,11 @@ window.addEventListener('beforeinstallprompt', function(e){
     .dual-pads{gap:8px;}
     .intro{font-size:0.8rem; line-height:1.5;}
     /* Modus-Karussell kompakt: kleinere Vorschau, Beschreibung aus – Vorschau + Titel genügen */
-    .mode-card{padding:8px; gap:6px;}
-    .mc-preview{height:140px;}
-    .mc-title{font-size:1rem;}
+    .mode-card{padding:7px; gap:5px;}
+    .mc-preview{height:148px;}
+    .mc-title{font-size:1.05rem;}
+    .start-wege{margin-top:12px; gap:8px;}
+    .weg{padding:10px 11px; gap:9px;}
     .mc-desc{display:none;}
     /* zwei Kacheln je Zeile; Artwork + Stufe tragen das Thema */
     .diff-grid{grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;}
@@ -1226,7 +1296,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     .diff-carousel .diff-card{height:86px;}
     .diff-card b.stufe{font-size:1.5rem;}
     .diff-card span.ort{font-size:0.64rem;}
-    #start-screen .action{padding:8px 10px !important; font-size:0.78rem;}
+    /* Das Zahnrad steht fest oben rechts – im Menue darf dort kein Knopf liegen */
+    body:not(.playing) #online .mp-top{padding-right:44px; min-height:38px;}
     .dual-pads{gap:14px;}
     h1.serif{font-size:1.4rem;}
     /* Kreis-Gerangel: Kreis oben, beide Steuerspalten nebeneinander darunter → passt auf einen Screen. */
@@ -1243,6 +1314,12 @@ window.addEventListener('beforeinstallprompt', function(e){
     #onl-circle-wrap .mp-col{max-width:100% !important; width:100%;}
     #onl-steps{justify-content:center;}
   }
+  /* Niedrige Telefone: Kopf und Vorschau geben nach, damit alles ohne Scrollen passt */
+  @media (max-width:680px) and (max-height:740px){
+    .hero-ring{width:46px; height:46px;} .hero h1{font-size:1.4rem;} .hero .tagline{font-size:0.74rem; margin-top:0;} .app-version{margin-top:0;}
+    .mc-preview{height:122px;} .diff-carousel .diff-card{height:74px;} .tab-caption{margin:6px 2px 3px;} .mode-tab{padding:7px 6px;}
+    .start-wege{margin-top:9px;} .weg{padding:7px 11px;}
+  }
   @media (max-width: 380px){
     .mp-steps button{min-width:42px; min-height:44px; padding:6px 8px; font-size:0.95rem;}
   }
@@ -1250,22 +1327,51 @@ window.addEventListener('beforeinstallprompt', function(e){
 </head>
 <body>
 
+<!-- Alle Linien-Symbole der Menues und das Logo an einer Stelle; benutzt wird <use href="#i-…">.
+     Nicht auf display:none setzen – dann verlieren die Verlaeufe darin ihre Farbe. -->
+<svg id="symbole" width="0" height="0" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fdf6e0"/><stop offset="55%" stop-color="#e3c987"/><stop offset="100%" stop-color="#b08a45"/></linearGradient>
+    <radialGradient id="lg-glas" cx="36%" cy="30%" r="80%"><stop offset="0%" stop-color="#e2ecff" stop-opacity="0.2"/><stop offset="100%" stop-color="#93b4e8" stop-opacity="0.05"/></radialGradient>
+  </defs>
+  <!-- Das Logo: unter der Lupe liegt ein Raster, und ein Punkt haelt sich nicht daran. Der leere Ring
+       ist sein Platz, der goldene Punkt (.logo-punkt, im Markup daneben) steht woanders. -->
+  <symbol id="logo" viewBox="0 0 120 120">
+    <circle cx="52" cy="52" r="37" fill="url(#lg-glas)" stroke="url(#lg-gold)" stroke-width="4.5"/>
+    <path d="M84.5 84.5L103 103" stroke="url(#lg-gold)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M25 43A28.5 28.5 0 0 1 43 25" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity="0.45"/>
+    <g fill="#c3d0e4"><circle cx="37" cy="37" r="3.3"/><circle cx="52" cy="37" r="3.3"/><circle cx="67" cy="37" r="3.3"/><circle cx="37" cy="52" r="3.3"/><circle cx="67" cy="52" r="3.3"/><circle cx="37" cy="67" r="3.3"/><circle cx="52" cy="67" r="3.3"/><circle cx="67" cy="67" r="3.3"/></g>
+    <circle cx="52" cy="52" r="4" fill="none" stroke="#c3d0e4" stroke-width="1.3" opacity="0.65"/>
+  </symbol>
+  <symbol id="i-ton" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4V5.5L7.5 9.5Z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.7a7.6 7.6 0 0 1 0 10.6"/></symbol>
+  <symbol id="i-stumm" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4V5.5L7.5 9.5Z"/><path d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"/></symbol>
+  <symbol id="i-noten" viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></symbol>
+  <symbol id="i-vibration" viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.8 9v6M19.2 9v6"/></symbol>
+  <symbol id="i-lupe" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L20 20"/></symbol>
+  <symbol id="i-buch" viewBox="0 0 24 24"><path d="M5 18.5V6a2.5 2.5 0 0 1 2.5-2.5H19V16H7.5A2.5 2.5 0 0 0 5 18.5 2.5 2.5 0 0 0 7.5 21H19v-5"/></symbol>
+  <symbol id="i-feld" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></symbol>
+  <symbol id="i-racing" viewBox="0 0 24 24"><path d="M6 21V4.5M6 5h12l-2.6 3.7L18 12.4H6"/></symbol>
+  <symbol id="i-kreis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.7"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-schluessel" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="M11 12.6L19.5 4M15.5 8l3 3"/></symbol>
+  <symbol id="i-schloss" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.3v2"/></symbol>
+  <symbol id="i-handy" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M12 7.5v6M9.6 11.3l2.4 2.4 2.4-2.4"/></symbol>
+  <symbol id="i-online" viewBox="0 0 24 24"><rect x="3" y="6" width="7" height="12.5" rx="2"/><rect x="14" y="6" width="7" height="12.5" rx="2"/><path d="M8.5 3.2a6 6 0 0 1 7 0"/></symbol>
+  <symbol id="i-editor" viewBox="0 0 24 24"><path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle cx="14" cy="7" r="2.6"/><circle cx="10" cy="17" r="2.6"/></symbol>
+  <symbol id="i-zahnrad" viewBox="0 0 24 24"><path d="M10.21 5.34L10.55 2.81L13.45 2.81L13.79 5.34L15.45 6.02L17.47 4.48L19.52 6.53L17.98 8.55L18.66 10.21L21.19 10.55L21.19 13.45L18.66 13.79L17.98 15.45L19.52 17.47L17.47 19.52L15.45 17.98L13.79 18.66L13.45 21.19L10.55 21.19L10.21 18.66L8.55 17.98L6.53 19.52L4.48 17.47L6.02 15.45L5.34 13.79L2.81 13.45L2.81 10.55L5.34 10.21L6.02 8.55L4.48 6.53L6.53 4.48L8.55 6.02Z"/><circle cx="12" cy="12" r="2.9"/></symbol>
+  <symbol id="i-blume" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="2"/><path d="M12 6.5c-2.6-4.6 2.6-4.6 0 0M13.9 7.9c3.6-3.9 5.2 1 0 0M13.2 10.1c4.8 2.2.6 5.2 0 0M10.8 10.1c-.6 5.2-4.8 2.2 0 0M10.1 7.9c-5.2 1-3.6-3.9 0 0M12 11v10M12 18c-1-2.5-3-3.2-5-3 .3 2 2 3.5 5 3Z"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><path d="M3.5 16.5v-3.2l3-.8 2-4h6.5l3 4 2.5.8v3.2"/><circle cx="7.5" cy="16.8" r="2"/><circle cx="16.5" cy="16.8" r="2"/><path d="M9.5 16.8h5M11.7 8.5v4"/></symbol>
+  <symbol id="i-glimmen" viewBox="0 0 24 24"><path d="M11 4c.7 4.8 2.2 6.3 7 7-4.8.7-6.3 2.2-7 7-.7-4.8-2.2-6.3-7-7 4.8-.7 6.3-2.2 7-7ZM18.5 16c.3 1.7.8 2.2 2.5 2.5-1.7.3-2.2.8-2.5 2.5-.3-1.7-.8-2.2-2.5-2.5 1.7-.3 2.2-.8 2.5-2.5Z"/></symbol>
+  <symbol id="i-vogel" viewBox="0 0 24 24"><path d="M3 9c3.5-2 6.5-1 9 3 2.5-4 5.5-5 9-3-3.5.3-6.2 2.6-9 7.5C9.2 11.6 6.5 9.3 3 9Z"/></symbol>
+  <symbol id="i-planet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M7.3 13.8C4 15.8 2.5 17.5 3 18.4c1 1.7 6.3-.2 11.2-3.2S22.3 8 21.3 6.3c-.5-.9-2.5-.4-5.8 1.3"/></symbol>
+  <symbol id="i-pokal" viewBox="0 0 24 24"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0ZM7.5 5.5H4.2c0 3 1.3 4.7 3.8 5M16.5 5.5h3.3c0 3-1.3 4.7-3.8 5M12 13.5V17M8.5 20h7M9.8 20c0-2 1-3 2.2-3s2.2 1 2.2 3"/></symbol>
+  <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="M8.5 5.5l10 6.5-10 6.5Z" fill="currentColor"/></symbol>
+</svg>
+
 <!-- Willkommen-Gruss: Lupe, Name, Motto. Steht sichtbar im Markup, damit er wirklich
      als Erstes auf dem Schirm ist; das Skript direkt darunter raeumt ihn sofort weg,
      wenn der letzte Besuch noch nicht lange her ist. -->
 <div id="willkommen" role="dialog" aria-label="Willkommen" data-en-aria="Welcome">
-  <svg class="wk-lupe" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <linearGradient id="wk-brass" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#fef3c7"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/>
-      </linearGradient>
-      <filter id="wk-glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    </defs>
-    <line x1="74" y1="72" x2="103" y2="103" stroke="url(#wk-brass)" stroke-width="12" stroke-linecap="round"/>
-    <circle cx="52" cy="50" r="30" fill="rgba(191,227,240,0.12)" stroke="url(#wk-brass)" stroke-width="7" filter="url(#wk-glow)"/>
-    <circle cx="52" cy="50" r="30" fill="none" stroke="#fde68a" stroke-width="1.2" stroke-dasharray="3 7" opacity="0.85"/>
-    <circle cx="44" cy="42" r="7" fill="#ffffff" opacity="0.18"/>
-  </svg>
+  <svg class="wk-lupe" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#logo"/><circle class="logo-punkt" cx="59.2" cy="45" r="5.2" fill="#f7c948"/></svg>
   <h1>Regelsuche</h1>
   <p class="wk-motto serif" data-en="Work out the rules, rule the game.">Ermittel die Regeln, regel das Spiel.</p>
 </div>
@@ -1317,8 +1423,9 @@ window.addEventListener('beforeinstallprompt', function(e){
     </svg>
   </button>
 </div>
-<button id="gear-btn" aria-label="Einstellungen" data-en-aria="Settings">&#9881;</button>
-<button id="sound-fab" class="hidden" aria-label="Ton aktivieren" data-en-aria="Enable sound"><span class="sf-ic">&#128266;</span><span class="sf-tx" data-en="Sound on">Ton an</span></button>
+<button id="gear-btn" aria-label="Einstellungen" data-en-aria="Settings"><svg class="ik"><use href="#i-zahnrad"/></svg></button>
+<!-- Oben links im Menue: Ton an/aus. In einer Partie taucht er nur auf, solange der Browser den Ton sperrt. -->
+<button id="sound-fab" class="hidden"><svg class="ik"><use href="#i-ton"/></svg><span class="sf-tx" data-en="Sound on">Ton an</span></button>
 <div id="onl-conn" class="hidden"></div>
 
 <div id="start-screen">
@@ -1326,16 +1433,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     <svg class="hero-ring" id="hero-lupe" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"
          role="button" tabindex="0" aria-label="Anzeige ausblenden und den Hintergrund zeigen"
          data-en-aria="Hide the menu and show the background">
-      <defs>
-        <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fef3c7"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/>
-        </linearGradient>
-        <filter id="hglow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
-      <line x1="74" y1="72" x2="103" y2="103" stroke="url(#brass)" stroke-width="12" stroke-linecap="round"/>
-      <circle cx="52" cy="50" r="30" fill="rgba(191,227,240,0.12)" stroke="url(#brass)" stroke-width="7" filter="url(#hglow)"/>
-      <circle cx="52" cy="50" r="30" fill="none" stroke="#fde68a" stroke-width="1.2" stroke-dasharray="3 7" opacity="0.85"/>
-      <circle cx="44" cy="42" r="7" fill="#ffffff" opacity="0.18"/>
+      <use href="#logo"/><circle class="logo-punkt" cx="59.2" cy="45" r="5.2" fill="#f7c948"/>
     </svg>
     <h1>Regelsuche</h1>
     <div class="tagline serif" data-en="Work out the rules, rule the game.">Ermittel die Regeln, regel das Spiel.</div>
@@ -1343,7 +1441,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   </div>
 
   <!-- Reihenfolge ist bewusst so: jede Wahl blendet nur Bloecke UNTER sich ein/aus. -->
-  <div class="tab-caption" data-en="Mode <span class=&quot;cap-hint&quot;>&ndash; swipe to switch</span>">Modus <span class="cap-hint">&ndash; wischen zum Wechseln</span></div>
+  <div class="tab-caption" data-en="Mode">Modus</div>
   <div class="mode-carousel" id="mode-carousel">
     <div class="mode-card" data-mode="grid">
       <div class="mc-preview" data-prev="grid"></div>
@@ -1364,7 +1462,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   </div>
   <div class="mode-dots" id="mode-dots"></div>
 
-  <div class="tab-caption" id="diff-caption">Schwierigkeit <span class="cap-hint">&ndash; wischen zum W&auml;hlen</span></div>
+  <div class="tab-caption" id="diff-caption">Schwierigkeit</div>
   <div class="diff-carousel" id="diff-grid"></div>
   <div class="mode-dots" id="diff-dots"></div>
 
@@ -1400,9 +1498,9 @@ window.addEventListener('beforeinstallprompt', function(e){
       <button class="mode-tab" data-win="fewest" data-en="Fewest moves">Wenigste Z&uuml;ge</button>
     </div>
   </div>
-  <div style="text-align:center; margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-    <button class="action" id="open-online" style="background:#0e7490; border-color:#22d3ee; padding:10px 16px;" data-en="&#128241; Play online &ndash; two phones">&#128241; Online spielen &ndash; auf zwei Handys</button>
-    <button class="action" id="open-editor" style="background:#4c1d95; border-color:#a78bfa; padding:10px 16px;" data-en="&#128295; Editor mode &ndash; build your own rules">&#128295; Editor-Modus &ndash; eigene Regeln erstellen</button>
+  <div class="start-wege">
+    <button class="weg" id="open-online"><svg class="ik"><use href="#i-online"/></svg><span><b data-en="Play online">Online spielen</b><i data-en="on two phones">auf zwei Handys</i></span></button>
+    <button class="weg" id="open-editor"><svg class="ik"><use href="#i-editor"/></svg><span><b data-en="Editor">Editor</b><i data-en="build your own rules">eigene Regeln bauen</i></span></button>
   </div>
 </div>
 
@@ -1812,73 +1910,66 @@ window.addEventListener('beforeinstallprompt', function(e){
       <h2 data-en="Settings">Einstellungen</h2>
       <button class="modal-close" id="settings-close" aria-label="Schlie&szlig;en" data-en-aria="Close">&times;</button>
     </div>
-    <label class="small" style="margin:0 0 2px;"><span data-en="&#128266; Sound effects">&#128266; Soundeffekte</span>: <b id="sfx-val">100%</b></label>
-    <input type="range" id="opt-sfx" min="0" max="100" step="5" value="100" style="width:100%;">
-    <label class="small" style="margin:12px 0 2px;"><span data-en="&#127925; Background music">&#127925; Hintergrundmusik</span>: <b id="music-val">55%</b></label>
-    <input type="range" id="opt-music" min="0" max="100" step="5" value="55" style="width:100%;">
-    <label class="opt-zeile" id="opt-haptik-zeile">
-      <input type="checkbox" id="opt-haptik" checked>
-      <span data-en="&#128243; Vibration">&#128243; Vibration</span>
-    </label>
-    <label class="opt-zeile">
-      <input type="checkbox" id="opt-reveal" checked>
-      <span data-en="&#128269; Put the solution in the &#8220;?&#8221; panel">&#128269; Aufl&ouml;sung im „?"-Fenster zeigen</span>
-    </label>
-    <div class="opt-hilfe" data-en="Off: the &#8220;?&#8221; button only explains the controls. On: it also reveals the hidden rules &ndash; and turns orange as a warning. Never in adventure mode.">Aus: Der „?"-Knopf erkl&auml;rt nur die Steuerung. An: Er verr&auml;t zus&auml;tzlich die verborgenen Regeln &ndash; und wird zur Warnung orange. Im Abenteuer nie.</div>
-    <button class="action" id="sound-test" style="width:100%; margin-top:14px;" data-en="&#128264; Test sound">&#128264; Ton testen</button>
-    <div class="opt-hilfe hidden" id="sound-info" role="status"></div>
-    <button class="action" id="opt-pwa" style="width:100%; margin-top:8px;" data-en="&#128241; Add to home screen">&#128241; Auf den Startbildschirm</button>
-    <div class="opt-hilfe" data-en="Own icon, no browser frame &ndash; and it works without an internet connection.">Eigenes Symbol, kein Browser-Rahmen &ndash; und es l&auml;uft auch ohne Internet.</div>
+    <div class="opt-gruppe">
+      <div class="opt-titel"><svg class="ik" aria-hidden="true"><use href="#i-ton"/></svg><span data-en="Sound">Ton</span></div>
+      <label class="opt-zeile"><span data-en="Sound on">Ton an</span><input type="checkbox" class="schalter" id="opt-ton" checked></label>
+      <label class="opt-regler" for="opt-sfx"><span data-en="Sound effects">Soundeffekte</span><b id="sfx-val">100%</b></label>
+      <input type="range" id="opt-sfx" min="0" max="100" step="5" value="100">
+      <label class="opt-regler" for="opt-music"><span data-en="Background music">Hintergrundmusik</span><b id="music-val">55%</b></label>
+      <input type="range" id="opt-music" min="0" max="100" step="5" value="55">
+      <label class="opt-zeile" id="opt-haptik-zeile"><span data-en="Vibration">Vibration</span><input type="checkbox" class="schalter" id="opt-haptik" checked></label>
+      <button class="action opt-knopf" id="sound-test" data-en="Test sound">Ton testen</button>
+      <div class="opt-hilfe hidden" id="sound-info" role="status"></div>
+    </div>
 
-    <div class="nur-menue-hinweis opt-hilfe" style="margin:16px 0 0 0;" data-en="Rule options are hidden while a round is running &ndash; they only take effect from the next round anyway.">Regel-Optionen sind w&auml;hrend einer laufenden Partie ausgeblendet &ndash; sie gelten ohnehin erst ab der n&auml;chsten Runde.</div>
+    <div class="opt-gruppe">
+      <div class="opt-titel"><svg class="ik" aria-hidden="true"><use href="#i-buch"/></svg><span data-en="Help">Hilfe</span></div>
+      <label class="opt-zeile"><span data-en="Put the solution in the &#8220;?&#8221; panel">Aufl&ouml;sung im „?"-Fenster zeigen</span><input type="checkbox" class="schalter" id="opt-reveal" checked></label>
+      <div class="opt-hilfe" data-en="Off: the &#8220;?&#8221; button only explains the controls. On: it also reveals the hidden rules &ndash; and turns orange as a warning. Never in adventure mode.">Aus: Der „?"-Knopf erkl&auml;rt nur die Steuerung. An: Er verr&auml;t zus&auml;tzlich die verborgenen Regeln &ndash; und wird zur Warnung orange. Im Abenteuer nie.</div>
+      <button class="action opt-knopf" id="open-guide" data-en="How to play">Anleitung</button>
+    </div>
+
+    <div class="nur-menue-hinweis opt-hilfe" style="margin:14px 4px 0;" data-en="Rule options are hidden while a round is running &ndash; they only take effect from the next round anyway.">Regel-Optionen sind w&auml;hrend einer laufenden Partie ausgeblendet &ndash; sie gelten ohnehin erst ab der n&auml;chsten Runde.</div>
 
     <div class="opt-gruppe nur-menue">
-      <div class="opt-titel" data-en="&#128506; Field mode">&#128506; Feld-Modus</div>
-      <label class="opt-zeile">
-        <input type="checkbox" id="opt-grid-deathless" checked>
-        <span>Deathless</span>
-      </label>
+      <div class="opt-titel"><svg class="ik" aria-hidden="true"><use href="#i-feld"/></svg><span data-en="Field mode">Feld-Modus</span></div>
+      <label class="opt-zeile"><span>Deathless</span><input type="checkbox" class="schalter" id="opt-grid-deathless" checked></label>
       <div class="opt-hilfe" data-en="On: after a bomb or a dog you carry on from the start. Off: contact ends the round at once.">An: Nach einer Bombe oder einem Hund geht es vom Start weiter. Aus: Ber&uuml;hrung beendet die Partie sofort.</div>
     </div>
 
     <div class="opt-gruppe nur-menue">
-      <div class="opt-titel" data-en="&#127950; Racing mode">&#127950; Racing-Modus</div>
-      <label class="opt-zeile">
-        <input type="checkbox" id="opt-race-grid" checked>
-        <span data-en="Grid based">K&auml;stchenbasiert</span>
-      </label>
+      <div class="opt-titel"><svg class="ik" aria-hidden="true"><use href="#i-racing"/></svg><span data-en="Racing mode">Racing-Modus</span></div>
+      <label class="opt-zeile"><span data-en="Grid based">K&auml;stchenbasiert</span><input type="checkbox" class="schalter" id="opt-race-grid" checked></label>
       <div class="opt-hilfe" data-en="On: the car hops from cell to cell. Off: free driving &ndash; the car moves as long as you hold the key.">An: Das Auto springt von K&auml;stchen zu K&auml;stchen. Aus: freie Fahrt &ndash; das Auto f&auml;hrt, solange du die Taste h&auml;ltst.</div>
-      <label class="opt-zeile">
-        <input type="checkbox" id="opt-race-endless">
-        <span data-en="Endless">Endlos</span>
-      </label>
+      <label class="opt-zeile"><span data-en="Endless">Endlos</span><input type="checkbox" class="schalter" id="opt-race-endless"></label>
       <div class="opt-hilfe" data-en="Off: after 2:30 of driving a finish line comes in &ndash; drive through it and you have won. On: the track never ends.">Aus: Nach 2:30 Fahrzeit kommt eine Ziellinie &ndash; wer sie durchf&auml;hrt, hat gewonnen. An: Die Strecke h&ouml;rt nie auf.</div>
     </div>
 
     <div class="opt-gruppe">
-      <div class="opt-titel" data-en="&#11093; Circle mode">&#11093; Kreis-Modus</div>
-      <label class="opt-zeile nur-menue">
-        <input type="checkbox" id="opt-circle-deathless">
-        <span>Deathless</span>
-      </label>
+      <div class="opt-titel"><svg class="ik" aria-hidden="true"><use href="#i-kreis"/></svg><span data-en="Circle mode">Kreis-Modus</span></div>
+      <label class="opt-zeile nur-menue"><span>Deathless</span><input type="checkbox" class="schalter" id="opt-circle-deathless"></label>
       <div class="opt-hilfe nur-menue" data-en="On: no lives and no heart fields &ndash; you get as many moves as you like.">An: ohne Herzen und ohne Herzfelder &ndash; du hast beliebig viele Z&uuml;ge.</div>
-      <label class="small" style="margin:12px 0 2px; display:block;"><span data-en="Animation speed">Animations-Tempo</span>: <b class="speed-val">1&times;</b></label>
-      <input type="range" class="speed-slider" min="0.25" max="3" step="0.25" value="1" style="width:100%;">
-      <div class="opt-hilfe" style="margin-left:0;" data-en="How fast figure and rings turn. It also scales the walking animation in field mode.">Wie schnell Figur und Ringe drehen. Skaliert nebenbei auch die Laufanimation im Feld-Modus.</div>
+      <label class="opt-regler"><span data-en="Animation speed">Animations-Tempo</span><b class="speed-val">1&times;</b></label>
+      <input type="range" class="speed-slider" min="0.25" max="3" step="0.25" value="1" aria-label="Animations-Tempo" data-en-aria="Animation speed">
+      <div class="opt-hilfe" data-en="How fast figure and rings turn. It also scales the walking animation in field mode.">Wie schnell Figur und Ringe drehen. Skaliert nebenbei auch die Laufanimation im Feld-Modus.</div>
     </div>
 
     <div class="opt-gruppe" id="boni-block">
-      <div class="opt-titel" data-en="&#128273; Unlocks">&#128273; Freischaltungen</div>
-      <div class="opt-hilfe" style="margin-left:0;" data-en="Finish an adventure run and you get a password. Enter it here to unlock its bonus &ndash; afterwards you can switch it on and off freely.">Bestehst du einen Abenteuer-Lauf, bekommst du ein Passwort. Hier eingegeben schaltet es seinen Bonus frei &ndash; danach kannst du ihn frei an- und abschalten.</div>
-      <div class="btn-row" style="margin-top:8px;">
-        <input id="bonus-pw" class="ed-inp" style="flex:1;" placeholder="Passwort" data-en-ph="Password" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="opt-titel"><svg class="ik" aria-hidden="true"><use href="#i-schluessel"/></svg><span data-en="Unlocks">Freischaltungen</span></div>
+      <div class="opt-hilfe" data-en="Finish an adventure run and you get a password. Enter it here to unlock its bonus &ndash; afterwards you can switch it on and off freely.">Bestehst du einen Abenteuer-Lauf, bekommst du ein Passwort. Hier eingegeben schaltet es seinen Bonus frei &ndash; danach kannst du ihn frei an- und abschalten.</div>
+      <div class="btn-row" style="margin-top:10px;">
+        <input id="bonus-pw" class="ed-inp" style="flex:1; min-width:0;" placeholder="Passwort" data-en-ph="Password" autocomplete="off" autocapitalize="off" spellcheck="false">
         <button class="action" id="bonus-ok" data-en="Redeem">Einl&ouml;sen</button>
       </div>
-      <div id="bonus-msg" class="opt-hilfe" style="margin-left:0;"></div>
+      <div id="bonus-msg" class="opt-hilfe" role="status"></div>
       <div id="bonus-liste"></div>
     </div>
 
-    <button class="action" id="open-guide" style="width:100%; margin-top:16px;" data-en="&#128218; How to play">&#128218; Anleitung</button>
+    <div class="opt-gruppe">
+      <div class="opt-titel"><svg class="ik" aria-hidden="true"><use href="#i-handy"/></svg><span>App</span></div>
+      <div class="opt-hilfe" data-en="Own icon, no browser frame &ndash; and it works without an internet connection.">Eigenes Symbol, kein Browser-Rahmen &ndash; und es l&auml;uft auch ohne Internet.</div>
+      <button class="action opt-knopf" id="opt-pwa" data-en="Add to home screen">Auf den Startbildschirm</button>
+    </div>
   </div>
 </div>
 
@@ -2200,56 +2291,39 @@ window.addEventListener('beforeinstallprompt', function(e){
     + `<path d="M18.6 1.4 L19.2 4 L18.6 5 L18 4 Z" fill="#fde68a"/></g>`
     + `</svg>`; }
 
-  // Auto von oben gesehen (Front oben) – für Racing-Modus und Vorschau
-  // ---- Garten-Bonus: die tanzende Blume ----
-  // Zwei Tanzposen liegen uebereinander im selben SVG; die CSS-Animation blendet im
-  // Halbsekundentakt zwischen ihnen um. Dadurch tanzen alle Blumen im Gleichtakt, ohne Timer.
+  // Garten-Bonus: die tanzende Blume. Bewegt wird sie per CSS (.blume-tanz/-kopf/-blatt), ohne Timer.
   // Der Schal am Stiel nimmt currentColor an – nur so bleiben im Duell beide Seiten unterscheidbar.
+  // dir wie bei allen Figuren: 0 = von hinten, 2 = von vorn, 1/3 = Profil. Die Wurzelfuesse tragen
+  // fig-leg und laufen damit mit der Schrittanimation des Feld-Modus.
   function blumeInner(dir){
-    const stiel='#3f8f43', blatt='#4ade80', blattD='#1f9d55',
-          kern='#fde68a', kernD='#f59e0b', petal='#f472b6', petalD='#db2777', dark='#3f2d16';
-    const profil = (dir===1 || dir===3);            // links/rechts: echte Seitenansicht
-    const koerper=(p)=>{
-      const nl = p===0 ? 'rotate(-30 8.6 14.2)' : 'rotate(4 8.6 14.2)';
-      const nr = p===0 ? 'rotate(-4 15.4 14.2)' : 'rotate(30 15.4 14.2)';
-      let s=`<path d="M12 19 Q${p===0?'10.7':'13.3'} 14.4 12 10.6" stroke="${stiel}" stroke-width="1.7" fill="none" stroke-linecap="round"/>`;
-      if(profil){
-        // Im Profil zeigt das hintere Blatt nach hinten, das vordere ist stark verkuerzt
-        s+=`<ellipse cx="8.4" cy="14.3" rx="3.4" ry="1.35" fill="${blatt}" stroke="${blattD}" stroke-width="0.4" transform="${p===0?'rotate(-22 8.4 14.3)':'rotate(-2 8.4 14.3)'}"/>`
-          +`<ellipse cx="14.6" cy="14.6" rx="1.7" ry="0.95" fill="${blattD}" transform="${p===0?'rotate(6 14.6 14.6)':'rotate(26 14.6 14.6)'}"/>`;
-      } else {
-        s+=`<ellipse cx="8.6" cy="14.2" rx="3.1" ry="1.45" fill="${blatt}" stroke="${blattD}" stroke-width="0.4" transform="${nl}"/>`
-          +`<ellipse cx="15.4" cy="14.2" rx="3.1" ry="1.45" fill="${blatt}" stroke="${blattD}" stroke-width="0.4" transform="${nr}"/>`;
-      }
-      s+=`<rect x="${profil?'10.6':'10.2'}" y="11.4" width="${profil?'3.0':'3.6'}" height="1.5" rx="0.75" fill="currentColor"/>`;
-      if(profil){
-        // Bluetenblaetter faechern nach hinten weg, die Scheibe steht hochkant
-        [200,238,270,302,340].forEach(a=>{
-          s+=`<ellipse cx="12" cy="4.9" rx="1.6" ry="2.5" fill="${a===270?petalD:petal}" stroke="${petalD}" stroke-width="0.35" transform="rotate(${a} 12 8)"/>`;
-        });
-        s+=`<ellipse cx="12.8" cy="8" rx="1.95" ry="2.7" fill="${kern}" stroke="${kernD}" stroke-width="0.5"/>`
-          +`<circle cx="13.5" cy="7.4" r="0.5" fill="${dark}"/>`
-          +`<path d="M13.15 9 Q13.95 9.6 14.35 8.85" stroke="${dark}" stroke-width="0.45" fill="none" stroke-linecap="round"/>`;
-      } else {
-        for(let i=0;i<6;i++) s+=`<ellipse cx="12" cy="4.7" rx="1.85" ry="2.7" fill="${petal}" stroke="${petalD}" stroke-width="0.35" transform="rotate(${i*60} 12 8)"/>`;
-        s+=`<circle cx="12" cy="8" r="2.7" fill="${kern}" stroke="${kernD}" stroke-width="0.5"/>`;
-        if(dir!==0){                                 // von hinten sieht man kein Gesicht
-          s+=`<circle cx="11.05" cy="7.5" r="0.5" fill="${dark}"/><circle cx="12.95" cy="7.5" r="0.5" fill="${dark}"/>`
-            +`<path d="M11.1 8.85 Q12 9.75 12.9 8.85" stroke="${dark}" stroke-width="0.45" fill="none" stroke-linecap="round"/>`;
-        }
-      }
-      return s;
-    };
-    // Wurzelfuesse tragen die vorhandene Laufanimation des Feld-Modus mit
-    // Im Profil stehen die Wurzelfuesse hintereinander statt nebeneinander
-    const fx = profil ? [10.1, 11.7] : [9.2, 12.5];
-    const fuesse=`<rect class="fig-leg l" x="${fx[0]}" y="18.4" width="2.3" height="4.8" rx="1.15" fill="${stiel}"/>`
-                +`<rect class="fig-leg r" x="${fx[1]}" y="18.4" width="2.3" height="4.8" rx="1.15" fill="${stiel}"/>`;
-    const inner=fuesse
-      + `<g class="blume-p1" transform="rotate(-6 12 22)">${koerper(0)}</g>`
-      + `<g class="blume-p2" transform="rotate(6 12 22)">${koerper(1)}</g>`;
-    return dir===3 ? `<g transform="translate(24,0) scale(-1,1)">${inner}</g>` : inner;
+    const k='bl'+(++bildNr), profil=(dir===1||dir===3), dunkel='#4a2b12';
+    const verl=`<defs><linearGradient id="${k}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe4ef"/><stop offset="55%" stop-color="#f9a8c9"/><stop offset="100%" stop-color="#dd5b93"/></linearGradient>`
+      + `<radialGradient id="${k}k" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#fff3c4"/><stop offset="100%" stop-color="#eda928"/></radialGradient>`
+      + `<linearGradient id="${k}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8fd694"/><stop offset="100%" stop-color="#2f7d43"/></linearGradient></defs>`;
+    const blatt=(w,op)=>`<path d="M12 8C9.4 5.9 9.7 1.8 12 0.9C14.3 1.8 14.6 5.9 12 8Z" fill="url(#${k}b)" stroke="#b83a72" stroke-width="0.25" opacity="${op||1}" transform="rotate(${w} 12 8)"/>`;
+    let kopf='';
+    if(profil){
+      [205,240,275,310,342].forEach(w=>{ kopf+=blatt(w); });          // Bluetenblaetter faechern nach hinten weg
+      kopf+=`<ellipse cx="12.7" cy="8" rx="2" ry="2.7" fill="url(#${k}k)" stroke="#b97814" stroke-width="0.3"/>`
+        + `<circle cx="13.5" cy="7.4" r="0.48" fill="${dunkel}"/><path d="M13.1 9Q13.9 9.5 14.3 8.8" stroke="${dunkel}" stroke-width="0.42" fill="none" stroke-linecap="round"/>`;
+    } else {
+      for(let i=0;i<8;i++) kopf+=blatt(22.5+i*45,0.75);                // hintere Reihe, dann die vordere darueber
+      for(let i=0;i<8;i+=2) kopf+=blatt(i*45);
+      kopf+=`<circle cx="12" cy="8" r="2.6" fill="url(#${k}k)" stroke="#b97814" stroke-width="0.3"/>`;
+      if(dir!==0) kopf+=`<circle cx="11.05" cy="7.6" r="0.46" fill="${dunkel}"/><circle cx="12.95" cy="7.6" r="0.46" fill="${dunkel}"/>`
+        + `<path d="M11 8.7Q12 9.7 13 8.7" stroke="${dunkel}" stroke-width="0.42" fill="none" stroke-linecap="round"/>`;
+    }
+    const bl=`<g class="blume-blatt l"><path d="M11.9 18.8C9.8 15.6 7 15 4.7 16C6 18.9 9 20 11.9 18.8Z" fill="url(#${k}g)" stroke="#1f5c30" stroke-width="0.25"/></g>`;
+    const br=profil ? `<g class="blume-blatt r"><path d="M12.1 18.8C13 17 14.6 16.5 16 17.2C15.3 18.9 13.7 19.5 12.1 18.8Z" fill="#2f7d43"/></g>`
+                    : `<g class="blume-blatt r"><path d="M12.1 18.8C14.2 15.6 17 15 19.3 16C18 18.9 15 20 12.1 18.8Z" fill="url(#${k}g)" stroke="#1f5c30" stroke-width="0.25"/></g>`;
+    const fx=profil?[10.1,11.7]:[9.3,12.4];                            // im Profil stehen die Fuesse hintereinander
+    const inner=verl+fx.map((x,i)=>`<rect class="fig-leg ${i?'r':'l'}" x="${x}" y="18.4" width="2.2" height="4.8" rx="1.1" fill="#3a8a4b"/>`).join('')
+      + `<g class="blume-tanz"><path d="M12 21C11.4 18 12.4 15 12 11" stroke="#3f9150" stroke-width="1.5" fill="none" stroke-linecap="round"/>${bl}${br}`
+      + `<g class="blume-kopf"><g transform="translate(2.16 1) scale(0.82)">${kopf}</g></g>`
+      + `<path d="M9.9 13.7Q12 14.9 14.1 13.7L14.3 15.2Q12 16.4 9.7 15.2ZM13 15.4L15.3 15.1L15.8 18L14.1 17.8Z" fill="currentColor" stroke="rgba(8,14,28,0.45)" stroke-width="0.25"/></g>`;
+    return (dir===3 ? `<g transform="translate(24,0) scale(-1,1)">${inner}</g>` : inner);
   }
+  let bildNr=0;                                        // laufende Nummer fuer die Verlaufs-Kennungen je Bild
   function blumeSvg(dir){ return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">${blumeInner(dir==null?2:dir)}</svg>`; }
   function gartenBlume(){ return bonusAn('garten'); }
 
@@ -2257,44 +2331,33 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Das Auto von der Seite, Sherlock am Steuer (vorne rechts, es faehrt nach rechts), die Katze
   // hinten. Die Raeder tragen die Klasse `rad` und drehen sich per CSS.
   function autoSeiteSvg(){
-    const rot='#e11d48', rotD='#9f1239', glas='#7dd3fc', reifen='#111827', felge='#94a3b8',
-          haut='#f0d0ab', hut='#6b4726', hutD='#4a3018', katze='#38bdf8', dunkel='#0b1220';
-    return `<svg viewBox="0 0 200 104" xmlns="http://www.w3.org/2000/svg">`
-      + `<ellipse cx="100" cy="95" rx="78" ry="6" fill="rgba(0,0,0,0.35)"/>`
-      // Karosserie
-      + `<path d="M16 78 Q14 56 34 52 L58 50 Q74 26 106 25 Q142 24 156 50 L178 56 Q188 60 186 78 Z" fill="${rot}"/>`
-      + `<path d="M16 78 Q14 56 34 52 L58 50 Q74 26 106 25 Q142 24 156 50 L178 56 Q188 60 186 78 Z" fill="none" stroke="${rotD}" stroke-width="2"/>`
-      + `<path d="M18 74 L184 74" stroke="${rotD}" stroke-width="1.6" opacity="0.7"/>`
+    const haut='#f0d0ab', hut='#6b4726', hutD='#4a3018', katze='#8fc4e8', dunkel='#0b1220';
+    const form='M13 78C11 66 15 57 31 54L56 50.5C68 33 82 25 108 25C132 25 146 34 157 50L178 54.5C188 57 190 66 187 78Z';
+    const rad=x=>`<circle cx="${x}" cy="79" r="15" fill="#0d1424"/><circle cx="${x}" cy="79" r="10.5" fill="#1d2740" stroke="#cbd5e1" stroke-width="1.4"/>`
+      + `<g class="rad"><circle cx="${x}" cy="79" r="9" fill="none"/>`+[0,72,144,216,288].map(w=>`<path d="M${x} 77.5V70.5" stroke="#cbd5e1" stroke-width="2.6" stroke-linecap="round" transform="rotate(${w} ${x} 79)"/>`).join('')+`<circle cx="${x}" cy="79" r="2.4" fill="#fdf6e0"/></g>`;
+    return `<svg viewBox="0 0 200 104" xmlns="http://www.w3.org/2000/svg"><defs>`
+      + `<linearGradient id="as-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff8197"/><stop offset="45%" stop-color="#e11d48"/><stop offset="100%" stop-color="#7f1130"/></linearGradient>`
+      + `<linearGradient id="as-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d9f1ff"/><stop offset="100%" stop-color="#4f8db3"/></linearGradient>`
+      + `<linearGradient id="as-s"><stop offset="0" stop-color="#fdf0c4" stop-opacity="0.55"/><stop offset="1" stop-color="#fdf0c4" stop-opacity="0"/></linearGradient></defs>`
+      + `<ellipse cx="100" cy="95" rx="84" ry="5" fill="rgba(0,0,0,0.38)"/>`
+      + `<path d="M187 62L200 55V82L187 70Z" fill="url(#as-s)"/>`
+      + `<path d="${form}" fill="url(#as-l)"/>`
+      + `<path d="M31 55.5L57 52C69 35 84 27.5 108 27.5C131 27.5 145 36 156 51.5L177 56" fill="none" stroke="#ffd7de" stroke-width="1.3" opacity="0.7"/>`
       // Fenster: hinten die Katze, vorne Sherlock
-      + `<path d="M64 48 Q76 31 98 30 L98 48 Z" fill="${glas}" opacity="0.85"/>`
-      + `<path d="M104 30 Q134 30 148 48 L104 48 Z" fill="${glas}" opacity="0.85"/>`
-      // Katze hinten
-      + `<g><circle cx="84" cy="41" r="7.4" fill="${katze}"/>`
-      +   `<path d="M77.6 36.4 L76.4 30.4 L82 34.2 Z" fill="${katze}"/>`
-      +   `<path d="M90.4 36.4 L91.6 30.4 L86 34.2 Z" fill="${katze}"/>`
-      +   `<circle cx="81.4" cy="41" r="1.15" fill="${dunkel}"/><circle cx="86.6" cy="41" r="1.15" fill="${dunkel}"/>`
-      +   `<path d="M83.4 44 L84.6 44" stroke="${dunkel}" stroke-width="1.2" stroke-linecap="round"/></g>`
-      // Sherlock vorne, mit Deerstalker
-      + `<g><circle cx="126" cy="42" r="7.6" fill="${haut}"/>`
-      +   `<circle cx="129.4" cy="41.6" r="1.15" fill="${dunkel}"/>`
-      +   `<path d="M130.6 45 Q132.6 45.8 131.4 47" stroke="#33261a" stroke-width="0.9" fill="none"/>`
-      +   `<path d="M119.2 37.2 Q126 30.6 132.8 37.2 Z" fill="${hut}"/>`
-      +   `<rect x="116.6" y="36.2" width="18.8" height="3.1" rx="1.55" fill="${hutD}"/></g>`
-      // Scheinwerfer und Rueckleuchte
-      + `<path d="M182 62 q6 4 0 9" fill="#fde68a"/>`
-      + `<path d="M18 62 q-5 4 0 9" fill="#fca5a5"/>`
-      // Raeder
-      + `<circle cx="58" cy="79" r="15" fill="${reifen}"/><circle cx="146" cy="79" r="15" fill="${reifen}"/>`
-      + `<g class="rad"><circle cx="58" cy="79" r="7" fill="${felge}"/>`
-      +   `<path d="M58 72 L58 86 M51 79 L65 79 M53 74 L63 84 M63 74 L53 84" stroke="${reifen}" stroke-width="1.6"/></g>`
-      + `<g class="rad"><circle cx="146" cy="79" r="7" fill="${felge}"/>`
-      +   `<path d="M146 72 L146 86 M139 79 L153 79 M141 74 L151 84 M151 74 L141 84" stroke="${reifen}" stroke-width="1.6"/></g>`
-      + `</svg>`;
+      + `<path d="M65 49.5C75 36.5 85 31 99 30.5V49.5Z" fill="url(#as-g)"/><path d="M104 30.5C126 30.5 138 37 147.5 49.5H104Z" fill="url(#as-g)"/>`
+      + `<g><circle cx="85" cy="42" r="7.2" fill="${katze}"/><path d="M78.8 38L77.8 31.6L83.2 35.3ZM91.2 38L92.2 31.6L86.8 35.3Z" fill="${katze}"/>`
+      +   `<circle cx="82.6" cy="42" r="1.1" fill="${dunkel}"/><circle cx="87.6" cy="42" r="1.1" fill="${dunkel}"/><path d="M84 45Q85.1 46 86.2 45" stroke="${dunkel}" stroke-width="0.9" fill="none" stroke-linecap="round"/></g>`
+      + `<g><circle cx="126" cy="42.5" r="7.2" fill="${haut}"/><circle cx="129.4" cy="42" r="1.1" fill="${dunkel}"/><path d="M129.8 45.8Q131.4 46.2 131.3 44.8" stroke="#33261a" stroke-width="0.9" fill="none" stroke-linecap="round"/>`
+      +   `<path d="M118.8 38C119.5 30.5 132.5 30.5 133.2 38Z" fill="${hut}"/><rect x="116.4" y="36.8" width="19.4" height="2.8" rx="1.4" fill="${hutD}"/></g>`
+      + `<path d="M70 49.5L82 33M110 49.5L122 31.5" stroke="#fff" stroke-width="2.2" opacity="0.28"/>`
+      // Tuerfuge, Griff, Zierleiste, Leuchten
+      + `<path d="M101.5 30.5V74M60 52C62 60 62 68 60 74" fill="none" stroke="#5c0d24" stroke-width="1" opacity="0.75"/><path d="M106 56H113" stroke="#ffd7de" stroke-width="1.8" stroke-linecap="round"/>`
+      + `<path d="M15 72.5H186" stroke="#fdf6e0" stroke-width="1.1" opacity="0.45"/><path d="M181 60C186 61 188 65 187.5 69L181 67.5Z" fill="#fff4cf"/><path d="M15.5 61C13.5 63 13 66 13 69L18.5 67.5V60.3Z" fill="#ffb3b3"/>`
+      + rad(56)+rad(147)+'</svg>';
   }
 
   // Verlaeufe brauchen Kennungen. Jedes Bild bekommt eigene: zeigten mehrere auf dieselbe, verschwaende
   // die Farbe, sobald das erste davon (etwa die Vorschau) ausgeblendet ist.
-  let bildNr=0;
   const verlauf=(id,farben)=>`<linearGradient id="${id}">${farben.map((f,i)=>`<stop offset="${Math.round(100*i/(farben.length-1))}%" stop-color="${f}"/>`).join('')}</linearGradient>`;
   function carSvg(){ const k='rc'+(++bildNr);
     return `<svg viewBox="0 0 24 34" xmlns="http://www.w3.org/2000/svg"><defs>${verlauf(k,['#881337','#f43f5e','#fb7185','#e11d48','#7f1130'])}${verlauf(k+'g',['#0c4a6e','#7dd3fc','#e0f2fe','#38bdf8','#0c4a6e'])}</defs>`
@@ -2568,16 +2631,17 @@ window.addEventListener('beforeinstallprompt', function(e){
       } else if(mode==='adventure'){
         // Kein Spielbild, sondern die drei Etappen als Symbolkette – der Modus IST die Abfolge.
         const k=el('div','ab-vorschau');
-        k.innerHTML=`<span class="ab-et">&#128506;</span><span class="ab-pfeil">&rsaquo;</span>`
-          + `<span class="ab-et">&#127950;</span><span class="ab-pfeil">&rsaquo;</span>`
-          + `<span class="ab-et">&#11093;</span>`;
+        k.innerHTML=`<span class="ab-et">${ik('feld')}</span><span class="ab-pfeil">&rsaquo;</span>`
+          + `<span class="ab-et">${ik('racing')}</span><span class="ab-pfeil">&rsaquo;</span>`
+          + `<span class="ab-et">${ik('kreis')}</span>`;
         inner.appendChild(k);
       } else {
         demo=buildRacePreview(inner, raceFrei());
       }
     }catch(e){ console.warn('Vorschau fehlgeschlagen:', mode, e); }
-    // "Start" liegt ueber dem Vorschaubild – blendet langsam auf und wieder weg (3-s-Takt)
-    const badge=el('div','mc-start'); badge.textContent='Start'; host.appendChild(badge);
+    // „Start" steht unter dem Bild neben dem Titel – dort verdeckt es nichts
+    const titel=host.parentElement && host.parentElement.querySelector('.mc-body');
+    if(titel && !titel.querySelector('.mc-start')){ const b=el('div','mc-start'); b.innerHTML=ik('pfeil')+'Start'; titel.appendChild(b); }
     if(demo){ demo.host=host; demo.mode=mode; previewDemos.push(demo); }
     requestAnimationFrame(()=>previewFit(host, inner, mode));
     setTimeout(()=>previewFit(host, inner, mode), 150);
@@ -2620,8 +2684,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     office: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="of" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e6ebf2"/><stop offset="100%" stop-color="#b3bfd0"/></linearGradient></defs><rect width="400" height="300" fill="url(#of)"/><rect x="40" y="40" width="150" height="112" fill="#cfe0f0"/><rect x="40" y="40" width="150" height="112" fill="none" stroke="#8fa0b5" stroke-width="4"/><line x1="115" y1="40" x2="115" y2="152" stroke="#8fa0b5" stroke-width="3"/><line x1="40" y1="96" x2="190" y2="96" stroke="#8fa0b5" stroke-width="3"/><rect x="0" y="210" width="400" height="90" fill="#c9a878"/><rect x="0" y="204" width="400" height="9" fill="#e0c79c"/><rect x="248" y="150" width="92" height="58" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="3"/><rect x="289" y="208" width="10" height="12" fill="#94a3b8"/><rect x="60" y="220" width="46" height="34" fill="#ffffff" transform="rotate(-8 83 237)"/><rect x="128" y="224" width="46" height="34" fill="#f8fafc" transform="rotate(6 151 241)"/><rect x="360" y="182" width="24" height="28" fill="#9aa3af"/><circle cx="372" cy="178" r="14" fill="#5aa346"/></svg>`,
     night: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="ni" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a0d16"/><stop offset="100%" stop-color="#160304"/></linearGradient></defs><rect width="400" height="300" fill="url(#ni)"/><polygon points="200,80 108,300 176,300" fill="#ef4444" opacity="0.28"/><polygon points="200,80 292,300 224,300" fill="#f43f5e" opacity="0.26"/><circle cx="200" cy="55" r="26" fill="#dc2626"/><g stroke="#160304" stroke-width="1.2"><line x1="174" y1="55" x2="226" y2="55"/><line x1="200" y1="29" x2="200" y2="81"/><line x1="182" y1="37" x2="218" y2="73"/><line x1="218" y1="37" x2="182" y2="73"/></g><rect x="36" y="120" width="96" height="9" rx="4" fill="#ef4444"/><rect x="48" y="140" width="72" height="6" rx="3" fill="#f87171"/><circle cx="332" cy="150" r="11" fill="#fb7185"/><circle cx="332" cy="150" r="19" fill="none" stroke="#f43f5e" stroke-width="2" opacity="0.7"/><path d="M320 208 L344 208 L332 230 Z" fill="#fca5a5" opacity="0.9"/><line x1="332" y1="230" x2="332" y2="256" stroke="#fca5a5" stroke-width="2"/><line x1="322" y1="256" x2="342" y2="256" stroke="#fca5a5" stroke-width="2"/><circle cx="327" cy="204" r="3" fill="#fee2e2"/></svg>`,
     graveyard: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1b2331"/><stop offset="60%" stop-color="#111722"/><stop offset="100%" stop-color="#080b10"/></linearGradient><radialGradient id="gymoon" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#eef2f7" stop-opacity="0.5"/><stop offset="100%" stop-color="#eef2f7" stop-opacity="0"/></radialGradient><linearGradient id="gystone" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9aa4b4"/><stop offset="100%" stop-color="#59637255"/></linearGradient></defs><rect width="400" height="300" fill="url(#gy)"/><circle cx="330" cy="44" r="52" fill="url(#gymoon)"/><circle cx="330" cy="44" r="24" fill="#e8eef6"/><circle cx="321" cy="37" r="5" fill="#cfd8e3" opacity="0.55"/><g fill="#aab4c4"><circle cx="52" cy="34" r="1.6"/><circle cx="128" cy="24" r="1.3"/><circle cx="208" cy="44" r="1.5"/><circle cx="262" cy="22" r="1.2"/><circle cx="378" cy="86" r="1.3"/></g><g transform="translate(0,-46)"><ellipse cx="200" cy="298" rx="330" ry="72" fill="#1d242e"/><ellipse cx="200" cy="306" rx="330" ry="60" fill="#252d38"/><g stroke="#080c12" stroke-width="7" fill="none" stroke-linecap="round"><path d="M64 262 L64 150"/><path d="M64 188 L36 158"/><path d="M64 172 L94 142"/><path d="M64 216 L34 200"/><path d="M64 202 L90 182"/></g><g><rect x="110" y="198" width="54" height="80" rx="27" fill="url(#gystone)"/><rect x="110" y="198" width="54" height="80" rx="27" fill="none" stroke="#39424f" stroke-width="3"/><rect x="133" y="216" width="9" height="38" rx="2.5" fill="#39424f"/><rect x="120" y="228" width="35" height="9" rx="2.5" fill="#39424f"/></g><g><rect x="194" y="216" width="48" height="62" rx="24" fill="url(#gystone)"/><rect x="194" y="216" width="48" height="62" rx="24" fill="none" stroke="#39424f" stroke-width="3"/><text x="218" y="252" font-family="Georgia,serif" font-size="19" font-weight="700" fill="#39424f" text-anchor="middle">RIP</text></g><g><rect x="286" y="188" width="14" height="92" rx="3" fill="url(#gystone)"/><rect x="264" y="214" width="58" height="14" rx="3" fill="url(#gystone)"/><rect x="286" y="188" width="14" height="92" rx="3" fill="none" stroke="#39424f" stroke-width="2.5"/><rect x="264" y="214" width="58" height="14" rx="3" fill="none" stroke="#39424f" stroke-width="2.5"/></g><g fill="#05070a"><ellipse cx="352" cy="254" rx="15" ry="9"/><circle cx="364" cy="244" r="6"/><path d="M369 242 l9 2 l-9 3 z"/><path d="M341 250 q-11 -7 -3 12 z"/></g><g fill="#c8d2e0" opacity="0.10"><ellipse cx="120" cy="250" rx="105" ry="12"/><ellipse cx="300" cy="266" rx="120" ry="10"/></g></g></svg>`,
-    space: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#151f5e"/><stop offset="55%" stop-color="#0b1440"/><stop offset="100%" stop-color="#060a22"/></linearGradient><radialGradient id="spsun" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="45%" stop-color="#fbbf24" stop-opacity="0.8"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient><radialGradient id="spneb" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#6d28d9" stop-opacity="0.5"/><stop offset="100%" stop-color="#6d28d9" stop-opacity="0"/></radialGradient><radialGradient id="spneb2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.4"/><stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/></radialGradient><linearGradient id="sppl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient><linearGradient id="sppl2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><rect width="400" height="300" fill="url(#sp)"/><ellipse cx="96" cy="228" rx="170" ry="96" fill="url(#spneb)"/><ellipse cx="326" cy="76" rx="130" ry="86" fill="url(#spneb2)"/><g fill="#fef3c7"><circle cx="34" cy="132" r="1.7"/><circle cx="78" cy="94" r="1.2"/><circle cx="122" cy="46" r="1.9"/><circle cx="158" cy="128" r="1.3"/><circle cx="196" cy="34" r="1.6"/><circle cx="238" cy="106" r="1.2"/><circle cx="268" cy="52" r="1.8"/><circle cx="312" cy="146" r="1.4"/><circle cx="352" cy="30" r="1.6"/><circle cx="384" cy="118" r="1.3"/><circle cx="46" cy="196" r="1.4"/><circle cx="112" cy="248" r="1.2"/><circle cx="182" cy="212" r="1.7"/><circle cx="252" cy="266" r="1.3"/><circle cx="344" cy="238" r="1.5"/><circle cx="392" cy="196" r="1.2"/></g><g fill="#ffffff" opacity="0.85"><circle cx="58" cy="66" r="1"/><circle cx="146" cy="176" r="1.1"/><circle cx="214" cy="146" r="0.9"/><circle cx="298" cy="196" r="1.1"/><circle cx="366" cy="88" r="1"/></g><g fill="#fde68a"><path d="M170 74 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3 z"/><path d="M304 250 l2.4 7 l7 2.4 l-7 2.4 l-2.4 7 l-2.4 -7 l-7 -2.4 l7 -2.4 z"/></g><circle cx="56" cy="54" r="46" fill="url(#spsun)"/><circle cx="56" cy="54" r="19" fill="#fcd34d"/><circle cx="49" cy="47" r="5" fill="#fef3c7" opacity="0.7"/><g><ellipse cx="300" cy="206" rx="74" ry="17" fill="none" stroke="#fbbf24" stroke-width="5" opacity="0.75" transform="rotate(-18 300 206)"/><circle cx="300" cy="206" r="40" fill="url(#sppl)"/><ellipse cx="286" cy="194" rx="15" ry="9" fill="#93c5fd" opacity="0.4"/><ellipse cx="312" cy="220" rx="11" ry="7" fill="#1e3a8a" opacity="0.5"/><path d="M226 206 a74 17 0 0 0 63 16" fill="none" stroke="#fbbf24" stroke-width="5" opacity="0.9" transform="rotate(-18 300 206)"/></g><g><circle cx="150" cy="252" r="22" fill="url(#sppl2)"/><circle cx="143" cy="245" r="6" fill="#78350f" opacity="0.45"/><circle cx="157" cy="259" r="4" fill="#78350f" opacity="0.4"/></g><circle cx="228" cy="58" r="9" fill="#e2e8f0"/><circle cx="225" cy="55" r="3" fill="#94a3b8" opacity="0.6"/></svg>`,
-    startbg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#241a12"/><stop offset="100%" stop-color="#140f0a"/></linearGradient><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#101d33"/><stop offset="100%" stop-color="#060b16"/></linearGradient><radialGradient id="candleGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffcf6b" stop-opacity="0.5"/><stop offset="100%" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient><radialGradient id="lampGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe3a0" stop-opacity="0.45"/><stop offset="100%" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient><radialGradient id="vig" cx="50%" cy="40%" r="75%"><stop offset="52%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.6"/></radialGradient></defs><rect width="1200" height="800" fill="url(#wall)"/><rect y="600" width="1200" height="200" fill="#1c130c"/><rect y="598" width="1200" height="7" fill="#3a2a1a"/><rect x="800" y="70" width="300" height="330" fill="url(#sky2)"/><g fill="#dbeafe"><circle cx="850" cy="120" r="2"/><circle cx="910" cy="95" r="1.5"/><circle cx="980" cy="140" r="2"/><circle cx="1040" cy="105" r="1.5"/><circle cx="870" cy="205" r="1.5"/><circle cx="1000" cy="240" r="2"/><circle cx="930" cy="285" r="1.5"/><circle cx="1055" cy="310" r="1.5"/><circle cx="828" cy="300" r="1.5"/></g><circle cx="1000" cy="150" r="34" fill="#eef2f7"/><circle cx="1014" cy="142" r="30" fill="url(#sky2)"/><rect x="800" y="70" width="300" height="330" fill="none" stroke="#4a3623" stroke-width="14"/><line x1="950" y1="70" x2="950" y2="400" stroke="#4a3623" stroke-width="10"/><line x1="800" y1="235" x2="1100" y2="235" stroke="#4a3623" stroke-width="10"/><path d="M800 70 q40 60 20 160 q-20 100 10 170 l-42 0 l0 -330 z" fill="#3a2a1a" opacity="0.9"/><rect x="70" y="120" width="240" height="430" fill="#3a2818"/><rect x="80" y="130" width="220" height="410" fill="#2a1d11"/><rect x="80" y="240" width="220" height="10" fill="#3a2818"/><rect x="80" y="350" width="220" height="10" fill="#3a2818"/><rect x="80" y="460" width="220" height="10" fill="#3a2818"/><g><rect x="90" y="150" width="18" height="90" fill="#7f1d1d"/><rect x="110" y="155" width="16" height="85" fill="#1e3a5f"/><rect x="128" y="150" width="20" height="90" fill="#3f6212"/><rect x="150" y="160" width="14" height="80" fill="#7c2d12"/><rect x="166" y="150" width="18" height="90" fill="#4c1d95"/><rect x="186" y="158" width="16" height="82" fill="#a16207"/><rect x="204" y="150" width="20" height="90" fill="#334155"/><rect x="226" y="155" width="16" height="85" fill="#065f46"/><rect x="244" y="150" width="18" height="90" fill="#831843"/><rect x="264" y="160" width="16" height="80" fill="#1e3a5f"/></g><g><rect x="90" y="262" width="16" height="88" fill="#1e3a5f"/><rect x="108" y="258" width="20" height="92" fill="#7f1d1d"/><rect x="130" y="262" width="14" height="88" fill="#a16207"/><rect x="146" y="258" width="18" height="92" fill="#3f6212"/><rect x="166" y="262" width="16" height="88" fill="#334155"/><rect x="184" y="258" width="20" height="92" fill="#4c1d95"/><rect x="206" y="262" width="16" height="88" fill="#065f46"/><rect x="224" y="258" width="18" height="92" fill="#7c2d12"/><rect x="244" y="262" width="16" height="88" fill="#831843"/><rect x="262" y="258" width="18" height="92" fill="#1e3a5f"/></g><g><rect x="90" y="372" width="18" height="88" fill="#3f6212"/><rect x="110" y="372" width="16" height="88" fill="#7f1d1d"/><rect x="128" y="380" width="60" height="14" fill="#a16207" transform="rotate(-4 158 387)"/><rect x="196" y="372" width="18" height="88" fill="#4c1d95"/><rect x="216" y="372" width="16" height="88" fill="#334155"/><rect x="234" y="372" width="18" height="88" fill="#065f46"/><rect x="254" y="376" width="16" height="84" fill="#831843"/></g><g fill="#5a4028" stroke="#3a2818" stroke-width="4"><rect x="60" y="600" width="120" height="110"/><rect x="72" y="500" width="96" height="100"/></g><g stroke="#3a2818" stroke-width="3" opacity="0.7"><line x1="60" y1="655" x2="180" y2="655"/><line x1="120" y1="600" x2="120" y2="710"/><line x1="72" y1="550" x2="168" y2="550"/></g><ellipse cx="500" cy="470" rx="130" ry="66" fill="url(#lampGlow)"/><ellipse cx="690" cy="520" rx="80" ry="52" fill="url(#candleGlow)"/><rect x="420" y="560" width="620" height="30" rx="4" fill="#6b4a2a"/><rect x="420" y="560" width="620" height="8" fill="#8a6440"/><rect x="470" y="590" width="20" height="160" fill="#513418"/><rect x="970" y="590" width="20" height="160" fill="#513418"/><rect x="492" y="548" width="16" height="14" fill="#3a2a1a"/><path d="M500 548 L500 470 L560 445" stroke="#4a3623" stroke-width="6" fill="none"/><path d="M540 424 l46 0 l-10 34 l-26 0 z" fill="#b45309"/><ellipse cx="563" cy="458" rx="14" ry="5" fill="#fde68a"/><rect x="676" y="512" width="28" height="42" rx="3" fill="#e7dcc0"/><rect x="676" y="512" width="28" height="6" fill="#cbbf9c"/><ellipse cx="690" cy="554" rx="24" ry="7" fill="#6b4a2a"/><path d="M690 512 q-7 -12 0 -22 q7 10 0 22 z" fill="#fbbf24"/><path d="M690 508 q-4 -7 0 -13 q4 6 0 13 z" fill="#fef08a"/><ellipse cx="850" cy="556" rx="60" ry="14" fill="#5c4c34"/><path d="M800 552 Q850 500 900 552 Z" fill="#6b5a3f"/><ellipse cx="850" cy="552" rx="50" ry="12" fill="#5c4c34"/><path d="M792 552 l-16 6 l16 5 z" fill="#5c4c34"/><path d="M908 552 l16 6 l-16 5 z" fill="#5c4c34"/><circle cx="850" cy="518" r="4" fill="#8a765a"/><circle cx="590" cy="545" r="26" fill="rgba(191,227,240,0.18)" stroke="#f59e0b" stroke-width="6"/><line x1="609" y1="564" x2="640" y2="586" stroke="#7c5c2e" stroke-width="8" stroke-linecap="round"/><path d="M960 560 l24 0 l-4 -24 l-16 0 z" fill="#7c4a25"/><path d="M972 536 q-20 -30 -34 -20 q10 22 34 20 z" fill="#3f7a34"/><path d="M972 536 q20 -34 36 -22 q-12 24 -36 22 z" fill="#4d8a3a"/><path d="M972 536 q0 -34 0 -34 q9 20 0 34 z" fill="#5aa346"/><ellipse cx="905" cy="556" rx="22" ry="13" fill="#b91c1c"/><ellipse cx="905" cy="552" rx="22" ry="12" fill="#dc2626"/><g stroke="#e5e7eb" stroke-width="2"><line x1="905" y1="548" x2="900" y2="536"/><line x1="913" y1="550" x2="923" y2="540"/><line x1="897" y1="550" x2="887" y2="542"/></g><circle cx="900" cy="536" r="2.5" fill="#facc15"/><circle cx="923" cy="540" r="2.5" fill="#22d3ee"/><circle cx="887" cy="542" r="2.5" fill="#f472b6"/><g fill="#e5e7eb"><rect x="638" y="556" width="40" height="6" transform="rotate(-6 658 559)"/><rect x="720" y="558" width="40" height="6" transform="rotate(4 740 561)"/></g><rect width="1200" height="800" fill="url(#vig)"/></svg>`
+    space: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#151f5e"/><stop offset="55%" stop-color="#0b1440"/><stop offset="100%" stop-color="#060a22"/></linearGradient><radialGradient id="spsun" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="45%" stop-color="#fbbf24" stop-opacity="0.8"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient><radialGradient id="spneb" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#6d28d9" stop-opacity="0.5"/><stop offset="100%" stop-color="#6d28d9" stop-opacity="0"/></radialGradient><radialGradient id="spneb2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.4"/><stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/></radialGradient><linearGradient id="sppl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient><linearGradient id="sppl2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><rect width="400" height="300" fill="url(#sp)"/><ellipse cx="96" cy="228" rx="170" ry="96" fill="url(#spneb)"/><ellipse cx="326" cy="76" rx="130" ry="86" fill="url(#spneb2)"/><g fill="#fef3c7"><circle cx="34" cy="132" r="1.7"/><circle cx="78" cy="94" r="1.2"/><circle cx="122" cy="46" r="1.9"/><circle cx="158" cy="128" r="1.3"/><circle cx="196" cy="34" r="1.6"/><circle cx="238" cy="106" r="1.2"/><circle cx="268" cy="52" r="1.8"/><circle cx="312" cy="146" r="1.4"/><circle cx="352" cy="30" r="1.6"/><circle cx="384" cy="118" r="1.3"/><circle cx="46" cy="196" r="1.4"/><circle cx="112" cy="248" r="1.2"/><circle cx="182" cy="212" r="1.7"/><circle cx="252" cy="266" r="1.3"/><circle cx="344" cy="238" r="1.5"/><circle cx="392" cy="196" r="1.2"/></g><g fill="#ffffff" opacity="0.85"><circle cx="58" cy="66" r="1"/><circle cx="146" cy="176" r="1.1"/><circle cx="214" cy="146" r="0.9"/><circle cx="298" cy="196" r="1.1"/><circle cx="366" cy="88" r="1"/></g><g fill="#fde68a"><path d="M170 74 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3 z"/><path d="M304 250 l2.4 7 l7 2.4 l-7 2.4 l-2.4 7 l-2.4 -7 l-7 -2.4 l7 -2.4 z"/></g><circle cx="56" cy="54" r="46" fill="url(#spsun)"/><circle cx="56" cy="54" r="19" fill="#fcd34d"/><circle cx="49" cy="47" r="5" fill="#fef3c7" opacity="0.7"/><g><ellipse cx="300" cy="206" rx="74" ry="17" fill="none" stroke="#fbbf24" stroke-width="5" opacity="0.75" transform="rotate(-18 300 206)"/><circle cx="300" cy="206" r="40" fill="url(#sppl)"/><ellipse cx="286" cy="194" rx="15" ry="9" fill="#93c5fd" opacity="0.4"/><ellipse cx="312" cy="220" rx="11" ry="7" fill="#1e3a8a" opacity="0.5"/><path d="M226 206 a74 17 0 0 0 63 16" fill="none" stroke="#fbbf24" stroke-width="5" opacity="0.9" transform="rotate(-18 300 206)"/></g><g><circle cx="150" cy="252" r="22" fill="url(#sppl2)"/><circle cx="143" cy="245" r="6" fill="#78350f" opacity="0.45"/><circle cx="157" cy="259" r="4" fill="#78350f" opacity="0.4"/></g><circle cx="228" cy="58" r="9" fill="#e2e8f0"/><circle cx="225" cy="55" r="3" fill="#94a3b8" opacity="0.6"/></svg>`
   };
   function svgUrl(key){ return 'data:image/svg+xml,' + encodeURIComponent(SVGS[key]); }
 
@@ -2639,6 +2702,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // ---- helpers ----
   function el(tag, cls){ const e=document.createElement(tag); if(cls) e.className=cls; return e; }
+  function ik(name){ return `<svg class="ik" aria-hidden="true"><use href="#i-${name}"/></svg>`; }   // Linien-Symbol aus dem Sprite
   function elNS(tag){ return document.createElementNS('http://www.w3.org/2000/svg', tag); }
   // Zufallsquelle. Normalerweise Math.random. Fuer den Online-Modus laesst sie sich auf einen Seed
   // umstellen: Host und Gast bauen aus demselben Seed exakt dasselbe Brett, statt es zu uebertragen
@@ -2655,7 +2719,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Laufende Versionsnummer: major.minor. Major = großer Umbau, minor = jedes Update.
   // Bei jedem veröffentlichten Update die minor-Zahl um 1 erhöhen (siehe CLAUDE.md).
-  const APP_VERSION = "1.71";
+  const APP_VERSION = "1.72";
   (function(){ const v=$('app-version'); if(v) v.textContent = 'Version ' + APP_VERSION; })();
 
   // ===================== WILLKOMMEN =====================
@@ -3630,7 +3694,51 @@ window.addEventListener('beforeinstallprompt', function(e){
   }
 
   const CLEAN_BY_COUNT = {2:[6,12],3:[6,12,12],4:[6,6,12,12],5:[6,6,12,12,24]};
+  // Fair heisst: aus JEDER Lage gibt es einen Weg, der spaetestens nach KREIS_ZUEGE Zuegen sicher einen Ring
+  // weiter innen endet – Posenwechsel eingerechnet, denn der ist frei. Geprueft wird, bevor die Partie beginnt.
+  // Fuer den Weg zaehlt nur, wie die Katze zu den Sternen des inneren und des aeusseren Nachbarrings steht.
+  // Der Kreis hat dafuer 48 Einheiten, das kleinste Feld (24er-Ring) ist zwei breit. Zuege, die sie nach
+  // aussen ziehen, gelten nicht – auch nicht, wenn beide Sterne beruehrt sind (dann wuerfelt circleStep).
+  const KREIS_ZUEGE=4;
+  function kreisWeite(cfg){
+    const E=48, R=cfg.specs, m=x=>((x%E)+E)%E; let weit=0;
+    for(let r=R.length-1; r>=1; r--){
+      const a=E/R[r].fieldCount, bi=E/R[r-1].fieldCount, hat=r+1<R.length, ba=hat?E/R[r+1].fieldCount:0;
+      const nah=(d,b)=>Math.min(d,E-d)<(a+b)/2-0.001;
+      const alle=new Set();
+      cfg.poseEffects.forEach(e=>CHOICES.forEach(c=>{
+        let f=stepTransform(cfg.figRule,c), ro=rotTransform(R[r].rotRule,c);
+        const d=e.kind==='chadd'?c+e.amount:e.amount;
+        if(e.kind!=='neutral'){
+          if(e.target==='move') f=e.kind==='reverse'?-f:f+d; else ro=e.kind==='reverse'?-ro:ro+d;
+        }
+        const k=(f+ro)*a;
+        alle.add(m(k-rotTransform(R[r-1].rotRule,c)*bi)*E+(hat?m(k-rotTransform(R[r+1].rotRule,c)*ba):0));
+      }));
+      const zuege=[...alle].map(z=>[Math.floor(z/E),z%E]);
+      let offen=[]; const gut=new Uint8Array(E*E);
+      for(let x=0;x<E;x+=Math.min(a,bi)) for(let y=0;y<E;y+=(hat?Math.min(a,ba):E)) offen.push([m(x+(a-bi)/2), hat?m(y+(a-ba)/2):0]);
+      for(let t=1; offen.length; t++){
+        if(t>KREIS_ZUEGE) return Infinity;
+        const rest=[], neu=[];
+        offen.forEach(s=>{
+          const da=zuege.some(z=>{ const x=m(s[0]+z[0]), y=hat?m(s[1]+z[1]):0;
+            return !(hat&&nah(y,ba)) && (nah(x,bi) || gut[x*E+y]===1); });
+          (da?neu:rest).push(s);
+        });
+        if(!neu.length) return Infinity;
+        neu.forEach(s=>{ gut[s[0]*E+s[1]]=1; }); offen=rest; if(t>weit) weit=t;
+      }
+    }
+    return weit;
+  }
+  // So lange wuerfeln, bis die Runde fair ist (im Schnitt keine zwei Wuerfe, je unter 0,2 ms). Im Editor
+  // koennen feste Regeln das unmoeglich machen – dann gilt nach dem letzten Wurf, was dort eingestellt ist.
   function buildCircleConfig(diffKey, ov){
+    let cfg; for(let i=0;i<200;i++){ cfg=kreisWurf(diffKey, ov); if(kreisWeite(cfg)<=KREIS_ZUEGE) break; }
+    return cfg;
+  }
+  function kreisWurf(diffKey, ov){
     ov = ov || {};
     const theme = ov.bg ? themeFromBg(ov.bg) : THEMES[diffKey];
     const layout = ov.ringCount ? (CLEAN_BY_COUNT[ov.ringCount]||RING_LAYOUTS_CLEAN[diffKey]) : RING_LAYOUTS_CLEAN[diffKey];
@@ -4290,25 +4398,23 @@ window.addEventListener('beforeinstallprompt', function(e){
   // eine Ueberraschung. Erst nach dem Einloesen steht dort, was er tatsaechlich tut.
   const BONI=[
     { id:'garten',     pw:'flowerpower!',           zu:'Garten-Bonus',     zuEn:'Garden bonus',
-      de:'&#127804; Tanzende Blume als Spielfigur', en:'&#127804; Dancing flower as your figure' },
+      ik:'blume', de:'Tanzende Blume als Spielfigur', en:'Dancing flower as your figure' },
     { id:'buero',      pw:'coffeebreak?',            zu:'B&uuml;ro-Bonus',  zuEn:'Office bonus',
-      de:'&#128663; Spritztour im Startbildschirm', en:'&#128663; Road trip on the start screen' },
+      ik:'auto', de:'Spritztour im Startbildschirm', en:'Road trip on the start screen' },
     // Ein Passwort, zwei Schalter: bonusEinloesen schaltet alle Eintraege mit derselben
     // Losung frei, an- und abschalten laesst sich danach jeder fuer sich.
     { id:'nachtleben', pw:'toomuchis:toomuch',      zu:'Nachtleben-Bonus', zuEn:'Nightlife bonus',
-      de:'&#10024; Glimmende Felder',
-      en:'&#10024; Glowing cells' },
+      ik:'glimmen', de:'Glimmende Felder', en:'Glowing cells' },
     { id:'flug',       pw:'toomuchis:toomuch',      zu:'Nachtleben-Bonus', zuEn:'Nightlife bonus',
-      de:'&#128038; V&ouml;gel &amp; Sternschnuppen',
-      en:'&#128038; Birds &amp; shooting stars' },
+      ik:'vogel', de:'V&ouml;gel &amp; Sternschnuppen', en:'Birds &amp; shooting stars' },
     { id:'friedhof',   pw:'rest_in_awesomeness_67', zu:'Friedhof-Bonus',   zuEn:'Graveyard bonus',
-      de:'&#128736; Schwierigkeitsgrad „Verr&uuml;ckt&#8221; (Weltraum)',
-      en:'&#128736; Difficulty &#8220;Crazy&#8221; (outer space)' },
+      ik:'planet', de:'Schwierigkeit „Verr&uuml;ckt&#8220;',
+      en:'Difficulty &#8220;Crazy&#8221;' },
     // Bleibt in der Liste unsichtbar, bis der Friedhof-Bonus aktiv ist: erst der Weltraum
     // verraet, dass es hinter ihm noch etwas gibt.
     { id:'weltraum',   pw:'YOUARECOOKING_orstopcheatingpls', braucht:'friedhof',
       zu:'Weltraum-Bonus',   zuEn:'Space bonus',
-      de:'&#127942; Goldener Pokal statt Lupe',    en:'&#127942; Golden trophy instead of the magnifier' }
+      ik:'pokal', de:'Goldener Pokal statt Lupe', en:'Golden trophy instead of the magnifier' }
   ];
   const BONUS_KEY='regel-detektiv-boni';
   let boni={ frei:{}, aktiv:{} };
@@ -4322,23 +4428,28 @@ window.addEventListener('beforeinstallprompt', function(e){
   function bonusSpeichern(){ try{ localStorage.setItem(BONUS_KEY, JSON.stringify(boni)); }catch(e){} }
   if(boniWandel) bonusSpeichern();
   function bonusAn(id){ return !!(boni.frei[id] && boni.aktiv[id]); }
-  function bonusListe(){
+  function bonusListe(neu){
     const host=$('bonus-liste'); if(!host) return;
     host.innerHTML='';
+    const verschlossen=new Set();                      // zwei Schalter an einer Losung: verschlossen nur einmal zeigen
     BONI.forEach(b=>{
       // Versteckter Bonus: taucht erst auf, wenn der Bonus davor eingeschaltet ist
       if(b.braucht && !bonusAn(b.braucht) && !boni.frei[b.id]) return;
       const frei=!!boni.frei[b.id];
-      const zeile=el('label','opt-zeile'+(frei?'':' gesperrt'));
-      const box=document.createElement('input'); box.type='checkbox'; box.checked=!!boni.aktiv[b.id]; box.disabled=!frei;
+      if(!frei){ if(verschlossen.has(b.zu)) return; verschlossen.add(b.zu); }
+      const zeile=el(frei?'label':'div','bonus-karte'+(frei?'':' zu')+(neu&&neu.includes(b)?' neu':''));
+      zeile.innerHTML=`<span class="bk-bild">${ik(frei?b.ik:'schloss')}</span><span class="bk-text"><b>${frei?T(b.de,b.en):T(b.zu,b.zuEn)}</b>`
+        + `<i>${frei?T(b.zu,b.zuEn):T('Noch verschlossen','Still locked')}</i></span>`;
+      host.appendChild(zeile);
+      if(!frei) return;
+      const box=document.createElement('input'); box.type='checkbox'; box.className='schalter'; box.checked=!!boni.aktiv[b.id];
       // Der Hintergrund-Bonus wirkt sofort, ohne den Umweg ueber einen Neustart
       box.addEventListener('change',()=>{ boni.aktiv[b.id]=box.checked; bonusSpeichern();
         if(!$('start-screen').classList.contains('hidden') || !$('online').classList.contains('hidden')) startBg();
         nachtAn(); diffSichtbarkeit(); lupeForm(); refreshPreviews();
         // Schaltet jemand einen Bonus, hinter dem noch ein versteckter haengt, taucht der auf
         if(BONI.some(x=>x.braucht===b.id)) bonusListe(); });
-      const txt=el('span'); txt.innerHTML=frei ? T(b.de,b.en) : '&#128274; '+T(b.zu,b.zuEn);
-      zeile.appendChild(box); zeile.appendChild(txt); host.appendChild(zeile);
+      zeile.appendChild(box);
     });
   }
   function bonusEinloesen(){
@@ -4349,18 +4460,21 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(!treffer.length){ msg.textContent=T('Passwort passt nicht.','That password does not fit.'); return; }
     const neu=treffer.filter(b=>!boni.frei[b.id]);
     treffer.forEach(b=>{ boni.frei[b.id]=true; if(boni.aktiv[b.id]===undefined) boni.aktiv[b.id]=true; });
-    bonusSpeichern(); bonusListe(); feld.value='';
+    bonusSpeichern(); bonusListe(neu); feld.value='';
     // innerHTML, weil die Namen Symbole als HTML-Entities tragen
     msg.innerHTML = neu.length
       ? T('Freigeschaltet: ','Unlocked: ')+neu.map(b=>T(b.de,b.en)).join(', ')
       : T('War schon freigeschaltet.','Was already unlocked.');
     sfx('win');
   }
+  function reglerZeigen(){
+    $('opt-sfx').value=Math.round(sfxVol*100); $('sfx-val').textContent=Math.round(sfxVol*100)+'%';
+    $('opt-music').value=Math.round(musicVol*100); $('music-val').textContent=Math.round(musicVol*100)+'%';
+  }
   function openSettings(){
     bonusListe();
     $('bonus-msg').textContent='';
-    $('opt-sfx').value=Math.round(sfxVol*100); $('sfx-val').textContent=Math.round(sfxVol*100)+'%';
-    $('opt-music').value=Math.round(musicVol*100); $('music-val').textContent=Math.round(musicVol*100)+'%';
+    reglerZeigen(); updateSoundFab();
     pauseForReveal();                                  // wie bei Kurzanleitung und Aufloesung
     $('settings-modal').classList.remove('hidden');
   }
@@ -4442,7 +4556,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   $('settings-modal').addEventListener('click', e=>{ if(e.target===$('settings-modal')) closeSettings(); });
   $('bonus-ok').addEventListener('click', bonusEinloesen);
   $('bonus-pw').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); bonusEinloesen(); } });
-  onLangChange(bonusListe);
+  onLangChange(()=>bonusListe());
   // Abbrechen an der Abenteuer-Wahl heisst: kein Lauf, zurueck ins Menue
   function abWahlAbbrechen(){ abWahlSchliessen(); abenteuer=null; }
   $('ab-close').addEventListener('click', abWahlAbbrechen);
@@ -4463,7 +4577,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Das Zahnrad bleibt ueberall erreichbar – im Spiel zeigt es die abgespeckten Einstellungen.
   // Die Sprachwahl dagegen nur im Menue: mitten im Spiel wuerde sie die laufende Partie nicht neu beschriften.
-  function hideAllScreens(){ ['start-screen','editor-screen','sp-grid','sp-circle','mp-grid','mp-circle','mpcg','online','racing'].forEach(id=>$(id).classList.add('hidden')); $('lang-pick').classList.add('hidden'); $('fahrt-bg').classList.add('hidden'); document.body.classList.remove('playing','schau'); document.body.classList.toggle('im-abenteuer', !!abenteuer); closeSettings(); closeGuide(); closePwa(); closeReveal(); closeLog(); closeMini(); $('ab-modal').classList.add('hidden'); }
+  function hideAllScreens(){ ['start-screen','editor-screen','sp-grid','sp-circle','mp-grid','mp-circle','mpcg','online','racing'].forEach(id=>$(id).classList.add('hidden')); $('lang-pick').classList.add('hidden'); $('fahrt-bg').classList.add('hidden'); document.body.classList.remove('playing','schau','menue-bg'); document.body.classList.toggle('im-abenteuer', !!abenteuer); closeSettings(); closeGuide(); closePwa(); closeReveal(); closeLog(); closeMini(); $('ab-modal').classList.add('hidden'); updateSoundFab(); }
   function teardownActive(){
     if(race){ race.mounted=false; race.alive=false; raceClearTimers(); }
     spcUhrStop();
@@ -4499,13 +4613,12 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Alles im Code gezeichnet – es kommt keine einzige Datei dazu. l = Platz im Zonenfeld (%).
   function fahrtProps(zone){
     if(zone==='garden'){
-      // Dieselbe tanzende Blume wie im Garten-Bonus – die Posen-Animation haengt an
-      // .blume-p1/.blume-p2 und greift hier von selbst.
+      // Dieselbe tanzende Blume wie im Garten-Bonus
       const baum=propSvg('0 0 120 178',
-        `<rect x="52" y="94" width="16" height="84" rx="5" fill="#6b4a2b"/>`
-        + `<circle cx="60" cy="64" r="38" fill="#2f6b34"/>`
-        + `<circle cx="32" cy="84" r="26" fill="#3a7d3e"/><circle cx="88" cy="84" r="26" fill="#3a7d3e"/>`
-        + `<circle cx="60" cy="40" r="26" fill="#46914a"/>`);
+        `<defs><radialGradient id="fb-k" cx="38%" cy="26%" r="85%"><stop offset="0%" stop-color="#8fce86"/><stop offset="55%" stop-color="#3f8a48"/><stop offset="100%" stop-color="#1f5230"/></radialGradient></defs>`
+        + `<path d="M54 178C57 150 56 128 55 100H65C64 128 63 150 66 178ZM58 126L42 104M62 118L80 98" fill="#6b4a2b" stroke="#6b4a2b" stroke-width="4" stroke-linecap="round"/>`
+        + `<path d="M60 6C82 6 92 20 92 32C108 36 114 52 110 66C110 88 92 98 76 94C66 102 50 102 42 94C24 98 8 86 9 66C6 50 14 36 28 32C28 18 40 6 60 6Z" fill="url(#fb-k)"/>`
+        + `<path d="M34 44C36 32 46 24 58 22M24 68C24 60 28 54 34 52" fill="none" stroke="#c9efc0" stroke-width="3" stroke-linecap="round" opacity="0.4"/>`);
       return [{l:20,w:78,s:blumeSvg(2)},{l:64,w:108,s:baum}];
     }
     if(zone==='office'){
@@ -4590,16 +4703,16 @@ window.addEventListener('beforeinstallprompt', function(e){
     lage.style.setProperty('--f-breite',(zonen.length*200)+'vw');
     lage.style.setProperty('--f-weg','-'+(zonen.length*100)+'vw');
     lage.style.setProperty('--f-dauer',(zonen.length*12)+'s');
-    zonen.concat(zonen).forEach(z=>{
-      const w=FAHRT_WELT[z];
-      const p=el('div','fahrt-kulisse'); p.style.backgroundImage=`url("${svgUrl(z)}")`; band.appendChild(p);
-      const s=el('div','fahrt-spur');
-      s.style.background=`linear-gradient(180deg, ${w.rand} 0 11%, ${w.belag} 11% 100%)`;
-      const li=el('div','fahrt-linie');
-      li.style.backgroundImage=`repeating-linear-gradient(90deg, ${w.linie} 0 4vw, transparent 4vw 12vw)`;
-      s.appendChild(li); str.appendChild(s);
-      const b=el('div','fahrt-spur'); b.style.background=w.boden; bod.appendChild(b);
-      const v=el('div','fahrt-vfeld');
+    // Davor steht noch einmal die letzte Zone: ihr Auslauf muss auch am Anfang des Bands zu sehen sein,
+    // sonst spraenge das Bild beim Umlauf.
+    const reihe=[zonen[zonen.length-1]].concat(zonen, zonen);
+    reihe.forEach((z,nr)=>{
+      const w=FAHRT_WELT[z], oben=reihe.length-nr;
+      const weich=(cls,bg)=>{ const d=el('div',cls), i=el('i'); i.style.background=bg; d.style.zIndex=oben; if(!nr) d.style.marginLeft='-100vw'; d.appendChild(i); return d; };
+      band.appendChild(weich('fahrt-kulisse', `url("${svgUrl(z)}") center bottom / cover`));
+      str.appendChild(weich('fahrt-spur', `linear-gradient(180deg, ${w.rand} 0 7%, ${w.belag} 7% 100%)`));
+      bod.appendChild(weich('fahrt-spur', w.boden));
+      const v=el('div','fahrt-vfeld'); if(!nr) v.style.marginLeft='-100vw';
       fahrtProps(z).forEach(pr=>{
         const d=el('div','fahrt-prop'); d.style.left=pr.l+'%'; d.style.width=pr.w+'px';
         if(pr.u) d.style.bottom=pr.u+'%';              // Kometen schweben auf eigener Hoehe
@@ -4608,16 +4721,20 @@ window.addEventListener('beforeinstallprompt', function(e){
       });
       vor.appendChild(v);
     });
+    str.appendChild(el('div','fahrt-linie'));
     lage.querySelector('.fahrt-auto').innerHTML=autoSeiteSvg();
     lage.dataset.fertig=kennung;
   }
+  // Hintergrund der Menues: oben ein weicher Lichtschein, darunter dasselbe Punktraster wie unter der Lupe im Logo
+  const PUNKTRASTER='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28"><circle cx="14" cy="14" r="1.1" fill="#b8c7e0" fill-opacity="0.13"/></svg>');
+  const START_BG=`radial-gradient(ellipse 95% 46% at 50% 0%, rgba(92,118,168,0.34), rgba(12,18,33,0) 75%), linear-gradient(180deg, rgba(12,18,33,0) 30%, rgba(8,12,24,0.75) 100%), url("${PUNKTRASTER}")`;
+  function menueBg(){ document.body.style.backgroundImage=START_BG; document.body.classList.add('menue-bg'); }   // hideAllScreens nimmt die Klasse ab
   function startBg(){
     const fahrt=bonusAn('buero');
     const lage=$('fahrt-bg');
     if(fahrt) fahrtAufbauen();
     if(lage) lage.classList.toggle('hidden', !fahrt);
-    // Unter der Fahrt bleibt das Standbild als Rueckfall liegen, falls eine Kulisse fehlt
-    document.body.style.backgroundImage=`url("${svgUrl('startbg')}")`;
+    menueBg();
   }
   // ---- Nachtleben-Bonus: Glimmen der Felder, Vogel und Sternschnuppe ----
   // Das Glimmen macht die Klasse `nacht` am body – sie greift in allen Modi zugleich.
@@ -4635,25 +4752,16 @@ window.addEventListener('beforeinstallprompt', function(e){
   function vogelSvg(art){
     const f=VOGEL_ARTEN[art]||VOGEL_ARTEN.weiss;
     const kennung='vg'+(++vogelId);                  // eigene Kennung je Vogel: sonst greifen
-    const fluegel=(hoch,nr)=>{                        // mehrere Voegel auf denselben Beschnitt
-      const lw=`M4 14 Q14 ${hoch?4:16} 24 ${hoch?11:13} Q14 ${hoch?15:20} 4 14 Z`;
-      const rw=`M44 14 Q34 ${hoch?4:16} 24 ${hoch?11:13} Q34 ${hoch?15:20} 44 14 Z`;
-      let s=`<path d="${lw}" fill="${f.a}"/><path d="${rw}" fill="${f.b}"/>`;
-      if(f.streifen){
-        // Die Streifen laufen absichtlich ueber den Fluegel hinaus und werden darauf
-        // beschnitten – so folgen sie seiner Form, statt darunter hervorzustehen.
-        const cid=kennung+'p'+nr;
-        s=`<defs><clipPath id="${cid}"><path d="${lw}"/><path d="${rw}"/></clipPath></defs>`+s
-          + `<g clip-path="url(#${cid})">`
-          + [8,13.5,19,30,35.5,41].map(x=>`<path d="M${x} 0 q3 12 1 28" stroke="#111827" stroke-width="1.9" fill="none" opacity="0.9"/>`).join('')
-          + `</g>`;
-      }
-      return s;
-    };
-    return `<svg viewBox="0 0 48 28" xmlns="http://www.w3.org/2000/svg" style="--saum:${f.saum}">`
-      + `<g class="nf-p1">${fluegel(true,1)}</g><g class="nf-p2">${fluegel(false,2)}</g>`
-      + `<ellipse cx="24" cy="13" rx="4.6" ry="3.2" fill="${f.a}"/>`
-      + `<path d="M28 12 l5 1.4 l-5 1.4 Z" fill="#f59e0b"/></svg>`;
+    const nah='M26 14C23.5 8.5 18 3.5 9 0.8C11.5 6.5 14.5 11.5 20 15C22 15.8 24.5 15.5 26 14Z',
+          fern='M27 13.6C27 9 24.5 4.5 19.5 1.5C19.8 6.5 21 10.5 24 14Z',
+          rumpf='M8.5 17.2L3 14.6L4.6 17.6L2.4 20L9.5 18.9C15.5 20.3 27 20 33.5 15.6C36.2 15.7 37.4 14.8 41 14.5C38.5 13.2 37.5 11.3 34.6 11.2C31.5 11.1 29.8 12.7 26.5 13.3C20 14.3 13.5 15 8.5 17.2Z';
+    // Zebra: die Streifen laufen ueber die Form hinaus und werden auf sie beschnitten
+    const streifen=(d,nr,x)=>!f.streifen?'':`<clipPath id="${kennung+nr}"><path d="${d}"/></clipPath><g clip-path="url(#${kennung+nr})">`
+      + x.map(v=>`<path d="M${v} -1q2.5 11 0.5 24" stroke="#1c2536" stroke-width="1.7" fill="none"/>`).join('')+'</g>';
+    return (`<svg viewBox="0 0 44 28" xmlns="http://www.w3.org/2000/svg" style="--saum:${f.saum}">`
+      + `<g class="nf-fluegel hinten"><path d="${fern}" fill="${f.b}"/></g><path d="${rumpf}" fill="${f.a}"/>${streifen(rumpf,'r',[10,14.5,19,23.5,28])}`
+      + `<path d="M37.6 13.2L41 14.5L37.3 15Z" fill="#e0a02c"/><circle cx="35" cy="13.2" r="0.7" fill="${art==='schwarz'?'#e2e8f0':'#1c2536'}"/>`
+      + `<g class="nf-fluegel"><path d="${nah}" fill="${f.a}"/><path d="M26 14C23.5 8.5 18 3.5 9 0.8" fill="none" stroke="${f.b}" stroke-width="0.9"/>${streifen(nah,'n',[10,13.5,17,20.5,24])}</g></svg>`);
   }
   function vogelArt(){
     vogelZaehler++;
@@ -4710,18 +4818,17 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // ---- Weltraum-Bonus: der goldene Pokal ersetzt die Lupe (gleiche Aufgabe) ----
   function pokalInner(){
-    return `<defs><linearGradient id="pkg" x1="0" y1="0" x2="0" y2="1">`
-      + `<stop offset="0%" stop-color="#fef9c3"/><stop offset="45%" stop-color="#facc15"/><stop offset="100%" stop-color="#a16207"/></linearGradient>`
-      + `<filter id="pkglow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`
-      + `<g filter="url(#pkglow)">`
-      +   `<path d="M36 26 h48 v18 q0 26 -24 30 q-24 -4 -24 -30 Z" fill="url(#pkg)"/>`
-      +   `<path d="M36 30 q-16 0 -16 12 q0 14 18 16" fill="none" stroke="url(#pkg)" stroke-width="6" stroke-linecap="round"/>`
-      +   `<path d="M84 30 q16 0 16 12 q0 14 -18 16" fill="none" stroke="url(#pkg)" stroke-width="6" stroke-linecap="round"/>`
-      +   `<rect x="54" y="72" width="12" height="16" fill="url(#pkg)"/>`
-      +   `<rect x="40" y="88" width="40" height="9" rx="3" fill="url(#pkg)"/>`
-      +   `<rect x="33" y="97" width="54" height="11" rx="4" fill="url(#pkg)"/>`
-      +   `<path d="M60 36 l3.6 8.6 l9.4 0.8 l-7.2 6 l2.2 9 l-8 -5 l-8 5 l2.2 -9 l-7.2 -6 l9.4 -0.8 z" fill="#fffbeb" opacity="0.9"/>`
-      + `</g>`;
+    const kelch='M37 22H83V42C83 58 74 68 60 68S37 58 37 42Z';
+    return `<defs><linearGradient id="pk-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff6d6"/><stop offset="45%" stop-color="#f0c75a"/><stop offset="100%" stop-color="#a87b26"/></linearGradient>`
+      + `<linearGradient id="pk-l"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`
+      + `<clipPath id="pk-c"><path d="${kelch}"/></clipPath></defs>`
+      + `<g fill="none" stroke="url(#pk-g)" stroke-width="5" stroke-linecap="round"><path d="M37 29H23C22 44 29 53 41 55"/><path d="M83 29H97C98 44 91 53 79 55"/></g>`
+      + `<path d="${kelch}" fill="url(#pk-g)"/><path d="M43 27V42C43 50 46 56 51 60" fill="none" stroke="#fffaf0" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/>`
+      + `<path d="M56.5 67H63.5L65.5 86H54.5Z" fill="url(#pk-g)"/><path d="M45 93C45 88 50 86 60 86S75 88 75 93Z" fill="url(#pk-g)"/><rect x="38" y="94.5" width="44" height="8" rx="3.5" fill="url(#pk-g)"/>`
+      // Statt eines Sterns traegt er das Zeichen des Spiels: den Punkt, der aus der Reihe tanzt
+      + `<g fill="#7a5514"><circle cx="52" cy="36" r="2.3"/><circle cx="60" cy="36" r="2.3"/><circle cx="68" cy="36" r="2.3"/><circle cx="52" cy="44" r="2.3"/><circle cx="68" cy="44" r="2.3"/><circle cx="52" cy="52" r="2.3"/><circle cx="60" cy="52" r="2.3"/></g><circle cx="66" cy="50.5" r="3.4" fill="#fffaf0"/>`
+      + `<g clip-path="url(#pk-c)"><rect class="pokal-glanz" x="30" y="14" width="22" height="62" fill="url(#pk-l)" transform="skewX(-18)"/></g>`
+      + `<path class="pokal-funke" d="M84 12C85 18 87 20 93 21C87 22 85 24 84 30C83 24 81 22 75 21C81 20 83 18 84 12Z" fill="#fffaf0"/>`;
   }
   function lupeForm(){
     const svg=$('hero-lupe'); if(!svg) return;
@@ -4740,25 +4847,28 @@ window.addEventListener('beforeinstallprompt', function(e){
     lupe.addEventListener('click', schauUm);
     lupe.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); schauUm(); } });
   })();
-  function backToMenu(){ musicSetTrack('menu'); raceDuel=null; abenteuer=null; teardownActive(); hideAllScreens(); $('start-screen').classList.remove('hidden'); $('lang-pick').classList.remove('hidden'); startBg(); rekordSchilder(); }
+  function backToMenu(){ musicSetTrack('menu'); raceDuel=null; abenteuer=null; teardownActive(); hideAllScreens(); $('start-screen').classList.remove('hidden'); $('lang-pick').classList.remove('hidden'); startBg(); rekordSchilder(); updateSoundFab(); }
   // ===================== SOUND (Web Audio, komplett synthetisiert – keine externen Dateien) =====================
-  const AUDIO_KEY='regel-detektiv-audio';
+  const AUDIO_KEY='regel-detektiv-audio', MASTER_VOL=0.45;
   let audioCtx=null, masterGain=null, musicGain=null, sfxGain=null, sfxOn=true, musicOn=true;
   let sfxVol=1.0, musicVol=0.55;                 // 0..1, unabhängig skalierbar (wie das Animationstempo)
+  let tonAus=false;                              // Hauptschalter: laesst die beiden Regler, wie sie sind
+  function tonWunsch(){ return !tonAus && (sfxVol>0||musicVol>0); }
   let musicTimer=null, musicData=null, musicLoopStart=0, musicIdx=0;
   (function(){ try{ const p=JSON.parse(localStorage.getItem(AUDIO_KEY)||'{}');
     if(typeof p.sfxVol==='number') sfxVol=Math.max(0,Math.min(1,p.sfxVol)); else if(p.sfx===false) sfxVol=0;      // Migration alter Bool-Werte
     if(typeof p.musicVol==='number') musicVol=Math.max(0,Math.min(1,p.musicVol)); else if(p.music===false) musicVol=0;
-  }catch(e){} sfxOn=sfxVol>0; musicOn=musicVol>0; })();
-  function saveAudioPrefs(){ try{ localStorage.setItem(AUDIO_KEY, JSON.stringify({sfxVol, musicVol})); }catch(e){} }
+    tonAus=!!p.aus;
+  }catch(e){} sfxOn=!tonAus&&sfxVol>0; musicOn=!tonAus&&musicVol>0; })();
+  function saveAudioPrefs(){ try{ localStorage.setItem(AUDIO_KEY, JSON.stringify({sfxVol, musicVol, aus:tonAus})); }catch(e){} }
   // iPhone/iPad: Web-Audio zaehlt dort von Haus aus als Beiwerk und verstummt, sobald der
   // Stummschalter an ist – obwohl alles „laeuft". Als Wiedergabe angemeldet ist der Ton zu hoeren.
-  function audioSitzung(){ try{ if(navigator.audioSession) navigator.audioSession.type=(sfxVol>0||musicVol>0)?'playback':'auto'; }catch(e){} }
+  function audioSitzung(){ try{ if(navigator.audioSession) navigator.audioSession.type=tonWunsch()?'playback':'auto'; }catch(e){} }
   function audioInit(){
     if(audioCtx) return audioCtx;
     audioSitzung();
     try{ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; audioCtx=new AC(); }catch(e){ return null; }
-    masterGain=audioCtx.createGain(); masterGain.gain.value=0.45; masterGain.connect(audioCtx.destination);
+    masterGain=audioCtx.createGain(); masterGain.gain.value=tonAus?0:MASTER_VOL; masterGain.connect(audioCtx.destination);
     musicGain=audioCtx.createGain(); musicGain.gain.value=musicVol; musicGain.connect(masterGain);
     sfxGain=audioCtx.createGain(); sfxGain.gain.value=sfxVol; sfxGain.connect(masterGain);
     audioCtx.onstatechange=updateSoundFab;
@@ -4894,10 +5004,34 @@ window.addEventListener('beforeinstallprompt', function(e){
     musicTimer=setInterval(musicTick, 60); musicTick();
   }
   function musicStop(){ if(musicTimer){ clearInterval(musicTimer); musicTimer=null; } }
-  function setSfxVol(v){ sfxVol=Math.max(0,Math.min(1,v)); sfxOn=sfxVol>0; if(sfxGain) sfxGain.gain.value=sfxVol; saveAudioPrefs(); audioSitzung(); if(sfxOn){ audioResume(); sfx('click'); } updateSoundFab(); }
-  function setMusicVol(v){ musicVol=Math.max(0,Math.min(1,v)); musicOn=musicVol>0; if(musicGain) musicGain.gain.value=musicVol; saveAudioPrefs(); audioSitzung(); if(musicOn){ audioResume(); musicStart(); } else musicStop(); updateSoundFab(); }
+  // Wer an einem Regler zieht, will etwas hoeren – das hebt die Stummschaltung auf
+  function reglerWeckt(v){ if(v>0 && tonAus){ tonAus=false; if(masterGain) masterGain.gain.value=MASTER_VOL; sfxOn=sfxVol>0; musicOn=musicVol>0; if(musicOn) musicStart(); } }
+  function setSfxVol(v){ reglerWeckt(v); sfxVol=Math.max(0,Math.min(1,v)); sfxOn=!tonAus&&sfxVol>0; if(sfxGain) sfxGain.gain.value=sfxVol; saveAudioPrefs(); audioSitzung(); if(sfxOn){ audioResume(); sfx('click'); } updateSoundFab(); }
+  function setMusicVol(v){ reglerWeckt(v); musicVol=Math.max(0,Math.min(1,v)); musicOn=!tonAus&&musicVol>0; if(musicGain) musicGain.gain.value=musicVol; saveAudioPrefs(); audioSitzung(); if(musicOn){ audioResume(); musicStart(); } else musicStop(); updateSoundFab(); }
   // Ton-Freigabe (mobile Autoplay-Sperre): Kontext im Nutzer-Gesture entsperren
-  function updateSoundFab(){ const fab=$('sound-fab'); if(!fab||document.hidden) return; const wantSound=(sfxVol>0||musicVol>0); const running=!!audioCtx && audioCtx.state==='running'; fab.classList.toggle('hidden', !(wantSound && !running)); }
+  // Der Knopf oben links: im Menue immer da (an/aus), in einer Partie nur, solange der Browser den Ton sperrt.
+  function updateSoundFab(){
+    const fab=$('sound-fab'); if(!fab||document.hidden) return;
+    const an=tonWunsch(), wartet=an && !(audioCtx && audioCtx.state==='running');
+    fab.classList.toggle('hidden', !wartet && $('start-screen').classList.contains('hidden'));
+    fab.classList.toggle('wartet', wartet); fab.classList.toggle('aus', !an);
+    fab.querySelector('use').setAttribute('href', an?'#i-ton':'#i-stumm');
+    const was = an && !wartet ? T('Ton ausschalten','Turn sound off') : T('Ton einschalten','Turn sound on');
+    fab.setAttribute('aria-label', was); fab.title=was;
+    $('opt-ton').checked=an;
+  }
+  function setTon(an){
+    if(an && !(sfxVol>0||musicVol>0)){                 // beide Regler standen auf null: dann wieder ab Werk
+      sfxVol=1; musicVol=0.55; if(sfxGain) sfxGain.gain.value=sfxVol; if(musicGain) musicGain.gain.value=musicVol; reglerZeigen();
+    }
+    tonAus=!an; sfxOn=an&&sfxVol>0; musicOn=an&&musicVol>0;
+    saveAudioPrefs(); audioSitzung();
+    if(masterGain) masterGain.gain.value=an?MASTER_VOL:0;
+    if(an){ unlockAudio(); sfx('click'); }
+    else { musicStop(); if(audioCtx && audioCtx.state==='running'){ try{ const p=audioCtx.suspend(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} } }
+    updateSoundFab();
+  }
+  onLangChange(updateSoundFab);
   // Ein Kontext kann „running" melden und trotzdem tot sein (iPhone nach laengerer Pause): dann steht
   // seine Uhr. Das wird nach einer Geste geprueft, und die naechste Geste baut ihn neu auf.
   let audioTot=false, audioGeprueft=0;
@@ -4924,19 +5058,25 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Bei JEDER Geste, nicht nur bei der ersten: ein blosses pointerdown gibt den Ton auf Touchgeraeten noch
   // nicht frei, und das System kann ihn spaeter jederzeit wieder anhalten. Laeuft er, kostet das nichts.
   const AUDIO_GESTURES=['pointerdown','touchend','click','keydown'];
-  function audioGeste(){ if((sfxVol>0||musicVol>0) && (audioTot || !audioCtx || audioCtx.state!=='running' || Date.now()-audioGeprueft>15000)) unlockAudio(); }
+  function audioGeste(e){
+    // Der Ton-Knopf entscheidet selbst: sonst weckte schon das Antippen den Ton, und der Klick danach schaltete ihn ab
+    if(e && e.target && e.target.closest && e.target.closest('#sound-fab')) return;
+    if(tonWunsch() && (audioTot || !audioCtx || audioCtx.state!=='running' || Date.now()-audioGeprueft>15000)) unlockAudio();
+  }
   AUDIO_GESTURES.forEach(ev=>document.addEventListener(ev, audioGeste, {passive:true, capture:true}));
   // Im Hintergrund schweigt das Spiel; beim Zurueckkommen laeuft es weiter – oder bei der ersten Beruehrung
   function audioSicht(){
     if(!audioCtx) return;
     if(document.hidden){ if(audioCtx.state==='running'){ try{ const p=audioCtx.suspend(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} } return; }
-    audioGeprueft=0; if(sfxVol>0||musicVol>0) audioResume(); setTimeout(updateSoundFab, 500);
+    audioGeprueft=0; if(tonWunsch()) audioResume(); setTimeout(updateSoundFab, 500);
   }
   document.addEventListener('visibilitychange', audioSicht); window.addEventListener('pageshow', audioSicht);
-  $('sound-fab').addEventListener('click', unlockAudio);
+  $('sound-fab').addEventListener('click', ()=>{ if(tonWunsch() && !(audioCtx && audioCtx.state==='running' && !audioTot)) unlockAudio(); else setTon(!tonWunsch()); });
+  $('opt-ton').addEventListener('change', e=>setTon(e.target.checked));
   updateSoundFab();
   // Diagnose: klarer Testton + Anzeige des AudioContext-Zustands (hilft, Software- von Hardware-Ursachen zu trennen)
   function soundTest(){
+    if(!tonWunsch()) setTon(true);
     unlockAudio(); audioResume();
     const c=audioCtx, start=c?c.currentTime:0, info=$('sound-info');
     setTimeout(()=>{ if(!info) return; info.classList.remove('hidden');
@@ -5015,6 +5155,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     document.querySelectorAll('.pad-frame').forEach(f=>{ f.style.backgroundImage=art; });
   }
   function setThemeBg(theme){
+    document.body.classList.remove('menue-bg');
     document.documentElement.style.setProperty('--accent-rgb', theme.accent);
     // Brettfarbe des Themas: im Feld die Flaeche unter den Kaestchen, im Racing die Gitterlinien
     document.documentElement.style.setProperty('--board-rgb', theme.boardBg||'8,12,20');
@@ -6488,7 +6629,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     const a=abenteuer; if(!a) return;
     host.innerHTML='';
     a.offen.forEach(t=>{
-      const b=el('button','action primary'); b.textContent=T(AB_NAME[t][0], AB_NAME[t][1]);
+      const b=el('button','action primary'); b.innerHTML=ik({grid:'feld',racing:'racing',circle:'kreis'}[t])+' '+T(AB_NAME[t][0], AB_NAME[t][1]);
       b.onclick=()=>abWaehlen(t); host.appendChild(b);
     });
     if(txt) txt.innerHTML=T(`Teil <b>${a.idx+1}</b> von 3 &ndash; was m&ouml;chtest du spielen?`,
@@ -8132,8 +8273,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     $('open-online').classList.toggle('hidden', abent);
     const dc=$('diff-caption');
     rekordSchilder();
-    if(dc) dc.innerHTML = (racing ? T('Strecke','Track') : T('Schwierigkeit','Difficulty'))
-      + ` <span class="cap-hint">${T('&ndash; wischen zum W&auml;hlen','&ndash; swipe to choose')}</span>`;
+    if(dc) dc.innerHTML = racing ? T('Strecke','Track') : T('Schwierigkeit','Difficulty');
   }
   // Die Vorschau zeigt die gewaehlte Variante – nach einem Wechsel neu aufbauen.
   function refreshPreviews(){
@@ -8200,13 +8340,18 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   const diffGrid=$('diff-grid');
   const DIFF_KEYS=Object.keys(THEMES);
+  function diffKarte(theme){
+    const nr=DIFF_KEYS.indexOf(theme.key);
+    return `<b class="stufe">${themeSub(theme)}</b><span class="ort">${themeTitle(theme)}</span><span class="dc-stufen" aria-hidden="true">`
+      + [0,1,2,3,4].map(i=>`<i class="${i<=nr?'an':''}" style="height:${6+i*2.5}px"></i>`).join('')+'</span>';
+  }
   let diffCar=null;
   DIFF_KEYS.forEach(key=>{
     const theme=THEMES[key];
     const btn=el('button','diff-card'); btn.style.backgroundImage=`url("${svgUrl(theme.svg)}")`;
     btn.dataset.diffKey=key;
     if(theme.bonus) btn.dataset.bonus=theme.bonus;
-    btn.innerHTML=`<b class="stufe">${themeSub(theme)}</b><span class="ort">${themeTitle(theme)}</span>`;
+    btn.innerHTML=diffKarte(theme);
     diffGrid.appendChild(btn);
   });
   // Ein Grad hinter einem Bonus wird samt seinem Punkt ausgeblendet, statt die Karten neu zu
@@ -8229,7 +8374,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   onLangChange(()=>{
     diffGrid.querySelectorAll('.diff-card').forEach(btn=>{
       const theme=THEMES[btn.dataset.diffKey]; if(!theme) return;
-      btn.innerHTML=`<b class="stufe">${themeSub(theme)}</b><span class="ort">${themeTitle(theme)}</span>`;
+      btn.innerHTML=diffKarte(theme);
     });
     // Themenliste der Online-Lobby traegt dieselben Namen
     const ts=$('onl-theme'); if(ts){ const merk=ts.value;
@@ -8443,7 +8588,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(!names.length){ const o=el('option'); o.value=''; o.textContent=T('(kein Profil)','(no profile)'); s.appendChild(o); }
     names.forEach(n=>{ const o=el('option'); o.value=n; o.textContent=n; s.appendChild(o); });
   }
-  function openEditor(){ musicSetTrack('menu'); teardownActive(); hideAllScreens(); $('editor-screen').classList.remove('hidden'); document.body.style.backgroundImage=''; edPopulateUsers(); edRefresh(); }
+  function openEditor(){ musicSetTrack('menu'); teardownActive(); hideAllScreens(); $('editor-screen').classList.remove('hidden'); menueBg(); edPopulateUsers(); edRefresh(); }
 
   // Baut aus einem Editor-Spec die Overrides (ohne ein Spiel zu starten). Zufalls-Overrides
   // (zoneEffects 'random') werden hier aufgelöst, damit sie online für beide gleich sind.
