@@ -357,6 +357,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   /* "Start" ueber dem Vorschaubild – nur auf der zentrierten Kachel, im 3-s-Takt ein- und ausblendend */
   /* Racing-Vorschau: eine kleine, echte Partie. Eine Zeile mehr als sichtbar haengt oben ueber
      dem Ausschnitt und rutscht herein; verschoben wird das Raster aus der Vorschau-Uhr. */
+  .mc-race .race-grid:not(.free) .race-cell{box-shadow:inset -1px -1px 0 rgba(8,12,20,0.32);}
   .mc-race{position:relative; overflow:hidden; border-radius:8px;}
   .mc-race .race-grid{position:absolute; left:0; top:0; margin:0; border:none; box-shadow:none;
     background:transparent; will-change:transform;}
@@ -460,22 +461,52 @@ window.addEventListener('beforeinstallprompt', function(e){
   .cell .zielflagge svg{width:100%; height:100%; display:block; filter:drop-shadow(0 0 4px rgba(250,204,21,0.75));}
   /* Racing-Modus */
   /* Sichtfenster: die Welt (race-grid) scrollt darin in Halbschritten, das Auto liegt als eigene Ebene darueber */
-  .race-view{position:relative; overflow:hidden; border-radius:10px; border:1px solid rgba(var(--accent-rgb),0.5); box-shadow:0 0 22px rgba(var(--accent-rgb),0.2); background:#0b1220; margin:0 auto;}
+  .race-view{position:relative; overflow:hidden; border-radius:18px; border:1px solid rgba(255,255,255,0.16); background:#0b1220; margin:0 auto;
+    box-shadow:0 0 0 1px rgba(var(--accent-rgb),0.35), 0 18px 44px rgba(0,0,0,0.5);}
+  /* Tiefe: oben taucht die Strecke aus dem Dunst auf, die Raender fallen weich ab */
+  .race-view::after{content:''; position:absolute; inset:0; pointer-events:none; z-index:3; border-radius:inherit;
+    background:linear-gradient(180deg, rgba(9,14,26,0.55) 0%, rgba(9,14,26,0.16) 9%, rgba(9,14,26,0) 20%),
+      radial-gradient(ellipse 78% 74% at 50% 54%, rgba(9,14,26,0) 62%, rgba(9,14,26,0.34) 100%);}
+  /* Fahrtwind: EINE Ebene mit gemalten Streifen, bewegt aus der Weltuhr, sichtbar erst mit dem Tempo */
+  .race-wind{position:absolute; left:0; top:0; width:100%; pointer-events:none; z-index:3; will-change:transform; opacity:0; background-repeat:repeat-y;}
+  .race-fx{position:absolute; inset:0; pointer-events:none; z-index:6; overflow:hidden;}
   .race-view .race-grid{position:absolute; left:0; top:0; border:none; box-shadow:none; border-radius:0; background:transparent; margin:0; will-change:transform;}
   .race-car{position:absolute; z-index:5; display:flex; align-items:center; justify-content:center;
-    transition:left .13s cubic-bezier(.22,.61,.36,1), top .13s cubic-bezier(.22,.61,.36,1), transform .13s ease-out;}
+    transition:left .17s cubic-bezier(.2,.9,.25,1.12), top .13s ease-out, transform .2s cubic-bezier(.2,.8,.3,1);}
   /* leichte Schraeglage in Fahrtrichtung – rein optisch */
-  .race-car.lean-l{transform:rotate(-9deg);} .race-car.lean-r{transform:rotate(9deg);}
-  .race-car.air.lean-l{transform:scale(1.3) rotate(-9deg);} .race-car.air.lean-r{transform:scale(1.3) rotate(9deg);}
-  .race-car svg{width:88%; height:88%; display:block; filter:drop-shadow(0 2px 2px rgba(0,0,0,0.6));}
-  .race-car.air{transform:scale(1.3);}
-  .race-car.air svg{filter:drop-shadow(0 7px 5px rgba(0,0,0,0.7));}
+  .race-car.lean-l{transform:rotate(-8deg);} .race-car.lean-r{transform:rotate(8deg);}
+  .race-car.air{transform:scale(1.34);}
+  .race-car.air.lean-l{transform:scale(1.34) rotate(-8deg);} .race-car.air.lean-r{transform:scale(1.34) rotate(8deg);}
+  .race-car svg{position:relative; width:94%; height:94%; display:block; overflow:visible; filter:drop-shadow(0 2px 2px rgba(0,0,0,0.55)); transition:filter .2s;}
+  .race-car.air svg{filter:drop-shadow(0 13px 6px rgba(0,0,0,0.5));}
+  .car-rad{transform-box:fill-box; transform-origin:center; transition:transform .12s;}
+  .lean-l .car-rad{transform:rotate(-22deg);} .lean-r .car-rad{transform:rotate(22deg);}
+  /* Scheinwerferkegel und aufgewirbelte Spur. Die Spur nimmt die Farbe des Bodens an (--staub) */
+  .rc-licht{position:absolute; left:8%; right:8%; bottom:86%; height:150%; pointer-events:none; opacity:0.2;
+    background:linear-gradient(0deg, #fff7d6, rgba(255,247,214,0)); clip-path:polygon(30% 100%, 70% 100%, 100% 0, 0 0);}
+  .rc-spur{position:absolute; left:24%; right:24%; top:84%; height:78%; pointer-events:none; transform-origin:50% 0; opacity:0.55; transition:opacity .15s;
+    background:linear-gradient(180deg, rgba(var(--staub,226,232,240),0.75), rgba(var(--staub,226,232,240),0)) 0 0/22% 100% no-repeat,
+      linear-gradient(180deg, rgba(var(--staub,226,232,240),0.75), rgba(var(--staub,226,232,240),0)) 100% 0/22% 100% no-repeat;
+    animation:spurFlirren 0.24s ease-in-out infinite alternate;}
+  @keyframes spurFlirren{ from{transform:scaleY(0.72);} to{transform:scaleY(1.08);} }
+  .race-car.air .rc-spur, .race-car.air .rc-licht, .race-car.wrack .rc-spur, .race-car.wrack .rc-licht, .race-ghost .rc-spur, .race-ghost .rc-licht{opacity:0;}
+  .race-car.wrack{transform:rotate(23deg) scale(0.94); transition:transform .4s cubic-bezier(.2,.8,.3,1);}
+  .race-car.wrack svg{filter:brightness(0.42) saturate(0.55);}
   /* Schlingern: das Auto dreht sich um die eigene Achse – Kontrollverlust ist sofort sichtbar */
   .race-car.skid svg{filter:drop-shadow(0 0 6px var(--bad)); animation:carSpin 0.62s linear infinite; transform-origin:50% 50%;}
   @keyframes carSpin{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
-  /* Raketen-Antrieb (Friedhof): flackernde Flamme am Heck */
-  .race-cell .rocket .thrust{animation:thrustFlicker 0.22s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:top center;}
-  @keyframes thrustFlicker{from{opacity:0.55; transform:scaleY(0.7);} to{opacity:1; transform:scaleY(1.25);}}
+  /* Rakete: Rumpf als Bild, Flamme und Rauchfahne als eigene Flaechen – bewegt wird nur per transform */
+  .rk{position:relative; width:100%; height:100%;}
+  .rk svg{position:relative; z-index:2; filter:drop-shadow(0 3px 3px rgba(0,0,0,0.5));}
+  .rk-flamme{position:absolute; z-index:1; left:36%; width:28%; bottom:91%; height:52%; transform-origin:50% 100%; border-radius:50% 50% 38% 38% / 78% 78% 22% 22%;
+    background:radial-gradient(ellipse 60% 66% at 50% 88%, #ffffff 0 22%, #fde68a 42%, #fb923c 68%, rgba(239,68,68,0) 100%); animation:rkFlamme 0.11s ease-in-out infinite alternate;}
+  .rk-rauch{position:absolute; z-index:0; left:30%; width:40%; bottom:104%; height:150%; transform-origin:50% 100%; clip-path:polygon(34% 100%, 66% 100%, 100% 0, 0 0);
+    background:linear-gradient(0deg, rgba(254,215,170,0.6), rgba(226,232,240,0.28) 34%, rgba(226,232,240,0)); animation:rkRauch 0.5s ease-in-out infinite alternate;}
+  .rk.antrieb .rk-flamme{height:98%; left:32%; width:36%;}
+  .rk-licht{animation:rkLicht 0.7s steps(1,end) infinite;}
+  @keyframes rkFlamme{ from{transform:scale(0.86,0.76);} to{transform:scale(1.08,1.12);} }
+  @keyframes rkRauch{ from{transform:scaleX(0.82);} to{transform:scaleX(1.14);} }
+  @keyframes rkLicht{ 0%{opacity:1;} 55%,100%{opacity:0.2;} }
   /* Gespeicherte Farbregel (B): das Auto leuchtet in der Farbe der Zone – wie die Posen-Aura im Kreis */
   .race-car.bubbled::before{
     content:''; position:absolute; inset:-32%; border-radius:50%; pointer-events:none;
@@ -503,7 +534,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   .race-ghost.weg{display:none;}
   .race-grid{position:relative; display:grid; gap:2px; padding:4px; border-radius:10px; border:1px solid rgba(var(--accent-rgb),0.5); box-shadow:0 0 22px rgba(var(--accent-rgb),0.2); background:#0b1220; margin:0 auto; overflow:hidden;}
   /* im Spiel bringt die Bodenebene die Farbe mit – der Gitterhintergrund wuerde sie verdecken */
-  .race-view .race-grid{background:transparent;}
+  .race-view .race-grid{background:transparent; padding:0;}
   /* Bodenebene: liegt im Gitter unter den Kaestchen und faehrt mit dessen Transform mit.
      Je Farbzone ein Band; verschoben wird nur, nie neu angestrichen. */
   .race-ground{position:absolute; left:0; top:0; width:100%; height:100%; overflow:hidden; z-index:0; pointer-events:none;}
@@ -514,12 +545,12 @@ window.addEventListener('beforeinstallprompt', function(e){
      Trennlinien, die frueher der Gitterhintergrund durch die Luecken zeigte. */
   .race-cell{border-radius:3px; position:relative; z-index:1; background:transparent;}
   /* Gitterlinien tragen die Brettfarbe des Schwierigkeitsgrads – wie das Feld-Brett auch */
-  .race-grid:not(.free) .race-cell{box-shadow:0 0 0 1px rgba(var(--board-rgb,8,12,20),0.92);}
+  .race-grid:not(.free) .race-cell{border-radius:0; box-shadow:1px 0 0 0 rgba(var(--board-rgb,8,12,20),0.5), 0 1px 0 0 rgba(var(--board-rgb,8,12,20),0.26);}
   /* Ziellinie: eine Zeile im Karomuster, quer ueber die ganze Strecke */
   .race-cell.ziel{
     background:
       repeating-conic-gradient(#f8fafc 0% 25%, #1e293b 0% 50%) 0 0/50% 50%;
-    box-shadow:0 0 0 1px rgba(var(--board-rgb,8,12,20),0.92), 0 0 12px rgba(250,204,21,0.55);
+    box-shadow:0 0 14px rgba(250,204,21,0.6);
   }
   /* Untergrund je Farbzone. Die Muster liegen ueber der Zonenfarbe; ihre Position wird je Zeile
      mitgefuehrt (row.py), damit sie nahtlos ueber die Kaestchengrenzen laufen und mitscrollen.
@@ -578,7 +609,6 @@ window.addEventListener('beforeinstallprompt', function(e){
   .race-cell .rocket{will-change:transform;}
   .race-cell .rocket .rk-in{width:100%; height:100%; display:flex; align-items:center; justify-content:center; will-change:transform;}
   .race-cell .bomb svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,0.6)) drop-shadow(0 0 3px rgba(251,146,60,0.85));}
-  .race-cell .rocket svg{filter:drop-shadow(0 0 3px rgba(239,68,68,0.9));}
   .race-cell .coin{position:absolute; inset:20%; border-radius:50%;}
   /* Freie Fahrt: Hindernisse und Muenzen haengen nicht mehr in Kaestchen, sondern liegen
      als eigene Ebene mit freien Koordinaten ueber der Strecke */
@@ -586,7 +616,21 @@ window.addEventListener('beforeinstallprompt', function(e){
   .race-objs .fo{position:absolute; left:0; top:0; display:flex; align-items:center; justify-content:center; will-change:transform;}
   .race-objs .fo svg{width:88%; height:88%; display:block;}
   .race-objs .fo.bomb svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,0.6)) drop-shadow(0 0 3px rgba(251,146,60,0.85));}
-  .race-objs .fo.rocket svg{filter:drop-shadow(0 0 3px rgba(239,68,68,0.9));}
+  .race-objs .fo.rocket{z-index:2;} .race-objs .fo.rocket svg{width:100%; height:100%;}
+  /* Kaestchen-Modus: dieselbe Ebene, sie haengt aber im Gitter und faehrt mit ihm. Die Zuendschnur
+     glimmt hier nicht – bei mehreren Bomben waere das ein staendiger Neuanstrich. */
+  .race-objs.im-gitter{inset:0 auto auto 0; width:100%; height:100%; overflow:visible; z-index:2;}
+  .race-objs .fo.bomb .fuse, .race-objs .fo.bomb .ember{animation:none;}
+  .race-objs .fo.geholt .coin{animation:muenzeWeg 0.2s ease-out forwards;}
+  @keyframes muenzeWeg{ to{transform:scale(1.7); opacity:0;} }
+  /* Kleine Teilchen: Staub beim Lenken, Ring bei der Landung */
+  .rp{position:absolute; border-radius:50%; background:rgba(var(--staub,226,232,240),0.8); animation:rpFlug 0.46s ease-out forwards;}
+  @keyframes rpFlug{ from{transform:translate(-50%,-50%) scale(1); opacity:0.85;} to{transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(2.1); opacity:0;} }
+  .rp-ring{position:absolute; border-radius:50%; border:3px solid rgba(var(--staub,226,232,240),0.85); animation:rpRing 0.36s ease-out forwards;}
+  @keyframes rpRing{ from{transform:translate(-50%,-50%) scale(0.45); opacity:1;} to{transform:translate(-50%,-50%) scale(1.5); opacity:0;} }
+  .boom-s{position:absolute; z-index:21; left:50%; top:50%; width:15%; height:15%; margin:-7.5%; border-radius:2px; background:var(--f); animation:boomSplitter 0.62s cubic-bezier(.15,.7,.3,1) forwards;}
+  @keyframes boomSplitter{ 0%{transform:rotate(var(--w)) translateY(0) scale(1.3);} 0%,55%{opacity:1;} 100%{transform:rotate(var(--w)) translateY(var(--l)) scale(0.4); opacity:0;} }
+  @media (prefers-reduced-motion: reduce){ .race-wind, .rp, .rp-ring, .boom-s{display:none;} .rk-flamme, .rk-rauch, .rk-licht, .rc-spur{animation:none;} }
   .race-objs .fo .coin{position:absolute; inset:20%; border-radius:50%;}
   /* frei fahrend wird jeden Frame neu gesetzt – eine Uebergangszeit auf left wuerde nachhinken */
   .race-car.free{transition:transform .13s ease-out;}
@@ -594,14 +638,6 @@ window.addEventListener('beforeinstallprompt', function(e){
      Untergrund laeuft dadurch ohne Trennlinien durch. Die Geometrie zieht buildRaceBoard nach. */
   .race-grid.free{gap:0; padding:0;}
   .race-grid.free .race-cell{border-radius:0;}
-  /* dezente Tiefe darueber – Lichtschein von oben, weiche Abdunklung zum Rand.
-     Bewusst schwach gehalten, damit die Zonenfarben klar lesbar bleiben. */
-  .race-view.free::after{
-    content:''; position:absolute; inset:0; pointer-events:none; z-index:3;
-    background:
-      radial-gradient(120% 62% at 50% 0%, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0) 62%),
-      radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.32) 100%);
-  }
   /* Muenzen: gepraegte Goldmuenze mit Rand und Wertzeichen – Glanzstreifen laeuft weiter darueber */
   .cell .coin, .race-cell .coin, .race-objs .fo .coin{
     overflow:hidden; animation:coinGlow 1.5s ease-in-out infinite alternate;
@@ -652,10 +688,13 @@ window.addEventListener('beforeinstallprompt', function(e){
   button, .pad-zone, .pad-ic, .pad-stay, .rb-label, .step-label, .mc-start{
     -webkit-user-select:none; -moz-user-select:none; user-select:none; -webkit-touch-callout:none;
   }
-  .race-btn{flex:1 1 0; min-height:62px; border-radius:14px; border:1px solid #4b5563; background:linear-gradient(#3a3f47,#22262c); color:var(--text); font-size:1.7rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; touch-action:manipulation; -webkit-tap-highlight-color:transparent;}
-  .race-btn:active:not(:disabled){transform:translateY(1px); box-shadow:inset 0 3px 8px rgba(0,0,0,0.7);}
-  .race-btn.dir{border-color:var(--accent); color:var(--accent);}
-  .race-btn.act{border-color:#a78bfa;}
+  .race-btn{position:relative; flex:1 1 0; min-height:64px; border-radius:18px; border:1px solid rgba(255,255,255,0.14); color:#f1f5f9; font-size:1.55rem; font-weight:700; cursor:pointer;
+    background:linear-gradient(180deg, rgba(51,65,85,0.92), rgba(20,29,46,0.96)); box-shadow:0 6px 16px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.14);
+    display:flex; align-items:center; justify-content:center; touch-action:manipulation; -webkit-tap-highlight-color:transparent; transition:transform .09s, background .12s, border-color .12s;}
+  .race-btn svg{width:26px; height:26px; display:block;}
+  .race-btn.dir{color:rgb(var(--accent-rgb)); filter:none;} .race-btn.dir svg{color:#e0f2fe;}
+  .race-btn:active:not(:disabled), .race-btn.druck{transform:translateY(2px) scale(0.965); border-color:rgba(var(--accent-rgb),0.95);
+    background:linear-gradient(180deg, rgba(var(--accent-rgb),0.42), rgba(20,29,46,0.96)); box-shadow:0 2px 6px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.18);}
   .race-btn .rb-label{font-size:1.35rem;}
   .cell .bomb{position:absolute; inset:8%; display:flex; align-items:center; justify-content:center;}
   .cell .bomb svg{width:100%; height:100%; filter:drop-shadow(0 1px 1px rgba(0,0,0,0.6)) drop-shadow(0 0 3px rgba(251,146,60,0.85));}
@@ -1976,10 +2015,10 @@ window.addEventListener('beforeinstallprompt', function(e){
     </div>
   </div>
   <div class="race-controls" id="race-controls">
-    <button class="race-btn dir" data-btn="L" aria-label="Links" data-en-aria="Left">&#9664;</button>
+    <button class="race-btn dir" data-btn="L" aria-label="Links" data-en-aria="Left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.500 7.500 12 15 19.500"/></svg></button>
     <button class="race-btn act" data-btn="A"><span class="rb-label">A</span></button>
     <button class="race-btn act" data-btn="B"><span class="rb-label">B</span></button>
-    <button class="race-btn dir" data-btn="R" aria-label="Rechts" data-en-aria="Right">&#9654;</button>
+    <button class="race-btn dir" data-btn="R" aria-label="Rechts" data-en-aria="Right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.500 16.500 12 9 19.500"/></svg></button>
   </div>
 </div>
 
@@ -2229,32 +2268,35 @@ window.addEventListener('beforeinstallprompt', function(e){
       + `</svg>`;
   }
 
-  function carSvg(){ return `<svg viewBox="0 0 24 34" xmlns="http://www.w3.org/2000/svg">`
-    + `<rect x="3.5" y="8.5" width="4" height="7" rx="1.5" fill="#0b1220"/><rect x="16.5" y="8.5" width="4" height="7" rx="1.5" fill="#0b1220"/>`
-    + `<rect x="3.5" y="20.5" width="4" height="7" rx="1.5" fill="#0b1220"/><rect x="16.5" y="20.5" width="4" height="7" rx="1.5" fill="#0b1220"/>`
-    + `<rect x="5" y="2.5" width="14" height="29" rx="5" fill="#e11d48"/>`
-    + `<rect x="5" y="2.5" width="14" height="29" rx="5" fill="none" stroke="#7f1d1d" stroke-width="0.8"/>`
-    + `<rect x="6.6" y="5" width="10.8" height="7" rx="3" fill="#7dd3fc"/>`
-    + `<rect x="6.6" y="20" width="10.8" height="6.5" rx="2.5" fill="#b3243f"/>`
-    + `<rect x="8" y="1.4" width="8" height="3" rx="1.5" fill="#fecaca"/>`
-    + `</svg>`; }
+  // Verlaeufe brauchen Kennungen. Jedes Bild bekommt eigene: zeigten mehrere auf dieselbe, verschwaende
+  // die Farbe, sobald das erste davon (etwa die Vorschau) ausgeblendet ist.
+  let bildNr=0;
+  const verlauf=(id,farben)=>`<linearGradient id="${id}">${farben.map((f,i)=>`<stop offset="${Math.round(100*i/(farben.length-1))}%" stop-color="${f}"/>`).join('')}</linearGradient>`;
+  function carSvg(){ const k='rc'+(++bildNr);
+    return `<svg viewBox="0 0 24 34" xmlns="http://www.w3.org/2000/svg"><defs>${verlauf(k,['#881337','#f43f5e','#fb7185','#e11d48','#7f1130'])}${verlauf(k+'g',['#0c4a6e','#7dd3fc','#e0f2fe','#38bdf8','#0c4a6e'])}</defs>`
+    + `<g fill="#0b1220"><rect class="car-rad" x="2.900" y="6.400" width="3.600" height="6.800" rx="1.500"/><rect class="car-rad" x="17.500" y="6.400" width="3.600" height="6.800" rx="1.500"/>`
+    +   `<rect x="2.500" y="21.800" width="4.200" height="7.200" rx="1.600"/><rect x="17.300" y="21.800" width="4.200" height="7.200" rx="1.600"/></g>`
+    + `<path d="M12 1.400C16 1.400 18.300 3 18.800 7L19.400 13.500 19.200 26.800C19 31 17 32.400 12 32.400S5 31 4.800 26.800L4.600 13.500 5.200 7C5.700 3 8 1.400 12 1.400Z" fill="url(#${k})" stroke="#4c0519" stroke-width="0.700"/>`
+    + `<path d="M10.700 1.600V32.300M13.300 1.600V32.300" stroke="#fff1f2" stroke-width="1" opacity="0.850"/>`
+    + `<path d="M6.800 13.200Q12 9 17.200 13.200L16.200 17.300Q12 15.500 7.800 17.300Z" fill="url(#${k}g)" stroke="#082f49" stroke-width="0.500"/>`
+    + `<rect x="7.700" y="16.900" width="8.600" height="6.200" rx="2.200" fill="url(#${k})" stroke="#4c0519" stroke-width="0.450"/><path d="M9 18.200H15" stroke="#fff" stroke-width="0.700" opacity="0.550" stroke-linecap="round"/>`
+    + `<path d="M8 23.700Q12 25.200 16 23.700L16.700 26.400Q12 28.200 7.300 26.400Z" fill="#0c2a3f"/>`
+    + `<rect x="4.200" y="29" width="15.600" height="2.500" rx="1.250" fill="#3f0713"/><path d="M6 32H8.800M15.200 32H18" stroke="#fca5a5" stroke-width="1.100" stroke-linecap="round"/>`
+    + `<ellipse cx="7.600" cy="4.700" rx="1.500" ry="1.050" fill="#fefce8"/><ellipse cx="16.400" cy="4.700" rx="1.500" ry="1.050" fill="#fefce8"/></svg>`; }
+  // Im Rennen traegt das Auto zusaetzlich Scheinwerfer und Spur
+  function raceCarBild(){ return '<div class="rc-spur"></div>'+(gartenBlume() ? blumeSvg(2) : '<div class="rc-licht"></div>'+carSvg()); }
 
-  // Rakete: dunkler Körper, roter Sprengkopf nach unten (Richtung Auto) – klar als gefährlich erkennbar.
-  function rocketSvg(thrust){ return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">`
-    + (thrust
-        // Friedhof: echter Antrieb am Heck – laengere, flackernde Flamme
-        ? `<g class="thrust"><path d="M9.2 2.6 Q12 -4.2 14.8 2.6 Q12 5.4 9.2 2.6 Z" fill="#fb923c"/>`
-          +`<path d="M10.4 2.4 Q12 -2.2 13.6 2.4 Q12 4.2 10.4 2.4 Z" fill="#fde68a"/></g>`
-        : `<path d="M10 2.5 Q12 -1 14 2.5 Q12 5 10 2.5 Z" fill="#fb923c" opacity="0.9"/>`)   /* Abgas oben (nachlaufend) */
-    + `<path d="M8.5 5 L4.5 3 L8.5 10 Z" fill="#1f2937"/><path d="M15.5 5 L19.5 3 L15.5 10 Z" fill="#1f2937"/>`  /* Finnen oben */
-    + `<rect x="8" y="3.5" width="8" height="10.5" rx="2.4" fill="#3a4453"/>`
-    + `<rect x="8" y="3.5" width="8" height="10.5" rx="2.4" fill="none" stroke="#141a22" stroke-width="0.7"/>`
-    + `<rect x="9" y="6" width="2.4" height="6" rx="1" fill="#4b5768" opacity="0.7"/>`  /* Glanzkante */
-    + `<rect x="8" y="12.2" width="8" height="1.8" fill="#facc15"/>`  /* Warnstreifen */
-    + `<path d="M8 13.6 L16 13.6 L12 23 Z" fill="#8f1414"/>`  /* Sprengkopf-Kegel nach unten */
-    + `<path d="M8 13.6 L16 13.6 L12 23 Z" fill="none" stroke="#3f0a0a" stroke-width="0.7"/>`
-    + `<path d="M10.4 18 L13.6 18 L12 23 Z" fill="#ef4444"/>`  /* glühende Spitze */
-    + `</svg>`; }
+  // Rakete: dunkler Metallrumpf, glutroter Sprengkopf nach unten (Richtung Auto). Heller Rand und
+  // gelbes Band halten sie auf jedem Boden erkennbar, auch ohne sicheres Rot-Gruen-Sehen.
+  function rocketSvg(thrust){ const k='rk'+(++bildNr);
+    return `<div class="rk${thrust?' antrieb':''}">${thrust?'<div class="rk-rauch"></div>':''}<div class="rk-flamme"></div>`
+    + `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs>${verlauf(k,['#0f172a','#475569','#cbd5e1','#475569','#0b1220'])}${verlauf(k+'r',['#7f1d1d','#ef4444','#fecaca','#dc2626','#671616'])}</defs>`
+    + `<path d="M8.600 3.600 3.400 0.600 4 8.200 8.300 11.800ZM15.400 3.600 20.600 0.600 20 8.200 15.700 11.800Z" fill="#1e293b" stroke="#e2e8f0" stroke-width="0.550" stroke-linejoin="round"/>`
+    + `<path d="M3.700 2.200 4.050 6.600M20.300 2.200 19.950 6.600" stroke="#ef4444" stroke-width="1.100" stroke-linecap="round"/>`
+    + `<path d="M9.600 2.900 8.900 0.900H15.100L14.400 2.900Z" fill="#334155" stroke="#0b1220" stroke-width="0.400"/>`
+    + `<path d="M8.800 2.700H15.200C16.300 6.600 16.500 10.600 16.100 14.200 15.600 18.200 14 21.300 12 23.700 10 21.300 8.400 18.200 7.900 14.200 7.500 10.600 7.700 6.600 8.800 2.700Z" fill="url(#${k})" stroke="#f1f5f9" stroke-width="0.600"/>`
+    + `<path d="M7.950 15.200H16.050C15.300 18.700 13.900 21.400 12 23.700 10.100 21.400 8.700 18.700 7.950 15.200Z" fill="url(#${k}r)"/><rect x="7.850" y="13.500" width="8.300" height="1.700" fill="#facc15"/>`
+    + `<circle cx="12" cy="8.400" r="2" fill="#0b1220" stroke="#94a3b8" stroke-width="0.500"/><circle class="rk-licht" cx="12" cy="8.400" r="1.200" fill="#67e8f9"/></svg></div>`; }
   // Zielflagge fuer den letzten Meilenstein der Spurensuche: karierte Fahne am Mast.
   function flaggeSvg(){ return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">`
     + `<defs><pattern id="karo" width="4" height="4" patternUnits="userSpaceOnUse">`
@@ -2268,7 +2310,9 @@ window.addEventListener('beforeinstallprompt', function(e){
   function spawnExplosion(cell){
     if(!cell) return;
     const b=el('div','boom'); cell.appendChild(b);
-    setTimeout(()=>{ if(b.parentNode) b.parentNode.removeChild(b); }, 520);
+    const farben=['#fef3c7','#fbbf24','#f97316','#475569'], teile=[];
+    for(let i=0;i<12;i++){ const t=el('div','boom-s'); t.style.setProperty('--w',(i*30+Math.random()*22)+'deg'); t.style.setProperty('--l',-(800+Math.random()*1100)+'%'); t.style.setProperty('--f',farben[i%4]); teile.push(t); cell.appendChild(t); }
+    setTimeout(()=>{ b.remove(); teile.forEach(t=>t.remove()); }, 640);
     sfx('crash');
   }
 
@@ -2310,8 +2354,9 @@ window.addEventListener('beforeinstallprompt', function(e){
   // aus und sammelt Muenzen, und wenn es doch kracht, explodiert es und die Runde faengt neu an.
   // Bewusst eigenstaendig – die grosse Fahrlogik haengt an festen Bildschirm-Elementen und liesse
   // sich nicht ohne Weiteres ein zweites Mal in eine Kachel setzen.
+  let vorschauBoden=null;                             // einmal gemalt, danach nur noch wiederverwendet
   function buildRacePreview(inner, frei){
-    const cols=RACE_COLS, sicht=6, cell=26, luecke=frei?0:RACE_GAP, schritt=cell+luecke;
+    const cols=RACE_COLS, sicht=6, cell=26, luecke=0, schritt=cell+luecke;
     const autoReihe=sicht-2;                       // Zeile, in der das Auto faehrt
     const bahn=el('div','mc-race');
     bahn.style.width=(cols*cell+(cols-1)*luecke)+'px';
@@ -2319,7 +2364,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     const grid=el('div','race-grid'+(frei?' free':''));
     grid.style.gridTemplateColumns=`repeat(${cols}, ${cell}px)`;
     grid.style.gridTemplateRows=`repeat(${sicht+1}, ${cell}px)`;
-    if(frei){ grid.style.gap='0'; grid.style.padding='0'; }
+    grid.style.gap='0'; grid.style.padding='0';
+    if(!vorschauBoden) try{ vorschauBoden=[0,1,2,3].map(z=>`url(${raceGroundTile(z, cols*cell, 10*cell, cell).toDataURL('image/png')})`); }catch(e){}
     const zellen=[];
     for(let i=0;i<cols*(sicht+1);i++){ const c=el('div','race-cell'); grid.appendChild(c); zellen.push(c); }
     bahn.appendChild(grid);
@@ -2377,6 +2423,7 @@ window.addEventListener('beforeinstallprompt', function(e){
           if(c.firstChild) c.textContent='';
           c.className='race-cell z'+r.zone;
           c.style.backgroundColor=farbe;
+          if(vorschauBoden){ c.style.backgroundImage=vorschauBoden[r.zone]; c.style.backgroundSize='auto'; }
           c.style.backgroundPosition=`${-x*schritt}px ${-r.py*schritt}px`;
           const o=r.objs[x];
           if(o==='bomb'){ const d=el('div','bomb'); d.innerHTML=bombSvg(); c.appendChild(d); }
@@ -2584,7 +2631,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Laufende Versionsnummer: major.minor. Major = großer Umbau, minor = jedes Update.
   // Bei jedem veröffentlichten Update die minor-Zahl um 1 erhöhen (siehe CLAUDE.md).
-  const APP_VERSION = "1.69";
+  const APP_VERSION = "1.70";
   (function(){ const v=$('app-version'); if(v) v.textContent = 'Version ' + APP_VERSION; })();
 
   // ===================== WILLKOMMEN =====================
@@ -3933,6 +3980,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     const sichtbar=id=>!$(id).classList.contains('hidden');
     if(race && race.alive && race.mounted && sichtbar('racing')){
       race.startTime += pausedMs;                             // Tempo-Rampe nicht vorspulen
+      if(race.rkThrustT0) race.rkThrustT0 += pausedMs;        // Raketen setzen ihren Weg fort, statt zu springen
+      race.grid.forEach(r=>{ if(r.rkAnim) Object.values(r.rkAnim).forEach(a=>{ a.t0 += pausedMs; }); });
       raceSchedule();
     }
     if(spcUhrRest!=null && spcState && sichtbar('sp-circle')) spcUhrStart(spcUhrRest);   // mit dem Rest weiter
@@ -4662,6 +4711,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       case 'move': tone(300,0.05,'triangle',t,0.13,250); break;
       case 'schlag': noiseBurst(0.10,0.55); tone(240,0.12,'square',t,0.2,90); break;
       case 'stoss': tone(150,0.08,'triangle',t,0.24,85); break;
+      case 'land': tone(130,0.09,'sine',t,0.2,70); break;
       case 'jump': tone(360,0.15,'triangle',t,0.22,780); break;
       case 'pose': tone(560,0.09,'sine',t,0.18,760); break;
       case 'click': tone(440,0.05,'square',t,0.12); break;
@@ -5212,8 +5262,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     const setz=(y,an)=>{ if(y==null||y<0) return; for(let x=0;x<RACE_COLS;x++){ const c=race.cells[y*RACE_COLS+x]; if(c) c.classList.toggle('ziel',an); } };
     setz(race.zielRow,false); setz(idx,true); race.zielRow=idx;
   }
-  function raceCellSize(){ const availW=Math.min(window.innerWidth||400,440)-16; const r=geraeteRand(), availH=(window.innerHeight||700)-215-Math.max(25, r.oben+r.unten); return Math.max(20, Math.min(48, Math.floor(Math.min(availW/RACE_COLS, availH/RACE_ROWS)))); }
-  const RACE_GAP=2, RACE_PAD=4;                  // muss zum CSS von .race-grid passen
+  function raceCellSize(){ const availW=Math.min(window.innerWidth||400,440)-16; const r=geraeteRand(), availH=(window.innerHeight||700)-215-(raceDuel?66:0)-Math.max(25, r.oben+r.unten);   /* im Duell kommt die Punktetafel dazu */  return Math.max(20, Math.min(48, Math.floor(Math.min(availW/RACE_COLS, availH/RACE_ROWS)))); }
+  const RACE_GAP=2, RACE_PAD=0;                  // muss zum CSS von .race-view .race-grid passen; 0 = Boden bis an den Rahmen
   // Datenzeilen: Index 0 haengt verdeckt ueber dem Feld, 1..RACE_ROWS sind die sichtbaren Zeilen
   function raceCarRowData(){ return race.grid[race.carRow+1]; }
   function buildRaceBoard(){
@@ -5237,14 +5287,19 @@ window.addEventListener('beforeinstallprompt', function(e){
     race.bands.forEach(b=>{ b.el=null; b.saum=null; });   // nach einem Neuaufbau frisch anlegen
     race.cells=[];
     for(let i=0;i<RACE_COLS*totalRows;i++){ const c=el('div','race-cell'); grid.appendChild(c); race.cells.push(c); }
+    // Kaestchen-Modus: Hindernisse und Muenzen leben auf einer eigenen Ebene im Gitter
+    race.gitterLage=null; race.rkBild=[]; race.grid.forEach(r=>{ r.els=null; });
+    if(!race.free){ race.gitterLage=el('div','race-objs im-gitter'); grid.appendChild(race.gitterLage); }
     view.appendChild(grid);
+    race.windEl=raceWindBauen(view);
+    race.fxEl=el('div','race-fx'); view.appendChild(race.fxEl);
     raceGroundUpdate();
     // Freie Fahrt: eigene Ebene fuer Hindernisse und Muenzen, die keine Kaestchen mehr kennen
     race.objLayer=null;
     if(race.free){ const layer=el('div','race-objs'); view.appendChild(layer); race.objLayer=layer;
       race.objs.forEach(o=>{ o.el=null; }); }
     // Das Auto ist eine eigene Ebene ueber dem Feld: die Welt scrollt, das Auto bleibt stehen.
-    const car=el('div','race-car'); car.innerHTML=gartenBlume()?blumeSvg(2):carSvg();
+    const car=el('div','race-car'); car.innerHTML=raceCarBild();
     car.style.width=cs+'px'; car.style.height=cs+'px';
     view.appendChild(car);
     // Online-Duell: der Geist des Gegners als eigene, durchscheinende Ebene unter dem Auto.
@@ -5321,28 +5376,88 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Beim Pausieren bleibt die Welt von selbst stehen: die Weltuhr laeuft nur, solange
   // raceStep aufgerufen wird. Beim Fortsetzen setzt raceSchedule den Zeitpunkt neu.
   function raceFreezeShift(){}
-  // Raketen gleiten zwischen den Feldern, statt zu springen – aussen der Antrieb (senkrecht), innen
-  // der Seitenschritt, damit beide Bewegungen ihre eigene Dauer behalten. Alles rein optisch:
-  // gerechnet wird weiter in ganzen Feldern (raceMoveRockets / raceRocketThrust).
-  // Der Fortschritt haengt an der Uhr, damit ein Neuzeichnen mittendrin (Lenken, Springen) fortsetzt.
-  function raceRocketGlide(outer, inner, row, x, pend){
-    const now=Date.now(), sp=race.stepPx;
-    const ty=(race.rocketThrust ? (race.rocketDrift||0) : 0)*sp;
-    let fy=ty, my=0;
-    if(race.rocketThrust && race.rkThrustT0){
-      const k=1-(now-race.rkThrustT0)/race.rkThrustMs;
-      if(k>0){ fy=ty-0.5*k*sp; my=race.rkThrustMs*k; }
-    }
-    outer.style.transition='none'; outer.style.transform=`translateY(${fy.toFixed(2)}px)`;
-    if(my>0) pend.push({node:outer, ms:my, to:`translateY(${ty.toFixed(2)}px)`});
-    const a=row.rkAnim && row.rkAnim[x];
-    if(a){
-      const k=1-(now-a.t0)/a.ms;
-      if(k>0){
-        inner.style.transition='none'; inner.style.transform=`translateX(${(a.dx*k*sp).toFixed(2)}px)`;
-        pend.push({node:inner, ms:a.ms*k, to:'translateX(0px)'});
+  // Wo eine Rakete gerade zwischen zwei Spalten steht (weich an- und abgebremst) und wie stark sie sich
+  // dabei in die Kurve legt. Bild UND Treffer lesen denselben Wert.
+  function rkVersatz(a, now){
+    if(!a) return { dx:0, dy:0, grad:0 };
+    const p=(now-a.t0)/a.ms; if(p>=1) return { dx:0, dy:0, grad:0 };
+    const q=Math.max(0,p), rest=1-q*q*(3-2*q);
+    return { dx:a.dx*rest, dy:(a.dy||0)*rest, grad:a.dx*17*Math.sin(Math.PI*q) };
+  }
+  // Jedes Bild: nur die Raketen bewegen sich gegen das Gitter, alles andere faehrt mit ihm mit.
+  function raceRaketenBild(){
+    if(!race.rkBild || !race.rkBild.length) return;
+    const now=Date.now(), sp=race.stepPx, drift=raceRocketDriftNow();
+    race.rkBild.forEach(r=>{ const v=rkVersatz(r.row.rkAnim && r.row.rkAnim[r.x], now);
+      r.el.style.transform=`translate(${(race.pad+(r.x+v.dx)*sp).toFixed(1)}px,${(race.pad+(r.y+drift+v.dy)*sp).toFixed(1)}px) rotate(${v.grad.toFixed(1)}deg)`; });
+  }
+  function raceObjBauen(t){
+    const d=el('div','fo '+t);
+    if(t==='coin') d.appendChild(el('div','coin')); else d.innerHTML = t==='rocket' ? rocketSvg(race.rocketThrust) : bombSvg();
+    d.style.width=race.cell+'px'; d.style.height=race.cell+'px';
+    return d;
+  }
+  // Gleicht die Ebene mit den Daten ab. Elemente bleiben bestehen, solange ihr Objekt lebt – frueher
+  // wurde bei jedem Takt und jedem Lenken alles neu gebaut, und jede Animation fing von vorn an.
+  // Schluessel je Zeile: c/b/r + Spalte. Eine Muenze unter einer Rakete behaelt so ihren Platz.
+  function raceObjAbgleich(){
+    const sp=race.stepPx, uebrig=[]; race.rkBild=[];
+    race.grid.forEach((row,y)=>{
+      const soll={}, els=row.els||(row.els={});
+      for(let x=0;x<RACE_COLS;x++){ const o=row.objs[x];
+        if(o==='coin' || (row.unter && row.unter[x]==='coin')) soll['c'+x]='coin';
+        if(o==='bomb') soll['b'+x]='bomb'; else if(o==='rocket') soll['r'+x]='rocket'; }
+      Object.keys(els).forEach(k=>{ if(soll[k]) return; const e=els[k]; delete els[k];
+        if(k[0]==='r') uebrig.push({ e, x:+k.slice(1), y });
+        else if(k[0]==='c'){ e.classList.add('geholt'); setTimeout(()=>e.remove(),210); }
+        else e.remove(); });
+      row.soll=soll;
+    });
+    race.grid.forEach((row,y)=>{ Object.keys(row.soll).forEach(k=>{
+      const x=+k.slice(1); let e=row.els[k];
+      if(!e && k[0]==='r'){                                // dieselbe Rakete, nur eine Spalte oder Zeile weiter
+        const i=uebrig.findIndex(u=>Math.abs(u.x-x)<=1 && y-u.y>=0 && y-u.y<=1); if(i>=0) e=uebrig.splice(i,1)[0].e;
       }
-    }
+      if(!e){ e=raceObjBauen(row.soll[k]); race.gitterLage.appendChild(e); }
+      row.els[k]=e;
+      if(k[0]==='r') race.rkBild.push({ row, x, y, el:e });
+      else e.style.transform=`translate(${(race.pad+x*sp).toFixed(1)}px,${(race.pad+y*sp).toFixed(1)}px)`;
+    }); });
+    uebrig.forEach(u=>u.e.remove());
+    raceRaketenBild();
+  }
+  function raceZeileWeg(row){ if(row && row.els) Object.values(row.els).forEach(e=>e.remove()); }
+  // ---- Fahrtwind, Staub, Landung ----
+  const RACE_STAUB=['244,220,160','150,200,140','232,244,255','203,213,225'];   // Sand, Gras, Wasser, Strasse
+  function raceTempo(){ return Math.min(1, raceElapsed()/90); }
+  function raceWindBauen(view){
+    const W=RACE_COLS*race.stepPx, H=RACE_ROWS*race.stepPx, e=el('div','race-wind'); view.appendChild(e);
+    const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d'); if(!g) return null;
+    for(let i=0;i<16;i++){                                 // Streifen vor allem aussen – die Mitte bleibt frei zum Schauen
+      const seite=i%2, x=(seite?W:0)+(seite?-1:1)*Math.pow(Math.random(),1.6)*W*0.3, l=H*(0.08+Math.random()*0.13), y=Math.random()*(H-l);
+      const v=g.createLinearGradient(0,y,0,y+l); v.addColorStop(0,'rgba(255,255,255,0)'); v.addColorStop(0.5,'rgba(255,255,255,0.8)'); v.addColorStop(1,'rgba(255,255,255,0)');
+      g.fillStyle=v; g.fillRect(x,y,1.6,l); }
+    e.style.height=(2*H)+'px'; e.style.backgroundImage=`url(${cv.toDataURL('image/png')})`; e.style.backgroundSize=`${W}px ${H}px`;
+    race.windH=H; return e;
+  }
+  function raceWindBild(){
+    const e=race.windEl; if(!e) return;
+    e.style.transform=`translateY(${(((race.worldY*1.7*race.stepPx)%race.windH)-race.windH).toFixed(1)}px)`;
+    const o=(0.06+0.5*raceTempo()).toFixed(2); if(race.windO!==o){ race.windO=o; e.style.opacity=o; }
+  }
+  function raceStaub(dir, menge){
+    if(!race.fxEl || !race.carEl) return;
+    const c=race.cell, x=race.pad+race.carX*race.stepPx+c/2, y=race.pad+race.carRow*race.stepPx+c*0.8;
+    for(let i=0;i<menge;i++){ const p=el('div','rp'), g=c*(0.10+Math.random()*0.10);
+      p.style.width=p.style.height=g+'px'; p.style.left=(x-dir*c*(0.2+Math.random()*0.5))+'px'; p.style.top=(y+Math.random()*c*0.2)+'px';
+      p.style.setProperty('--dx',(-dir*c*(0.1+Math.random()*0.5)+(dir?0:(Math.random()-0.5)*c*1.6))+'px'); p.style.setProperty('--dy',(c*(0.5+Math.random()*0.8))+'px');
+      race.fxEl.appendChild(p); setTimeout(()=>p.remove(),470); }
+  }
+  function raceLandung(){
+    if(!race.fxEl) return;
+    const c=race.cell, r=el('div','rp-ring'); r.style.width=r.style.height=(c*1.25)+'px';
+    r.style.left=(race.pad+race.carX*race.stepPx+c/2)+'px'; r.style.top=(race.pad+race.carRow*race.stepPx+c*0.6)+'px';
+    race.fxEl.appendChild(r); setTimeout(()=>r.remove(),380); raceStaub(0,5); sfx('land');
   }
   // In der freien Fahrt haengt die Schraeglage an der tatsaechlichen Seitengeschwindigkeit –
   // sie bleibt also so lange bestehen, wie die Taste gehalten wird.
@@ -5353,31 +5468,14 @@ window.addEventListener('beforeinstallprompt', function(e){
     else lean = race.leanDir && Date.now()<race.leanUntil ? (race.leanDir<0?' lean-l':' lean-r') : '';
     return 'race-car'+(race.free?' free':'')+(race.airborne>0?' air':'')
       +((race.skid>0||race.skidUntil)?' skid':'')
-      +(race.bubble>0?' bubbled':'')+(flash?' bub-flash':'')+lean;
+      +(race.bubble>0?' bubbled':'')+(flash?' bub-flash':'')+(race.wrack?' wrack':lean);
   }
   function raceRender(){
     if(!race||!race.cells.length) return;
-    const totalRows=RACE_ROWS+1, pend=[];
-    for(let y=0;y<totalRows;y++){ const row=race.grid[y];
-      for(let x=0;x<RACE_COLS;x++){ const cell=race.cells[y*RACE_COLS+x];
-        // Die Kaestchen tragen nur noch die Objekte – Farbe und Muster kommen von der Bodenebene.
-        if(cell.firstChild) cell.textContent='';
-        const o=row.objs[x];
-        if(o==='bomb'){ const d=el('div','bomb'); d.innerHTML=bombSvg(); cell.appendChild(d); }
-        else if(o==='rocket'){
-          // ueberquerte Muenze zuerst zeichnen – die Rakete legt sich sichtbar darueber
-          if(row.unter && row.unter[x]==='coin') cell.appendChild(el('div','coin'));
-          const d=el('div','rocket'), inner=el('div','rk-in');
-          inner.innerHTML=rocketSvg(race.rocketThrust); d.appendChild(inner); cell.appendChild(d);
-          raceRocketGlide(d, inner, row, x, pend); }
-        else if(o==='coin'){ cell.appendChild(el('div','coin')); }
-      }
-    }
-    // ein einziger Reflow fuer alle Raketen, dann die Ziele setzen
-    if(pend.length){ void race.gridEl.offsetHeight;
-      pend.forEach(p=>{ p.node.style.transition=`transform ${Math.round(p.ms)}ms linear`; p.node.style.transform=p.to; }); }
+    if(race.gitterLage) raceObjAbgleich();
     if(race.carEl){
-      race.carEl.className=raceCarClass();
+      const kl=raceCarClass(); if(race.carEl.className!==kl) race.carEl.className=kl;
+      const st=RACE_STAUB[raceCarRowData().zone]; if(race.staub!==st){ race.staub=st; race.carEl.parentNode.style.setProperty('--staub', st); }
       if(race.bubble>0 && race.bubbleZone!=null) race.carEl.style.setProperty('--bub', ZONE_COLORS[race.bubbleZone].tint);
       race.carEl.style.left=(race.pad+race.carX*race.stepPx)+'px';
       race.carEl.style.top=(race.pad+race.carRow*race.stepPx)+'px';
@@ -5415,6 +5513,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       if(++n>=4){ race.rowsDone=Math.floor(race.worldY); break; }
     }
     raceApplyShift(race.worldY-race.rowsDone);
+    raceRaketenBild(); raceWindBild();
     if(!weiter) return;                                 // Spiel vorbei – Bild steht passend
     if(race.free) raceFreeStep();
     else if(!raceCollide()) return;
@@ -5442,12 +5541,12 @@ window.addEventListener('beforeinstallprompt', function(e){
     for(let y=0;y<race.grid.length;y++){
       const row=race.grid[y];
       const spots=[]; for(let x=0;x<RACE_COLS;x++) if(row.objs[x]==='rocket') spots.push(x);
-      const anim={};                                    // Startpunkte fuer das Hinuebergleiten
+      const alt=row.rkAnim||{}, anim={};                // Startpunkte fuer das Hinuebergleiten
       spots.forEach(x=>{
         const dir=raceRnd()<0.5?-1:1, nx=x+dir;
-        if(!rkFrei(row,nx)) return;                     // blockiert: die Rakete bleibt stehen
+        if(!rkFrei(row,nx)){ if(alt[x]) anim[x]=alt[x]; return; }   // blockiert: die Rakete bleibt stehen
         rkFreigeben(row,x); rkBelegen(row,nx);
-        anim[nx]={dx:x-nx, t0:now, ms};
+        anim[nx]={dx:x-nx, dy:rkVersatz(alt[x],now).dy, t0:now, ms};
       });
       row.rkAnim=anim;
     }
@@ -5466,7 +5565,10 @@ window.addEventListener('beforeinstallprompt', function(e){
       for(let x=0;x<RACE_COLS;x++){
         if(row.objs[x]!=='rocket') continue;
         if(!below){ rkFreigeben(row,x); continue; }     // unten aus dem Bild = weg
-        if(!rkFrei(below,x)) continue;                  // Bombe/Rakete darunter: stehen bleiben
+        if(!rkFrei(below,x)){                           // Bombe/Rakete darunter: weich abbremsen statt zurueckspringen
+          (row.rkAnim=row.rkAnim||{})[x]={dx:rkVersatz(row.rkAnim[x],Date.now()).dx, dy:1, t0:race.rkThrustT0, ms:race.rkThrustMs};
+          continue;
+        }
         // laufender Seitwaerts-Schritt zieht mit in die neue Zeile, sonst bricht er hier ab
         const a=row.rkAnim && row.rkAnim[x]; if(row.rkAnim) delete row.rkAnim[x];
         rkFreigeben(row,x); rkBelegen(below,x);
@@ -5494,7 +5596,7 @@ window.addEventListener('beforeinstallprompt', function(e){
         if(o==='rocket'){
           oy+=drift;
           const a=row.rkAnim && row.rkAnim[x];
-          if(a){ const k=1-(now-a.t0)/a.ms; if(k>0) ox+=a.dx*k; }
+          const v=rkVersatz(a, now); ox+=v.dx; oy+=v.dy;
         }
         // Eine von einer Rakete ueberdeckte Muenze bleibt einsammelbar (im Sprung erreichbar)
         if(o==='rocket' && row.unter && row.unter[x]==='coin' && raceHit(x, y-1+frac, RACE_HIT_COIN)){
@@ -5584,16 +5686,13 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Nur Positionen setzen – die Elemente bleiben bestehen, solange das Objekt lebt
   function raceRenderFree(){
     if(!race.objLayer) return;
-    const sp=race.stepPx, cs=race.cell;
+    const sp=race.stepPx;
     race.objs.forEach(o=>{
       if(!o.el){
-        const d=el('div','fo '+o.type);
-        if(o.type==='coin') d.appendChild(el('div','coin'));
-        else d.innerHTML = o.type==='rocket' ? rocketSvg(race.rocketThrust) : bombSvg();
-        d.style.width=cs+'px'; d.style.height=cs+'px';
+        const d=raceObjBauen(o.type);
         race.objLayer.appendChild(d); o.el=d;
       }
-      o.el.style.transform=`translate(${(race.pad+o.x*sp).toFixed(1)}px,${(race.pad+o.y*sp).toFixed(1)}px)`;
+      o.el.style.transform=`translate(${(race.pad+o.x*sp).toFixed(1)}px,${(race.pad+o.y*sp).toFixed(1)}px)`+(o.type==='rocket' ? ` rotate(${(-(o.vx||0)*24).toFixed(1)}deg)` : '');
     });
     if(race.carEl){
       race.carEl.style.left=(race.pad+race.carX*sp)+'px';
@@ -5616,13 +5715,13 @@ window.addEventListener('beforeinstallprompt', function(e){
     } else {
       if(race.tickCount%3===0) raceMoveRockets();
       if(race.rocketThrust && race.tickCount%2===0) raceRocketThrust();
-      race.grid.pop(); race.grid.unshift(raceSpawnRow(false));
+      raceZeileWeg(race.grid.pop()); race.grid.unshift(raceSpawnRow(false));
     }
     raceGroundUpdate();                            // Baender eine Reihe weiterruecken
     raceZielMalen();
     race.score++; race.rowsPassed++;
     if(race.skid>0){ race.carX=clamp(race.carX+race.skidDir,0,RACE_COLS-1); race.skid--; }
-    if(race.airborne>0){ race.airborne--; if(race.airborne<=0){ race.airborne=0; race.jumpCd=3; } }
+    if(race.airborne>0){ race.airborne--; if(race.airborne<=0){ race.airborne=0; race.jumpCd=3; raceLandung(); } }
     else if(race.jumpCd>0) race.jumpCd--;
     if(race.bHopCd>0) race.bHopCd--;
     const zoneNow=raceCarRowData().zone;
@@ -5708,7 +5807,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(race.skid>0 || race.skidUntil) return;
     sfx('move');
     const step=dx>0?1:-1, n=Math.abs(dx); for(let k=0;k<n;k++) race.carX=clamp(race.carX+step,0,RACE_COLS-1);
-    race.lastDir=step; raceLean(step);
+    race.lastDir=step; raceLean(step); raceStaub(step,4);
     if(!raceCollide()) return; raceRender(); raceRenderStats();
   }
   // kurze Schraeglage beim Lenken (nur Optik, keine Spielwirkung)
@@ -5758,14 +5857,21 @@ window.addEventListener('beforeinstallprompt', function(e){
   }
   function raceRekordArt(r){ return 'racing'+(r.free?'-frei':'')+(r.endless?'-endlos':''); }
   function raceGameOver(){
-    race.alive=false; raceClearTimers();
+    race.alive=false; race.wrack=true; raceClearTimers();
     raceRender();
-    spawnExplosion(race.cells[(race.carRow+1)*RACE_COLS+clamp(Math.round(race.carX),0,RACE_COLS-1)]);
+    const ort=el('div'); ort.style.cssText=`position:absolute;width:${race.cell}px;height:${race.cell}px;left:${race.pad+race.carX*race.stepPx}px;top:${race.pad+race.carRow*race.stepPx}px`;
+    race.fxEl.appendChild(ort); spawnExplosion(ort);
     const sicht=race.carEl && race.carEl.closest('.race-view');
     if(sicht){ sicht.classList.remove('beben'); void sicht.offsetWidth; sicht.classList.add('beben'); }
-    if(raceDuel){ raceDuelCrashed(); return; }
+    if(raceDuel){ raceDuelEnde(700); return; }
+    // Der Rekord zaehlt sofort, das Fenster wartet einen Moment: sonst verdeckt es die Explosion
+    const text=endeTitel('Crash!', true)+racePunkteText()+rekordZeile(race, raceRekordArt(race), race.diffKey, race.score);
+    raceEndeSpaeter(700, ()=>raceCrashFenster(text));
+  }
+  function raceEndeSpaeter(ms, fn){ const r=race; setTimeout(()=>{ if(race===r && r.mounted && !$('racing').classList.contains('hidden')) fn(); }, ms); }
+  function raceCrashFenster(text){
     const ov=$('race-overlay'); ov.classList.remove('hidden');
-    $('race-overlay-msg').innerHTML=endeTitel('Crash!', true)+racePunkteText()+rekordZeile(race, raceRekordArt(race), race.diffKey, race.score);
+    $('race-overlay-msg').innerHTML=text;
     const acts=$('race-overlay-actions'); acts.innerHTML='';
     const imLauf=abAktionen(acts, $('race-overlay-msg'), false);
     loesungAnhaengen($('race-overlay-msg'), raceReveal());
@@ -5781,9 +5887,13 @@ window.addEventListener('beforeinstallprompt', function(e){
     race.alive=false; raceClearTimers();
     raceRender(); raceRenderStats();
     sfx('win');
-    if(raceDuel){ raceDuelCrashed(); return; }
+    if(raceDuel){ raceDuelEnde(450); return; }
+    const text=endeTitel(T('Ziel!','Finish!'))+racePunkteText()+rekordZeile(race, raceRekordArt(race), race.diffKey, race.score);
+    raceEndeSpaeter(450, ()=>raceZielFenster(text));
+  }
+  function raceZielFenster(text){
     const ov=$('race-overlay'); ov.classList.remove('hidden');
-    $('race-overlay-msg').innerHTML=endeTitel(T('Ziel!','Finish!'))+racePunkteText()+rekordZeile(race, raceRekordArt(race), race.diffKey, race.score);
+    $('race-overlay-msg').innerHTML=text;
     const acts=$('race-overlay-actions'); acts.innerHTML='';
     const imLauf=abAktionen(acts, $('race-overlay-msg'), true);
     loesungAnhaengen($('race-overlay-msg'), raceReveal());
@@ -5867,6 +5977,8 @@ window.addEventListener('beforeinstallprompt', function(e){
       [{label:T('Los!','Go!'), primary:true, fn:()=>{ $('race-overlay').classList.add('hidden'); raceSchedule(); }}]);
     raceClearTimers();                       // erst nach "Los!" starten
   }
+  // Online wartet der Gegner auf die Meldung, dort also sofort; am selben Geraet darf man den Crash sehen
+  function raceDuelEnde(ms){ if(raceDuel.kind==='online') raceDuelCrashed(); else raceEndeSpaeter(ms, ()=>{ if(raceDuel) raceDuelCrashed(); }); }
   function raceDuelCrashed(){
     if(raceDuel.kind==='online'){ raceOnlineCrashed(); return; }
     const p=raceDuel.current;
@@ -8331,7 +8443,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Der Zeiger wird eingefangen, damit das Loslassen auch neben der Taste ankommt.
   document.querySelectorAll('#race-controls .race-btn[data-btn]').forEach(b=>{
     const btn=b.dataset.btn;
-    b.addEventListener('pointerdown',e=>{ e.preventDefault(); if(b.setPointerCapture) try{ b.setPointerCapture(e.pointerId); }catch(_){} raceInput(btn); });
+    b.addEventListener('pointerdown',e=>{ e.preventDefault(); if(b.setPointerCapture) try{ b.setPointerCapture(e.pointerId); }catch(_){} b.classList.add('druck'); setTimeout(()=>b.classList.remove('druck'),130); raceInput(btn); });
     b.addEventListener('pointerup',()=>raceRelease(btn));
     b.addEventListener('pointercancel',()=>raceRelease(btn));
   });
