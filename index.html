@@ -643,6 +643,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     animation:spurFlirren 0.24s ease-in-out infinite alternate;}
   @keyframes spurFlirren{ from{transform:scaleY(0.72);} to{transform:scaleY(1.08);} }
   .race-car.air .rc-spur, .race-car.air .rc-licht, .race-car.wrack .rc-spur, .race-car.wrack .rc-licht, .race-ghost .rc-spur, .race-ghost .rc-licht{opacity:0;}
+  /* Nach einem Treffer kurz unverwundbar */
+  .race-car.schutz > *{animation:blink 0.3s steps(2,end) infinite;}
   .race-car.wrack{transform:rotate(23deg) scale(0.94); transition:transform .4s cubic-bezier(.2,.8,.3,1);}
   .race-car.wrack svg{filter:brightness(0.42) saturate(0.55);}
   /* Schlingern: das Auto dreht sich um die eigene Achse – Kontrollverlust ist sofort sichtbar */
@@ -2093,7 +2095,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       <label class="opt-zeile"><span data-en="Grid based">K&auml;stchenbasiert</span><input type="checkbox" class="schalter" id="opt-race-grid" checked></label>
       <div class="opt-hilfe" data-en="On: the car hops from cell to cell. Off: free driving &ndash; the car moves as long as you hold the key.">An: Das Auto springt von K&auml;stchen zu K&auml;stchen. Aus: freie Fahrt &ndash; das Auto f&auml;hrt, solange du die Taste h&auml;ltst.</div>
       <label class="opt-zeile"><span data-en="Endless">Endlos</span><input type="checkbox" class="schalter" id="opt-race-endless"></label>
-      <div class="opt-hilfe" data-en="Off: after 2:30 of driving a finish line comes in &ndash; drive through it and you have won. On: the track never ends.">Aus: Nach 2:30 Fahrzeit kommt eine Ziellinie &ndash; wer sie durchf&auml;hrt, hat gewonnen. An: Die Strecke h&ouml;rt nie auf.</div>
+      <div class="opt-hilfe" data-en="Off: after 2 to 4 minutes of driving, depending on the difficulty, a finish line comes in &ndash; drive through it and you have won. On: the track never ends.">Aus: Nach 2 bis 4 Minuten Fahrzeit, je nach Grad, kommt eine Ziellinie &ndash; wer sie durchf&auml;hrt, hat gewonnen. An: Die Strecke h&ouml;rt nie auf.</div>
     </div>
 
     <div class="opt-gruppe">
@@ -2220,17 +2222,17 @@ window.addEventListener('beforeinstallprompt', function(e){
     </details>
     <details class="ed-adv">
       <summary data-en="Racing mode">Racing-Modus</summary>
-      <div class="intro" style="margin-top:8px;" data-en="Your car drives along the bottom edge while the road rushes towards you. <b>&#9664; / &#9654;</b> steer, <b>A</b> lifts the car 2.5 cells (then a 3-cell cooldown), <b>B</b> keeps the current colour rule for 2 rows &ndash; even if you leave the zone. Bombs and rockets end the run, coins score points. As in field and circle mode the <b>colour zones</b> twist your input, and they do it in secret: working them out is the actual job. A hit only counts once car and obstacle clearly overlap &ndash; clipping the edge is still fine.<br><br><b>Finish line:</b> with &#8222;Endless&#8221; switched off in the settings a chequered finish line comes in after <b>2:30</b> of driving &ndash; drive through it and you have won. Every <b>coin</b> you pick up pulls it one <b>second</b> closer &ndash; collecting gets you there sooner. With &#8222;Endless&#8221; on you drive as before, until something gets you. <b>Top speed</b> is reached after 90 seconds of driving.<br><br><b>Free driving</b> (switch off &#8222;Grid based&#8221; in the settings): this drops the cell grid. The car keeps moving sideways <b>as long as you hold the key</b>, and obstacles, coins and rockets sit freely on the road instead of in cells &ndash; rockets keep picking new lines. The sideways rules no longer change the number of cells but the <b>speed</b>: where it would otherwise say &#8222;two cells&#8221;, the car simply drives twice as fast. In an online duel free driving stays off so both devices race under the same rules.<br><br><b>The opponent&#8217;s ghost</b> (online duel only): half see-through and drained of colour, your opponent drives along on your board &ndash; the ghost always sits where they currently are on <b>their own</b> track. It is pure information: it collects nothing, blocks nothing and changes your race in no way at all. Once they are out, the ghost fades away.">
-        Dein Auto f&auml;hrt am unteren Rand, die Strecke kommt dir entgegen. <b>&#9664; / &#9654;</b> lenken, <b>A</b> hebt das Auto 2,5 Felder ab (danach 3 Felder Pause), <b>B</b> beh&auml;lt die aktuelle Farbregel 2 Reihen lang bei &ndash; auch wenn du die Zone wechselst. Bomben und Raketen bedeuten das Aus, M&uuml;nzen bringen Punkte. Wie im Feld- und Kreis-Modus verzerren die <b>Farbzonen</b> deine Eingaben, und zwar verborgen: Herausfinden ist die eigentliche Aufgabe. Getroffen wird erst, wenn sich Auto und Hindernis deutlich &uuml;berdecken &ndash; ein Streifen am Rand geht noch gut.<br><br>
-        <b>Ziellinie:</b> Ist in den Einstellungen „Endlos" aus, kommt nach <b>2:30</b> Fahrzeit eine karierte Ziellinie herein &ndash; wer sie durchf&auml;hrt, hat gewonnen. Jede eingesammelte <b>M&uuml;nze</b> holt sie eine <b>Sekunde</b> n&auml;her &ndash; wer sammelt, ist also fr&uuml;her am Ziel. Mit „Endlos" f&auml;hrst du wie bisher, bis es dich erwischt. Das <b>H&ouml;chsttempo</b> ist nach 90 Fahrsekunden erreicht.<br><br>
+      <div class="intro" style="margin-top:8px;" data-en="Your car drives along the bottom edge while the road rushes towards you. <b>&#9664; / &#9654;</b> steer, <b>A</b> lifts the car 2.5 cells (then a 3-cell cooldown), <b>B</b> keeps the current colour rule for 2 rows &ndash; even if you leave the zone. You have <b>two lives</b>: the first bomb or rocket costs one, the second ends the run; while the car blinks nothing can harm it. Coins score points. As in field and circle mode the <b>colour zones</b> twist your input, and they do it in secret: working them out is the actual job. A hit only counts once car and obstacle clearly overlap &ndash; clipping the edge is still fine.<br><br><b>Finish line:</b> with &#8222;Endless&#8221; switched off in the settings a chequered finish line comes in &ndash; after <b>2:00</b> of driving on Easy and Medium, <b>2:30</b> on Hard, <b>3:00</b> on Expert and <b>4:00</b> on Crazy. Drive through it and you have won. Every <b>coin</b> you pick up pulls it one <b>second</b> closer &ndash; collecting gets you there sooner. With &#8222;Endless&#8221; on you drive as before, until something gets you. <b>Top speed</b> is reached after 90 seconds of driving.<br><br><b>Free driving</b> (switch off &#8222;Grid based&#8221; in the settings): this drops the cell grid. The car keeps moving sideways <b>as long as you hold the key</b>, and obstacles, coins and rockets sit freely on the road instead of in cells &ndash; rockets keep picking new lines. The sideways rules no longer change the number of cells but the <b>speed</b>: where it would otherwise say &#8222;two cells&#8221;, the car simply drives twice as fast. In an online duel free driving stays off so both devices race under the same rules.<br><br><b>The opponent&#8217;s ghost</b> (online duel only): half see-through and drained of colour, your opponent drives along on your board &ndash; the ghost always sits where they currently are on <b>their own</b> track. It is pure information: it collects nothing, blocks nothing and changes your race in no way at all. Once they are out, the ghost fades away.">
+        Dein Auto f&auml;hrt am unteren Rand, die Strecke kommt dir entgegen. <b>&#9664; / &#9654;</b> lenken, <b>A</b> hebt das Auto 2,5 Felder ab (danach 3 Felder Pause), <b>B</b> beh&auml;lt die aktuelle Farbregel 2 Reihen lang bei &ndash; auch wenn du die Zone wechselst. Du hast <b>zwei Leben</b>: Die erste Bombe oder Rakete kostet eines, die zweite beendet die Fahrt; solange das Auto blinkt, kann ihm nichts passieren. M&uuml;nzen bringen Punkte. Wie im Feld- und Kreis-Modus verzerren die <b>Farbzonen</b> deine Eingaben, und zwar verborgen: Herausfinden ist die eigentliche Aufgabe. Getroffen wird erst, wenn sich Auto und Hindernis deutlich &uuml;berdecken &ndash; ein Streifen am Rand geht noch gut.<br><br>
+        <b>Ziellinie:</b> Ist in den Einstellungen „Endlos" aus, kommt eine karierte Ziellinie herein &ndash; auf Leicht und Mittel nach <b>2:00</b> Fahrzeit, auf Schwer nach <b>2:30</b>, auf Experte nach <b>3:00</b> und auf Verr&uuml;ckt nach <b>4:00</b>. Wer sie durchf&auml;hrt, hat gewonnen. Jede eingesammelte <b>M&uuml;nze</b> holt sie eine <b>Sekunde</b> n&auml;her &ndash; wer sammelt, ist also fr&uuml;her am Ziel. Mit „Endlos" f&auml;hrst du wie bisher, bis es dich erwischt. Das <b>H&ouml;chsttempo</b> ist nach 90 Fahrsekunden erreicht.<br><br>
         <b>Freie Fahrt</b> (in den Einstellungen „K&auml;stchenbasiert" abschalten): Damit f&auml;llt die K&auml;stchenbindung weg. Das Auto f&auml;hrt seitlich, <b>solange du die Taste gedr&uuml;ckt h&auml;ltst</b>, und Hindernisse, M&uuml;nzen und Raketen liegen frei auf der Strecke statt in Feldern &ndash; Raketen suchen sich dabei immer wieder neue Bahnen. Die Regeln zum Seitw&auml;rtsfahren wirken hier nicht mehr auf die Feldzahl, sondern auf die <b>Geschwindigkeit</b>: Wo sonst „zwei Felder" st&uuml;nde, f&auml;hrt das Auto doppelt so schnell. Im Online-Duell bleibt die freie Fahrt aus, damit beide Ger&auml;te nach denselben Regeln fahren.<br><br>
         <b>Der Geist des Gegners</b> (nur im Online-Duell): Halb durchsichtig und entf&auml;rbt f&auml;hrt der Gegner auf deinem Feld mit &ndash; sein Geist steht immer dort, wo er gerade auf <b>seiner eigenen</b> Strecke f&auml;hrt. Er ist reine Information: Er sammelt nichts ein, ist kein Hindernis und ver&auml;ndert dein Rennen in keiner Weise. Scheidet er aus, verblasst der Geist.
       </div>
     </details>
     <details class="ed-adv">
       <summary data-en="Adventure">Abenteuer</summary>
-      <div class="intro" style="margin-top:8px;" data-en="Three single-player rounds back to back on the difficulty you pick, and <b>you choose the order</b> &ndash; before each part you pick from whatever is left: <b>trail</b>, <b>track</b> and <b>circle</b> &ndash; each in its hard form: the knight has three lives, the race ends at a finish line, and the cat&#8217;s lives count. Lose one of them and the whole run starts over. Win all three and you get a fireworks display and a <b>password</b>. Enter it under &#8222;Unlocks&#8221; in the settings to unlock its bonus; after that you can switch that bonus on and off as you like. Each difficulty has its own password.<br><br><b>&#127804; Garden bonus</b> (from the run in the garden): instead of Sherlock, the car and the cat you play a <b>dancing flower</b> in <b>every</b> mode, switching between two poses every half second. It still shows which way it walks, jumps and skids on the track as usual, and its scarf carries the player colour in a duel.<br><br><b>&#128663; Office bonus</b> (from the run in the office): the start screen stops standing still &ndash; Sherlock drives past in the red car with the cat in the back, and the scenery loops endlessly through garden, office, nightlife and graveyard. Tap the <b>magnifier</b> at the top and the menu clears out of the way; tap it again to bring it back.<br><br><b>&#10024; Nightlife bonus</b> (from the run in the nightlife): one password, <b>two switches</b>. The <b>glow</b> makes the cells slowly light up and fade again on a three-second beat in <b>every</b> mode &ndash; the rings in circle mode too; every colour only gets lighter, so the zones stay apart. On the track the stored colour rule (<b>B</b>) also burns noticeably brighter around your vehicle. The <b>flight</b> sends a <b>bird</b> drifting or a <b>shooting star</b> racing across the screen every 10 to 20 seconds &ndash; lengthwise or crosswise, white or black, and roughly every ninth one in zebra stripes.<br><br><b>&#128736; Graveyard bonus</b> (from the run in the graveyard): a fifth difficulty joins the list &ndash; <b>Crazy</b>, set in <b>outer space</b>. In field mode the wolves take only half as long per step as on Expert, and a few of them are <b>giant wolves</b> blocking <b>four cells</b> (2&times;2) each. The track runs 30&nbsp;% faster with about a fifth more bombs and rockets. And in circle mode a <b>clock</b> runs: 7 seconds per move &ndash; let them pass unused and it costs a life. Any action resets it. With the <b>road trip</b> switched on, Sherlock now also drives through <b>outer space</b> &ndash; a <b>comet field</b> of small chunks streams past him there. Behind it waits one last, hidden bonus.">
-        Drei Einzelspieler-Partien am St&uuml;ck auf dem gew&auml;hlten Schwierigkeitsgrad, die <b>Reihenfolge w&auml;hlst du selbst</b> &ndash; vor jedem Teil stellt sich zur Wahl, was noch &uuml;brig ist: <b>Spurensuche</b>, <b>Strecke</b> und <b>Kreis</b> &ndash; jede in ihrer harten Fassung: Der Ritter hat drei Leben, die Fahrt endet an einer Ziellinie, und die Leben der Katze z&auml;hlen. Verlierst du eine davon, beginnt der ganze Lauf von vorn. Gewinnst du alle drei, gibt es ein Feuerwerk und ein <b>Passwort</b>. In den Einstellungen unter „Freischaltungen" eingegeben schaltet es seinen Bonus frei; danach kannst du diesen Bonus beliebig an- und abschalten. Jeder Schwierigkeitsgrad hat sein eigenes Passwort.
+      <div class="intro" style="margin-top:8px;" data-en="Three single-player rounds back to back on the difficulty you pick, and <b>you choose the order</b> &ndash; before each part you pick from whatever is left: <b>trail</b>, <b>track</b> and <b>circle</b> &ndash; each in its hard form: the knight has three lives, the car has two and its race ends at a finish line, and the cat&#8217;s lives count. Lose one of them and the whole run starts over. Win all three and you get a fireworks display and a <b>password</b>. Enter it under &#8222;Unlocks&#8221; in the settings to unlock its bonus; after that you can switch that bonus on and off as you like. Each difficulty has its own password.<br><br><b>&#127804; Garden bonus</b> (from the run in the garden): instead of Sherlock, the car and the cat you play a <b>dancing flower</b> in <b>every</b> mode, switching between two poses every half second. It still shows which way it walks, jumps and skids on the track as usual, and its scarf carries the player colour in a duel.<br><br><b>&#128663; Office bonus</b> (from the run in the office): the start screen stops standing still &ndash; Sherlock drives past in the red car with the cat in the back, and the scenery loops endlessly through garden, office, nightlife and graveyard. Tap the <b>magnifier</b> at the top and the menu clears out of the way; tap it again to bring it back.<br><br><b>&#10024; Nightlife bonus</b> (from the run in the nightlife): one password, <b>two switches</b>. The <b>glow</b> makes the cells slowly light up and fade again on a three-second beat in <b>every</b> mode &ndash; the rings in circle mode too; every colour only gets lighter, so the zones stay apart. On the track the stored colour rule (<b>B</b>) also burns noticeably brighter around your vehicle. The <b>flight</b> sends a <b>bird</b> drifting or a <b>shooting star</b> racing across the screen every 10 to 20 seconds &ndash; lengthwise or crosswise, white or black, and roughly every ninth one in zebra stripes.<br><br><b>&#128736; Graveyard bonus</b> (from the run in the graveyard): a fifth difficulty joins the list &ndash; <b>Crazy</b>, set in <b>outer space</b>. In field mode the wolves take only half as long per step as on Expert, and a few of them are <b>giant wolves</b> blocking <b>four cells</b> (2&times;2) each. The track runs 30&nbsp;% faster with about a fifth more bombs and rockets. And in circle mode a <b>clock</b> runs: 7 seconds per move &ndash; let them pass unused and it costs a life. Any action resets it. With the <b>road trip</b> switched on, Sherlock now also drives through <b>outer space</b> &ndash; a <b>comet field</b> of small chunks streams past him there. Behind it waits one last, hidden bonus.">
+        Drei Einzelspieler-Partien am St&uuml;ck auf dem gew&auml;hlten Schwierigkeitsgrad, die <b>Reihenfolge w&auml;hlst du selbst</b> &ndash; vor jedem Teil stellt sich zur Wahl, was noch &uuml;brig ist: <b>Spurensuche</b>, <b>Strecke</b> und <b>Kreis</b> &ndash; jede in ihrer harten Fassung: Der Ritter hat drei Leben, das Auto zwei, seine Fahrt endet an einer Ziellinie, und die Leben der Katze z&auml;hlen. Verlierst du eine davon, beginnt der ganze Lauf von vorn. Gewinnst du alle drei, gibt es ein Feuerwerk und ein <b>Passwort</b>. In den Einstellungen unter „Freischaltungen" eingegeben schaltet es seinen Bonus frei; danach kannst du diesen Bonus beliebig an- und abschalten. Jeder Schwierigkeitsgrad hat sein eigenes Passwort.
         <br><br>
         <b>&#127804; Garten-Bonus</b> (aus dem Lauf im Garten): Statt Sherlock, Auto und Katze f&uuml;hrst du in <b>allen</b> Modi eine <b>tanzende Blume</b>, die im Halbsekundentakt zwischen zwei Posen wechselt. Sie zeigt weiterhin an, wohin sie l&auml;uft, springt und schlingert auf der Strecke wie gewohnt, und ihr Schal tr&auml;gt im Duell die Spielerfarbe.
         <br><br>
@@ -3013,7 +3015,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Laufende Versionsnummer: major.minor. Major = großer Umbau, minor = jedes Update.
   // Bei jedem veröffentlichten Update die minor-Zahl um 1 erhöhen (siehe CLAUDE.md).
-  const APP_VERSION = "1.75";
+  const APP_VERSION = "1.76";
   (function(){ const v=$('app-version'); if(v) v.textContent = 'Version ' + APP_VERSION; })();
 
   // ===================== WILLKOMMEN =====================
@@ -4777,6 +4779,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     const sichtbar=id=>!$(id).classList.contains('hidden');
     if(race && race.alive && race.mounted && sichtbar('racing')){
       race.startTime += pausedMs;                             // Tempo-Rampe nicht vorspulen
+      if(race.schutzBis) race.schutzBis += pausedMs;          // Schonzeit laeuft im offenen Fenster nicht ab
       if(race.rkThrustT0) race.rkThrustT0 += pausedMs;        // Raketen setzen ihren Weg fort, statt zu springen
       race.grid.forEach(r=>{ if(r.rkAnim) Object.values(r.rkAnim).forEach(a=>{ a.t0 += pausedMs; }); });
       raceSchedule();
@@ -4806,9 +4809,11 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(modus==='kampf') return T(
       'Besiege deinen Gegner, bevor er dich besiegt: jeder hat <b>drei Leben</b>. Der <b>Schwerthieb</b> in der Mitte des Steuerkreuzes trifft das <b>eine Feld, in das dein Ritter schaut</b> &ndash; den Gegner oder einen Wolf. Wer getroffen wird oder in einen Wolf l&auml;uft, verliert ein Leben, und das <b>Feld startet neu</b>. Die <b>Farbzonen</b> ver&auml;ndern deine Richtung und bestimmen, was der Schlag verlangt: gar nichts, einen <b>Doppelklick</b>, <b>zwei Schritte in dieselbe Richtung</b> oder ein <b>Hin und Her</b>. Das z&auml;hlt nach <b>jedem Schritt neu</b>. <b>Leuchtet</b> das Schwert, ist er bereit; auf dem Brett ist dann das getroffene Feld umrandet, auch bei deinem Gegner.',
       'Beat your opponent before they beat you: each of you has <b>three lives</b>. The <b>sword strike</b> in the middle of the pad hits the <b>one cell your knight is facing</b> &ndash; opponent or wolf. Whoever is hit or runs into a wolf loses a life, and the <b>board starts over</b>. The <b>colour zones</b> change your direction and decide what the strike needs: nothing, a <b>double tap</b>, <b>two steps in the same direction</b> or a step <b>back and forth</b>. This is judged anew after <b>every step</b>. When the sword <b>glows</b>, it is ready; the cell it would hit is then outlined on the board, for your opponent too.');
+    const ziel = race && !race.endless ? [` Nach <b>${zeitText(raceZielDauer())}</b> Fahrzeit kommt die <b>Ziellinie</b>, jede M&uuml;nze holt sie eine Sekunde n&auml;her.`,
+      ` After <b>${zeitText(raceZielDauer())}</b> of driving the <b>finish line</b> comes in, every coin pulls it one second closer.`] : ['',''];
     if(modus==='racing') return T(
-      'Dein Auto f&auml;hrt am unteren Rand, die Strecke kommt dir entgegen. <b>Bomben und Raketen</b> bedeuten das Aus, <b>M&uuml;nzen</b> bringen Punkte. Die <b>Farbzonen</b> verzerren deine Steuerung &ndash; und zwar verborgen: Das herauszufinden ist die eigentliche Aufgabe. Getroffen wirst du erst, wenn sich Auto und Hindernis deutlich &uuml;berdecken.',
-      'Your car drives along the bottom edge while the road rushes at you. <b>Bombs and rockets</b> end the run, <b>coins</b> score points. The <b>colour zones</b> twist your steering &ndash; in secret: working that out is the actual job. A hit only counts once car and obstacle clearly overlap.');
+      'Dein Auto f&auml;hrt am unteren Rand, die Strecke kommt dir entgegen. Du hast <b>zwei Leben</b>: Der erste Treffer an einer <b>Bombe oder Rakete</b> kostet eines, der zweite beendet die Fahrt. Solange das Auto blinkt, kann ihm nichts passieren. <b>M&uuml;nzen</b> bringen Punkte.'+ziel[0]+' Die <b>Farbzonen</b> verzerren deine Steuerung &ndash; und zwar verborgen: Das herauszufinden ist die eigentliche Aufgabe. Getroffen wirst du erst, wenn sich Auto und Hindernis deutlich &uuml;berdecken.',
+      'Your car drives along the bottom edge while the road rushes at you. You have <b>two lives</b>: the first <b>bomb or rocket</b> you hit costs one, the second ends the run. While the car blinks nothing can harm it. <b>Coins</b> score points.'+ziel[1]+' The <b>colour zones</b> twist your steering &ndash; in secret: working that out is the actual job. A hit only counts once car and obstacle clearly overlap.');
     if(modus==='circle') return T(
       'W&auml;hle pro Zug eine Zahl: die <b>Figur</b> l&auml;uft genau so viele Felder &ndash; unabh&auml;ngig vom Ring. Zus&auml;tzlich dreht sich <b>jeder Ring</b> nach seiner eigenen, verborgenen Regel. Ber&uuml;hrt dein Feld ein &starf; eines Nachbarrings, wirst du daraufgezogen. Ganz innen liegt der <b>Tor-Ring</b> mit einem einzigen &starf; &ndash; von dort geht es ins Zentrum. Der <b>Detektiv</b> in der Mitte wechselt auf Knopfdruck die Pose; zwei davon schalten geheime Zusatzregeln. Jeder Zug kostet ein <b>Herz</b>, <b>Herzfelder</b> geben zwei zur&uuml;ck.'
         + (duell ? ' Im <b>Gerangel</b> teilt ihr euch denselben Kreis und zieht abwechselnd &ndash; die rote Pose <b>Sabotage</b> schiebt die gegnerische Figur.' : ''),
@@ -4960,6 +4965,8 @@ window.addEventListener('beforeinstallprompt', function(e){
   let rekorde={};
   try{ rekorde=JSON.parse(localStorage.getItem(REKORD_KEY)||'{}')||{}; }catch(e){}
   if(!rekorde.v175){ delete rekorde['ritterweg|verrueckt']; rekorde.v175=1; }     // v1.75: der Weg auf Verrueckt wurde laenger
+  // v1.76: Leicht und Mittel sind kuerzer, die alten Bestwerte waeren kaum noch zu erreichen – beiseitegelegt, nicht geloescht
+  if(!rekorde.v176){ ['racing|leicht','racing|mittel','racing-frei|leicht','racing-frei|mittel'].forEach(k=>{ if(rekorde[k]!=null){ rekorde['alt-'+k]=rekorde[k]; delete rekorde[k]; } }); rekorde.v176=1; }
   const rekordWeniger=art=>art==='gerangel'||art==='kreis'||art==='kampf'||art==='ritterweg';
   function rekordText(art, w){
     return rekordWeniger(art) ? w+T('&nbsp;Z&uuml;ge','&nbsp;moves') : w+T('&nbsp;Punkte','&nbsp;points');
@@ -6274,7 +6281,12 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Die Tempo-Rampe ist nach 90 Fahrsekunden ausgereizt
   function raceInterval(){ const sp=race.speed||RACE_SPEED[race.diffKey]||RACE_SPEED.mittel; const t=Math.min(1, raceElapsed()/90); return Math.round(sp.s+(sp.e-sp.s)*t); }
   function raceBombProb(){ const base=(race.bombBase!=null?race.bombBase:(RACE_BOMB[race.diffKey]||0.15)); const extra=Math.max(0,(raceElapsed()-120)/120)*0.18; return Math.min(0.6, base+extra); }
+  // Online bekommt jede Reihe ihren eigenen Zufall aus Seed und Reihennummer. Mit einem fortlaufenden
+  // Zufall liefen die Strecken auseinander, sobald ein Geraet einen Wurf mehr verbraucht – etwa weil
+  // dort eine getroffene Rakete fehlt.
+  function raceReihenZufall(a, b){ return mulberry32((race.seed ^ Math.imul(a, 0x9E3779B1) ^ Math.imul(b, 0x85EBCA6B))>>>0); }
   function raceSpawnRow(initial){
+    if(race.seed!=null) race.rng=raceReihenZufall(race.topPy, 0);
     race.zoneRowCounter=(race.zoneRowCounter||0)+1;
     let neueZone=false;
     if(race.zoneRowCounter>RACE_ZONE_ROWS){ race.curZone=raceNewZone(race.curZone); race.zoneRowCounter=1; neueZone=true; }
@@ -6303,10 +6315,15 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(neueZone || !race.bands.length) race.bands.push({ zone:race.curZone, pyAnchor:py, mitSaum:neueZone, el:null, saum:null });
     return { zone: race.curZone, objs, py, ziel };
   }
-  // Fahrzeit bis zur Ziellinie (Sekunden), wenn „Endlos" aus ist. Jede eingesammelte Muenze
-  // holt sie eine Sekunde naeher – Einsammeln lohnt sich also doppelt.
-  const RACE_ZIEL_S=150, RACE_ZIEL_BONUS_S=1;
-  function raceZielS(){ return Math.max(20, RACE_ZIEL_S-(race.zielFrueher||0)); }
+  // Fahrzeit bis zur Ziellinie (Sekunden) je Grad, wenn „Endlos" aus ist. Jede eingesammelte Muenze
+  // holt sie eine Sekunde naeher – Einsammeln lohnt sich also doppelt. Editor-Strecken haben ihr
+  // eigenes Tempo und bleiben beim mittleren Wert (RACE_ZIEL_EDITOR).
+  const RACE_ZIEL_S={ leicht:120, mittel:120, schwer:150, experte:180, verrueckt:240 }, RACE_ZIEL_EDITOR=150, RACE_ZIEL_BONUS_S=1;
+  function raceZielDauer(){ return race.speed ? RACE_ZIEL_EDITOR : (RACE_ZIEL_S[race.diffKey]||RACE_ZIEL_EDITOR); }
+  function raceZielS(){ return Math.max(20, raceZielDauer()-(race.zielFrueher||0)); }
+  const zeitText=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  // Zwei Leben: der erste Treffer kostet eines, danach ist das Auto kurz unverwundbar (es blinkt)
+  const RACE_LEBEN=2, RACE_SCHUTZ=1600;
   // Eine Muenze zaehlt fuer Punkte, Zaehler und (im endenden Rennen) fuer die Ziellinie
   function raceMuenze(){
     race.coins++; race.score+=5; sfx('coin');
@@ -6528,7 +6545,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     else lean = race.leanDir && Date.now()<race.leanUntil ? (race.leanDir<0?' lean-l':' lean-r') : '';
     return 'race-car'+(race.free?' free':'')+(race.imZiel?' ins-ziel':'')+(race.airborne>0?' air':'')
       +((race.skid>0||race.skidUntil)?' skid':'')
-      +(race.bubble>0?' bubbled':'')+(flash?' bub-flash':'')+(race.wrack?' wrack':lean);
+      +(race.bubble>0?' bubbled':'')+(flash?' bub-flash':'')+(race.wrack?' wrack':(Date.now()<race.schutzBis?' schutz':'')+lean);
   }
   function raceRender(){
     if(!race||!race.cells.length) return;
@@ -6544,7 +6561,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Der Kopf bleibt fest aufgebaut: kaeme mit der ersten Muenze ein Feld dazu, wuerde die Zeile
   // umbrechen und das Brett darunter springen. Wie viel die Muenzen bringen, steht in der Anleitung.
   function raceRenderStats(){
-    $('race-stats').innerHTML=abPrefix()+kopfWert(T('Punkte','Score'), race.score)+kopfWert(T('M&uuml;nzen','Coins'), race.coins)+kopfZone(raceCarRowData().zone);
+    $('race-stats').innerHTML=abPrefix()+`<span class="st" style="color:#f6ead0">${kampfLeben(race)}</span>`+kopfWert(T('Punkte','Score'), race.score)+kopfWert(T('M&uuml;nzen','Coins'), race.coins)+kopfZone(raceCarRowData().zone);
     raceRenderDuel();
   }
   function raceClearTimers(){ if(race){ clearTimeout(race.timer); cancelAnimationFrame(race.raf); race.raf=null; } }
@@ -6603,7 +6620,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       const spots=[]; for(let x=0;x<RACE_COLS;x++) if(row.objs[x]==='rocket') spots.push(x);
       const alt=row.rkAnim||{}, anim={};                // Startpunkte fuer das Hinuebergleiten
       spots.forEach(x=>{
-        const dir=raceRnd()<0.5?-1:1, nx=x+dir;
+        const dir=(race.seed!=null ? raceReihenZufall(row.py*8+x, race.tickCount)() : Math.random())<0.5?-1:1, nx=x+dir;
         if(!rkFrei(row,nx)){ if(alt[x]) anim[x]=alt[x]; return; }   // blockiert: die Rakete bleibt stehen
         rkFreigeben(row,x); rkBelegen(row,nx);
         anim[nx]={dx:x-nx, dy:rkVersatz(alt[x],now).dy, t0:now, ms};
@@ -6665,8 +6682,10 @@ window.addEventListener('beforeinstallprompt', function(e){
         if(o==='coin'){
           if(raceHit(ox,oy,RACE_HIT_COIN)){ row.objs[x]=null; raceMuenze(); eingesammelt=true; }
         } else if(race.airborne===0 && raceHit(ox,oy,RACE_HIT_HAZ)){
+          if(raceGeschuetzt()) continue;
           row.objs[x]=null;                        // zerlegt: die Explosion tritt an seine Stelle
-          raceGameOver(); return false;
+          if(!raceTreffer()) return false;
+          eingesammelt=true;                       // Bild und Kopf nachziehen
         }
       }
     }
@@ -6680,8 +6699,10 @@ window.addEventListener('beforeinstallprompt', function(e){
       if(o.type==='coin'){
         if(raceHit(o.x,o.y,RACE_HIT_COIN)){ if(o.el) o.el.remove(); race.objs.splice(i,1); raceMuenze(); raceRenderStats(); }
       } else if(race.airborne===0 && raceHit(o.x,o.y,RACE_HIT_HAZ)){
+        if(raceGeschuetzt()) continue;
         if(o.el) o.el.remove(); race.objs.splice(i,1);   // zerlegt: die Explosion tritt an seine Stelle
-        raceGameOver(); return false;
+        if(!raceTreffer()) return false;
+        raceRender(); raceRenderStats();
       }
     }
     return true;
@@ -6916,17 +6937,38 @@ window.addEventListener('beforeinstallprompt', function(e){
              `<b>${race.score}</b> points &ndash; ${reihen} rows and ${race.coins} coin${race.coins===1?'':'s'}.`);
   }
   function raceRekordArt(r){ return 'racing'+(r.free?'-frei':'')+(r.endless?'-endlos':''); }
+  // Schonzeit nach einem Treffer. Sie endet nie mitten in einem Hindernis: solange das Auto noch
+  // eines ueberdeckt, laeuft sie ein kleines Stueck weiter.
+  function raceGeschuetzt(){
+    const jetzt=Date.now(); if(jetzt>=race.schutzBis) return false;
+    race.schutzBis=Math.max(race.schutzBis, jetzt+150); return true;
+  }
+  // Bombe oder Rakete getroffen. Rueckgabe true = es geht weiter
+  function raceTreffer(){
+    race.leben--;
+    if(race.leben<=0){ raceGameOver(); return false; }
+    race.schutzBis=Date.now()+RACE_SCHUTZ;
+    raceKnall();
+    if(race.carEl) fundZeigen(race.carEl.parentNode, race.carEl.offsetLeft+race.carEl.offsetWidth/2, race.carEl.offsetTop, '\u2212\u2665', 'schmerz');
+    return true;
+  }
   function raceGameOver(){
-    race.alive=false; race.wrack=true; raceClearTimers();
-    raceRender();
-    const ort=el('div'); ort.style.cssText=`position:absolute;width:${race.cell}px;height:${race.cell}px;left:${race.pad+race.carX*race.stepPx}px;top:${race.pad+race.carRow*race.stepPx}px`;
-    race.fxEl.appendChild(ort); spawnExplosion(ort);
-    const sicht=race.carEl && race.carEl.closest('.race-view');
-    if(sicht){ sicht.classList.remove('beben'); void sicht.offsetWidth; sicht.classList.add('beben'); }
+    race.alive=false; race.wrack=true; race.leben=0; raceClearTimers();
+    raceRender(); raceRenderStats();
+    const sicht=raceKnall();
     if(raceDuel){ raceDuelEnde(700); return; }
     // Der Rekord zaehlt sofort, das Fenster wartet einen Moment: sonst verdeckt es die Explosion
     const text=endeTitel('Crash!', true)+racePunkteText()+rekordZeile(race, raceRekordArt(race), race.diffKey, race.score);
     raceEndeSpaeter(700, ()=>schlussbild({ art:'aus', wort:race.endless?'CRASH!':'', brett:sicht, oben:abOben(), fertig:()=>raceEndeSpaeter(0, ()=>raceCrashFenster(text)) }));
+  }
+  // Explosion am Auto und ein kurzer Stoss durchs Bild
+  function raceKnall(){
+    const ort=el('div'); ort.style.cssText=`position:absolute;width:${race.cell}px;height:${race.cell}px;left:${race.pad+race.carX*race.stepPx}px;top:${race.pad+race.carRow*race.stepPx}px`;
+    race.fxEl.appendChild(ort); spawnExplosion(ort);
+    const sicht=race.carEl && race.carEl.closest('.race-view');
+    if(sicht){ sicht.classList.remove('beben'); void sicht.offsetWidth; sicht.classList.add('beben'); }
+    setTimeout(()=>ort.remove(), 900);
+    return sicht;
   }
   function raceEndeSpaeter(ms, fn){ const r=race; setTimeout(()=>{ if(race===r && r.mounted && !$('racing').classList.contains('hidden')) fn(); }, ms); }
   function raceCrashFenster(text){
@@ -7097,10 +7139,11 @@ window.addEventListener('beforeinstallprompt', function(e){
       heldBtn:null, holdVx:0, burstVx:0, burstUntil:0, skidVx:0, skidUntil:0, flipAt:0, flipVx:0, holdBis:0,
       frameLast:0, raf:null,
       rowsPassed:0, coins:0, score:0, zoneRowCounter:0, curZone:0,
-      rng: (opts.seed!=null ? mulberry32(opts.seed>>>0) : null),
+      seed: (opts.seed!=null ? opts.seed>>>0 : null), rng:null,
       rocketThrust:(opts.thrust!=null?opts.thrust:(diffKey==='experte'||diffKey==='verrueckt')), rocketDrift:0,   // Friedhof/Weltraum: Raketen haben Antrieb
       speed:opts.speed||null, bombBase:(opts.bombProb!=null?opts.bombProb:null),
       coinProb:(opts.coinProb!=null?opts.coinProb:null), rockets:(opts.rockets!=null?opts.rockets:null),
+      leben:RACE_LEBEN, max:RACE_LEBEN, schutzBis:0,
       // Endlos: ohne festes Ende. Aus heisst, nach RACE_ZIEL_S Fahrsekunden kommt die Ziellinie.
       endless: (opts.endless!=null ? !!opts.endless : !!modeOpts.raceEndless), zielGesetzt:false, zielRow:-1,
       zielFrueher:0,                                  // je eingesammelter Muenze rueckt das Ziel naeher
@@ -7415,7 +7458,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // ===================== ABENTEUER =====================
   // Drei Einzelspieler-Partien am Stueck, Reihenfolge gewuerfelt: Spurensuche, Strecke, Kreis –
-  // jede in ihrer harten Fassung (Kontakt toetet, Ziellinie statt endlos, Herzen zaehlen).
+  // jede in ihrer harten Fassung (Leben zaehlen, Ziellinie statt endlos).
   // Eine Niederlage beendet den ganzen Lauf; drei Siege geben das Passwort des Schwierigkeitsgrads.
   const AB_TEILE=['grid','racing','circle'];
   const AB_PASSWORT={ leicht:'flowerpower!', mittel:'coffeebreak?', schwer:'toomuchis:toomuch',
