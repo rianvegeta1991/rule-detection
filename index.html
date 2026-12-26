@@ -541,32 +541,62 @@ window.addEventListener('beforeinstallprompt', function(e){
   /* ---- Daemon ---- */
   .cell .daemon{position:absolute; inset:-9%; z-index:4; will-change:transform; filter:drop-shadow(0 1px 2px rgba(0,0,0,0.7)) drop-shadow(0 0 3px rgba(255,236,190,0.55));}
   .cell .daemon.gross{inset:-5% auto auto -5%; width:calc(210% + 3px); height:calc(210% + 3px);}
-  .daemon svg{width:100%; height:100%; display:block; overflow:visible; transform-origin:50% 95%; animation:daemonAtem 2.4s ease-in-out var(--takt,0ms) infinite;}
+  .daemon > :first-child{width:100%; height:100%; display:block; overflow:visible; transform-origin:50% 95%; animation:daemonAtem 2.4s ease-in-out var(--takt,0ms) infinite;}
   .daemon .daemon-glut{animation:daemonGlut 1.2s ease-in-out var(--takt,0ms) infinite;}
   .daemon .daemon-fluegel{transform-origin:18px 26px; animation:daemonFluegel 2.4s ease-in-out var(--takt,0ms) infinite;}
-  .daemon .daemon-ring{transform-origin:24px 27px; animation:daemonFluegel 1.2s linear var(--takt,0ms) infinite;}
+  .cell .daemon.edel:not(.schlaeft){filter:none;}            /* Schein und Umriss sind hier mitgemalt; ein Filter muesste in jedem Bild neu rechnen */
+  .fuerst{position:relative;} .fuerst-innen{position:absolute; inset:0;} .fuerst-innen.links{transform:scaleX(-1);}
+  .fuerst .lage{position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible; will-change:transform;}
+  .fuerst .sonne{transform-origin:50% 30.900%; animation:daemonSonne 14s linear var(--takt,0ms) infinite;}
+  .fuerst .schwinge.l{transform-origin:38.900% 60%; animation:daemonFluegel 2.4s ease-in-out var(--takt,0ms) infinite;}
+  .fuerst .schwinge.r{transform-origin:61.100% 60%; animation:daemonFluegelR 2.4s ease-in-out var(--takt,0ms) infinite;}
+  .fuerst .glimmen{will-change:opacity; animation:daemonGlut 1.2s ease-in-out var(--takt,0ms) infinite;}
+  .fuerst .funken{animation:daemonFunke 2.4s linear var(--takt,0ms) infinite;} .fuerst .funken.spaet{animation-delay:calc(var(--takt,0ms) - 1.2s);}
+  .fuerst .waffe.r{transform-origin:85.200% 72.700%;} .fuerst .waffe.l{transform-origin:14.800% 72.700%;}
+  .daemon.holt .waffe.r{animation:waffeHolt var(--holt,1000ms) ease-in-out var(--seit,0ms) both;} .daemon.holt .waffe.l{animation:waffeHoltL var(--holt,1000ms) ease-in-out var(--seit,0ms) both;}
+  .daemon.schlaegt .waffe.r{animation:waffeHieb 0.3s cubic-bezier(.2,.8,.3,1) var(--seit,0ms) both;} .daemon.schlaegt .waffe.l{animation:waffeHiebL 0.3s cubic-bezier(.2,.8,.3,1) var(--seit,0ms) both;}
+  .daemon.ruht .waffe.r{transform:rotate(80deg);} .daemon.ruht .waffe.l{transform:rotate(-80deg);}
+  @keyframes daemonFluegelR{ 0%,100%{transform:none;} 50%{transform:rotate(-5deg) scaleX(0.94);} }
+  @keyframes waffeHoltL{ to{transform:rotate(48deg);} }
+  @keyframes waffeHiebL{ 0%{transform:rotate(48deg);} 60%,100%{transform:rotate(-105deg);} }
+  @keyframes daemonSonne{ to{transform:rotate(360deg);} }
+  @keyframes daemonFunke{ 0%{transform:none; opacity:0;} 20%{opacity:1;} 100%{transform:translateY(-28%); opacity:0;} }
+  /* Feuerball: waechst beim Ausholen vor der Brust, fliegt dann auf eigener Ebene ueber dem Brett */
+  .daemon .glutball{position:absolute; left:50%; top:66%; width:44%; height:44%; margin:-23% 0 0 -23%; border-radius:50%; background:radial-gradient(circle,#fffdf0 20%,#ffd23f 48%,#f4511e 72%); border:1px solid #2a0a04; box-shadow:0 0 12px 3px rgba(255,140,40,0.85); animation:warnWaechst var(--holt,900ms) ease-in var(--seit,0ms) both;}
+  .feuerball{position:absolute; left:0; top:0; z-index:7; pointer-events:none; will-change:transform; filter:drop-shadow(0 0 5px rgba(255,190,80,0.95));}
+  .feuerball svg{width:100%; height:100%; display:block; overflow:visible; transform:rotate(var(--dreh,0deg)); transform-origin:62.5% 50%;}
+  .feuerball .schweif{transform-origin:15px 12px; animation:schweif 0.18s ease-in-out infinite alternate;}
+  @keyframes schweif{ from{transform:scaleX(0.82);} to{transform:scale(1.1,1.12);} }
+  .feuerball.aus{opacity:0; transition:opacity 0.2s !important;}
+  /* Tor hinter dem Zwischenboss: zwei Gitterfluegel mit Siegel, sie fahren nach seinem Ende auseinander */
+  .bosstor{position:absolute; left:0; z-index:5; pointer-events:none; overflow:hidden;}
+  .bosstor i{position:absolute; top:0; bottom:0; width:50%; box-sizing:border-box; border:2px solid #0b0710; border-width:2px 0; transition:transform 0.9s cubic-bezier(.6,0,.4,1) 0.5s;
+    background:linear-gradient(180deg,#cbb98f 0 16%,transparent 16% 40%,#9b895f 40% 56%,transparent 56% 84%,#7a6a48 84%), repeating-linear-gradient(90deg,#efe0bd 0 3px,#8d7c56 3px 6px,#120c18 6px 13px);}
+  .bosstor i:first-child{left:0;} .bosstor i:nth-child(2){right:0;}
+  .bosstor b{position:absolute; left:50%; top:50%; width:1.5em; height:1.5em; margin:-0.75em 0 0 -0.75em; font-size:0.8rem; border-radius:50%; background:radial-gradient(circle,#fff 12%,#ffb02e 40%,#a33216 75%); border:2px solid #120c18; transition:opacity 0.4s, transform 0.5s;}
+  .bosstor.offen b{opacity:0; transform:scale(2.2);} .bosstor.offen i:first-child{transform:translateX(-101%);} .bosstor.offen i:nth-child(2){transform:translateX(101%);}
   @keyframes daemonAtem{ 0%,100%{transform:none;} 50%{transform:scale(1.02,0.97);} }
   @keyframes daemonGlut{ 0%,100%{opacity:0.6;} 50%{opacity:1;} }
   @keyframes daemonFluegel{ 0%,100%{transform:none;} 50%{transform:rotate(5deg) scaleX(0.94);} }
-  .daemon.walking svg{animation:figBob var(--walk,300ms) ease-in-out 1;}
+  .daemon.walking > :first-child{animation:figBob var(--walk,300ms) ease-in-out 1;}
   .daemon.walking .fig-leg.l{animation:figLegA var(--walk,300ms) ease-in-out 1;} .daemon.walking .fig-leg.r{animation:figLegB var(--walk,300ms) ease-in-out 1;}
   /* schlaeft er noch, steht er grau wie aus Stein da */
-  .daemon.schlaeft svg, .daemon.schlaeft svg *{animation:none;} .daemon.schlaeft{filter:grayscale(1) brightness(0.62) drop-shadow(0 1px 2px rgba(0,0,0,0.7));}
-  .daemon.erwacht svg{animation:daemonErwacht 0.7s ease-out var(--seit,0ms) both;}
+  .daemon.schlaeft > :first-child, .daemon.schlaeft svg *, .daemon.schlaeft .fuerst .lage{animation:none;} .daemon.schlaeft{filter:grayscale(1) brightness(0.62) drop-shadow(0 1px 2px rgba(0,0,0,0.7));}
+  .daemon.erwacht > :first-child{animation:daemonErwacht 0.7s ease-out var(--seit,0ms) both;}
   @keyframes daemonErwacht{ 0%{transform:scale(0.7); filter:brightness(0.3);} 45%{transform:scale(1.2,1.12); filter:brightness(2.2);} 70%{transform:translateX(4%) scale(1.05);} 85%{transform:translateX(-4%);} 100%{transform:none;} }
-  .daemon.holt svg{animation:daemonHolt var(--holt,1000ms) ease-in var(--seit,0ms) both;}
+  .daemon.holt > :first-child{animation:daemonHolt var(--holt,1000ms) ease-in var(--seit,0ms) both;}
   .daemon.holt .daemon-waffe{animation:waffeHolt var(--holt,1000ms) ease-in-out var(--seit,0ms) both;}
   @keyframes daemonHolt{ 0%{transform:none; filter:brightness(1);} 60%{transform:scale(1.06,1.04); filter:brightness(1.25);} 100%{transform:translateY(-4%) scale(1.14,1.1); filter:brightness(1.7);} }
   @keyframes waffeHolt{ to{transform:rotate(-48deg);} }
-  .daemon.schlaegt svg{animation:daemonStoss 0.3s cubic-bezier(.2,.8,.3,1) var(--seit,0ms) both;}
+  .daemon.schlaegt > :first-child, .daemon.wirft > :first-child{animation:daemonStoss 0.3s cubic-bezier(.2,.8,.3,1) var(--seit,0ms) both;}
   .daemon.schlaegt .daemon-waffe{animation:waffeHieb 0.3s cubic-bezier(.2,.8,.3,1) var(--seit,0ms) both;}
   @keyframes daemonStoss{ 0%{transform:scale(1.14,1.1);} 40%{transform:scale(1.2,0.86);} 100%{transform:none;} }
   @keyframes waffeHieb{ 0%{transform:rotate(-48deg);} 60%,100%{transform:rotate(105deg);} }
-  .daemon.ruht svg{animation:daemonRuht 0.7s ease-in-out var(--seit,0ms) infinite alternate;} .daemon.ruht .daemon-waffe{transform:rotate(80deg);}
+  .daemon.ruht > :first-child{animation:daemonRuht 0.7s ease-in-out var(--seit,0ms) infinite alternate;} .daemon.ruht .daemon-waffe{transform:rotate(80deg);}
   @keyframes daemonRuht{ from{transform:translateY(3%) scale(1.02,0.95); filter:brightness(0.72);} to{transform:translateY(5%) scale(1.04,0.92); filter:brightness(0.72);} }
-  .daemon.weg svg{animation:daemonWeg 0.9s ease-in var(--seit,0ms) both;}
+  .daemon.taucht > :first-child{animation:daemonWeg 0.9s ease-in var(--seit,0ms) both;}
   @keyframes daemonWeg{ 0%{transform:none; filter:brightness(3);} 16%{transform:rotate(-10deg); filter:brightness(1);} 30%{transform:rotate(9deg);} 45%{transform:rotate(-4deg); opacity:1;} 100%{transform:translateY(-34%) scale(0.35,1.5); filter:brightness(2.4) blur(2px); opacity:0;} }
-  .daemon.faellt svg{animation:daemonFaellt 1.15s ease-in var(--seit,0ms) both;}
+  .daemon.faellt > :first-child{animation:daemonFaellt 1.15s ease-in var(--seit,0ms) both;}
   @keyframes daemonFaellt{ 0%{transform:none; filter:brightness(3);} 12%{transform:rotate(-8deg); filter:brightness(1);} 24%{transform:rotate(8deg);} 36%{transform:rotate(-5deg); filter:brightness(1.6);} 58%{transform:translateY(4%) scale(1.08,0.72);} 74%{transform:translateY(4%) scale(1.14,0.5); filter:brightness(0.5);} 100%{transform:translateY(4%) scale(1.2,0.3); filter:brightness(0.25) grayscale(1); opacity:0.55;} }
   /* Wohin der Daemon gleich schlaegt: gestreifte Felder, in denen ein helles Quadrat waechst. Ist es voll, faellt der Hieb.
      Streifen, Rahmen und Wachsen tragen die Aussage – nicht der Farbton. */
@@ -574,13 +604,14 @@ window.addEventListener('beforeinstallprompt', function(e){
     background:repeating-linear-gradient(45deg, rgba(8,4,14,0.82) 0 5px, rgba(255,196,64,0.55) 5px 9px);}
   .cell .warn::before{content:''; position:absolute; inset:0; background:rgba(255,244,214,0.82); animation:warnWaechst var(--holt,1000ms) linear var(--seit,0ms) both;}
   @keyframes warnWaechst{ from{transform:scale(0);} to{transform:scale(1);} }
+  .cell .warn.bahn::before{animation:none; opacity:0.45;}
   .cell .warn.jetzt{background:#fff; animation:warnJetzt 0.3s ease-out var(--seit,0ms) both;} .cell .warn.jetzt::before{display:none;}
   @keyframes warnJetzt{ 0%{opacity:1; transform:scale(1.12);} 100%{opacity:0.1; transform:none;} }
   .board-outer.bebt{animation:beben 0.36s linear;}
   .spur-ansage{position:absolute; z-index:7; left:50%; top:34%; transform:translate(-50%,-50%); padding:9px 20px; text-align:center; white-space:nowrap; pointer-events:none; border-radius:14px;
     background:rgba(9,6,16,0.92); border:2px solid #f6ead0; color:#f6ead0; animation:ansage 0.25s ease-out; box-shadow:0 12px 40px rgba(0,0,0,0.6);}
   .spur-ansage b{display:block; font-family:'Palatino Linotype','Book Antiqua',Georgia,serif; font-size:1.25rem;} .spur-ansage span{font-size:0.8rem; color:#d8d2e4;}
-  @media (prefers-reduced-motion: reduce){ .daemon svg, .daemon svg *, .hase-ohren, .wolf-rute, .cell .leben-fund, .board-outer.bebt{animation:none;} }
+  @media (prefers-reduced-motion: reduce){ .daemon > :first-child, .daemon svg, .daemon svg *, .hase-ohren, .wolf-rute, .cell .leben-fund, .board-outer.bebt, .feuerball .schweif{animation:none;} }
   /* Racing-Modus */
   /* Sichtfenster: die Welt (race-grid) scrollt darin in Halbschritten, das Auto liegt als eigene Ebene darueber */
   .race-view{position:relative; overflow:hidden; border-radius:18px; border:1px solid rgba(255,255,255,0.16); background:#0b1220; margin:0 auto;
@@ -2161,11 +2192,13 @@ window.addEventListener('beforeinstallprompt', function(e){
     </details>
     <details class="ed-adv">
       <summary data-en="Field mode: trail">Feld-Modus: Spurensuche</summary>
-      <div class="intro" style="margin-top:8px;" data-en="A knight on a long way up, and the map moves along with him. At the end a <b>demon</b> waits in its arena &ndash; about 20 cells away on Easy, 30 on Medium, 40 on Hard, 50 on Expert and 80 on Crazy. The <b>colour zones</b> are large and twist your direction; the arena wears a colour you already know from the way.<br><br><b>Strike:</b> tap the middle of the pad. It always works right away and hits the one cell the knight is facing. When something worth hitting stands there, the sword glows. <b>Wolves</b> are beaten with one blow. <b>Bombs</b> cannot be fought: they explode when you step on them or strike them. Two <b>hares</b> hop away from wolves and from you; catch one and it leaves a <b>life</b>. You can carry up to five.<br><br><b>Three lives:</b> when wounded the knight stands up again a little further down and is safe for a moment while he blinks.<br><br><b>The demon</b> winds up visibly: a bright square grows on the striped cells; once it is full, the blow lands. After that it catches its breath &ndash; your chance. On <b>Easy</b> and <b>Medium</b> it is as big as you and reaches one cell ahead. On <b>Hard</b> it covers 2&times;2 cells and hits a row of four in front of it, on <b>Expert</b> two more behind that. On <b>Crazy</b> it strikes all around: two cells straight in every direction, one diagonally &ndash; you have to close in and hit within a single wind-up. It has one life on Easy, two on Medium and Hard, three on Expert and Crazy. Wounded, it vanishes and reappears at the far end of the arena. In a duel the first to beat their own demon wins.">
-        Ein Ritter auf einem langen Weg nach oben, und die Karte l&auml;uft mit. Am Ende wartet ein <b>D&auml;mon</b> in seiner Arena &ndash; auf Leicht rund 20 Felder entfernt, auf Mittel 30, auf Schwer 40, auf Experte 50 und auf Verr&uuml;ckt 80. Die <b>Farbzonen</b> sind gro&szlig; und verdrehen deine Richtung; die Arena tr&auml;gt eine Farbe, die du vom Weg schon kennst.<br><br>
+      <div class="intro" style="margin-top:8px;" data-en="A knight on a long way up, and the map moves along with him. At the end a <b>demon</b> waits in its arena &ndash; about 20 cells away on Easy, 30 on Medium, 40 on Hard, 50 on Expert and 80 on Crazy, where the way then goes on. The <b>colour zones</b> are large and twist your direction; the arena wears a colour you already know from the way.<br><br><b>Strike:</b> tap the middle of the pad. It always works right away and hits the one cell the knight is facing. When something worth hitting stands there, the sword glows. <b>Wolves</b> are beaten with one blow. <b>Bombs</b> cannot be fought: they explode when you step on them or strike them. Two <b>hares</b> hop away from wolves and from you; catch one and it leaves a <b>life</b>. You can carry up to five.<br><br><b>Three lives:</b> when wounded the knight stands up again a little further down and is safe for a moment while he blinks.<br><br><b>The demon</b> winds up visibly: a bright square grows on the striped cells; once it is full, the blow lands. After that it catches its breath &ndash; your chance. On <b>Easy</b> and <b>Medium</b> it is as big as you and reaches one cell ahead. On <b>Hard</b> it covers 2&times;2 cells and hits a row of four in front of it, on <b>Expert</b> two more behind that. On <b>Crazy</b> it strikes all around: two cells straight in every direction, one diagonally &ndash; you have to close in and hit within a single wind-up. It has one life on Easy, two on Medium, three from Hard on. Wounded, it vanishes and reappears at the far end of the arena. In a duel the first to beat their own demon wins.<br><br><b>Fireballs:</b> on Hard the demon also throws fire when you keep your distance. The striped cells show the path before the ball flies; one step aside is enough.<br><br><b>Crazy in two stages:</b> after 80 cells the demon from Expert blocks the way as a <b>mid-boss</b>. Beat it and the gate opens, and it leaves two lives behind. Beyond that there are no wolves but <b>guards</b>: demons like the one on Medium, each with a single life. They notice you from seven cells away. After another 40 cells the <b>final boss</b> awaits.">
+        Ein Ritter auf einem langen Weg nach oben, und die Karte l&auml;uft mit. Am Ende wartet ein <b>D&auml;mon</b> in seiner Arena &ndash; auf Leicht rund 20 Felder entfernt, auf Mittel 30, auf Schwer 40, auf Experte 50 und auf Verr&uuml;ckt 80, wo der Weg danach noch weitergeht. Die <b>Farbzonen</b> sind gro&szlig; und verdrehen deine Richtung; die Arena tr&auml;gt eine Farbe, die du vom Weg schon kennst.<br><br>
         <b>Schlag:</b> Tippe auf die Mitte des Steuerkreuzes. Er geht immer sofort und trifft das eine Feld, in das der Ritter schaut. Steht dort etwas, das sich zu treffen lohnt, leuchtet das Schwert. <b>W&ouml;lfe</b> besiegst du mit einem Hieb. <b>Bomben</b> lassen sich nicht bek&auml;mpfen: Sie explodieren, wenn du sie betrittst oder schl&auml;gst. Zwei <b>Hasen</b> h&uuml;pfen vor W&ouml;lfen und vor dir davon; erwischst du einen, hinterl&auml;sst er ein <b>Leben</b>. Mehr als f&uuml;nf kannst du nicht tragen.<br><br>
         <b>Drei Leben:</b> Verletzt steht der Ritter ein St&uuml;ck weiter unten wieder auf und ist kurz unverwundbar, solange er blinkt.<br><br>
-        <b>Der D&auml;mon</b> holt sichtbar aus: Auf den gestreiften Feldern w&auml;chst ein helles Quadrat; ist es voll, f&auml;llt der Schlag. Danach verschnauft er &ndash; deine Gelegenheit. Auf <b>Leicht</b> und <b>Mittel</b> ist er so gro&szlig; wie du und reicht ein Feld weit. Auf <b>Schwer</b> belegt er 2&times;2 Felder und trifft eine Reihe von vier Feldern vor sich, auf <b>Experte</b> dahinter noch zwei. Auf <b>Verr&uuml;ckt</b> schl&auml;gt er rundum: zwei Felder gerade in jede Richtung, eines &uuml;ber Eck &ndash; du musst also w&auml;hrend eines einzigen Ausholens heran und treffen. Er hat ein Leben auf Leicht, zwei auf Mittel und Schwer, drei auf Experte und Verr&uuml;ckt. Verwundet verschwindet er und taucht am anderen Ende der Arena wieder auf. Im Duell gewinnt, wer seinen D&auml;mon zuerst besiegt.
+        <b>Der D&auml;mon</b> holt sichtbar aus: Auf den gestreiften Feldern w&auml;chst ein helles Quadrat; ist es voll, f&auml;llt der Schlag. Danach verschnauft er &ndash; deine Gelegenheit. Auf <b>Leicht</b> und <b>Mittel</b> ist er so gro&szlig; wie du und reicht ein Feld weit. Auf <b>Schwer</b> belegt er 2&times;2 Felder und trifft eine Reihe von vier Feldern vor sich, auf <b>Experte</b> dahinter noch zwei. Auf <b>Verr&uuml;ckt</b> schl&auml;gt er rundum: zwei Felder gerade in jede Richtung, eines &uuml;ber Eck &ndash; du musst also w&auml;hrend eines einzigen Ausholens heran und treffen. Er hat ein Leben auf Leicht, zwei auf Mittel und drei ab Schwer. Verwundet verschwindet er und taucht am anderen Ende der Arena wieder auf. Im Duell gewinnt, wer seinen D&auml;mon zuerst besiegt.<br><br>
+        <b>Feuerb&auml;lle:</b> Auf Schwer wirft der D&auml;mon auch Feuer, wenn du auf Abstand bleibst. Die gestreiften Felder zeigen die Bahn, bevor der Ball fliegt; ein Schritt zur Seite gen&uuml;gt.<br><br>
+        <b>Verr&uuml;ckt in zwei Etappen:</b> Nach 80 Feldern versperrt der D&auml;mon von Experte als <b>Zwischenboss</b> den Weg. Ist er besiegt, &ouml;ffnet sich das Tor, und er hinterl&auml;sst zwei Leben. Dahinter gibt es keine W&ouml;lfe mehr, sondern <b>W&auml;chter</b>: D&auml;monen wie der von Mittel, aber mit nur einem Leben. Sie bemerken dich auf sieben Felder. Nach weiteren 40 Feldern wartet der <b>Endgegner</b>.
       </div>
     </details>
     <details class="ed-adv">
@@ -2374,7 +2407,14 @@ window.addEventListener('beforeinstallprompt', function(e){
   // ---- Der Daemon am Ende der Spurensuche ----
   // Klein (Leicht, Mittel) ist er das Gegenstueck zum Ritter: ein Feld, eine Axt. Gross (ab Schwer) belegt er 2x2 Felder.
   // Hoerner und Augen sind hell, der Leib fast schwarz – erkennbar also auch ohne Farbe. dir wie bei allen Figuren.
-  function daemonSvg(dir, stufe){ return DAEMON[stufe] && DAEMON[stufe].gross ? daemonGross(dir, stufe) : daemonKlein(dir, stufe); }
+  // Schwer: der Grosse mit dem Glutschwert. Experte: der Lavafuerst in schwarzer Ruestung. Verrueckt: der orange Endgegner.
+  function daemonSvg(dir, stufe){ return !DAEMON[stufe] || !DAEMON[stufe].gross ? daemonKlein(dir, stufe) : stufe==='schwer' ? daemonGross(dir) : daemonFuerst(dir, stufe==='verrueckt'); }
+  function feuerballSvg(){
+    const k='fb'+(++bildNr);
+    return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="${k}" cx="0.55" cy="0.5" r="0.5"><stop offset="0" stop-color="#fffdf0"/><stop offset="0.45" stop-color="#ffd23f"/><stop offset="1" stop-color="#f4511e"/></radialGradient></defs>`
+      + '<path class="schweif" d="M15 4.500C6 4 0 6 -11 3.500C-6 7 -9 9 -15 10.500C-8 12 -9 14.500 -14 17C-7 16.500 -2 20 15 19.500Z" fill="#f4511e" stroke="#2a0a04" stroke-width="0.8" stroke-linejoin="round"/><path class="schweif" d="M15 7.500C8 7.500 2 9 -6 8C-2 11 -4 12.500 -8 13.500C-1 14 4 16.500 15 16.500Z" fill="#ffd23f"/>'
+      + `<circle cx="15" cy="12" r="7.600" fill="url(#${k})" stroke="#2a0a04" stroke-width="0.9"/></svg>`;
+  }
   function daemonKlein(dir, stufe){
     const k='dk'+(++bildNr), mittel=stufe==='mittel', horn='#f3e6c4', li='#0a0510', haut=mittel?['#8c2f4a','#43112a']:['#6d4a9c','#2c1850'];
     const defs=`<defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${haut[0]}"/><stop offset="1" stop-color="${haut[1]}"/></linearGradient></defs>`;
@@ -2397,9 +2437,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     }
     return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">${defs}${b}</svg>`;
   }
-  function daemonGross(dir, stufe){
-    const k='dg'+(++bildNr), li='#07030c', horn='#f6ead0', exp=stufe==='experte', all=stufe==='verrueckt';
-    const haut = all ? ['#5663d6','#141a4e'] : exp ? ['#7a2c22','#1f0a0c'] : ['#5b3f86','#170d2b'], glut = all ? '#a5f3fc' : exp ? '#ffb02e' : '#ff7a45', auge = all ? '#e0fbff' : '#ffe14d';
+  function daemonGross(dir){
+    const k='dg'+(++bildNr), li='#07030c', horn='#f6ead0', haut=['#5b3f86','#170d2b'], glut='#ff7a45', auge='#ffe14d';
     const defs=`<defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${haut[0]}"/><stop offset="1" stop-color="${haut[1]}"/></linearGradient>`
       + `<linearGradient id="${k}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${haut[0]}"/><stop offset="1" stop-color="${li}"/></linearGradient>`
       + `<linearGradient id="${k}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${glut}"/></linearGradient></defs>`;
@@ -2411,18 +2450,76 @@ window.addEventListener('beforeinstallprompt', function(e){
     const leib=`<path d="M12.600 22.400Q24 15 35.400 22.400L32.600 33.600Q24 38.600 15.400 33.600Z" fill="url(#${k})" stroke="${li}" stroke-width="1"/>`;
     const risse=`<path class="daemon-glut" d="M24 21.500L22 25L25.400 27.400L23 31.600L24.600 34.600M22 25L17.600 25.600M25.400 27.400L30.600 26.200M23 31.600L19 32" stroke="${glut}" stroke-width="1.100" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
     const horn1=`<path d="M18.600 11.400C12 11.800 7.800 7.800 8.400 0.400C9 -2.800 11 -4.600 13.200 -5C11.400 0 14.200 4.200 20.600 6.200Z" fill="${horn}" stroke="${li}" stroke-width="0.9" stroke-linejoin="round"/><path d="M9.600 4.200L12.600 3M11.400 8L14.200 5.600" stroke="#8a6d3f" stroke-width="0.8"/>`;
-    const horn2=`<path d="M20.200 6.400C18.200 3 18.400 -0.600 20 -3.400C20.800 0 22 2.400 23.200 4.800Z" fill="${horn}" stroke="${li}" stroke-width="0.7"/>`;
-    const flammen=`<path class="daemon-glut" d="M17 7C16 2 19 1 19 -4C22 -2 21.600 0 22.600 1.600C23.200 -2 23.600 -4 25.600 -6.600C26 -3 28.200 -1.600 27.400 1.400C28.600 0.600 29 -0.600 29.200 -2C31.600 1 31.600 4 31 7Z" fill="${glut}" stroke="#fff3c4" stroke-width="0.6" opacity="0.92"/>`;
     const kopf=`<path d="M16.600 12.600Q16.600 5 24 5Q31.400 5 31.400 12.600L29.200 19.400Q24 23.600 18.800 19.400Z" fill="url(#${k})" stroke="${li}" stroke-width="1"/>`;
     const gesicht=`<path d="M18.200 10.200L23 13L18.800 14.800ZM29.800 10.200L25 13L29.200 14.800Z" fill="${auge}" stroke="${li}" stroke-width="0.5"/><path d="M17.400 9L23.400 12.200M30.600 9L24.600 12.200" stroke="${li}" stroke-width="1.300" stroke-linecap="round"/>`
       + `<path d="M19.400 16.800Q24 18.800 28.600 16.800L27.400 20Q24 22 20.600 20Z" fill="${li}"/><path d="M20 17L21 20L22 17.700L23 20.400L24 18L25 20.400L26 17.700L27 20L28 17Z" fill="#fff"/>`;
     const schwert=(x)=>`<g class="daemon-waffe" style="transform-origin:${x}px 33px"><path d="M${x-2.2} 30.500L${x-2.8} 8L${x} 2L${x+2.8} 8L${x+2.2} 30.500Z" fill="url(#${k}k)" stroke="${li}" stroke-width="0.9" stroke-linejoin="round"/><path d="M${x} 6V29" stroke="${haut[1]}" stroke-width="0.8" opacity="0.6"/><path d="M${x-5.4} 30.500Q${x} 28 ${x+5.4} 30.500L${x+4} 32.600H${x-4}Z" fill="${horn}" stroke="${li}" stroke-width="0.7"/><path d="M${x} 32.600V39" stroke="#4a2a16" stroke-width="2.400" stroke-linecap="round"/></g>`;
-    const ring=all?`<g class="daemon-ring"><ellipse cx="24" cy="27" rx="25" ry="6.500" fill="none" stroke="${glut}" stroke-width="1.300" stroke-dasharray="9 4"/></g>`:'';
     const hinten=dir===0, seite=dir===1||dir===3;
-    let b=(hinten?'':spiegeln(fluegel))+spiegeln(bein)+ring+(seite?arm:spiegeln(arm))+schwert(42)+(all?schwert(6):'')+leib+(hinten?spiegeln(fluegel):risse)+spiegeln(stachel)
-      + `<g transform="translate(${seite?3:0} 0)">${exp?flammen:''}${spiegeln(horn1)}${stufe==='schwer'?'':spiegeln(horn2)}${kopf}${hinten?'':`<g transform="translate(${seite?1.8:0} 0)">${gesicht}</g>`}</g>`;
+    let b=(hinten?'':spiegeln(fluegel))+spiegeln(bein)+(seite?arm:spiegeln(arm))+schwert(42)+leib+(hinten?spiegeln(fluegel):risse)+spiegeln(stachel)
+      + `<g transform="translate(${seite?3:0} 0)">${spiegeln(horn1)}${kopf}${hinten?'':`<g transform="translate(${seite?1.8:0} 0)">${gesicht}</g>`}</g>`;
     if(dir===3) b=`<g transform="translate(48,0) scale(-1,1)">${b}</g>`;
     return `<svg viewBox="-1 -5 50 52" xmlns="http://www.w3.org/2000/svg">${defs}${b}</svg>`;
+  }
+  // Der Lavafuerst (Experte) und der orange Endgegner (Verrueckt). Beide tragen Ruestung, Widderhoerner und Flammenschwerter;
+  // der Endgegner hat dazu vier Schwingen, Krone, drittes Auge, zwei Schwerter und eine Sonne im Ruecken. Der eine ist
+  // fast schwarz, der andere hell – sie lassen sich also auch ohne Farbe auseinanderhalten.
+  function daemonFuerst(dir, ende){
+    const k='df'+(++bildNr), li='#120404', horn=ende?'#fff3d6':'#efe0bd', haut=ende?['#ffb445','#c2470c']:['#6b2a22','#1a0709'], panzer=ende?['#6a2410','#260a04']:['#3a3340','#0f0b14'],
+          rand=ende?'#ffe08a':'#ff8a2b', glut=ende?'#fff0a0':'#ffb02e', tief=ende?'#ff6a00':'#ff4d12';
+    const lin=(id,a,b)=>`<linearGradient id="${k+id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+    const defs='<defs>'+lin('h',haut[0],haut[1])+lin('p',panzer[0],panzer[1])+lin('f',ende?'#ff9a2e':'#a33216',ende?'#7a1f06':'#1d0608')+lin('k','#ffffff',tief)
+      + `<radialGradient id="${k}g"><stop offset="0" stop-color="#fff"/><stop offset="0.4" stop-color="${glut}"/><stop offset="1" stop-color="${tief}"/></radialGradient><radialGradient id="${k}b"><stop offset="0" stop-color="${tief}" stop-opacity="0.75"/><stop offset="1" stop-color="${tief}" stop-opacity="0"/></radialGradient><radialGradient id="${k}a"><stop offset="0.45" stop-color="#ffecbe" stop-opacity="0.5"/><stop offset="1" stop-color="#ffecbe" stop-opacity="0"/></radialGradient></defs>`;
+    const F=x=>'url(#'+k+x+')', p=(d,fill,sw,st,extra)=>`<path d="${d}" fill="${fill}" stroke="${st||li}" stroke-width="${sw}" stroke-linejoin="round" ${extra||""}/>`;
+    const zwei=t=>t+'<g transform="translate(48,0) scale(-1,1)">'+t+'</g>';
+    const schein='<ellipse cx="24" cy="45" rx="25" ry="5.5" fill="'+F('b')+'"/>';
+    // Schwingen: Haut mit Glutadern, Knochen und Krallen an den Spitzen
+    const adern=(d,w)=>'<path d="'+d+'" stroke="'+glut+'" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>';
+    const schwinge='<g>'+p('M19 23C13 8 5 -1 -6 -5C-3.5 1 -4 5 -8 9C-3.5 9 -1.500 11.500 -3.500 16.500C0.500 15.500 2.500 17.500 2 22C5.500 20.500 8 22 8 27C11 25.500 13 27.500 13 32L20 31Z',F('f'),1)
+      + '<path d="M19 23C11 12 3 2 -6 -5M18 25C10 17 1 11 -8 9M17 27C11 22 4 18 -3.500 16.500M16 29C12 26 7 23 2 22" stroke="'+li+'" stroke-width="1.300" fill="none"/>'
+      + adern('M9 13L4.500 11.500L2 7.500M11 20L5.500 17.500M4 5.500L1 4',0.8)
+      + p('M-6 -5L-9.500 -8.500L-3.500 -7.500Z M-8 9L-12 8.500L-8 5.800Z M-3.500 16.500L-7 17.500L-4.600 13.600Z',horn,0.5)+'</g>';
+    const schwinge2=!ende?'':'<g>'+p('M18 27C11 23 3 25 -6 32C-2 32 0 34 -1 38C3 35.500 6 37 7 41C10 38 14 38 18 35Z',F('f'),0.9)+'<path d="M18 28C10 27 2 28 -6 32M17 31C10 31 4 34 -1 38" stroke="'+li+'" stroke-width="1.100" fill="none"/>'+p('M-6 32L-9.500 33.500L-6.500 29.500Z',horn,0.5)+'</g>';
+    const schweif=p('M27 36C36 43 45 43 47 37.500C48.200 34 51 34.500 50.500 38C49.500 45.500 38 48 25 41Z',F('h'),0.9)+p('M47.500 37L46 31L51 33.500L55 31L53 38.500Z',ende?rand:horn,0.7);
+    // Beine mit Schienen, Arme mit Stulpen, Schultern mit Dornen
+    const bein='<g class="fig-leg l">'+p('M14 32.500H22.400L21 39L23 45.800H12.600L15 39Z',haut[1],0.9)+p('M13.800 36.800L18 34.800L22 36.800L20.800 43.400H14.600Z',F('p'),0.8,rand)+p('M12 46.200L13.200 43L15 45L17 42.600L19 45L21.200 42.800L23.400 46.200Z',horn,0.5)+'</g>';
+    const arm=p('M13.400 21.500C7.500 22.500 5 27.500 6 33.500L11.400 34C11.500 30.500 13 28 15.500 27Z',F('h'),0.9)+p('M5.400 28.800L12.200 29.600L11.600 34.400L5.600 33.800Z',F('p'),0.8,rand)+p('M5.400 33.600L3.600 38.600L6.700 36L7.300 39.600L9.200 36L11.400 38.600L11.500 34.200Z',horn,0.5);
+    const schulter=p('M12 19.500L4.500 11L14.500 15.500Z M14 16.800L10.600 7L17.400 14.800Z',horn,0.7)+p('M8 25.500C6.500 17.500 12.500 13.800 19.400 17.400L18 25.600C14.600 23.600 11 23.600 8 25.500Z',F('p'),0.9,rand)+'<path d="M9.800 22.300C11.200 19 14 18 17 19" stroke="'+rand+'" stroke-width="0.8" fill="none" opacity="0.8"/>';
+    const leib=p('M12.200 21.500Q24 14 35.800 21.500L32.800 34Q24 39 15.200 34Z',F('h'),1);
+    const brust=p('M14.800 21.400Q19 18.400 23.300 19.600V24.500L20.200 28.200L15.600 26.200Z M33.200 21.400Q29 18.400 24.700 19.600V24.500L27.800 28.200L32.400 26.200Z',F('p'),0.8,rand)
+      + adern('M24 30V35M21.500 30.500L18.500 33.200M26.500 30.500L29.500 33.200M19.500 29.500L16.800 30M28.500 29.500L31.200 30',1.100)
+      + '<circle cx="24" cy="27.300" r="'+(ende?4.4:3.6)+'" fill="'+F('g')+'" stroke="'+li+'" stroke-width="0.8"/>'
+      + (ende?'<path d="M24 24L24.900 26.400L27.300 27.300L24.900 28.200L24 30.600L23.100 28.200L20.700 27.300L23.100 26.400Z" fill="#fff"/>':'');
+    const guertel=p('M15 33.200Q24 37.600 33 33.200L32.400 36.600Q24 40.800 15.600 36.600Z',F('p'),0.8,rand)+p('M21 35Q21 32.600 24 32.600Q27 32.600 27 35Q27 37 25.800 37.400V39H22.200V37.400Q21 37 21 35Z',horn,0.6)+'<circle cx="22.700" cy="35.400" r="0.800" fill="'+li+'"/><circle cx="25.300" cy="35.400" r="0.800" fill="'+li+'"/>';
+    // Kopf: Widderhoerner mit Rillen, Stirnplatte, gluehende Augen, Fangzaehne mit Glut dahinter
+    const widder=p('M18.800 11C9.500 13 2.500 7.500 3.600 -1.500C4.300 -6 7.500 -9.500 11.500 -10.500C8.600 -4 11.500 2.500 20.600 5Z',horn,1)+'<path d="M4.800 1.500L8.600 -0.400M6.600 5.600L10.200 2.900M10 8.800L12.600 5.200M14 10.400L15.600 6.600M4.800 -3L8.600 -3.600" stroke="#8a6a3a" stroke-width="0.9"/>';
+    const horn3=ende?'':p('M20.400 6.200C18 2.400 18 -2 20 -5.500C21 -1.500 22 1.500 23.400 4.600Z',horn,0.7);
+    const flamme='<g>'+p('M15.500 8C13 1 17.500 -1 17 -7.500C20 -5.500 20.500 -3 21 -0.500C21.500 -5.500 22.500 -8.500 25 -12C25 -7.500 28 -5 27.300 -1C29 -2.500 29.500 -4.500 30 -7C33 -2.500 34.500 2.500 32.500 8Z',tief,0.7,rand)+p('M18.500 7C17.500 2.500 20 1 20.200 -2C22 0 22 2 23 3C23.200 -1 24 -3.500 25.200 -5.500C25.500 -2 27.500 0 27 3C28 2 28.500 1 29 -1C30.500 2 31 4.500 29.700 7Z',glut,0)+'</g>';
+    const krone=!ende?'':p('M16 5.500L14.600 -3.500L19 0.800L20.500 -7L24 -1L27.500 -7L29 0.800L33.400 -3.500L32 5.500Q24 1.500 16 5.500Z','#ffd84d',0.9)+'<circle cx="24" cy="1.800" r="1.200" fill="#fff" stroke="'+li+'" stroke-width="0.5"/><circle cx="19.300" cy="2.700" r="0.900" fill="#7a1f06"/><circle cx="28.700" cy="2.700" r="0.900" fill="#7a1f06"/>';
+    const kopf=p('M16.200 12.500Q16.200 4.500 24 4.500Q31.800 4.500 31.800 12.500L29.600 19.600L26 23.400H22L18.400 19.600Z',F('h'),1);
+    const gesicht=p('M15.800 11.200L17 6Q24 2.800 31 6L32.200 11.200L24 14.200Z',F('p'),0.8,rand)
+      + '<path d="M17.600 11.600L10.500 8.600L18.800 15Z M30.400 11.600L37.500 8.600L29.200 15Z" fill="'+tief+'" opacity="0.7"/>'
+      + p('M17.600 11.600L23 14L18.800 15.600Z M30.400 11.600L25 14L29.200 15.600Z',ende?'#ffffff':'#ffe14d',0.6)
+      + (ende?p('M21.600 9.600Q24 6.600 26.400 9.600Q24 12.600 21.600 9.600Z','#fff',0.6)+'<ellipse cx="24" cy="9.600" rx="0.700" ry="1.500" fill="'+li+'"/>':adern('M24 5.500V11',0.9))
+      + p('M18.800 17Q24 19.400 29.200 17L27.600 21Q24 23.600 20.400 21Z',tief,0.7)+'<path d="M19.400 17.200L20.600 21.200L21.900 18.100L23 20L24 18.400L25 20L26.100 18.100L27.400 21.200L28.600 17.200Q24 19.400 19.400 17.200Z" fill="#fff" stroke="'+li+'" stroke-width="0.35"/>';
+    // Flammenschwert: gewellte Klinge mit gluehendem Saum
+    const schwert=x=>'<g><g transform="translate('+x+' 0)">'
+      + '<path d="M-3.400 30.500C-7 25 -2.600 21 -5.500 15.500C-7.500 10.500 -3 8 -3.500 2.500L0 -9L3.500 2.500C3 8 7.500 10.500 5.500 15.500C2.600 21 7 25 3.400 30.500Z" fill="'+tief+'" opacity="0.75"/>'
+      + p('M-2.200 30.500C-4.800 25.500 -1.200 21 -3.600 15.500C-5 11 -1.600 8 -2 3L0 -5L2 3C1.600 8 5 11 3.600 15.500C1.200 21 4.800 25.500 2.200 30.500Z',F('k'),0.8)+'<path d="M0 0V29" stroke="'+tief+'" stroke-width="0.8" opacity="0.7"/>'
+      + p('M-6.500 28.600Q0 32 6.500 28.600L5 33Q0 31.600 -5 33Z',ende?'#ffd84d':horn,0.7)+'<path d="M0 32.500V39.500" stroke="#2c140c" stroke-width="2.800" stroke-linecap="round"/><circle cx="0" cy="40.600" r="1.700" fill="'+F('g')+'" stroke="'+li+'" stroke-width="0.6"/></g></g>';
+    const sonne=!ende?'':'<g><circle cx="24" cy="10" r="23" fill="none" stroke="'+rand+'" stroke-width="1.600" opacity="0.9"/>'+[...Array(12).keys()].map(i=>'<path transform="rotate('+(i*30)+' 24 10)" d="M21.500 -13L24 '+(i%2?-17.5:-22)+'L26.500 -13Z" fill="'+(i%2?tief:glut)+'" stroke="'+li+'" stroke-width="0.5"/>').join('')+'</g>';
+    const funken=h=>[[4,30],[44,26],[11,8],[38,4],[30,40],[17,42]].filter((q,i)=>i%2===h).map(q=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="1.200" fill="'+glut+'"/>').join('');
+    const hinten=dir===0, seite=dir===1||dir===3;
+    // Jede Ebene wird einmal gemalt und danach nur noch als Ganzes bewegt. Animationen im Inneren einer Zeichnung malt der
+    // Browser in jedem Bild neu – bei so vielen Einzelteilen blieb von der Bildrate nichts uebrig.
+    const lage=(art,t,vorn)=>'<svg class="lage '+art+'" viewBox="-3 -7 54 55" xmlns="http://www.w3.org/2000/svg">'+(vorn||'')+t+'</svg>', rechts=t=>'<g transform="translate(48,0) scale(-1,1)">'+t+'</g>';
+    const schwingen=lage('schwinge l',schwinge2+schwinge)+lage('schwinge r',rechts(schwinge2+schwinge)), kopfDreh='<g transform="translate('+(seite?2.5:0)+' 0)">';
+    const oben=zwei(schulter)+kopfDreh+(ende?'':flamme)+zwei(widder)+zwei(horn3)+kopf+(hinten?'':'<g transform="translate('+(seite?1.8:0)+' 0)">'+gesicht+'</g>')+krone+'</g>';
+    const glimmen='<circle cx="24" cy="27.300" r="8" fill="'+F('b')+'"/>'+kopfDreh+'<ellipse cx="'+(seite?25.8:24)+'" cy="13" rx="10" ry="4" fill="'+F('b')+'"/></g>';
+    return '<div class="fuerst"><div class="fuerst-innen'+(dir===3?' links':'')+'">'
+      + lage('', '<circle cx="24" cy="22" r="27" fill="'+F('a')+'"/>'+schein, defs) + (ende?lage('sonne',sonne):'') + (hinten?'':schwingen)
+      + lage('', schweif+zwei(bein)+(seite?arm:zwei(arm))) + lage('waffe r',schwert(43)) + (ende?lage('waffe l',schwert(5)):'')
+      + (hinten ? lage('',leib)+schwingen+lage('',oben) : lage('',leib+guertel+brust+oben)+lage('glimmen',glimmen))
+      + lage('funken',funken(0)) + lage('funken spaet',funken(1)) + '</div></div>';
   }
 
   // Sherlock als Spielfigur im Feld-Modus. dir: 0=oben, 1=rechts, 2=unten, 3=links.
@@ -2916,7 +3013,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Laufende Versionsnummer: major.minor. Major = großer Umbau, minor = jedes Update.
   // Bei jedem veröffentlichten Update die minor-Zahl um 1 erhöhen (siehe CLAUDE.md).
-  const APP_VERSION = "1.74";
+  const APP_VERSION = "1.75";
   (function(){ const v=$('app-version'); if(v) v.textContent = 'Version ' + APP_VERSION; })();
 
   // ===================== WILLKOMMEN =====================
@@ -3107,17 +3204,23 @@ window.addEventListener('beforeinstallprompt', function(e){
   // `weg`: Felder vom Start bis zum Daemon. Woelfe und Bomben verteilen sich gleichmaessig darueber.
   const SPUR_FELD={ leicht:{cols:9,weg:20,woelfe:5,bomben:3,riesen:0,takt:2300}, mittel:{cols:9,weg:30,woelfe:8,bomben:5,riesen:0,takt:1900},
                     schwer:{cols:10,weg:40,woelfe:13,bomben:7,riesen:0,takt:1500}, experte:{cols:11,weg:50,woelfe:18,bomben:9,riesen:0,takt:1100},
-                    verrueckt:{cols:11,weg:80,woelfe:27,bomben:14,riesen:3,takt:750} };
+                    verrueckt:{cols:11,weg:80,woelfe:27,bomben:14,riesen:3,takt:750,
+                      // Nach 80 Feldern steht erst der Boss von Experte. Dahinter liegen noch einmal 40 Felder: statt Woelfen
+                      // laufen dort Waechter – die Daemonen von Mittel mit nur einem Leben – bis zum Endgegner.
+                      zwischen:{daemon:'experte', weg:40, waechter:7, bomben:6}} };
   // Endgegner. `art` ist die Reichweite (siehe daemonFelder), Zeiten in ms: ein Schritt oder eine Drehung, wie lange
   // er sichtbar ausholt und wie lange er danach verschnauft. Genau dann muss man zuschlagen.
-  const DAEMON={ leicht:{leben:1,gross:false,art:'vorn',schritt:1000,holt:1300,ruht:1500}, mittel:{leben:2,gross:false,art:'vorn',schritt:800,holt:1050,ruht:1250},
-                 schwer:{leben:2,gross:true,art:'reihe',schritt:850,holt:1250,ruht:1200}, experte:{leben:3,gross:true,art:'pyramide',schritt:750,holt:1150,ruht:1100},
-                 verrueckt:{leben:3,gross:true,art:'rundum',schritt:700,holt:1050,ruht:950} };
-  const SPUR_LEBEN_MAX=5, SPUR_ZURUECK=5, SPUR_STEHT=1350, SPUR_PAUSE=1500, SPUR_SCHUTZ=2600, SPUR_SPERRE=380;
+  // `feuer`: so lange wartet er mindestens zwischen zwei Feuerbaellen; ausholen muss er dafuer genauso lange wie fuer den Schlag.
+  const DAEMON={ leicht:{leben:1,gross:false,art:'vorn',schritt:1000,holt:910,ruht:1500}, mittel:{leben:2,gross:false,art:'vorn',schritt:800,holt:735,ruht:1250},
+                 schwer:{leben:3,gross:true,art:'reihe',schritt:850,holt:875,ruht:1200,feuer:2200}, experte:{leben:3,gross:true,art:'pyramide',schritt:750,holt:805,ruht:1400},
+                 verrueckt:{leben:3,gross:true,art:'rundum',schritt:700,holt:735,ruht:1250} };
+  const FEUER_TEMPO=80;                                  // ms je Feld, die der Feuerball braucht
+  const SPUR_LEBEN_MAX=5, SPUR_ZURUECK=5, SPUR_STEHT=1350, SPUR_PAUSE=1500, SPUR_SCHUTZ=2600, SPUR_SPERRE=265;
   // Farbflaechen quer ueber den Weg, mit gestuften Raendern. Von unten nach oben kommt erst jede Farbe einmal vor;
   // die Arena traegt eine, die man vom Weg schon kennt. Rueckgabe: Zonennummer je Feld.
-  function spurZonen(cols, rows, arena, n){
-    const weg=rows-arena, zahl=Math.max(n, Math.round(weg/9)), folge=shuffle([...Array(n).keys()]);
+  // `nicht`: mit dieser Farbe faengt sie unten nicht an, weil dort schon eine solche Flaeche anschliesst.
+  function spurZonen(cols, rows, arena, n, nicht){
+    const weg=rows-arena, zahl=Math.max(n, Math.round(weg/9)), folge=shuffle([...Array(n).keys()]); if(folge[0]===nicht) folge.push(folge.shift());
     while(folge.length<zahl) folge.push(pick([...Array(n).keys()].filter(z=>z!==folge[folge.length-1])));
     const bekannt=[...Array(n).keys()].filter(z=>z!==folge[folge.length-1]); folge.push(pick(bekannt));   // die Arena
     const zonen=new Array(cols*rows).fill(folge[0]);
@@ -3134,7 +3237,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   // ---- Feld-Kampf: Werte je Grad ----
   // Hunde: Anzahl und Takt (ms je Schritt). KI: Takt je Handlung, Fehlerquote, wie oft sie Hunde
   // wegschlaegt und ob sie deren Naehe meidet. Verletzlich sind beide gleich (KAMPF_LEBEN).
-  const KAMPF_LEBEN=3, KAMPF_FALL=1000, KAMPF_STEHT=1800, KAMPF_PAUSE=2700, SCHLAG_PAUSE=700, SCHLAG_DOPPEL=650, HUND_WIEDER=7000;
+  const KAMPF_LEBEN=3, KAMPF_FALL=1000, KAMPF_STEHT=1800, KAMPF_PAUSE=2700, SCHLAG_PAUSE=490, SCHLAG_DOPPEL=650, HUND_WIEDER=7000;
   const KAMPF_FELD={ leicht:{size:11,hunde:3,takt:1900}, mittel:{size:11,hunde:4,takt:1500}, schwer:{size:13,hunde:5,takt:1200},
                      experte:{size:13,hunde:6,takt:1000}, verrueckt:{size:15,hunde:6,takt:667} };
   // `schon`: so lange streift sie zu Beginn nur umher – Zeit, die eigenen Tasten zu erkunden.
@@ -3184,13 +3287,16 @@ window.addEventListener('beforeinstallprompt', function(e){
     function inB(x,y){ return x>=0&&y>=0&&x<cols&&y<rows; }
 
     if(spur){
-      const sf=SPUR_FELD[diffKey]||SPUR_FELD.mittel, dw=DAEMON[ov.daemon]||DAEMON[diffKey]||DAEMON.mittel, arena=dw.gross?9:8;
-      cols=ov.cols||sf.cols; rows=(ov.weg||sf.weg)+4;
-      const mx=Math.floor(cols/2);
-      Object.assign(shared, { cols, rows, layoutKind:'weg', goalKind:'daemon', spur:true, arena, daemonWerte:Object.assign({ stufe:DAEMON[ov.daemon]?ov.daemon:(DAEMON[diffKey]?diffKey:'mittel') }, dw),
-        daemon:{ x:dw.gross?mx-1:mx, y:dw.gross?1:2 }, starts:[{x:mx,y:rows-2}], wallSet:null, coins:null, stepPattern: ov.stepPattern||ov.jump ? shared.stepPattern : null });
-      shared.center=shared.daemon;
-      const zonen=spurZonen(cols, rows, arena, shared.zones.length);
+      const sf=SPUR_FELD[diffKey]||SPUR_FELD.mittel, stufe=DAEMON[ov.daemon]?ov.daemon:(DAEMON[diffKey]?diffKey:'mittel');
+      const zw=ov.weg||ov.daemon ? null : sf.zwischen, oben=zw?zw.weg:0, tief=(ov.weg||sf.weg)+4;      // im Editor bleibt es bei einem Daemon
+      cols=ov.cols||sf.cols; rows=oben+tief;
+      const mx=Math.floor(cols/2), platz=(o,st)=>{ const g=DAEMON[st].gross; return { oben:o, unten:o+(g?9:8), stufe:st, x:g?mx-1:mx, y:o+(g?1:2) }; };
+      // Etappen von unten nach oben; `arena` ist die Schwelle der ersten – weiter hinauf traut sich kein Wolf
+      const etappen=zw ? [platz(oben,zw.daemon), platz(0,stufe)] : [platz(0,stufe)];
+      Object.assign(shared, { cols, rows, layoutKind:'weg', goalKind:'daemon', spur:true, etappen, arena:etappen[0].unten, zwischen:zw, starts:[{x:mx,y:rows-2}], wallSet:null, coins:null, stepPattern: ov.stepPattern||ov.jump ? shared.stepPattern : null });
+      shared.center=etappen[etappen.length-1];
+      let zonen=spurZonen(cols, tief, etappen[0].unten-oben, shared.zones.length);
+      if(zw) zonen=spurZonen(cols, oben, etappen[1].unten, shared.zones.length, zonen[0]).concat(zonen);
       shared.zoneOf=(x,y)=>zonen[y*cols+x];
       shared.schlag=shared.zones.map(()=>'frei');       // hier geht der Schlag immer sofort
       shared.hazardType='bomb'; shared.hazardTick=ov.hazardTick||sf.takt; shared.deathless=false;
@@ -3285,19 +3391,23 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Woelfe, Bomben und die beiden Hasen auf dem Weg verteilen: je Tier ein eigener Abschnitt, damit nirgends ein
   // Rudel klebt. Bomben halten auch ueber Eck Abstand – eine Kette quer ueber den Weg kann es so nicht geben.
   function spurBesetzen(s, ov){
-    const sf=SPUR_FELD[s.diffKey]||SPUR_FELD.mittel, st=s.starts[0], oben=s.arena+1, unten=s.rows-5, alles=[];
-    let woelfe=sf.woelfe, bomben=sf.bomben, riesen=sf.riesen;
-    if(s.cols<sf.cols){ const q=s.cols/sf.cols; woelfe=Math.round(woelfe*q); bomben=Math.round(bomben*q); }   // schmale Karte, gleiche Dichte
+    const sf=SPUR_FELD[s.diffKey]||SPUR_FELD.mittel, st=s.starts[0], alles=[], q=Math.min(1, s.cols/sf.cols);   // q: schmale Karte, gleiche Dichte
+    let woelfe=Math.round(sf.woelfe*q), bomben=Math.round(sf.bomben*q), riesen=sf.riesen;
     if(ov.hazardCount!=null){ woelfe=Math.ceil(ov.hazardCount*0.6); bomben=ov.hazardCount-woelfe; riesen=0; }
+    let oben=s.arena+1, unten=s.rows-5;
+    const ablegen=h=>{ if(h.hase) s.hasen.push({x:h.x,y:h.y,oben:s.arena,unten:s.rows}); else if(h.waechter) s.waechter.push({x:h.x,y:h.y}); else s.hazards.push(h); };
     const setzen=(zahl, art, abstand)=>{ const teil=(unten-oben+1)/Math.max(1,zahl);
       for(let i=0;i<zahl;i++) for(let t=0;t<200;t++){
         const g=art.gross?1:0, h=Object.assign({ x:randInt(s.cols-g), y:clamp(oben+Math.floor(teil*(i+rnd()))+(t>90?randInt(5)-2:0), oben, unten-g) }, art);
         const f=hazardFelder(h);
         if(f.some(p=>Math.abs(p.x-st.x)+Math.abs(p.y-st.y)<4 || alles.some(o=>hazardFelder(o).some(q=>Math.max(Math.abs(q.x-p.x),Math.abs(q.y-p.y))<abstand)))) continue;
         alles.push(h); ablegen(h); break; } };
-    const ablegen=h=>{ if(h.hase) s.hasen.push({x:h.x,y:h.y}); else s.hazards.push(h); };
-    s.hasen=[];
+    s.hasen=[]; s.waechter=[];
     setzen(riesen, {hund:true,gross:true}, 3); setzen(2, {hase:true}, 3); setzen(bomben, {}, 2); setzen(woelfe, {hund:true}, 2);
+    if(s.zwischen){                                        // zweite Etappe: Waechter statt Woelfe
+      oben=s.etappen[1].unten+2; unten=s.etappen[0].oben-3;
+      setzen(Math.max(5, Math.round(s.zwischen.waechter*q)), {waechter:true}, 3); setzen(Math.round(s.zwischen.bomben*q), {}, 2);
+    }
   }
   // Auf den unteren Graden stehen Bomben und ein Hund auf demselben Brett – darum je Hindernis fragen
   function istHund(s,h){ return s.hazardType==='dog' || !!(h&&h.hund); }
@@ -3322,18 +3432,18 @@ window.addEventListener('beforeinstallprompt', function(e){
   function feldBoden(shared, cell, W, H){
     const k=Math.min(3, window.devicePixelRatio||1, Math.max(1, Math.sqrt(7e6/(W*H))));   // sehr lange Karten: Speicher schonen
     const cv=el('canvas','feld-boden'); cv.width=Math.round(W*k); cv.height=Math.round(H*k);
-    const g=cv.getContext('2d'); if(!g) return null;
-    g.scale(k,k);
+    const ziel=cv.getContext('2d'); if(!ziel) return null;
+    ziel.scale(k,k);
+    // Jede Bodenart wird frei auf ein Zwischenblatt gemalt und dann einmal am Stueck ausgeschnitten. Mit clip() muesste jeder
+    // einzelne Halm an hunderten Kaestchen beschnitten werden – auf der laengsten Karte dauerte das Sekunden.
+    const blatt=el('canvas'); blatt.width=cv.width; blatt.height=cv.height; let g=blatt.getContext('2d'); g.scale(k,k);
     const zf=mulberry32(4711), r=(a,b)=>a+zf()*(b-a), flaeche=W*H, st=cell/22;
     const zellen=[[],[],[],[]];
     for(let y=0;y<shared.rows;y++) for(let x=0;x<shared.cols;x++) zellen[shared.zoneOf(x,y)].push([PAD+x*(cell+GAP), PAD+y*(cell+GAP)]);
     const ton=['#a37d3b','#2c5835','#3f76b0','#50566a'];
     zellen.forEach((liste,z)=>{
       if(!liste.length) return;
-      g.save(); g.beginPath();
-      liste.forEach(([x,y])=>{ const e=Math.min(4,cell/4);
-        g.moveTo(x+e,y); g.arcTo(x+cell,y,x+cell,y+cell,e); g.arcTo(x+cell,y+cell,x,y+cell,e); g.arcTo(x,y+cell,x,y,e); g.arcTo(x,y,x+cell,y,e); g.closePath(); });
-      g.clip();
+      g.save();
       g.fillStyle=ton[z]; g.fillRect(0,0,W,H);
       g.lineCap='round';
       if(cell>=10){
@@ -3356,18 +3466,23 @@ window.addEventListener('beforeinstallprompt', function(e){
       }
       // Licht von oben, damit die Kaestchen koerperlich wirken
       liste.forEach(([x,y])=>{ g.fillStyle='rgba(255,255,255,0.13)'; g.fillRect(x,y,cell,Math.max(1,st)); g.fillStyle='rgba(0,0,0,0.28)'; g.fillRect(x,y+cell-Math.max(1,1.4*st),cell,Math.max(1,1.4*st)); });
-      g.restore();
+      g.globalCompositeOperation='destination-in'; g.fillStyle='#000'; g.beginPath();
+      liste.forEach(([x,y])=>{ const e=Math.min(4,cell/4);
+        g.moveTo(x+e,y); g.arcTo(x+cell,y,x+cell,y+cell,e); g.arcTo(x+cell,y+cell,x,y+cell,e); g.arcTo(x,y+cell,x,y,e); g.arcTo(x,y,x+cell,y,e); g.closePath(); });
+      g.fill(); g.restore();
+      ziel.drawImage(blatt,0,0,W,H);
     });
-    if(shared.arena){                                      // Spurensuche: Bannkreis und Steinschwelle vor dem Daemon
-      const st2=cell+GAP, y0=PAD+shared.arena*st2-GAP/2, mx=W/2, my=PAD+shared.arena*st2*0.5, R=Math.min(W*0.36, shared.arena*st2*0.4);
-      g.save(); g.fillStyle='rgba(12,6,20,0.26)'; g.fillRect(0,0,W,y0);
+    blatt.width=0; g=ziel;                                 // Speicher sofort freigeben
+    (shared.etappen||[]).forEach(e=>{                      // Spurensuche: Bannkreis und Steinschwelle vor jedem Daemon
+      const st2=cell+GAP, h=(e.unten-e.oben)*st2, yo=e.oben ? PAD+e.oben*st2-GAP/2 : 0, y0=PAD+e.unten*st2-GAP/2, mx=W/2, my=PAD+e.oben*st2+h*0.5, R=Math.min(W*0.36, h*0.4);
+      g.save(); g.fillStyle='rgba(12,6,20,0.26)'; g.fillRect(0,yo,W,y0-yo);
       g.strokeStyle='rgba(255,246,222,0.5)'; g.lineWidth=Math.max(1,1.6*st);
       [R,R*0.82].forEach(q=>{ g.beginPath(); g.arc(mx,my,q,0,Math.PI*2); g.stroke(); });
       g.beginPath(); for(let i=0;i<=5;i++){ const a=-Math.PI/2+i*Math.PI*4/5; g[i?'lineTo':'moveTo'](mx+Math.cos(a)*R*0.82, my+Math.sin(a)*R*0.82); } g.stroke();
       const n=shared.cols*2, b=W/n;
       for(let i=0;i<n;i++){ g.fillStyle=i%2?'#d9cfba':'#a99c84'; g.fillRect(i*b+0.7, y0-3.2*st, b-1.4, 6.4*st); g.fillStyle='rgba(20,12,6,0.55)'; g.fillRect(i*b+0.7, y0+1.8*st, b-1.4, 1.4*st); }
       g.restore();
-    }
+    });
     return cv;
   }
 
@@ -3395,11 +3510,13 @@ window.addEventListener('beforeinstallprompt', function(e){
     }
     host.innerHTML=''; host.appendChild(outer);
     const figs=figDefs.map((d,i)=>({ x:d.startX,y:d.startY,startX:d.startX,startY:d.startY, moves:0,mem:{},blinkUntil:0,score:0,done:false,doneAtMove:null,lastFlash:null,colorClass:d.colorClass||'',idx:i, facing:d.blick==null?2:d.blick, walkSteps:0, walkUntil:0, renderedAt:null, spuren:[], nabe:null, stossUntil:0,
-      leben:KAMPF_LEBEN, hunde:0, hiebe:0, hiebBis:0, schutzBis:0, weitester:0, grund:null, startBlick:d.blick==null?2:d.blick, ladung:null, letzteR:null, tippAt:0, sperre:0, fern:null, schlaege:{} }));
-    const dw=shared.daemonWerte;
-    return { lage, sicht:fenster?sicht:0, kamera:null, daemonTimer:null, daemonZuletzt:0,
-      hasen:(shared.hasen||[]).map(h=>({x:h.x,y:h.y,face:1})), herzen:[],
-      daemon: shared.spur ? { x:shared.daemon.x, y:shared.daemon.y, gross:dw.gross, leben:dw.leben, max:dw.leben, face:2, zust:'schlaeft', zeit:0, dauer:1, schritt:0, felder:[], fallAb:0 } : null,
+      leben:KAMPF_LEBEN, hunde:0, hiebe:0, hiebBis:0, schutzBis:0, weitester:0, daemonen:0, grund:null, startBlick:d.blick==null?2:d.blick, ladung:null, letzteR:null, tippAt:0, sperre:0, fern:null, schlaege:{} }));
+    const bosse=(shared.etappen||[]).map(e=>daemonNeu(e, e.stufe, true, e.oben, e.unten));
+    let tor=null;                                          // hinter dem Zwischenboss ist zu, bis er besiegt ist
+    if(bosse.length>1){ const e=shared.etappen[0]; tor=el('div','bosstor'); tor.innerHTML='<i></i><i></i><b></b>'; tor.style.width=w+'px'; tor.style.height=Math.round(cellSize*0.62)+'px'; tor.style.top=Math.round(PAD+e.oben*(cellSize+GAP)-GAP/2-cellSize*0.31)+'px'; lage.appendChild(tor); }
+    return { lage, tor, bosse, etappe:0, baelle:[], waechter:(shared.waechter||[]).map(p=>daemonNeu(p, 'mittel', false, shared.etappen[1].unten, shared.etappen[0].oben)), sicht:fenster?sicht:0, kamera:null, daemonTimer:null, daemonZuletzt:0,
+      hasen:(shared.hasen||[]).map(h=>({x:h.x,y:h.y,face:1,oben:h.oben,unten:h.unten})), herzen:[],
+      daemon:bosse[0]||null,                             // der Boss, auf den der Ritter gerade zulaeuft
       ki:false, kiAb:0, pauseBis:0, namen:null, kiTimer:null, hundeKommen:[], outer, cells, figs, shared, cellSize, onChange:null, dogTimer:null,
       hazards: shared.hazards.map(hh=>({x:hh.x,y:hh.y,gross:!!hh.gross,hund:!!hh.hund})), hazardSet:hazardSetOf(shared.hazards),
       coins: shared.coins ? shared.coins.map(c=>({x:c.x,y:c.y})) : null,
@@ -3416,21 +3533,13 @@ window.addEventListener('beforeinstallprompt', function(e){
     else if(st.animTo===pi && st.animMs && now-st.animT0<st.animMs){ src=st.animFrom; span=st.animMs; rest=st.animMs-(now-st.animT0); }
     st.renderedAt=pi;
     if(src==null || src===pi || !b.cells[src] || rest<=0) return false;
-    const k=rest/span, a=b.cells[src], c=b.cells[pi];
-    const dx=(a.offsetLeft-c.offsetLeft)*k, dy=(a.offsetTop-c.offsetTop)*k;
+    const k=rest/span*(b.cellSize+GAP), n=b.shared.cols;           // gerechnet statt gemessen: Messen erzwingt ein Layout der ganzen Karte
+    const dx=(src%n-pi%n)*k, dy=(Math.floor(src/n)-Math.floor(pi/n))*k;
     if(!dx && !dy) return false;
-    node.style.transition='none';
-    node.style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`;
-    pend.push({node, ms:rest});
+    pend.push({node, ms:rest, von:`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`});
     return true;
   }
-  // Erst alle Startwerte setzen, dann EIN Reflow, dann alle Ziele – sonst schluckt der Browser
-  // die Zwischenschritte (und rAF feuert in einem nicht gerenderten Tab gar nicht).
-  function glideCommit(pend, ref){
-    if(!pend.length) return;
-    if(ref) void ref.offsetHeight;
-    pend.forEach(p=>{ p.node.style.transition=`transform ${Math.round(p.ms)}ms linear`; p.node.style.transform='translate(0,0)'; });
-  }
+  function glideCommit(pend){ pend.forEach(p=>p.node.animate([{transform:p.von},{transform:'translate(0,0)'}], {duration:Math.round(p.ms), easing:'linear'})); }
   function renderGridBoard(b){
     const s=b.shared, now=Date.now(), pend=[];
     b.cells.forEach(c=>{ if(c.firstChild) c.innerHTML=''; c.classList.remove('flash-good','flash-bad'); });
@@ -3475,7 +3584,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       if(f.lastFlash) b.cells[pi].classList.add(f.lastFlash==='good'?'flash-good':'flash-bad');
     });
     if(b.sicht) kameraZeigen(b);
-    glideCommit(pend, b.cells[0]);
+    glideCommit(pend);
     // In der Spurensuche ist der Schlag fast immer bereit – dort leuchtet die Taste, wenn auch etwas vor der Klinge steht
     b.figs.forEach(f=>{ nabeZeigen(f); if(s.schwert && f.nabe) f.nabe.classList.toggle('bereit', !f.done && schlagBereit(b,f) && (!s.spur || spurZielVorn(b,f))); });
   }
@@ -3698,27 +3807,42 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(art==='pyramide'){ vor(0,2); vor(1,2); }                           // Pyramide: dahinter noch zwei
     return l;
   }
-  function daemonTrifft(b, f){ return daemonFelder(b.daemon, b.shared.daemonWerte.art).some(p=>p.x===f.x&&p.y===f.y); }
-  function daemonDa(b){ const d=b.daemon; return !!d && d.leben>0 && d.zust!=='weg'; }
-  function daemonAuf(b,x,y){ return daemonDa(b) && daemonFelder(b.daemon,'leib').some(p=>p.x===x&&p.y===y); }
-  function spurBelegt(b,x,y){ return b.hasen.some(h=>h.x===x&&h.y===y) || daemonAuf(b,x,y); }
-  function spurZielVorn(b,f){ const v=vorFeld(f), h=hazardBei(b,v.x,v.y); return spurBelegt(b,v.x,v.y) || !!(h&&h.hund); }
+  // Bosse und Waechter sind dasselbe: ein Daemon mit seinen Werten `w`, einem Heimplatz und einem Bereich (Reihen oben..unten),
+  // den er nicht verlaesst. Bosse schlafen, bis der Ritter ihre Arena betritt; Waechter streifen von Anfang an umher.
+  function daemonNeu(p, stufe, boss, oben, unten){
+    const w=DAEMON[stufe], leben=boss?w.leben:1;
+    return { x:p.x, y:p.y, heim:{x:p.x,y:p.y}, oben, unten, stufe, w, boss, gross:w.gross, leben, max:leben, face:2, zust:boss?'schlaeft':'lauert',
+             zeit:0, dauer:1, schritt:0, felder:[], strahl:null, feuerAb:600, fallAb:0 };
+  }
+  function daemonen(b){ return b.daemon ? [b.daemon].concat(b.waechter) : []; }
+  function daemonTrifft(d, f){ return daemonFelder(d, d.w.art).some(p=>p.x===f.x&&p.y===f.y); }
+  function daemonDa(d){ return !!d && d.leben>0 && d.zust!=='weg'; }
+  function daemonBei(b,x,y){ return daemonen(b).find(d=>daemonDa(d) && daemonFelder(d,'leib').some(p=>p.x===x&&p.y===y)); }
+  function hinterTor(b,y){ return !!b.daemon && y<b.daemon.oben; }                 // ueber die Arena des lebenden Bosses kommt niemand hinaus
+  function spurBelegt(b,x,y){ return hinterTor(b,y) || b.hasen.some(h=>h.x===x&&h.y===y) || !!daemonBei(b,x,y); }
+  function spurZielVorn(b,f){ const v=vorFeld(f), h=hazardBei(b,v.x,v.y); return b.hasen.some(a=>a.x===v.x&&a.y===v.y) || !!daemonBei(b,v.x,v.y) || !!(h&&h.hund); }
   // Wie weit ist jemand gekommen? Fuer Duell und Online: Reihen, und jeder Treffer beim Daemon zaehlt mehr als der ganze Weg
-  function spurWeit(b){ const f=b.figs[0], d=b.daemon; return f.weitester + (d ? (d.max-d.leben)*100 : 0); }
-  function spurRest(b){ return Math.max(0, b.figs[0].y-b.shared.arena+1); }       // Reihen bis zur Arena
+  function spurWeit(b){ return b.bosse.reduce((a,d)=>a+(d.max-d.leben)*100, b.figs[0].weitester); }
+  function spurRest(b){ return Math.max(0, b.figs[0].y-b.daemon.unten+1); }       // Reihen bis zur naechsten Arena
+  function letzteEtappe(b){ return b.etappe===b.bosse.length-1; }
+  function bossName(b){ return b.bosse.length<2 ? T('D\u00e4mon','demon') : letzteEtappe(b) ? T('Endgegner','final boss') : T('Zwischenboss','mid-boss'); }
 
   function spurZeichnen(b, now, ms, nah, pend){
-    const s=b.shared, d=b.daemon, zelle=(x,y)=>x>=0&&y>=0&&x<s.cols&&y<s.rows ? b.cells[y*s.cols+x] : null;
+    const s=b.shared, zelle=(x,y)=>x>=0&&y>=0&&x<s.cols&&y<s.rows ? b.cells[y*s.cols+x] : null;
     b.herzen.forEach(h=>{ const e=el('div','leben-fund'); e.innerHTML=lebenSvg(); zelle(h.x,h.y).appendChild(e); });
     b.hasen.forEach(h=>{ if(!nah(h)){ h.renderedAt=null; return; }
       const e=el('div','hase'); e.innerHTML=haseSvg(h.face); e.style.setProperty('--takt', -(now%2600)+'ms'); zelle(h.x,h.y).appendChild(e);
       if(glideFromCell(b, e, h, h.y*s.cols+h.x, ms, pend)){ e.classList.add('walking'); e.style.setProperty('--walk', ms+'ms'); } });
-    if(!d || !nah(d)) return;
-    const seit=(d.zeit-d.dauer).toFixed(0)+'ms';
-    if(d.zust==='holt'||d.zust==='schlaegt') d.felder.forEach(p=>{ const c=zelle(p.x,p.y); if(!c) return;
-      const w=el('div','warn'+(d.zust==='schlaegt'?' jetzt':'')); w.style.setProperty('--holt', d.dauer+'ms'); w.style.setProperty('--seit', seit); c.appendChild(w); });
-    const e=el('div','daemon'+(d.gross?' gross':'')+(d.leben<=0?' faellt':' '+d.zust));
-    e.innerHTML=daemonSvg(d.face, s.daemonWerte.stufe);
+    // Der Zwischenboss bleibt nach seinem Ende liegen, bis er verraucht ist
+    b.bosse.filter((d,i)=>i===b.etappe || i<b.etappe && now-d.fallAb<1200).concat(b.waechter).forEach(d=>{ if(nah(d)) daemonZeichnen(b, d, now, zelle, pend); else d.renderedAt=null; });
+  }
+  function daemonZeichnen(b, d, now, zelle, pend){
+    const s=b.shared, seit=(d.zeit-d.dauer).toFixed(0)+'ms';
+    const flug=!!d.w.feuer && b.baelle.length>0 && d.zust!=='holt' && d.zust!=='schlaegt';     // Bahn bleibt sichtbar, solange der Ball fliegt
+    if(d.leben>0 && (d.zust==='holt'||d.zust==='schlaegt'||flug)) d.felder.forEach(p=>{ const c=zelle(p.x,p.y); if(!c) return;
+      const w=el('div','warn'+(flug?' bahn':d.zust==='schlaegt'?' jetzt':'')); w.style.setProperty('--holt', d.dauer+'ms'); w.style.setProperty('--seit', seit); c.appendChild(w); });
+    const e=el('div','daemon'+(d.gross?' gross':'')+(d.stufe==='experte'||d.stufe==='verrueckt'?' edel':'')+(d.leben<=0?' faellt':d.zust==='weg'?' taucht':' '+d.zust)+(d.strahl&&d.zust==='holt'?' feuert':''));
+    e.innerHTML=daemonSvg(d.face, d.stufe)+(d.strahl&&d.zust==='holt'?'<i class="glutball"></i>':'');
     e.style.setProperty('--takt', -(now%2400)+'ms'); e.style.setProperty('--holt', d.dauer+'ms'); e.style.setProperty('--seit', d.leben<=0 ? (d.fallAb-now)+'ms' : seit);
     zelle(d.x,d.y).appendChild(e);
     if(d.zust!=='weg' && glideFromCell(b, e, d, d.y*s.cols+d.x, Math.max(80, Math.round(dur(320))), pend)){ e.classList.add('walking'); e.style.setProperty('--walk', Math.round(dur(320))+'ms'); }
@@ -3729,9 +3853,9 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(i>=0 && f.leben<SPUR_LEBEN_MAX){ b.herzen.splice(i,1); f.leben++; fundImFeld(b,f.x,f.y,'+\u2665'); sfx('coin'); }
     f.weitester=Math.max(f.weitester, f.startY-f.y);
     const d=b.daemon;
-    if(d && d.zust==='schlaeft' && f.y<b.shared.arena){
-      daemonZust(b, 'erwacht', 900); sfx('daemon');
-      spurAnsage(b, T('Der D\u00e4mon erwacht','The demon awakes'), kampfLeben(d));
+    if(d && d.zust==='schlaeft' && f.y<d.unten){
+      daemonZust(d, 'erwacht', 900); sfx('daemon');
+      spurAnsage(b, T(`Der ${bossName(b)} erwacht`,`The ${bossName(b)} awakes`), kampfLeben(d));
       if(!sfxStumm) musicSetTrack('kampf');
     }
   }
@@ -3741,7 +3865,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   }
   // Der Hieb des Ritters. Rueckgabe: das Feld, auf dem eine Bombe hochgeht (gezeichnet wird sie danach)
   function spurHieb(b, f, ziel){
-    if(daemonAuf(b, ziel.x, ziel.y)){ daemonGetroffen(b, f); return null; }
+    const d=daemonBei(b, ziel.x, ziel.y); if(d){ daemonGetroffen(b, f, d); return null; }
     const hi=b.hasen.findIndex(h=>h.x===ziel.x&&h.y===ziel.y);
     if(hi>=0){ const h=b.hasen.splice(hi,1)[0]; umfallen(b, h, haseSvg(h.face), 1); b.herzen.push({x:h.x,y:h.y}); sfx('hase'); return null; }
     const h=hazardBei(b, ziel.x, ziel.y); if(!h) return null;
@@ -3758,6 +3882,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   function ritterVerletzt(b, f, von){
     const jetzt=Date.now();
     if(f.done || kampfPause(b) || jetzt<f.schutzBis) return false;
+    baelleWeg(b);
     fundImFeld(b, f.x, f.y, '\u2212\u2665', 'schmerz');
     f.leben--; figFaellt(b, f, von);
     if(f.leben<=0){ killFig(b,f); stopDogTimer(b); return true; }
@@ -3768,23 +3893,23 @@ window.addEventListener('beforeinstallprompt', function(e){
   }
   // Ein Stueck zurueck auf ein sicheres Feld; aus der Arena geht es vor die Schwelle
   function ritterZurueck(b, f){
-    const s=b.shared, y0=Math.min(s.starts[0].y, Math.max(f.y+SPUR_ZURUECK, f.y<s.arena ? s.arena+1 : 0));
+    const s=b.shared, schwelle=b.daemon.unten, y0=Math.min(s.starts[0].y, Math.max(f.y+SPUR_ZURUECK, f.y<schwelle ? schwelle+1 : 0));
     let best=null, wert=1e9;
     for(let y=y0-1;y<=Math.min(s.rows-1,y0+3);y++) for(let x=0;x<s.cols;x++){
-      if(y<=s.arena || b.hazardSet.has(x+','+y) || spurBelegt(b,x,y)) continue;
-      const wolf=b.hazards.some(h=>hazardFelder(h).some(p=>Math.abs(p.x-x)+Math.abs(p.y-y)<3)), w=Math.abs(x-f.x)+Math.abs(y-y0)*2+(wolf?20:0);
+      if(y<=schwelle || b.hazardSet.has(x+','+y) || spurBelegt(b,x,y)) continue;
+      const wolf=b.hazards.some(h=>hazardFelder(h).some(p=>Math.abs(p.x-x)+Math.abs(p.y-y)<3)) || b.waechter.some(p=>Math.abs(p.x-x)+Math.abs(p.y-y)<4), w=Math.abs(x-f.x)+Math.abs(y-y0)*2+(wolf?20:0);
       if(w<wert){ wert=w; best={x,y}; }
     }
     best=best||s.starts[0];
     f.x=best.x; f.y=best.y; f.facing=0; f.renderedAt=null; f.animTo=null; f.walkSteps=0; f.lastFlash=null; f.fallAb=0; f.mem={}; f.schutzBis=Date.now()+SPUR_SCHUTZ;
-    const d=b.daemon; if(daemonDa(b) && d.zust!=='schlaeft') daemonZust(b,'lauert',300);
+    daemonen(b).forEach(d=>{ if(daemonDa(d) && d.zust!=='schlaeft'){ daemonZust(d,'lauert',300); d.strahl=null; d.feuerAb=600; } });
   }
   // Hasen huepfen im Takt der Woelfe, aber immer dorthin, wo der naechste Wolf und der Ritter am weitesten weg sind
   function hasenZug(b){
-    const s=b.shared, f=b.figs[0], belegt=hazardSetOf(b.hazards), angst=[]; b.hazards.forEach(h=>{ if(h.hund) angst.push(...hazardFelder(h)); }); angst.push({x:f.x,y:f.y});
+    const s=b.shared, f=b.figs[0], belegt=hazardSetOf(b.hazards), angst=[]; b.hazards.forEach(h=>{ if(h.hund) angst.push(...hazardFelder(h)); }); angst.push({x:f.x,y:f.y});   // Waechter gibt es dort nicht, wo Hasen leben
     b.hasen.forEach(h=>{
       const nahe=(x,y)=>Math.min(9, ...angst.map(a=>Math.abs(a.x-x)+Math.abs(a.y-y)));
-      const frei=(x,y)=>x>=0&&x<s.cols&&y>=s.arena&&y<s.rows&&!belegt.has(x+','+y)&&!(f.x===x&&f.y===y)&&!b.hasen.some(o=>o!==h&&o.x===x&&o.y===y);
+      const frei=(x,y)=>x>=0&&x<s.cols&&y>=h.oben&&y<h.unten&&!belegt.has(x+','+y)&&!(f.x===x&&f.y===y)&&!b.hasen.some(o=>o!==h&&o.x===x&&o.y===y);
       const wege=VECS.map(v=>[h.x+v[0],h.y+v[1]]).filter(([x,y])=>frei(x,y)); if(!wege.length) return;
       let ziel;
       if(nahe(h.x,h.y)>6) ziel=Math.random()<0.6 ? wege[Math.floor(Math.random()*wege.length)] : null;
@@ -3799,34 +3924,90 @@ window.addEventListener('beforeinstallprompt', function(e){
   }
   // ---- Der Daemon ---- Er lauert (geht, dreht sich), holt sichtbar aus, schlaegt und verschnauft. `zeit` ist der Rest des
   // laufenden Abschnitts; sie laeuft nur mit dem Takt, ein offenes Fenster haelt ihn also an.
-  function daemonZust(b, z, dauer){ const d=b.daemon; d.zust=z; d.zeit=d.dauer=dauer; }
+  function daemonZust(d, z, dauer){ d.zust=z; d.zeit=d.dauer=dauer; }
   function daemonTakt(b){
-    const d=b.daemon, f=b.figs[0], w=b.shared.daemonWerte, now=Date.now(), dt=Math.min(250, now-b.daemonZuletzt); b.daemonZuletzt=now;
-    if(!d || d.leben<=0 || f.done || d.zust==='schlaeft' || kampfPause(b)) return;
+    const f=b.figs[0], now=Date.now(), dt=Math.min(250, now-b.daemonZuletzt); b.daemonZuletzt=now;
+    if(!b.daemon || f.done || kampfPause(b)) return;
+    if(baelleTakt(b, dt)) return;                          // getroffen – alles Weitere zeigt schon ritterVerletzt
+    let neu=false;
+    for(const d of daemonen(b)){ if(Math.abs(d.y-f.y)<=16 && daemonHandelt(b, d, f, dt, now)) neu=true; if(f.done || kampfPause(b)) break; }
+    if(neu) kampfZeigen(b);
+  }
+  // Rueckgabe: muss neu gezeichnet werden?
+  function daemonHandelt(b, d, f, dt, now){
+    if(d.leben<=0 || d.zust==='schlaeft') return false;
     d.zeit-=dt;
     if(d.zust==='lauert'){
-      d.schritt-=dt;
-      if(now>=f.schutzBis && daemonTrifft(b,f)){ d.felder=daemonFelder(d,w.art); daemonZust(b,'holt',w.holt); sfx('holt'); kampfZeigen(b); return; }
-      if(d.schritt<=0){ d.schritt=w.schritt; if(daemonSchritt(b)) kampfZeigen(b); }
-      return;
+      d.schritt-=dt; d.feuerAb-=dt;
+      if(now>=f.schutzBis){
+        if(daemonTrifft(d,f)){ d.strahl=null; d.felder=daemonFelder(d,d.w.art); daemonZust(d,'holt',d.w.holt); sfx('holt'); return true; }
+        if(d.w.feuer && d.feuerAb<=0 && f.y<d.unten && f.y>=d.oben){ feuerZielen(b,d,f); daemonZust(d,'holt',d.w.holt); sfx('holt'); return true; }
+      }
+      if(d.schritt<=0){ d.schritt=d.w.schritt; return daemonSchritt(b,d); }
+      return false;
     }
-    if(d.zeit>0) return;
-    if(d.zust==='holt'){
-      daemonZust(b,'schlaegt',300); sfx('hieb');
+    if(d.zeit>0) return false;
+    if(d.zust==='holt' && d.strahl){ feuerWerfen(b,d); d.strahl=null; d.feuerAb=d.w.feuer; daemonZust(d,'wirft',300); }
+    else if(d.zust==='holt'){
+      daemonZust(d,'schlaegt',300); sfx('hieb');
       b.outer.classList.remove('bebt'); void b.outer.offsetWidth; b.outer.classList.add('bebt');
-      if(d.felder.some(p=>p.x===f.x&&p.y===f.y)){ f.grund='daemon'; sfx('crash'); ritterVerletzt(b, f, d.face); }
+      if(d.felder.some(p=>p.x===f.x&&p.y===f.y)){ f.grund=d.boss?'daemon':'waechter'; sfx('crash'); ritterVerletzt(b, f, d.face); }
     }
-    else if(d.zust==='schlaegt') daemonZust(b,'ruht',w.ruht);
-    else if(d.zust==='weg'){ daemonVersetzen(b); daemonZust(b,'erwacht',700); }
-    else { daemonZust(b,'lauert',0); d.schritt=Math.min(300, w.schritt); }
-    kampfZeigen(b);
+    else if(d.zust==='schlaegt' || d.zust==='wirft') daemonZust(d,'ruht',d.w.ruht);
+    else if(d.zust==='weg'){ daemonVersetzen(b,d); daemonZust(d,'erwacht',700); }
+    else { daemonZust(d,'lauert',0); d.schritt=Math.min(300, d.w.schritt); }
+    return true;
+  }
+  // ---- Feuerbaelle ---- Beim Ausholen steht die Bahn schon fest: gerade durch das Feld, auf dem der Ritter in diesem Moment
+  // steht, bis an den Rand der Arena. Genau diese Felder werden angezeigt, nur dort trifft der Ball – ein Schritt zur Seite genuegt.
+  function feuerZielen(b, d, f){
+    const n=d.gross?2:1, x0=d.x+n/2, y0=d.y+n/2, dx=f.x+0.5-x0, dy=f.y+0.5-y0, l=Math.hypot(dx,dy)||1, ux=dx/l, uy=dy/l, felder=[]; let t=0;
+    for(;; t+=0.2){ const x=Math.floor(x0+ux*t), y=Math.floor(y0+uy*t);
+      if(x<0||x>=b.shared.cols||y<d.oben||y>=d.unten) break;
+      if(x>=d.x&&x<d.x+n&&y>=d.y&&y<d.y+n) continue;
+      if(!felder.some(p=>p.x===x&&p.y===y)) felder.push({x,y}); }
+    d.face=Math.abs(dx)>Math.abs(dy) ? (dx>0?1:3) : (dy>0?2:0);
+    d.felder=felder; d.strahl={ x0, y0, ux, uy, ende:t, weg:n/2 };
+  }
+  function feuerWerfen(b, d){
+    const z=b.cellSize+GAP, e=el('div','feuerball'); e.innerHTML=feuerballSvg(); e.style.width=e.style.height=Math.round(b.cellSize*1.15)+'px';
+    e.style.setProperty('--dreh', Math.round(Math.atan2(d.strahl.uy,d.strahl.ux)*180/Math.PI)+'deg');
+    const ball=Object.assign({ el:e, z }, d.strahl); ballStellen(b, ball, true); b.lage.appendChild(e); b.baelle.push(ball); sfx('feuer');
+  }
+  function ballStellen(b, k, sofort){
+    const h=b.cellSize*0.575; k.el.style.transition=sofort?'none':'transform 90ms linear';
+    k.el.style.transform=`translate(${(PAD+(k.x0+k.ux*k.weg)*k.z-GAP/2-h).toFixed(1)}px,${(PAD+(k.y0+k.uy*k.weg)*k.z-GAP/2-h).toFixed(1)}px)`;
+  }
+  function baelleWeg(b){ b.baelle.forEach(k=>k.el.remove()); b.baelle=[]; }
+  function baelleTakt(b, dt){
+    const f=b.figs[0];
+    for(const k of b.baelle.slice()){
+      const bis=Math.min(k.ende, k.weg+dt/FEUER_TEMPO); let treffer=false;
+      for(let t=k.weg; t<=bis; t+=0.2) if(Math.floor(k.x0+k.ux*t)===f.x && Math.floor(k.y0+k.uy*t)===f.y) treffer=true;
+      k.weg=bis; ballStellen(b,k);
+      if(treffer && Date.now()>=f.schutzBis){
+        const zelle=b.cells[f.y*b.shared.cols+f.x]; f.grund='feuer';
+        ritterVerletzt(b, f, Math.abs(k.ux)>Math.abs(k.uy) ? (k.ux>0?1:3) : (k.uy>0?2:0));
+        kampfZeigen(b); spawnExplosion(zelle); return true;
+      }
+      if(bis>=k.ende){ k.el.classList.add('aus'); setTimeout(()=>k.el.remove(), 220); b.baelle.splice(b.baelle.indexOf(k),1); kampfZeigen(b); }
+    }
+    return false;
   }
   // Ein Schritt auf den Ritter zu – oder erst eine Drehung: die kostet ihn genauso viel Zeit, darum lohnt es sich,
   // ihn zu umrunden. Verlaesst der Ritter die Arena, geht der Daemon zurueck an seinen Platz.
-  function daemonSchritt(b){
-    const d=b.daemon, s=b.shared, f=b.figs[0], n=d.gross?2:1, daheim=f.y>=s.arena+2;
+  // Waechter bemerken ihn erst auf sieben Felder, vorher streifen sie um ihren Platz.
+  function daemonSchritt(b, d){
+    const s=b.shared, f=b.figs[0], n=d.gross?2:1, daheim=d.boss && f.y>=d.unten+2;
+    const geht=(nx,ny)=>nx>=0 && ny>=d.oben && nx+n<=s.cols && ny+n<=d.unten && !(f.x>=nx&&f.x<nx+n&&f.y>=ny&&f.y<ny+n)
+      && (d.boss || !b.hazardSet.has(nx+','+ny) && !b.waechter.some(o=>o!==d&&o.x===nx&&o.y===ny));
+    if(!d.boss && Math.abs(f.x-d.x)+Math.abs(f.y-d.y)>7){
+      const frei=[0,1,2,3].filter(k=>{ const x=d.x+VECS[k][0], y=d.y+VECS[k][1]; return geht(x,y) && Math.abs(x-d.heim.x)+Math.abs(y-d.heim.y)<=3; });
+      if(!frei.length || Math.random()<0.4) return false;
+      d.face=frei[Math.floor(Math.random()*frei.length)]; d.x+=VECS[d.face][0]; d.y+=VECS[d.face][1]; return true;
+    }
     const ab=(p,q)=>p<q ? p-q : p>q+n-1 ? p-(q+n-1) : 0;
-    const dx=daheim ? s.daemon.x-d.x : ab(f.x,d.x), dy=daheim ? s.daemon.y-d.y : ab(f.y,d.y);
+    const dx=daheim ? d.heim.x-d.x : ab(f.x,d.x), dy=daheim ? d.heim.y-d.y : ab(f.y,d.y);
     if(!dx && !dy) return false;
     const richt=(a,quer)=>quer ? (a>0?1:3) : (a>0?2:0);
     const wege=[]; if(dx) wege.push({r:richt(dx,true),w:Math.abs(dx)}); if(dy) wege.push({r:richt(dy,false),w:Math.abs(dy)});
@@ -3834,26 +4015,30 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(!daheim && !wege.some(w=>w.r===d.face && w.w===wege[0].w)){ d.face=wege[0].r; return true; }
     for(const w of wege){
       const nx=d.x+VECS[w.r][0], ny=d.y+VECS[w.r][1];
-      if(nx<0||ny<0||nx+n>s.cols||ny+n>s.arena) continue;
-      if(f.x>=nx&&f.x<nx+n&&f.y>=ny&&f.y<ny+n) continue;
+      if(!geht(nx,ny)) continue;
       d.x=nx; d.y=ny; d.face=w.r; return true;
     }
     return false;
   }
-  function daemonGetroffen(b, f){
-    const d=b.daemon; if(d.zust==='erwacht') return;       // gerade erst erschienen: noch unverwundbar
-    if(d.zust==='schlaeft') return;
-    d.leben--; sfx('crash'); fundImFeld(b, d.x, d.y, '\u2212\u2665');
-    if(d.leben>0){ daemonZust(b,'weg',900); return; }
-    d.fallAb=Date.now(); sfx('daemonAus'); stopDogTimer(b);
-    f.done=true; f.doneAtMove=f.moves;
+  function daemonGetroffen(b, f, d){
+    if(d.zust==='erwacht' || d.zust==='schlaeft') return;  // gerade erst erschienen: noch unverwundbar
+    d.leben--; d.strahl=null; sfx('crash'); fundImFeld(b, d.x, d.y, d.boss?'\u2212\u2665':'\u2605');
+    if(!d.boss){ b.waechter.splice(b.waechter.indexOf(d),1); f.daemonen++; umfallen(b, d, daemonSvg(d.face,d.stufe), 1); return; }
+    if(d.leben>0){ daemonZust(d,'weg',900); return; }
+    d.fallAb=Date.now(); sfx('daemonAus'); baelleWeg(b);
+    if(letzteEtappe(b)){ stopDogTimer(b); f.done=true; f.doneAtMove=f.moves; return; }
+    spurAnsage(b, T('Zwischenboss besiegt','Mid-boss defeated'), T('Er hinterl\u00e4sst zwei Leben','It leaves two lives behind'));
+    b.herzen.push({x:d.x,y:d.y},{x:d.x+1,y:d.y+1});         // er hinterlaesst zwei Leben
+    b.etappe++; b.daemon=b.bosse[b.etappe]; if(b.tor) b.tor.classList.add('offen');
+    if(!sfxStumm) musicSetTrack('grid');
+    setTimeout(()=>{ if(b.outer.isConnected && !f.done) kampfZeigen(b); }, 1250);      // dann ist er verraucht
   }
   // Verwundet taucht er dort wieder auf, wo der Ritter am weitesten weg ist
-  function daemonVersetzen(b){
-    const d=b.daemon, s=b.shared, f=b.figs[0], n=d.gross?2:1, r=s.cols-n, u=s.arena-n;
-    const orte=[[s.daemon.x,s.daemon.y],[0,0],[r,0],[0,u-1],[r,u-1],[s.daemon.x,0]], weit=o=>Math.abs(o[0]-f.x)+Math.abs(o[1]-f.y);
+  function daemonVersetzen(b, d){
+    const s=b.shared, f=b.figs[0], n=d.gross?2:1, r=s.cols-n, o=d.oben, u=d.unten-n;
+    const orte=[[d.heim.x,d.heim.y],[0,o],[r,o],[0,u-1],[r,u-1],[d.heim.x,o]], weit=o=>Math.abs(o[0]-f.x)+Math.abs(o[1]-f.y);
     orte.sort((p,q)=>weit(q)-weit(p)); d.x=orte[0][0]; d.y=orte[0][1]; d.renderedAt=null; d.animTo=null;
-    d.face=f.y>d.y ? 2 : 0; d.schritt=300;
+    d.face=f.y>d.y ? 2 : 0; d.schritt=300; d.feuerAb=700;
   }
 
   // Kreuz fuer den Kampf umruesten: die Mitte wird zur Schlagtaste
@@ -4616,8 +4801,8 @@ window.addEventListener('beforeinstallprompt', function(e){
   function feldHilfe(variante){ return variante==='kampf' ? 'kampf' : variante==='spurensuche' ? 'spur' : 'grid'; }
   function kurzHtml(modus, duell){
     if(modus==='spur') return T(
-      'F&uuml;hre den <b>Ritter</b> nach oben bis zum <b>D&auml;mon</b> und besiege ihn. Die <b>Farbzonen</b> verdrehen deine Richtung &ndash; wie, musst du herausfinden; ab Experte kommt eine <b>Grundregel</b> dazu. Der <b>Schwerthieb</b> in der Mitte des Steuerkreuzes geht hier immer sofort und trifft das <b>eine Feld, in das der Ritter schaut</b>. Er besiegt <b>W&ouml;lfe</b> und erwischt die beiden <b>Hasen</b>, die vor allem davonlaufen: Jeder hinterl&auml;sst ein <b>Leben</b>. <b>Bomben</b> explodieren, wenn du sie betrittst <b>oder schl&auml;gst</b>. Du hast <b>drei Leben</b>; wirst du verletzt, geht es ein St&uuml;ck weiter unten weiter.<br><br>Der D&auml;mon <b>holt sichtbar aus</b>: Auf den gestreiften Feldern w&auml;chst ein helles Quadrat, und ist es voll, schl&auml;gt er dort zu. Geh heraus oder triff ihn vorher &ndash; danach muss er verschnaufen. Verwundet taucht er am anderen Ende der Arena wieder auf.',
-      'Lead the <b>knight</b> up to the <b>demon</b> and beat it. The <b>colour zones</b> twist your direction &ndash; how, is for you to find out; from Expert on a <b>base rule</b> joins in. The <b>sword strike</b> in the middle of the pad always works right away here and hits the <b>one cell the knight is facing</b>. It beats <b>wolves</b> and catches the two <b>hares</b>, which run from everything: each leaves a <b>life</b> behind. <b>Bombs</b> explode when you step on them <b>or strike them</b>. You have <b>three lives</b>; when wounded you carry on a little further down.<br><br>The demon <b>winds up visibly</b>: a bright square grows on the striped cells, and once it is full the blow lands there. Step out or hit it first &ndash; afterwards it needs to catch its breath. Wounded, it reappears at the far end of the arena.');
+      'F&uuml;hre den <b>Ritter</b> nach oben bis zum <b>D&auml;mon</b> und besiege ihn. Die <b>Farbzonen</b> verdrehen deine Richtung &ndash; wie, musst du herausfinden; ab Experte kommt eine <b>Grundregel</b> dazu. Der <b>Schwerthieb</b> in der Mitte des Steuerkreuzes geht hier immer sofort und trifft das <b>eine Feld, in das der Ritter schaut</b>. Er besiegt <b>W&ouml;lfe</b> und erwischt die beiden <b>Hasen</b>, die vor allem davonlaufen: Jeder hinterl&auml;sst ein <b>Leben</b>. <b>Bomben</b> explodieren, wenn du sie betrittst <b>oder schl&auml;gst</b>. Du hast <b>drei Leben</b>; wirst du verletzt, geht es ein St&uuml;ck weiter unten weiter.<br><br>Der D&auml;mon <b>holt sichtbar aus</b>: Auf den gestreiften Feldern w&auml;chst ein helles Quadrat, und ist es voll, schl&auml;gt er dort zu. Geh heraus oder triff ihn vorher &ndash; danach muss er verschnaufen. Verwundet taucht er am anderen Ende der Arena wieder auf. Auf <b>Schwer</b> wirft er aus der Ferne <b>Feuerb&auml;lle</b> entlang der gestreiften Bahn; auf <b>Verr&uuml;ckt</b> kommt nach 80 Feldern erst ein <b>Zwischenboss</b>, dann <b>W&auml;chter</b> und der Endgegner.',
+      'Lead the <b>knight</b> up to the <b>demon</b> and beat it. The <b>colour zones</b> twist your direction &ndash; how, is for you to find out; from Expert on a <b>base rule</b> joins in. The <b>sword strike</b> in the middle of the pad always works right away here and hits the <b>one cell the knight is facing</b>. It beats <b>wolves</b> and catches the two <b>hares</b>, which run from everything: each leaves a <b>life</b> behind. <b>Bombs</b> explode when you step on them <b>or strike them</b>. You have <b>three lives</b>; when wounded you carry on a little further down.<br><br>The demon <b>winds up visibly</b>: a bright square grows on the striped cells, and once it is full the blow lands there. Step out or hit it first &ndash; afterwards it needs to catch its breath. Wounded, it reappears at the far end of the arena. On <b>Hard</b> it throws <b>fireballs</b> from afar along the striped path; on <b>Crazy</b> a <b>mid-boss</b> comes after 80 cells, then <b>guards</b> and the final boss.');
     if(modus==='kampf') return T(
       'Besiege deinen Gegner, bevor er dich besiegt: jeder hat <b>drei Leben</b>. Der <b>Schwerthieb</b> in der Mitte des Steuerkreuzes trifft das <b>eine Feld, in das dein Ritter schaut</b> &ndash; den Gegner oder einen Wolf. Wer getroffen wird oder in einen Wolf l&auml;uft, verliert ein Leben, und das <b>Feld startet neu</b>. Die <b>Farbzonen</b> ver&auml;ndern deine Richtung und bestimmen, was der Schlag verlangt: gar nichts, einen <b>Doppelklick</b>, <b>zwei Schritte in dieselbe Richtung</b> oder ein <b>Hin und Her</b>. Das z&auml;hlt nach <b>jedem Schritt neu</b>. <b>Leuchtet</b> das Schwert, ist er bereit; auf dem Brett ist dann das getroffene Feld umrandet, auch bei deinem Gegner.',
       'Beat your opponent before they beat you: each of you has <b>three lives</b>. The <b>sword strike</b> in the middle of the pad hits the <b>one cell your knight is facing</b> &ndash; opponent or wolf. Whoever is hit or runs into a wolf loses a life, and the <b>board starts over</b>. The <b>colour zones</b> change your direction and decide what the strike needs: nothing, a <b>double tap</b>, <b>two steps in the same direction</b> or a step <b>back and forth</b>. This is judged anew after <b>every step</b>. When the sword <b>glows</b>, it is ready; the cell it would hit is then outlined on the board, for your opponent too.');
@@ -4774,6 +4959,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   const REKORD_KEY='regel-detektiv-rekorde';
   let rekorde={};
   try{ rekorde=JSON.parse(localStorage.getItem(REKORD_KEY)||'{}')||{}; }catch(e){}
+  if(!rekorde.v175){ delete rekorde['ritterweg|verrueckt']; rekorde.v175=1; }     // v1.75: der Weg auf Verrueckt wurde laenger
   const rekordWeniger=art=>art==='gerangel'||art==='kreis'||art==='kampf'||art==='ritterweg';
   function rekordText(art, w){
     return rekordWeniger(art) ? w+T('&nbsp;Z&uuml;ge','&nbsp;moves') : w+T('&nbsp;Punkte','&nbsp;points');
@@ -5382,6 +5568,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       case 'wolf': tone(620,0.12,'sawtooth',t,0.12,340); tone(420,0.16,'triangle',t+0.09,0.16,200); break;
       case 'hase': tone(1500,0.07,'triangle',t,0.14,2100); tone(1046,0.12,'triangle',t+0.12,0.16,1318); break;
       case 'holt': tone(88,0.55,'sawtooth',t,0.13,196); break;
+      case 'feuer': noiseBurst(0.35,0.45); tone(420,0.4,'sawtooth',t,0.14,110); break;
       case 'hieb': noiseBurst(0.2,0.6); tone(170,0.26,'square',t,0.16,52); break;
       case 'daemon': tone(74,0.9,'sawtooth',t,0.24,48); tone(111,0.8,'sawtooth',t+0.05,0.12,62); noiseBurst(0.5,0.25); break;
       case 'daemonAus': tone(160,1.0,'sawtooth',t,0.24,36); noiseBurst(0.7,0.4); break;
@@ -7093,13 +7280,14 @@ window.addEventListener('beforeinstallprompt', function(e){
           : endeTitel(T('Kampf gewonnen!','Fight won!'))+T(`In <b>${f.moves}</b> Z&uuml;gen, mit ${f.leben} Leben &uuml;brig und ${f.hunde} besiegten ${f.hunde===1?'Wolf':'W&ouml;lfen'}.`,`In <b>${f.moves}</b> moves, with ${f.leben} ${f.leben===1?'life':'lives'} left and ${f.hunde} ${f.hunde===1?'wolf':'wolves'} beaten.`)+`<br>${note}`+rekordZeile(spgState, 'kampf', shared.diffKey, f.moves);
       }
       else if(shared.spur){
-        const woelfe=T(`${f.hunde} ${f.hunde===1?'besiegten Wolf':'besiegten W&ouml;lfen'}`, `${f.hunde} ${f.hunde===1?'wolf':'wolves'} beaten`);
-        const wer={ wolf:T('Ein Wolf','A wolf'), bombe:T('Eine Bombe','A bomb'), daemon:T('Der D&auml;mon','The demon') }[f.grund]||T('Ein Wolf','A wolf'), d=board.daemon;
+        const woelfe=T(`${f.hunde} ${f.hunde===1?'besiegten Wolf':'besiegten W&ouml;lfen'}`, `${f.hunde} ${f.hunde===1?'wolf':'wolves'} beaten`)
+          + (f.daemonen ? T(` und ${f.daemonen} ${f.daemonen===1?'W&auml;chter':'W&auml;chtern'}`, ` and ${f.daemonen} ${f.daemonen===1?'guard':'guards'}`) : '');
+        const wer={ wolf:T('Ein Wolf','A wolf'), bombe:T('Eine Bombe','A bomb'), daemon:T('Der D&auml;mon','The demon'), waechter:T('Ein W&auml;chter','A guard'), feuer:T('Ein Feuerball','A fireball') }[f.grund]||T('Ein Wolf','A wolf'), d=board.daemon;
         $('spg-overlay-msg').innerHTML = f.dead
           ? endeTitel(T('Der Ritter ist gefallen!','The knight has fallen!'), true) + (d.zust==='schlaeft'
-              ? T(`${wer} nahm dir das letzte Leben. Bis zum D&auml;mon fehlten noch <b>${spurRest(board)}</b> Reihen.`, `${wer} took your last life, <b>${spurRest(board)}</b> rows short of the demon.`)
-              : T(`${wer} nahm dir das letzte Leben. Der D&auml;mon hatte noch ${d.leben} Leben.`, `${wer} took your last life. The demon had ${d.leben} ${d.leben===1?'life':'lives'} left.`))
-          : endeTitel(T('D&auml;mon besiegt!','Demon defeated!')) + T(`In <b>${f.moves}</b> Z&uuml;gen, mit ${f.leben} Leben &uuml;brig und ${woelfe}.`, `In <b>${f.moves}</b> moves, with ${f.leben} ${f.leben===1?'life':'lives'} left and ${woelfe}.`)+`<br>${note}`+rekordZeile(spgState, 'ritterweg', shared.diffKey, f.moves);
+              ? T(`${wer} nahm dir das letzte Leben. Bis zum ${bossName(board)} fehlten noch <b>${spurRest(board)}</b> Reihen.`, `${wer} took your last life, <b>${spurRest(board)}</b> rows short of the ${bossName(board)}.`)
+              : T(`${wer} nahm dir das letzte Leben. Der ${bossName(board)} hatte noch ${d.leben} Leben.`, `${wer} took your last life. The ${bossName(board)} had ${d.leben} ${d.leben===1?'life':'lives'} left.`))
+          : endeTitel(board.bosse.length>1 ? T('Endgegner besiegt!','Final boss defeated!') : T('D&auml;mon besiegt!','Demon defeated!')) + T(`In <b>${f.moves}</b> Z&uuml;gen, mit ${f.leben} Leben &uuml;brig${f.daemonen?',':' und'} ${woelfe}.`, `In <b>${f.moves}</b> moves, with ${f.leben} ${f.leben===1?'life':'lives'} left${f.daemonen?',':' and'} ${woelfe}.`)+`<br>${note}`+rekordZeile(spgState, 'ritterweg', shared.diffKey, f.moves);
       }
       else if(f.dead){
         const was = f.vomHund ? T('Ein Wolf','A wolf') : T('Eine Briefbombe','A letter bomb');
@@ -8218,7 +8406,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       const f=onl.board.figs[0];
       // `rang`: kleiner ist besser. Im Feld zaehlt der Weg (und jeder Treffer beim Daemon), deshalb negativ.
       snap={ moves:f.moves, done:!!f.done && !f.dead, doneAt:f.doneAtMove||0, x:f.x, y:f.y, blick:f.facing,
-             out:!!f.dead, rang:-spurWeit(onl.board), leben:f.leben, dl:onl.board.daemon.leben };
+             out:!!f.dead, rang:-spurWeit(onl.board), leben:f.leben, dl:onl.board.daemon.leben, et:onl.board.etappe };
     } else {
       const cs=onl.cs;
       snap={ moves:cs.moves, done:cs.phase==='won', doneAt:cs.doneAtMove||0, ringIdx:cs.ringIdx, index:cs.index, offs:cs.rings.map(r=>r.offset), pose:cs.gandalfPose,
@@ -8326,8 +8514,10 @@ window.addEventListener('beforeinstallprompt', function(e){
   function onlApplyMiniSnap(target, snap){
     if(onl.mode==='grid'){ const f=target.figs[0]; f.x=snap.x; f.y=snap.y; f.facing=snap.blick==null?0:snap.blick; f.done=!!snap.done;
       // Woelfe und Bomben des Gegners kennt dieses Geraet nicht – die Karte zeigt nur Weg, Ritter und Daemon
-      target.hazards=[]; target.hasen=[]; target.hazardSet=new Set(); if(snap.dl!=null && target.daemon.leben!==snap.dl){ target.daemon.leben=snap.dl; if(!snap.dl) target.daemon.fallAb=Date.now()-2000; }
-      if(f.y<target.shared.arena && target.daemon.zust==='schlaeft') target.daemon.zust='lauert';
+      target.hazards=[]; target.hasen=[]; target.waechter=[]; target.hazardSet=new Set();
+      const et=Math.min(snap.et||0, target.bosse.length-1); if(et!==target.etappe){ target.bosse.slice(0,et).forEach(d=>{ d.leben=0; }); target.etappe=et; target.daemon=target.bosse[et]; if(target.tor) target.tor.classList.toggle('offen', et>0); }
+      if(snap.dl!=null && target.daemon.leben!==snap.dl){ target.daemon.leben=snap.dl; if(!snap.dl) target.daemon.fallAb=Date.now()-2000; }
+      if(f.y<target.daemon.unten && target.daemon.zust==='schlaeft') target.daemon.zust='lauert';
       renderGridBoard(target); }
     else { const cs=target; (snap.offs||[]).forEach((o,i)=>{ if(cs.rings[i]){ cs.rings[i].offset=o; cs.rings[i].offsetVisual=null; } }); cs.ringIdx=(snap.ringIdx!=null?snap.ringIdx:cs.ringIdx); cs.index=snap.index||0; cs.phase=snap.done?'won':'playing'; applyRingTransforms(cs); updateHighlight(cs); positionMarker(cs); circleMarkerFlash(cs); }
   }
