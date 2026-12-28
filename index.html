@@ -1578,6 +1578,13 @@ window.addEventListener('beforeinstallprompt', function(e){
   .race-laser.an{ background:linear-gradient(90deg,#ff4f8d,#fff 30% 70%,#ff4f8d); border-color:#ff4f8d; box-shadow:0 0 22px #ff4f8d; } .race-laser.an::before{ display:none; }
   .race-akku{ position:absolute; left:0; right:0; bottom:0; height:8px; z-index:5; background:rgba(8,6,20,0.8); } .race-akku i{ display:block; height:100%; background:#ffe14d; transform-origin:0 50%; } .race-akku.knapp i{ background:repeating-linear-gradient(90deg,#fff 0 6px,#ff7a5a 6px 12px); }
   .fo.lade{ border-radius:10px; box-sizing:border-box; border:3px solid #fff; background:repeating-linear-gradient(90deg,#14532d 0 8px,#1d7a43 8px 16px); display:grid; place-items:center; } .fo.lade svg{ height:92%; } .fo.lade.voll{ background:#fff; }
+  .sf-ding.beet{ z-index:11; } .sf-ding.beet > svg{ inset:-14%; width:128%; height:128%; } .sf-ding.beet.welk{ filter:grayscale(1) brightness(0.6); opacity:0.7; } .sf-ding.keim{ z-index:14; } .sf-ding.keim > svg{ transform:scale(0); } .sf-ding.keim.waechst > svg{ animation:sf-keimt var(--holt,2000ms) ease-in both; } @keyframes sf-keimt{ from{ transform:scale(0.08) rotate(-120deg); } to{ transform:scale(0.92) rotate(0); } }
+  .sf-ding.burgtor{ z-index:19; filter:drop-shadow(0 5px 6px rgba(0,0,0,0.6)); }
+  .sf-brett.amtor .spur-ansage{ top:66%; } .tor-fahrt{ position:fixed; z-index:75; pointer-events:none; } .tor-fahrt .sf-brett{ margin:0; background:#101a18; } .tor-fahrt .sf-wesen,.tor-fahrt .spur-ansage{ opacity:0; transition:opacity 0.5s 0.1s; } .tor-fahrt.faehrt{ opacity:0; transition:opacity 0.6s 1.05s; }
+  #story-feld{ position:relative; } .sf-rede{ position:absolute; inset:0; z-index:12; display:flex; align-items:flex-start; justify-content:center; padding:max(64px,14%) 10px 0; background:rgba(6,6,20,0.62); cursor:pointer; touch-action:manipulation; animation:sf-rede-an 0.25s both; user-select:none; -webkit-user-select:none; } @keyframes sf-rede-an{ from{ opacity:0; } }
+  .re-tafel{ position:relative; width:min(100%,400px); padding-top:104px; } .re-bild{ position:absolute; left:50%; top:0; width:118px; height:136px; margin-left:-59px; z-index:1; animation:sf-eule-an 0.75s cubic-bezier(0.2,0.9,0.3,1) both; } .re-bild svg{ width:100%; height:100%; overflow:visible; }
+  @keyframes sf-eule-an{ from{ transform:translate(150px,-150px) rotate(18deg) scale(0.5); } } .eu-l,.eu-r{ transform-origin:22% 45%; animation:sf-eule-fl 0.15s 6 alternate ease-in-out; } .eu-r{ transform-origin:78% 45%; animation-name:sf-eule-fr; } @keyframes sf-eule-fl{ to{ transform:rotate(58deg); } } @keyframes sf-eule-fr{ to{ transform:rotate(-58deg); } } .eu-auge{ transform-origin:50% 39%; animation:sf-eule-auge 3.4s 1.2s infinite; } @keyframes sf-eule-auge{ 0%,94%,100%{ transform:scaleY(1); } 97%{ transform:scaleY(0.08); } }
+  .re-text{ background:#fffdf4; color:#1b0f1d; border-radius:16px; padding:36px 16px 10px; box-shadow:0 8px 26px rgba(0,0,0,0.6); text-align:center; } .re-text p{ margin:0; font-size:1.06rem; line-height:1.45; min-height:5.9em; } .re-weiter{ display:block; margin-top:6px; font-size:0.82rem; font-weight:600; color:#5b4a66; }
   .tor-ritter{ position:relative; aspect-ratio:120/200; } .tor-ritter .puppe{ width:100%; height:100%; display:block; }
   .mc-story{ position:relative; width:340px; height:170px; overflow:hidden; } .mc-story > svg{ position:absolute; left:50%; top:50%; width:100%; min-height:100%; transform:translate(-50%,-50%); } .mc-story .rt{ position:absolute; left:9%; bottom:5%; height:66%; } .mc-story .rt svg{ height:100%; width:auto; }
   @media (max-height:700px){ .karte-tafel{ padding:8px 8px 10px; } #karte-text{ min-height:2.7em; margin-bottom:6px; } }
@@ -3177,7 +3184,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Laufende Versionsnummer: major.minor. Major = großer Umbau, minor = jedes Update.
   // Bei jedem veröffentlichten Update die minor-Zahl um 1 erhöhen (siehe CLAUDE.md).
-  const APP_VERSION = "1.77";
+  const APP_VERSION = "1.78";
   (function(){ const v=$('app-version'); if(v) v.textContent = 'Version ' + APP_VERSION; })();
 
   // ===================== WILLKOMMEN =====================
@@ -5751,6 +5758,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       case 'zauber': [523,784,1047,1397,1760].forEach((f,i)=>tone(f,0.24,'sine',t+i*0.055,0.13,f*1.03)); break;
       case 'ufo': tone(220,1.1,'sine',t,0.2,880); tone(227,1.1,'triangle',t,0.1,900); break;
       case 'motor': tone(62,0.9,'sawtooth',t,0.2,150); tone(93,0.9,'square',t,0.06,220); break;
+      case 'eule': [0,0.26,0.4].forEach((q,i)=>tone(i===0?392:370,i===1?0.1:0.24,'sine',t+q,0.34,i===0?349:330)); break;
       case 'kreisch': tone(1250,0.55,'sawtooth',t,0.1,1900); tone(1310,0.55,'square',t,0.05,1750); break;
       case 'klavier': [98,139,185].forEach(f=>tone(f,0.5,'triangle',t,0.17)); tone(1109,0.12,'square',t,0.05); break;
       case 'klirr': [2100,2790,3520].forEach((f,i)=>tone(f,0.16,'triangle',t+i*0.03,0.08)); noiseBurst(0.09,0.3); break;
@@ -6088,6 +6096,13 @@ window.addEventListener('beforeinstallprompt', function(e){
         +`<path d="M32 3 C48 3 57.500 13 57.500 27 C57.500 36 54 41.500 48.500 44.500 V54 C48.500 58 46 60.500 42.500 60.500 H21.500 C18 60.500 15.500 58 15.500 54 V44.500 C10 41.500 6.500 36 6.500 27 C6.500 13 16 3 32 3 Z" fill="url(#a)" stroke="#3f4a40" stroke-width="1.200"/>`
         +`<ellipse cx="21.500" cy="38" rx="6.200" ry="5.600" fill="#0d1510"/><ellipse cx="42.500" cy="38" rx="6.200" ry="5.600" fill="#0d1510"/><circle cx="22.500" cy="38" r="1.500" fill="#d9f99d"/><circle cx="41.500" cy="38" r="1.500" fill="#d9f99d"/>`
         +`<path d="M32 41 L28.800 47 H35.200 Z" fill="#0d1510"/><path d="M24.500 51.500 V60 M29.500 51.500 V60 M34.500 51.500 V60 M39.500 51.500 V60" stroke="#3f4a40" stroke-width="1.500" stroke-linecap="round"/>`+txt(20,19.5,'#141c15'),
+      // Ritterschild (Geschichte, Tor): Stahlrand mit Nieten, blaues Feld mit weissem Kreuz, Zahl auf dem Buckel
+      schild:()=>V('a','#f3f6fb','#7f8ca3')+V('b','#3f8fd0','#164a7c')+V('c','#fff7dc','#e0b04a')+'</defs>'
+        +`<path d="M32 2 C40 6.500 49 8 58 7.500 V29 C58 45.500 47.500 56 32 62.500 C16.500 56 6 45.500 6 29 V7.500 C15 8 24 6.500 32 2 Z" fill="url(#a)" stroke="#18233a" stroke-width="1.600" stroke-linejoin="round"/>`
+        +`<path d="M32 7.600 C39 11 46 12.500 53 12.300 V29 C53 42.500 44.500 51.500 32 57 C19.500 51.500 11 42.500 11 29 V12.300 C18 12.500 25 11 32 7.600 Z" fill="url(#b)" stroke="#18233a" stroke-width="1"/>`
+        +`<path d="M32 8 V56.500 M11.500 30 H52.500" stroke="#f1f5f9" stroke-width="6.500"/>`
+        +[[9,18],[55,18],[9.4,33],[54.600,33],[18,49.500],[46,49.500]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="1.500" fill="#fff" stroke="#46536b" stroke-width="0.700"/>`).join('')
+        +`<circle cx="32" cy="30" r="14.500" fill="url(#c)" stroke="#18233a" stroke-width="1.500"/><path d="M21.500 25.500 A11.500 11.500 0 0 1 32 18.300" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-opacity="0.850"/>`+txt(30.6,19,'#1b1508'),
       // Ringplanet: der Ring laeuft hinten herum und vorne unter der Zahl durch
       space:()=>V('a','#a5b4fc','#312e81','<stop offset="0.500" stop-color="#6366f1"/>')+V('b','#fef9c3','#f59e0b')+'</defs>'
         +`<g fill="#fef9c3"><circle cx="8" cy="12" r="1.400"/><circle cx="55" cy="9" r="1.800"/><circle cx="58" cy="52" r="1.200"/><circle cx="12" cy="56" r="1.600"/></g>`
@@ -6113,7 +6128,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       const n=parseInt(b.dataset.step,10);
       const lbl = n>0 ? '+'+n : (n<0 ? '−'+Math.abs(n) : '0');
       if(!b.getAttribute('aria-label')) b.setAttribute('aria-label', lbl+(Math.abs(n)===1?' Feld':' Felder'));
-      b.style.setProperty('--motiv', `url("${motifSvg(key, theme.accent, lbl, !!b.closest('#circle-steps'))}")`);
+      b.style.setProperty('--motiv', `url("${motifSvg(storyLauf==='tor'?'schild':key, theme.accent, lbl, !!b.closest('#circle-steps'))}")`);
     });
     // Jedes Steuerkreuz zeigt das Themen-Artwork hinter den halbtransparenten Tasten.
     const art=`url("${svgUrl(theme.svg)}")`;
@@ -9474,6 +9489,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   }
   // ---- Gegner und Dinge auf dem Brett ---- Umrisse dunkel, Augen hell: erkennbar auch ohne Farbe. Bewegt wird immer nur die ganze Zeichnung (CSS).
   const sS=(vb,t,d)=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${d?`<defs>${d}</defs>`:''}${t}</svg>`;
+  const BURGTOR=0.44;   // Massstab des Tors in der Burgmauer gegenueber der Buehne
   const ST_BILD={
     fledermaus:()=>`<i class="fl-l">${sS('0 0 32 24',sP('M17 13C14 6 9 5 1 3C4 7 3 10 2 13C5 11.5 7 12.5 8 15.5C10 13.5 12 14 13 17Z','#4a3a63',0.9)+sP('M16 13L1 3M15 14L2 13M14 15L8 15.5','',0.6,'#8f7ab8'))}</i><i class="fl-r">${sS('0 0 32 24',spiegel(sP('M17 13C14 6 9 5 1 3C4 7 3 10 2 13C5 11.5 7 12.5 8 15.5C10 13.5 12 14 13 17Z','#4a3a63',0.9)+sP('M16 13L1 3M15 14L2 13M14 15L8 15.5','',0.6,'#8f7ab8'),16))}</i>`
       +sS('0 0 32 24',sP('M12.5 8L11.5 2.5L15 5.5H17L20.5 2.5L19.5 8Q21.5 12 20 16Q16 21.5 12 16Q10.5 12 12.5 8Z','#2c2140',0.9)+sE(14,10.5,1.7,1.9,'#ffe14d',0.4)+sE(18,10.5,1.7,1.9,'#ffe14d',0.4)+sE(14.3,10.8,0.7,1.1,'#000',0)+sE(17.7,10.8,0.7,1.1,'#000',0)+sP('M13.5 14.2Q16 15.8 18.5 14.2L17.7 16.5L17 15L15 15L14.3 16.5Z','#fff',0.3)),
@@ -9519,6 +9535,19 @@ window.addEventListener('beforeinstallprompt', function(e){
     spur:()=>sS('0 0 40 40',sP('M10 5H18Q20 14 18 21H11Q8 13 10 5Z M11 25H18V34H11Z M24 9H32Q34 17 31 25H25Q22 17 24 9Z M25 29H31V38H25Z','#3a2a18',1.3,'#f7e3b0')+sP('M12 9L16 12M26 13L30 16','',1.2,'#f7e3b0')),
     pailletten:()=>sS('0 0 40 40',[[12,12,5],[26,10,4],[20,22,6],[31,25,4],[10,28,4],[23,34,3.5]].map((q,i)=>sP(`M${q[0]} ${q[1]-q[2]*1.3}L${q[0]+q[2]*0.35} ${q[1]-q[2]*0.35}L${q[0]+q[2]*1.3} ${q[1]}L${q[0]+q[2]*0.35} ${q[1]+q[2]*0.35}L${q[0]} ${q[1]+q[2]*1.3}L${q[0]-q[2]*0.35} ${q[1]+q[2]*0.35}L${q[0]-q[2]*1.3} ${q[1]}L${q[0]-q[2]*0.35} ${q[1]-q[2]*0.35}Z`,i%2?'#fff':'#ffd75e',0.8)).join('')),
     kugelblitz:()=>{ const k='dk'+(++bildNr); let f=''; for(let y=0;y<5;y++) for(let x=0;x<5;x++) f+=`<rect x="${5+x*6}" y="${5+y*6}" width="5" height="5" fill="${(x*3+y*5)%4===0?'#fff':(x+y)%3===0?'#c9b6ff':(x+y)%3===1?'#8ea2cf':'#ffd9f0'}"/>`; return sS('0 0 40 40',`<g clip-path="url(#${k}c)">${f}</g>`+sE(20,20,15,15,'none',1.6)+sE(15,14,3,2.4,'#fff',0,'','opacity="0.9"'),`<clipPath id="${k}c"><circle cx="20" cy="20" r="15"/></clipPath>`); },
+    // Beet, aus dem die Heckenkugel nachwaechst: Dornenkranz und Pfeile in Rollrichtung
+    nest:()=>{ let d=''; for(let i=0;i<14;i++){ const a=i*360/14; d+=`<path transform="rotate(${a} 40 40)" d="M37 9L40 -1L43 9Z" fill="#f3e6c4" stroke="#1b0f1d" stroke-width="1"/>`; } return sS('0 0 80 80',d+sE(40,40,34,34,'#2b1710',2)+sE(40,40,34,34,'none',5,'#4f9a4d','stroke-dasharray="9 5"')+sE(40,40,26,26,'#4a2a1a',1.2)+sP('M28 30L40 42L52 30M28 43L40 55L52 43','',7,'#1b0f1d')+sP('M28 30L40 42L52 30M28 43L40 55L52 43','',3.6,'#ffe14d')); },
+    eule:()=>{ const k='eu'+(++bildNr), fl=sP('M17 40C5 42 1 54 3 68C8 66 9 70 12 72C14 68 17 70 19 66C22 58 22 48 17 40Z','#6b4a34',1.4)+sP('M8 60Q12 58 16 60M7 52Q12 49 18 51','',1.2,'#a87f5a');
+      return sS('0 0 80 92',sP('M4 84Q30 78 76 83L75 88Q34 84 5 89Z','#4a3222',1.4)+sP('M30 80V85M26 80L25 85M34 80L35 85M50 80V85M46 80L45 85M54 80L55 85','',2.2,'#e8a13a')+`<g class="eu-l">${fl}</g><g class="eu-r">${spiegel(fl,40)}</g>`
+        +sP('M40 18C22 18 14 34 14 52C14 72 26 82 40 82C54 82 66 72 66 52C66 34 58 18 40 18Z',`url(#${k})`,1.6)+sP('M40 46C29 46 24 56 25 66C27 76 34 80 40 80C46 80 53 76 55 66C56 56 51 46 40 46Z','#e9d3ae',1)+[[32,56],[40,56],[48,56],[36,63],[44,63],[32,70],[40,70],[48,70]].map(q=>sP(`M${q[0]-3} ${q[1]}Q${q[0]} ${q[1]+4} ${q[0]+3} ${q[1]}`,'',1.2,'#a87f5a')).join('')
+        +sP('M14 12Q20 22 30 23Q36 25 40 30Q44 25 50 23Q60 22 66 12Q67 24 60 30Q50 32 40 36Q30 32 20 30Q13 24 14 12Z','#54382a',1.4)+sE(28,36,11.5,11.5,'#f7ead0',1.3)+sE(52,36,11.5,11.5,'#f7ead0',1.3)+`<g class="eu-auge">${sE(28,36,7.6,7.6,'#ffc531',1)+sE(52,36,7.6,7.6,'#ffc531',1)+sE(28.6,36,3.9,4.3,'#140a08',0)+sE(51.4,36,3.9,4.3,'#140a08',0)+sE(30,34,1.4,1.4,'#fff',0)+sE(52.800,34,1.4,1.4,'#fff',0)}</g>`+sP('M40 38L35.500 43Q40 53 44.500 43Z','#e8a13a',1.2),sL(k,'#8a6248','#5a3d2c')); },
+    // Burgmauer am Ende des Rosengartens. In der Mitte steht dasselbe Tor wie in der Szene danach (ST_KULISSE.tor) – nur kleiner,
+    // damit das Heranfahren genau in das Buehnenbild uebergehen kann. `h`: Hoehe bei 360 Breite.
+    burgtor:(h)=>{ const k='bt'+(++bildNr), q=BURGTOR, oben=402-h/q; let f='', z=''; for(let y=1;y<11;y++) for(let x=-5;x<12;x++) f+=`M${x*60-(y%2?30:0)} ${y*40}h60v40h-60Z`;
+      for(let x=0;x<13;x++) z+=sP(`M${x*30-14} 32V8H${x*30+2}V32Z`,'#5a4964',1.2);
+      const turm=x=>sP(`M${x} ${h}V24H${x+58}V${h}Z`,`url(#${k})`,1.6)+sP(`M${x-5} 26V6H${x+7}V14H${x+16}V6H${x+28}V14H${x+37}V6H${x+49}V14H${x+53}V6H${x+63}V26Z`,'#6d5a78',1.5)+[52,104].map(y=>sP(`M${x+22} ${y+24}V${y+7}Q${x+29} ${y-5} ${x+36} ${y+7}V${y+24}Z`,'#ffcf70',1.6)+sP(`M${x+29} ${y+1}V${y+24}M${x+22} ${y+13}H${x+36}`,'',1.3)).join('');
+      return `<svg viewBox="0 0 360 ${h}" xmlns="http://www.w3.org/2000/svg"><defs>${sL(k,'#6d5a78','#2b1f33')}<linearGradient id="${k}m" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="402"><stop offset="0" stop-color="#4a3a52"/><stop offset="1" stop-color="#1d1424"/></linearGradient></defs>`+kR(0,0,360,h,'#1a1030')+z
+        +`<svg x="0" y="26" width="360" height="${h-26}" viewBox="0 26 360 ${h-26}"><g transform="translate(${(180-180*q).toFixed(2)} ${(h-402*q).toFixed(2)}) scale(${q})">${kR(-300,oben,960,402-oben,`url(#${k}m)`)}${sP(f,'',1.3,'#000','opacity="0.35"')}${ST_KULISSE.tor()}</g></svg>`+turm(2)+turm(300)+'</svg>'; },
     note:()=>sS('0 0 24 24',sP('M9 18V4L20 2V15','',2.6,'#fff6d6')+sE(6.5,18.5,3.8,3,'#1b0f1d',1.4,'#fff6d6')+sE(17.3,15.5,3.8,3,'#1b0f1d',1.4,'#fff6d6')),
     helmkopf:()=>sS('10 -6 20 20',ST_KOPF),
     kuss:()=>sS('0 0 24 24',sP('M12 21C4 15 2 11 2 7.8C2 4.5 4.6 2.5 7.3 2.5C9.5 2.5 11.2 3.8 12 5.5C12.8 3.8 14.5 2.5 16.7 2.5C19.4 2.5 22 4.5 22 7.8C22 11 20 15 12 21Z','#ff3d77',1.4,'#fff')+sP('M7 11Q9.5 9 12 10.3Q14.5 9 17 11Q12 16 7 11ZM7 11Q12 12.5 17 11','#7a0d2c',0.7)),
@@ -9549,7 +9578,16 @@ window.addEventListener('beforeinstallprompt', function(e){
     return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs>${sL(k,'#ff5a78','#8d0f2a')}${sL(k+'s','#f1f5fa','#8a96aa',1)}</defs>`+sP('M10.7 -1.5H13.3V4H10.7Z M10.4 19.5H13.6V25.5H10.4Z','#17131c',0.7)+sP('M4.5 5.5Q12 1.8 19.5 5.5L19 7.3Q12 4.5 5 7.3Z','#dfe6ef',0.7)+sP('M9 3.5Q12 0.5 15 3.5L15.8 12L14.8 21Q12 23.5 9.2 21L8.2 12Z',`url(#${k})`,0.8)+sP('M10.5 2.6H13.5L13 4.5H11Z','#fff8d6',0.5)
       +sP('M8 12Q12 24 16 12L17.5 22Q12 25.5 6.5 22Z','#1c5f96',0.8)+sP('M6 9.5Q12 7 18 9.5L16.5 15.5Q12 17.5 7.5 15.5Z',`url(#${k}s)`,0.8)+sP('M6.5 10.5Q4 9 5 6.5M17.5 10.5Q20 9 19 6.5','',2,'#c5cfdd')+sE(12,11.5,3.6,3.8,`url(#${k}s)`,0.9)+sP('M12 8L12 15','',0.7,'#64748b')+sP('M12 12.5Q10 17 12.5 20Q14.5 17 12.8 12.5Z','#38bdf8',0.6)+'</svg>'; }
   // Die Kralle des Daemons – im Schloss statt der Katze
-  function kralleInner(){ return sP('M-9 9Q-10 0 -6 -3L-4.5 2Q-4 -6 -1.5 -8L-0.5 1Q1 -7 3.5 -7L3.5 2Q5.5 -4 8 -3Q8 5 6 10Q0 14 -9 9Z','#7d4fb3',1)+sP('M-6 -3L-8 -9L-3.7 -4.5ZM-1.5 -8L-2 -14.5L1 -8.5ZM3.5 -7L5 -13.5L6 -6ZM8 -3L11.5 -8.5L10 -1.5Z','#f6ead0',0.8)+sP('M-6 8Q0 11 5 8.5','',1.6,'#ffd75e')+sE(0,4,2.6,2.2,'#5a3590',0.6); }
+  function kralleInner(){
+    // [x, y, Winkel, halbe Breite, Laenge, Kralle]
+    const F=[[-6.2,7.4,-52,1.75,5.2,3.9],[-4.7,2.6,-15,1.6,6.6,4.2],[-1.6,1.6,-4,1.7,8,4.6],[1.7,1.7,6,1.65,7.6,4.5],[4.7,3,18,1.5,5.8,4]];
+    const ganz=([,,,w,l,c])=>`M${-w} 2V${-l}C${-w} ${-l-c*0.5} ${-w*0.5} ${-l-c*0.85} ${w*0.35} ${-l-c}C${w*0.8} ${-l-c*0.65} ${w} ${-l-c*0.4} ${w} ${-l}V2Z`, haut=([,,,w,l])=>`M${-w} 2V${-l+0.2}Q${-w*0.9} ${-l-0.7} ${-w*0.55} ${-l-0.2}Q0 ${-l+1.5} ${w*0.55} ${-l-0.2}Q${w*0.9} ${-l-0.7} ${w} ${-l+0.2}V2Z`;
+    const an=(f,t)=>`<g transform="translate(${f[0]} ${f[1]}) rotate(${f[2]})">${t}</g>`, teller='M-6.4 2.2Q-8.2 7 -5.4 11.4H5Q7.4 7 6.3 2.4Q0 -1.2 -6.4 2.2Z';
+    return F.map(f=>an(f,sP(ganz(f),ST_LI,1.7))).join('')+sP(teller,ST_LI,1.7)
+      +F.map(f=>an(f,sP(ganz(f),'#f6ead0',0)+sP(haut(f),'#8a5cc4',0)+sP(`M${-f[3]*0.45} ${-f[4]*0.42}Q0 ${-f[4]*0.42-0.7} ${f[3]*0.45} ${-f[4]*0.42}`,'',0.6,'#5a3590'))).join('')
+      +sP(teller,'#8a5cc4',0)+sP('M-3.2 2.6Q-3.6 5 -3 7M0 2.2V6.8M3.2 2.6Q3.6 5 3 7','',0.7,'#6c43a3')+sP('M-5.6 5.4Q-6 8.6 -4.4 10.6','',1,'#a87ee0')
+      +sP('M-5.9 11H5.5L6.2 14.2H-6.6Z','#ffd75e',0.9)+sP('M-3.4 11.2L-3.7 14M-0.4 11.2V14M2.6 11.2L2.9 14','',0.7,'#a8761a');
+  }
   // ---- Kulissen (360x480) ---- Der Boden liegt bei y=400, dort stehen die Figuren.
   const kR=(x,y,b,h,f,x2)=>`<rect x="${x}" y="${y}" width="${b}" height="${h}" fill="${f}" ${x2||''}/>`;
   function stSterne(n, seed, bis){ const z=mulberry32(seed); let t=''; for(let i=0;i<n;i++) t+=`<circle cx="${(z()*360).toFixed(1)}" cy="${(z()*(bis||220)).toFixed(1)}" r="${(0.5+z()*1.1).toFixed(1)}" fill="#fff" opacity="${(0.35+z()*0.6).toFixed(2)}"/>`; return t; }
@@ -9734,8 +9772,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     nachUfo:[
       ['m','szene'],['k','krater'],['p','ufo','ufo',96,420,170,{kaputt:1,leer:1,dreh:-14}],['fx','beben'],['t','crash'],['w',600],['a','disco','disco',176,{gesicht:'wuetend'}],
       ['s','disco','Verflixt! Verflucht! Verdammter Blechhaufen!','Blast! Curses! Miserable heap of tin!','wuetend'],['p','moto','moto',400,404,150,{ritter:'entschlossen',blick:-1}],['g','moto',{x:300,ms:700}],['weg','moto'],['a','ritter','ritter',292,{gesicht:'entschlossen',blick:-1,r:'schwert'}],
-      ['s','ritter','Ende der Fahrt. Rück den Mann heraus!','End of the road. Hand over the husband!','entschlossen'],['s','disco','Es GIBT keinen Mann! Ich wollte doch nur meine … meine …','There IS no husband! I was only trying to save my … my …','wein'],['w',600],['s','disco','… „Frau“ retten.','… “wife”.','traurig'],
-      ['s','ritter','Warum betonst du das so komisch?','Why do you say it like that?','wirr'],['s','disco','Lange Geschichte. SIE hält sie gefangen. Deine hübsche Auftraggeberin!','Long story. SHE is holding her captive. Your pretty client!','wein'],
+      ['s','ritter','Ende der Fahrt. Rück den Mann heraus!','End of the road. Hand over the husband!','entschlossen'],['s','disco','Es GIBT keinen Mann! Ich wollte doch nur meine … meine …','There IS no husband! I was only trying to save my … my …','wein'],['w',600],['s','disco','… Frau retten.','… wife.','traurig'],
+      ['s','ritter','Moment. Mir hat man gesagt, DU hättest jemanden entführt.','Hang on. I was told YOU were the one doing the abducting.','wirr'],['s','disco','ICH? Sie war es! Deine hübsche Auftraggeberin hält sie gefangen!','ME? It was her! Your pretty client is holding her captive!','wein'],
       ['t','lach'],['a','frau','frau',400,{gesicht:'lacht',z:4}],['g','frau',{x:322,ms:700,blick:-1}],['g','ritter',{x:236,ms:300,blick:1,gesicht:'schock'}],['s','frau','Hahahaha! Endlich hat es einer gemerkt.','Hahahaha! Somebody finally noticed.','lacht'],
       ['s','frau','Ihr wart mir eine große Hilfe, mein kluger Kopf. So herrlich leicht zu lenken!','You have been a great help, my clever one. So wonderfully easy to steer!','boese'],
       ['fx','blitz'],['t','zauber'],['g','disco',{x:70,ms:300}],['g','ritter',{x:128,ms:300}],['a','k1','klon',206,{stufe:1,gesicht:'zwinker',gr:0.86,z:1}],['w',450],['t','zauber'],['a','k2','klon',250,{stufe:2,gesicht:'boese',gr:0.92,z:2}],['w',450],['t','zauber'],['a','k3','klon',286,{stufe:3,gesicht:'boese',gr:1,z:3}],['w',450],['t','zauber'],['a','k4','klon',214,{stufe:4,gesicht:'lacht',gr:1.08,z:3}],['w',500],
@@ -9753,7 +9791,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     ],
     // --- Vor dem Tor ---
     tor:[
-      ['m','szene'],['k','tor'],['a','ritter','ritter',74,{y:362,gr:0.86,gesicht:'wirr'}],['a','disco','disco',90,{gesicht:'entschlossen'}],['w',500],['s','disco','Das Schlosstor. Sie ist da drin, ich spüre es!','The castle gate. She is in there, I can feel it!','entschlossen'],
+      ['m','szene'],['k','tor'],['a','ritter','ritter',74,{y:362,gr:0.86,gesicht:'wirr'}],['a','disco','disco',90,{gesicht:'entschlossen'}],['w',1500],['s','disco','Das Schlosstor. Sie ist da drin, ich spüre es!','The castle gate. She is in there, I can feel it!','entschlossen'],
       ['t','kreisch'],['fx','beben'],['e','„LASS MICH LOS, DU SCHRECKSCHRAUBE!“, kreischt es hinter dem Holz.','“LET GO OF ME, YOU OLD HARRIDAN!” comes a shriek from behind the wood.'],['t','lach'],['w',800],['e','Und dann dieses Lachen.','And then that laugh.'],
       ['s','disco','Halte durch! Ich reiße das Ding aus den Angeln!','Hold on! I will tear this thing off its hinges!','wuetend'],['s','ritter','Warte. Das ist kein Tor zum Aufreißen. Das ist ein Rätsel.','Wait. This is not a gate for tearing down. It is a riddle.','entschlossen'],
       ['g','ritter',{x:286,y:400,ms:900,gr:0.94,gesicht:'neutral'}],['p','ring','schloss',180,300,150],['w',500],['s','ritter','Ringe in Ringen. Jeder dreht sich nach seiner eigenen Regel.','Rings within rings. Each one turns by its own rule.','froh'],
@@ -9878,8 +9916,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     S.schutz=2800; S.wesen.forEach(e=>{ if(e!==S.freund) e.t+=2300; });
     sfZuletzt=Date.now(); sfUhr=setInterval(sfPuls, 40);
   }
-  function sfWeg(){ clearInterval(sfUhr); sfUhr=null; if(S){ S.ende=true; S=null; const h=$('sf-host'); if(h) h.innerHTML=''; } }
-  function sfSteht(){ return revealPausedAt!==null || document.hidden || !!document.querySelector('.modal-overlay:not(.hidden)'); }
+  function sfWeg(){ clearInterval(sfUhr); sfUhr=null; sfRedeWeg(); if(S){ S.ende=true; S=null; const h=$('sf-host'); if(h) h.innerHTML=''; } }
+  function sfSteht(){ return !!(S&&S.rede) || revealPausedAt!==null || document.hidden || !!document.querySelector('.modal-overlay:not(.hidden)'); }
   function sfPuls(){ if(!S) return; const j=Date.now(), dt=Math.min(120,j-sfZuletzt), steht=sfSteht(); sfZuletzt=j; S.aussen.classList.toggle('steht',steht); if(!steht) sfTakt(dt); }
   function sfDing(c,x,y){ const b={ '#':()=>S.L.wand(x,y), G:()=>ST_BILD.grab(x+y), M:ST_BILD.mauer, V:ST_BILD.vase, F:ST_BILD.feuer, J:()=>'', N:()=>'' }[c]; const d=S.ding[x+','+y]=sfEl('sf-ding t'+('#GMVFJN'.indexOf(c))+(c==='#'?' wand '+(S.L.stil||''):''),1,x,y,b()); d.style.zIndex=20+(y+1)*2; if(c==='J'){ d.innerHTML='<b></b>'; (S.duesen=S.duesen||[]).push([x,y,d]); } return d; }
   function sfRaeumen(x,y,wie){ const c=S.feld[y][x], d=S.ding[x+','+y]; S.feld[y][x]='.'; delete S.ding[x+','+y]; if(d){ d.classList.add(wie||'bricht'); setTimeout(()=>d.remove(),420); } if(c==='V'){ sfx('klirr'); sfHerz(x,y); } else if(c==='M'){ sfx('hieb'); sfFunken(x,y,8,'stein'); } }
@@ -9935,7 +9973,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   function sfVerdreht(eff,a){ return eff==='invert'?(a+2)%4:eff==='mirror'?applySecondary('mirrorLR',a):eff==='normal'?a:applySecondary(eff,a); }
   function sfZug(dir){
     if(!S||S.ende||S.regie||sfSteht()) return; if(S.t<S.sperre){ S.puffer=dir; return; }
-    const p=S.sp, zone=S.zoneOf(p.x,p.y+p.g-1), act=sfVerdreht(S.zones[zone].effect,dir), nx=p.x+VECS[act][0], ny=p.y+VECS[act][1]; S.sperre=S.t+95; S.zuege++; p.dir=act; sfMalen(p);
+    const p=S.sp, zone=S.zoneOf(p.x,p.y+p.g-1), act=sfVerdreht(S.zones[zone].effect,dir), nx=p.x+VECS[act][0], ny=p.y+VECS[act][1]; S.sperre=S.t+95; S.zuege++; p.dir=act; sfMalen(p); if(act!==dir && euleRuft && S.L.eule && !S.kampf && !S.euleKommt){ const s=S; S.euleKommt=true; sfSpaeter(420,()=>{ if(S===s&&!S.regie) sfEule(act,dir); }); }
     // Gegen einen Gegner druecken dreht die Figur nur – hineinlaufen kann man nicht, nur ueberrannt werden
     let weit=0; const vorn={x:nx,y:ny,g:p.g}, gegner=S.wesen.some(e=>!e.tot&&!e.weg&&e.def.gegner&&sfAuf(vorn,e));
     if(!gegner && sfFrei(nx,ny,p.g,p)){ p.x=nx; p.y=ny; weit=1; sfStellen(p,115); sfRuck(p,'lauf',150); sfx('move'); }
@@ -9995,9 +10033,36 @@ window.addEventListener('beforeinstallprompt', function(e){
     return beste;
   }
 
+  // ---------- Die Eule: erklaert nach dem ersten verdrehten Schritt, worum es geht. Haelt das Spiel an, bis man weitertippt. ----------
+  let euleRuft=false;
+  function sfRede(bild, seiten, fertig){
+    if(!S||S.rede) return; const d=el('div','sf-rede'), s=S; S.rede={ nr:0, ab:Date.now()+500 }; S.puffer=null;
+    d.innerHTML=`<div class="re-tafel" role="dialog" aria-live="polite"><div class="re-bild">${bild}</div><div class="re-text"><p></p><span class="re-weiter"></span></div></div>`;
+    const zeige=()=>{ d.querySelector('p').innerHTML=seiten[s.rede.nr]; d.querySelector('.re-weiter').textContent=(s.rede.nr+1)+'/'+seiten.length+'  '+(s.rede.nr<seiten.length-1?T('Tippen: weiter','Tap: next'):T('Tippen: los geht’s','Tap: off we go')); };
+    s.rede.weiter=()=>{ if(S!==s||!s.rede||Date.now()<s.rede.ab) return; s.rede.ab=Date.now()+250; if(++s.rede.nr<seiten.length){ sfx('eule'); zeige(); return; } sfRedeWeg(); if(fertig) fertig(); };
+    // pointerdown statt click: das Loslassen des Steuerkreuzes soll nicht schon weiterblaettern
+    d.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); if(s.rede) s.rede.weiter(); }); zeige(); $('story-feld').appendChild(d); sfx('eule');
+  }
+  function sfRedeWeg(){ const d=document.querySelector('.sf-rede'); if(d) d.remove(); if(S) S.rede=null; }
+  function sfEule(act, dir){
+    const w=T(['oben','rechts','unten','links'],['up','right','down','left']);
+    sfRede(ST_BILD.eule(),[
+      T(`Schuhu! Du wolltest nach <b>${w[dir]}</b>, und es zog dich nach <b>${w[act]}</b>, stimmt’s?`,`Hoo-hoo! You meant to go <b>${w[dir]}</b>, yet something pulled you <b>${w[act]}</b>, didn’t it?`),
+      T('Diese Gegend ist verwunschen. <b>Jeder Untergrund hat seinen eigenen Willen</b> und verdreht deine Schritte. Derselbe Boden tut es immer auf dieselbe Weise.','This land is bewitched. <b>Every kind of ground has a will of its own</b> and twists your steps. The same ground always does it the same way.'),
+      T('Also bleib aufmerksam, Blechritter, und behalte stets auch <b>den Boden im Blick</b>! Schuhuu!','So stay alert, tin knight, and always keep <b>an eye on the ground</b> as well! Hoo-hooo!')
+    ],()=>{ euleRuft=false; S.schutz=Math.max(S.schutz,S.t+1500); });
+  }
+
   // ---------- Ende ----------
   function sfGewonnen(o){ if(!S||S.ende) return; const key=S.key; S.ende=true; clearInterval(sfUhr); S.pad.classList.add('done'); S.warn.forEach(w=>w.els.forEach(d=>d.remove()));
-    const weiter=()=>{ sfWeg(); storyGeschafft(key); }; if(o&&o.ohne) return setTimeout(weiter,o.warte||500); schlussbild({ art:'sieg', wort:T('GESCHAFFT','WELL DONE'), brett:S.aussen, warte:(o&&o.warte)||500, fertig:weiter }); }
+    const weiter=()=>{ sfWeg(); storyGeschafft(key); }; if(o&&o.tor) return sfInsTor(weiter); if(o&&o.ohne) return setTimeout(weiter,o.warte||500); schlussbild({ art:'sieg', wort:T('GESCHAFFT','WELL DONE'), brett:S.aussen, warte:(o&&o.warte)||500, fertig:weiter }); }
+  // Das Brett bleibt als oberste Ebene stehen, waehrend darunter schon die Szene beginnt, faehrt auf das Tor zu, bis es sich mit dem
+  // Tor im Buehnenbild deckt, und blendet dann aus.
+  function sfInsTor(weiter){
+    const a=S.aussen, l=S.lage, r=a.getBoundingClientRect(), u=S.breite/360, h=(5*(S.cell+GAP)+PAD)/u, q=BURGTOR; const hell=el('div','tor-fahrt'); hell.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; document.body.appendChild(hell); hell.appendChild(a);
+    weiter(); const b=$('szene-rahmen').getBoundingClientRect(), z=b.width/360/(q*u), nx=b.left-r.left-(180-180*q)*u*z, ny=b.top-r.top-(h-402*q)*u*z;
+    l.style.transformOrigin='0 0'; void l.offsetWidth; l.style.transition='transform 1150ms cubic-bezier(0.5,0,0.3,1)'; l.style.transform=`translate(${nx.toFixed(1)}px,${ny.toFixed(1)}px) scale(${z.toFixed(4)})`; hell.classList.add('faehrt'); setTimeout(()=>hell.remove(),1750);
+  }
   function sfVerloren(warum){ if(!S||S.ende) return; const s=S, key=S.key, rast=!!(S.L.rast&&S.kampf); S.ende=true; clearInterval(sfUhr); S.pad.classList.add('done'); S.sp.el.classList.add('faellt'); sfx('fall');
     schlussbild({ art:'aus', brett:S.aussen, warte:900, fertig:()=>{ if(S!==s) return; const acts=$('sf-overlay-actions'); acts.innerHTML='';
       const satz=warum||{ feuer:T('Zu heiß.','Too hot.'), freund:T('Ausgerechnet dein Freund war es.','Of all people, it was your friend.') }[s.grund]||sfWahl(T(['Regeln merken, wieder aufstehen.','Der Helm hat Schlimmeres erlebt.','Die Regeln der Farben bleiben dieselben – nutze, was du gelernt hast.'],['Remember the rules, get back up.','The helmet has seen worse.','The colours keep their rules – use what you have learned.']));
@@ -10019,6 +10084,8 @@ window.addEventListener('beforeinstallprompt', function(e){
   function sfSicht(e,n){ for(let d=0;d<4;d++) if(sfIn(sfLinie(e.x,e.y,d,n),S.sp)) return d; return null; }
   function sfDuesen(){ const z=2700*S.f, t=S.t%z; S.duesen.forEach(([x,y,d])=>{ const p=(t+((x*2+y)%3)*z/3)%z, an=p<z*0.27, vor=p>z*0.72; if(an!==d.an){ d.an=an; d.classList.toggle('an',an); if(an&&sfIn([[x,y]],S.sp)) sfWunde('feuer'); } if(vor!==d.vor){ d.vor=vor; d.classList.toggle('vor',vor); } }); }
   const SF_GEFAEHRTE_RUF=()=>sfWahl(T(['Aus dem Weg!','Nimm DAS!','Hier komme ich!','Disco, Baby!'],['Out of the way!','Take THAT!','Coming through!','Disco, baby!']));
+  // Die Kugel waechst in ihrem Beet nach: Keim und volllaufende Streifen zeigen, wann es dort wieder weh tut
+  function kugelWaechst(e){ const ms=1900; e.x=e.heim[0]; e.y=e.heim[1]; sfStellen(e,0); e.keim.style.setProperty('--holt',ms*S.f+'ms'); e.keim.classList.add('waechst'); sfWarnen(sfHut(e),ms,{e,klang:'schnapp',grund:'kugel',fn:()=>{ e.weg=false; sfKlasse(e,'fort',false); e.keim.classList.remove('waechst'); sfRuck(e,'schnappt',260); }}); return (ms+1000)*S.f; }
   const SF_ART={
     // ---- Spielfiguren ----
     ritter:{ bild:e=>ritterSvg(e.dir) },
@@ -10042,11 +10109,11 @@ window.addEventListener('beforeinstallprompt', function(e){
     // ---- Rosengarten ----
     pflanze:{ gegner:true, fest:true, starr:true, klang:'klonAus', bild:()=>ST_BILD.pflanze(), takt:e=>{ if(sfAbst(e,S.sp)>1) return 260; sfRuck(e,'holtaus',780); sfWarnen(sfUmkreis(e,1),820,{e,klang:'schnapp',grund:'pflanze',fn:()=>sfRuck(e,'schnappt',260)}); return 2300; } },
     statue:{ gegner:true, beruehrt:true, klang:'stein', bild:e=>ST_BILD.statue(e.art_), mitzug:e=>{ const n=sfAbst(e,S.sp); if(n>7) return; e.art_='boese'; sfMalen(e); e.takt_=(e.takt_||0)+1; if(e.takt_%(S.f<1.2?2:3)===0) sfNaeher(e,150); }, takt:e=>{ return 900; } },
-    kugel:{ g:2, gegner:true, beruehrt:true, starr:true, klang:'stein', bild:()=>ST_BILD.kugel(), eigen:true, takt:e=>{
-      if(e.rollt){ const nx=e.y+1; let zu=e.y+2>=S.rows; for(const i of [0,1]) if(!zu&&sfFest(e.x+i,e.y+2)) zu=true; if(zu||e.y-e.heim[1]>13){ e.rollt=false; e.weg=true; sfKlasse(e,'fort',true); sfFunken(e.x+0.5,e.y+0.5,10,'laub'); sfKlasse(e,'rollt',false); sfSpaeter(900,()=>{ if(e.tot) return; e.x=e.heim[0]; e.y=e.heim[1]; sfStellen(e,0); e.weg=false; sfKlasse(e,'fort',false); }); return 2600*S.f; } e.y=nx; sfStellen(e,150*S.f); return 150*S.f; }
-      if(S.sp.y>e.y+1 && S.sp.y-e.y<=10 && S.sp.x<e.x+3 && S.sp.x>e.x-3){ const l=[]; for(let y=e.y+2;y<Math.min(S.rows,e.y+14);y++){ if(sfFest(e.x,y)||sfFest(e.x+1,y)) break; l.push([e.x,y],[e.x+1,y]); } sfRuck(e,'holtaus',760); sfx('holt'); sfWarnen(l,820,{e,trifft:false,fn:()=>{ e.rollt=true; sfKlasse(e,'rollt',true); }}); return 840*S.f; } return 300; },
-      stirbt:e=>{ sfSchuss(e.x,e.y,VECS[S.sp.dir][0],VECS[S.sp.dir][1],{bild:ST_BILD.kugel(),cls:'laub',vomSpieler:true,takt:110,weit:12}); } },
-    ranke:{ starr:true, bild:()=>ST_BILD.ranke(), takt:e=>{ const d=e.x===0?1:3, l=sfLinie(e.x,e.y,d,S.cols); sfWarnen(l,1250,{e,klang:'schnapp',grund:'dornen',fn:()=>{ l.forEach(([x,y])=>{ if(S.feld[y][x]!=='.') return; S.feld[y][x]='r'; const b=sfEl('sf-ding dornen',1,x,y,ST_BILD.ranke()); sfSpaeter(850*S.f,()=>{ S.feld[y][x]='.'; b.remove(); }); }); }}); return 4200; } },
+    kugel:{ g:2, gegner:true, beruehrt:true, starr:true, klang:'stein', bild:()=>ST_BILD.kugel(), eigen:true, neu:e=>{ e.beet=sfEl('sf-ding beet',2,e.x,e.y,ST_BILD.nest()); e.keim=sfEl('sf-ding keim',2,e.x,e.y,ST_BILD.kugel()); }, takt:e=>{
+      if(e.rollt){ const nx=e.y+1; let zu=e.y+2>=S.rows; for(const i of [0,1]) if(!zu&&sfFest(e.x+i,e.y+2)) zu=true; if(zu||e.y-e.heim[1]>13){ e.rollt=false; e.weg=true; sfKlasse(e,'fort',true); sfFunken(e.x+0.5,e.y+0.5,10,'laub'); sfKlasse(e,'rollt',false); return kugelWaechst(e); } e.y=nx; sfStellen(e,150*S.f); return 150*S.f; }
+      if(S.sp.y>e.y+1 && S.sp.y-e.y<=11){ const l=[]; for(let y=e.y+2;y<Math.min(S.rows,e.y+14);y++){ if(sfFest(e.x,y)||sfFest(e.x+1,y)) break; l.push([e.x,y],[e.x+1,y]); } sfRuck(e,'holtaus',760); sfx('holt'); sfWarnen(l,820,{e,bahn:true,trifft:false,fn:()=>{ e.rollt=true; sfKlasse(e,'rollt',true); }}); return 840*S.f; } return 300; },
+      stirbt:e=>{ e.beet.classList.add('welk'); e.keim.remove(); sfSchuss(e.x,e.y,VECS[S.sp.dir][0],VECS[S.sp.dir][1],{bild:ST_BILD.kugel(),cls:'laub',vomSpieler:true,takt:110,weit:12}); } },
+    ranke:{ starr:true, bild:()=>ST_BILD.ranke(), takt:e=>{ const d=e.x===0?1:3, l=sfLinie(e.x,e.y,d,S.cols); sfRuck(e,'holtaus',1250*S.f); sfWarnen(l,1250,{e,klang:'schnapp',grund:'dornen',fn:()=>{ l.forEach(([x,y])=>{ if(S.feld[y][x]!=='.') return; S.feld[y][x]='r'; const b=sfEl('sf-ding dornen',1,x,y,ST_BILD.ranke()); sfSpaeter(850*S.f,()=>{ S.feld[y][x]='.'; b.remove(); }); }); }}); return 4200; } },
     // ---- Im Schloss ----
     leuchter:{ gegner:true, fliegt:true, starr:true, klang:'klirr', bild:()=>'<i class="schatten"></i><div class="haengt">'+ST_BILD.leuchter()+'</div>', neu:e=>{ e.weg=true; sfKlasse(e,'oben',true); }, takt:e=>{
       if(!e.weg){ e.weg=true; sfKlasse(e,'oben',true); return 1500; }
@@ -10117,8 +10184,11 @@ window.addEventListener('beforeinstallprompt', function(e){
   const SF_ZEICHEN={ W:{art:'wolf'}, B:{art:'fledermaus'}, H:{art:'hase'}, a:{art:'klon1'}, b:{art:'klon2'}, c:{art:'klon3'}, d:{art:'klon4'}, P:{art:'pflanze'}, S:{art:'statue'}, K:{art:'kugel'}, R:{art:'ranke',immer:true}, L:{art:'leuchter'}, O:{art:'flamingo'}, Q:{art:'klavier'}, E:{art:'glotzer'}, A:{art:'ruestung'}, X:{art:'disco',immer:true}, Y:{art:'echt',immer:true} };
   const sfHaelfte=(n)=>{ const f=[...Array(S.cols*S.rows).keys()], z=S.phase===3; return f.map(i=>{ const x=i%S.cols, y=Math.floor(i/S.cols); return z ? (y<S.rows/2 ? (x<S.cols/2?0:1) : (x<S.cols/2?2:Math.min(3,n-1))) : (y<S.rows/2?0:1); }); };
   const SF_LEVEL={
-    wald:{ name:['Der dunkle Wald','The dark forest'], ziel_:['Finde drei Hinweise','Find three clues'], spieler:'ritter', arena:9, rast:[4,8], musik:'grusel', stil:'wald', dunkel:true, wand:(x,y)=>ST_BILD.baum(x*3+y), thema:{accent:'150,165,235',svg:'graveyard',boardBg:'10,14,22'},
-      hilfe:['Such im Wald <b>drei Hinweise</b> – sie funkeln. Dann lichtet sich der Nebel vor der Lichtung. <b>Bäume und Gräber</b> versperren den Weg, <b>Wölfe</b> verfolgen dich, <b>Fledermäuse</b> fliegen schräg über alles hinweg. Die beiden <b>Hasen</b> lassen ein Herz zurück. Dein Schlag trifft das <b>eine Feld vor dir</b>.','Search the forest for <b>three clues</b> – they glitter. Then the fog before the clearing lifts. <b>Trees and graves</b> block the way, <b>wolves</b> hunt you, <b>bats</b> fly diagonally over everything. The two <b>hares</b> leave a heart behind. Your strike hits the <b>one cell in front of you</b>.'],
+    wald:{ name:['Der dunkle Wald','The dark forest'], ziel_:['Finde drei Hinweise','Find three clues'], spieler:'ritter', arena:9, rast:[4,8], musik:'grusel', stil:'wald', dunkel:true, eule:true, wand:(x,y)=>ST_BILD.baum(x*3+y),
+      // Los geht es auf Boden ohne eigene Regel; der zweite Boden verdreht jede Richtung, auch die nach oben
+      zonen(n){ const z=spurZonen(S.cols,S.rows,S.L.arena,n,null), a=z[z.length-1]; let y=S.rows-1; while(y>0&&z[y*S.cols]===a) y--; const b=z[y*S.cols], rest=S.zones.map(q=>q.effect).filter(e=>e!=='normal'), erst=rest.splice(rest.findIndex(e=>e!=='mirror'),1)[0]; S.zones.forEach((q,i)=>{ q.effect=i===a?'normal':i===b?erst:rest.shift(); }); return z; },
+      thema:{accent:'150,165,235',svg:'graveyard',boardBg:'10,14,22'},
+      hilfe:['Der Wald ist verwunschen: <b>Jeder Untergrund hat seinen eigenen Willen</b>. Nur der Boden am Start lässt dich in Ruhe. Such <b>drei Hinweise</b> – sie funkeln. Dann lichtet sich der Nebel vor der Lichtung. <b>Bäume und Gräber</b> versperren den Weg, <b>Wölfe</b> verfolgen dich, <b>Fledermäuse</b> fliegen schräg über alles hinweg. Die beiden <b>Hasen</b> lassen ein Herz zurück. Dein Schlag trifft das <b>eine Feld vor dir</b>.','The forest is bewitched: <b>every kind of ground has a will of its own</b>. Only the ground at the start leaves you alone. Find <b>three clues</b> – they glitter. Then the fog before the clearing lifts. <b>Trees and graves</b> block the way, <b>wolves</b> hunt you, <b>bats</b> fly diagonally over everything. The two <b>hares</b> leave a heart behind. Your strike hits the <b>one cell in front of you</b>.'],
       kopf:()=>kopfWert(T('Hinweise','Clues'),S.funde+'/3'),
       gefunden:n=>{ sfAnsage(...[[T('Eine angesengte Schallplatte','A charred record'),T('Seite B: „Verliebt in einen Fisch“','B-side: “In love with a fish”')],[T('Abdrücke von Plateaustiefeln','Platform-boot prints'),T('Größe 52. Mit Glitzer.','Size 17. With glitter.')],[T('Goldene Pailletten','Golden sequins'),T('Frisch abgerissen','Freshly torn off')]][n-1],2300); if(S.funde>=3) sfSpaeter(1500,()=>{ for(let x=0;x<S.cols;x++) if(S.feld[S.L.arena][x]==='N') sfRaeumen(x,S.L.arena,'verweht'); sfAnsage(T('Der Nebel lichtet sich','The fog is lifting'),T('Etwas tanzt auf der Lichtung …','Something is dancing in the clearing …'),2300); sfx('zauber'); }); },
       start(rast){ if(rast){ S.funde=3; S.kampf=true; ['1','2','3'].forEach(c=>{ for(let y=0;y<S.rows;y++) for(let x=0;x<S.cols;x++) if(S.feld[y][x]===c){ S.feld[y][x]='.'; const d=S.ding[x+','+y]; if(d) d.remove(); } }); musicSetTrack('kampf'); } },
@@ -10130,11 +10200,13 @@ window.addEventListener('beforeinstallprompt', function(e){
       betreten(p){ if(p.y>S.L.ziel||S.regie) return; S.regie=true; S.schuesse.slice().forEach(g=>sfFlugAus(g)); S.warn.forEach(w=>w.els.forEach(d=>d.remove())); S.warn=[]; musicSetTrack('grusel'); const f=sfNeu('fremde',4,1,{dir:2}); sfFunken(4,1,14,'rot'); sfx('lach'); S.lage.style.transform='translateY(0)'; sfSag(f,T('Bis hierher, mein Held.','This far, my hero.'),1500);
         sfSpaeter(1700,()=>{ f.x=S.sp.x; f.y=S.sp.y-1; f.art_='lacht'; sfMalen(f); sfStellen(f,150); sfx('hieb'); }); sfSpaeter(1860,()=>{ sfx('crash'); sfBeben(); S.leben=0; S.kopfAlt=''; sfFunken(S.sp.x,S.sp.y,16,'rot'); const b=el('div','sf-blitz'); S.aussen.appendChild(b); S.sp.el.classList.add('faellt'); sfx('fall'); }); sfSpaeter(2700,()=>sfGewonnen({ohne:true})); },
       karte:['.........','.........','.........','.........','.........','.........','##.....##','...d.d...','.F.....F.','....#....','##.F.F.##','.........','.c.###.c.','.........','F.##.##.F','...H.....','.#..d..#.','.#.....#.','...F.F...','##.....##','..b...b..','.........','.##F.F##.','.........','...c.....','F..###..F','.........','.a.....a.','.##...##.','..H.b....','####...##','......F..','.F.......','...a.W...','.###.###.','.........','..F...F..','....b....','#..###..#','.........','....a....','.........','..#...#..','....@....','.........'] },
-    garten:{ name:['Huckepack','Piggyback'], ziel_:['Trag den Ritter zum Schlosstor','Carry the knight to the castle gate'], spieler:'last', ziel:1, tempo:1.3, leben:4, musik:'burg', stil:'garten', wand:()=>ST_BILD.hecke(sfWuerfel(9)), thema:{accent:'211,180,255',svg:'garden',boardBg:'24,34,28'},
-      hilfe:['Du bist jetzt der <b>Dämon</b>, der Ritter hängt dir auf dem Rücken. Du bist <b>2×2 Felder</b> groß, deine Krallen treffen die <b>zwei Felder direkt vor dir</b>. <b>Rissige Mauern</b> und <b>Vasen</b> kannst du zerschlagen. <b>Marmordamen</b> rühren sich nur, wenn du dich rührst. Die <b>Heckenkugel</b> rollt auf der gestreiften Bahn herab – schlag sie zurück! Aus den Rosen am Rand schießen <b>Dornenranken</b>.','You are the <b>demon</b> now, with the knight on your back. You are <b>2×2 cells</b> big, your claws hit the <b>two cells right in front of you</b>. <b>Cracked walls</b> and <b>vases</b> can be smashed. <b>Marble ladies</b> only stir when you stir. The <b>hedge ball</b> rolls down the striped lane – hit it back! <b>Thorny vines</b> shoot from the roses at the edge.'],
-      start(){ sfSpaeter(2700,()=>sfSag(S.sp,T('Ritter: Mir wird schlecht.','Knight: I feel sick.'),1700)); },
-      betreten(p){ if(p.y<=S.L.ziel) sfGewonnen(); },
-      karte:['ZZZZZZZZZZ','..........','..S....S..','..........','..######..','..........','R.........','###....###','..........','.P......P.','..........','MM######MM','....K.....','..........','..........','##......##','R.........','..........','....##....','..S.##.S..','..........','.........R','..........','####..####','..........','.V..P..B..','..........','..........','MMM####MMM','..........','.K.....K..','..........','..........','R.........','...c......','..........','###....###','..........','.S......S.','..........','..W....W..','..........','####MM####','..........','R......V..','..........','....P.....','..........','..........','....@.....','..........'] },
+    garten:{ name:['Huckepack','Piggyback'], ziel_:['Trag den Ritter zum Schlosstor','Carry the knight to the castle gate'], spieler:'last', ziel:5, tempo:1.3, leben:4, musik:'burg', stil:'garten', wand:(x,y)=>y<5?'':ST_BILD.hecke(sfWuerfel(9)), thema:{accent:'211,180,255',svg:'garden',boardBg:'24,34,28'},
+      hilfe:['Du bist jetzt der <b>Dämon</b>, der Ritter hängt dir auf dem Rücken. Du bist <b>2×2 Felder</b> groß, deine Krallen treffen die <b>zwei Felder direkt vor dir</b>. <b>Rissige Mauern</b> und <b>Vasen</b> kannst du zerschlagen. <b>Marmordamen</b> rühren sich nur, wenn du dich rührst. <b>Heckenkugeln</b> rollen auf der gestreiften Bahn herab und wachsen in ihrem <b>Dornenbeet</b> nach – füllt sich das Beet mit Streifen, geh nicht hinein. Warte den Moment dazwischen ab oder schlag die Kugel zurück, dann bleibt sie weg. Aus den Rosen am Rand schießen <b>Dornenranken</b>.','You are the <b>demon</b> now, with the knight on your back. You are <b>2×2 cells</b> big, your claws hit the <b>two cells right in front of you</b>. <b>Cracked walls</b> and <b>vases</b> can be smashed. <b>Marble ladies</b> only stir when you stir. <b>Hedge balls</b> roll down the striped lane and grow back in their <b>bed of thorns</b> – when the bed fills with stripes, stay out of it. Wait for the gap in between, or hit the ball back and it is gone for good. <b>Thorny vines</b> shoot from the roses at the edge.'],
+      start(){ const h=5*(S.cell+GAP)+PAD, d=sfEl('sf-ding burgtor',1,0,0,ST_BILD.burgtor(360*h/S.breite)); d.style.width=S.breite+'px'; d.style.height=h+'px'; d.style.transform='none'; S.tor=d; sfSpaeter(2700,()=>sfSag(S.sp,T('Ritter: Mir wird schlecht.','Knight: I feel sick.'),1700)); },
+      // Vor dem Tor: stehen bleiben, staunen, dann faehrt das Bild ins Tor hinein (sfInsTor)
+      betreten(p){ if(!S.gesehn && p.y<=11){ S.gesehn=true; sfSag(p,T('Da ist das Tor!','There is the gate!'),1500); }
+        if(p.y>S.L.ziel||S.regie) return; S.regie=true; S.puffer=null; S.schuesse.slice().forEach(g=>sfFlugAus(g)); S.warn.forEach(w=>w.els.forEach(q=>q.remove())); S.warn=[]; p.x=4; p.dir=0; sfMalen(p); sfStellen(p,260); sfx('win'); S.aussen.classList.add('amtor'); sfAnsage(T('Das Schlosstor!','The castle gate!'),'',1300); sfSpaeter(1350,()=>sfGewonnen({tor:true})); },
+      karte:['##########','##########','##########','##########','##########','###....###','###....###','..........','....K.....','..........','..........','..........','###....###','###....###','..........','..........','V.........','..........','.P......P.','..........','MM######MM','..........','....V.....','....##....','..S.##.S..','..........','.........R','..........','####..####','####..####','..........','.V..P..B..','..........','MMM####MMM','.K.....K..','..........','..........','R.........','...c......','..........','....K.....','..........','..........','###....###','###....###','###....###','..........','..........','..........','..........','####MM####','..........','R......V..','..........','....P.....','..........','..........','....@.....','..........'] },
     burg:{ name:['Das Höllenschloss','The infernal castle'], ziel_:['Erreicht den Thronsaal','Reach the throne room'], spieler:'ritter', ziel:1, tempo:1.1, musik:'burg', stil:'burg', pause:4600, wand:()=>ST_BILD.saeule(), thema:{accent:'255,130,120',svg:'night',boardBg:'40,14,22'},
       hilfe:['Quer durchs Schloss zum <b>Thronsaal</b>. <b>Kronleuchter</b> folgen deinem Schatten und stürzen ab – danach liegen sie wehrlos da. <b>Flamingos</b> speien schräge Flammen, <b>Glotzer</b> drehen ihren Blick im Kreis, die <b>Rüstung</b> wehrt von vorn alles ab, bis sie ihren <b>Kopf wirft</b>. Das <b>Klavier</b> beißt, wer zu nah kommt. <b>Flammendüsen</b> glimmen, bevor sie zünden.','Across the castle to the <b>throne room</b>. <b>Chandeliers</b> follow your shadow and crash down – afterwards they lie there helpless. <b>Flamingos</b> breathe diagonal flames, <b>gazers</b> turn their stare in a circle, the <b>armour</b> blocks everything from the front until it <b>throws its head</b>. The <b>piano</b> bites whoever gets too close. <b>Flame jets</b> glow before they ignite.'],
       start(){ S.freund=sfNeu('freund',S.sp.x+1,S.sp.y); sfSpaeter(2700,()=>sfSag(S.freund,T('Ist das … ein Klavier mit Zähnen?','Is that … a piano with teeth?'),2000)); },
@@ -10220,7 +10292,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     clearInterval(karteUhr); karteUhr=null; sfx('click'); abenteuer=null; raceDuel=null; storyLauf=null;
     if(key==='ufo'){ storyLauf='ufo'; raceStart(story.stufe,{ story:true, seed:storySamen('ufo'), free:false, endless:true, rockets:true, bombProb:RACE_BOMB[story.stufe]*0.55, coinProb:0.05 }); }
     else if(key==='tor'){ storyLauf='tor'; spcStart(story.stufe,{story:true}); }
-    else sfStart(key);
+    else { euleRuft=!!SF_LEVEL[key].eule; sfStart(key); }
   }
   function storyGeschafft(key){
     const i=ST_NACH(key), l=ST_LEVEL[i], erst=!story.fertig[key]; storyLauf=null; teardownActive(); hideAllScreens(); story.fertig[key]=true; delete story.samen[key]; story.ort=i; if(i===story.weiter && i<ST_LEVEL.length-1) story.weiter=i+1; storySichern();
@@ -10289,6 +10361,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(buehne){ if(e.key==='Escape'){ e.preventDefault(); szeneEnde(); } else if([' ','Enter','ArrowRight'].includes(e.key)){ e.preventDefault(); if(!e.repeat) szeneTipp(); } return true; }
     if(document.querySelector('.modal-overlay:not(.hidden)')) return false; const m={ 'ArrowUp':0,'ArrowRight':1,'ArrowDown':2,'ArrowLeft':3 };
     if(!$('story-karte').classList.contains('hidden')){ if(document.activeElement===$('karte-stufe')) return false; if(e.key==='ArrowUp'||e.key==='ArrowRight'){ e.preventDefault(); karteWaehlen(karteWahl+1); return true; } if(e.key==='ArrowDown'||e.key==='ArrowLeft'){ e.preventDefault(); karteWaehlen(karteWahl-1); return true; } if(e.key==='Enter'||e.key===' '){ if(document.activeElement&&document.activeElement.tagName==='BUTTON') return false; e.preventDefault(); if(!e.repeat) karteLos(); return true; } return false; }
+    if(S && S.rede){ if([' ','Enter','ArrowRight','ArrowUp','ArrowDown','ArrowLeft','Escape'].includes(e.key)){ e.preventDefault(); if(!e.repeat) S.rede.weiter(); } return true; }
     if(S && !$('story-feld').classList.contains('hidden')){ if(e.key in m){ e.preventDefault(); sfZug(m[e.key]); return true; } if(e.key===' '||e.key==='Enter'){ if(S.ende) return false; e.preventDefault(); if(!e.repeat) sfSchlag(); return true; } }
     return false;
   }
