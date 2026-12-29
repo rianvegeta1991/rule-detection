@@ -1493,7 +1493,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   .bu-figur.ding .bu-leib{ left:calc(var(--b)/-2); width:var(--b); height:auto; animation:none; }
   .bu-leib svg{ display:block; width:100%; height:auto; overflow:visible; }
   .bu-leib .fuerst, .bu-leib .fuerst svg{ width:100%; }
-  .bu-leib .fuerst{ position:absolute; left:-30%; bottom:0; width:160%; aspect-ratio:1; }
+  .bu-leib .fuerst{ position:absolute; left:-30%; bottom:0; width:160%; aspect-ratio:1; } .bu-leib .fuerst.disco{ left:-15%; width:130%; }
   @keyframes st-atmet{ 50%{ transform:scaleY(1.012); } }
   .bu-leib.geht{ animation:st-geht 0.36s ease-in-out infinite; }
   @keyframes st-geht{ 0%,100%{ transform:rotate(-2.4deg); } 25%,75%{ transform:translateY(-5px); } 50%{ transform:rotate(2.4deg); } }
@@ -1561,7 +1561,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   .sf-held.faellt .sf-leib{ animation:st-umfallen 0.7s ease-in forwards; } @keyframes st-umfallen{ 60%{ transform:rotate(84deg) translateX(8%); } 75%{ transform:rotate(76deg); } 100%{ transform:rotate(86deg) translateX(8%); } } .sf-wesen.wirbelt .sf-leib{ animation:st-wirbelt 0.42s ease-out; } @keyframes st-wirbelt{ from{ transform:rotate(-540deg) scale(0.2); } }
   .fl-l,.fl-r{ transform-origin:50% 55%; animation:st-fluegel 0.22s ease-in-out infinite alternate; } @keyframes st-fluegel{ from{ transform:scaleY(1.05); } to{ transform:scaleY(0.25); } } .sf-wesen.fledermaus .sf-leib{ inset:6% -10%; }
   .sf-wesen.taumelt .sf-leib{ animation:st-taumelt 0.7s ease-in-out infinite; } @keyframes st-taumelt{ 0%,100%{ transform:rotate(-7deg); } 50%{ transform:rotate(7deg); } } .sf-wesen.taumelt::after{ content:'\2605  \2605  \2605'; position:absolute; left:0; right:0; top:-16%; text-align:center; color:#ffe14d; text-shadow:0 0 3px #000,0 1px 2px #000; font-size:0.9rem; }
-  .sf-wesen.rollt .sf-leib{ animation:st-dreh 0.5s linear infinite; } .sf-wesen.fort{ opacity:0; } .hucke,.hu-r,.hu-d{ position:absolute; inset:0; } .hucke svg{ width:100%; height:100%; overflow:visible; display:block; } .hu-d{ inset:-2% -2% -4%; } .hu-r{ inset:auto; width:56%; height:56%; left:22%; top:-13%; } .hucke.d0 .hu-r{ top:27%; } .hucke.d1 .hu-r{ left:-3%; top:17%; } .hucke.d3 .hu-r{ left:47%; top:17%; }
+  .sf-wesen.rollt .sf-leib{ animation:st-dreh 0.5s linear infinite; } .sf-wesen.fort{ opacity:0; } .hucke,.hu-r,.hu-d{ position:absolute; inset:0; } .hucke svg{ width:100%; height:100%; overflow:visible; display:block; } .hu-d{ inset:-2% -2% -4%; } .hu-r{ inset:auto; width:56%; height:56%; left:22%; top:-50%; } .hucke.d0 .hu-r{ top:27%; } .hucke.d1 .hu-r{ left:6%; top:-44%; } .hucke.d3 .hu-r{ left:38%; top:-44%; }
   .sf-wesen .haengt,.sf-wesen .haengt svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; transition:transform 0.16s ease-in; } .sf-wesen.oben .haengt{ transform:translateY(-62%) scale(1.12); transition:transform 0.5s; } .sf-wesen .schatten{ inset:18% 6% 0; border-radius:50%; background:rgba(0,0,0,0.6); border:2px dashed rgba(255,226,150,0.85); } .sf-wesen.wackelt .haengt{ animation:st-zappelt 0.14s linear infinite; translate:0 -62%; }
   .sf-wesen .gl-pup{ transform:translate(var(--px,0),var(--py,0)); transition:transform 0.3s; } .sf-wesen.dreh1 .sf-leib{ transform:skewY(-4deg) translateX(3%); } .sf-wesen.dreh3 .sf-leib{ transform:skewY(4deg) translateX(-3%); }
   .sf-schuss{ z-index:200; transition:transform linear; transition-duration:var(--t,200ms); } .sf-schuss.ball > *{ transform:rotate(calc(var(--dreh) - 90deg)); } .sf-schuss.kopf > svg{ animation:st-dreh 0.4s linear infinite; } .sf-schuss.kuss > svg{ inset:14%; width:72%; height:72%; animation:st-spricht 0.3s infinite; } .sf-schuss.note > svg{ inset:12%; width:76%; height:76%; } .sf-schuss.laub{ width:200%; }
@@ -2635,13 +2635,15 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Der Lavafuerst (Experte) und der orange Endgegner (Verrueckt). Beide tragen Ruestung, Widderhoerner und Flammenschwerter;
   // der Endgegner hat dazu vier Schwingen, Krone, drittes Auge, zwei Schwerter und eine Sonne im Ruecken. Der eine ist
   // fast schwarz, der andere hell – sie lassen sich also auch ohne Farbe auseinanderhalten.
-  function daemonFuerst(dir, ende){
-    const k='df'+(++bildNr), li='#120404', horn=ende?'#fff3d6':'#efe0bd', haut=ende?['#ffb445','#c2470c']:['#6b2a22','#1a0709'], panzer=ende?['#6a2410','#260a04']:['#3a3340','#0f0b14'],
-          rand=ende?'#ffe08a':'#ff8a2b', glut=ende?'#fff0a0':'#ffb02e', tief=ende?'#ff6a00':'#ff4d12';
+  // `disco` ({gesicht, l, kopf}) ist die lila Fassung des orangen Endgegners fuer die Geschichte: derselbe Koerper, dasselbe
+  // Gesicht, nur Afro statt Krone, Pailletten statt Ruestung und Mikrofon statt Schwertern – und eine Mimik (discoGesicht).
+  function daemonFuerst(dir, ende, disco){
+    const k='df'+(++bildNr), li='#120404', horn=ende?'#fff3d6':'#efe0bd', haut=disco?['#ad80e2','#5a3394']:ende?['#ffb445','#c2470c']:['#6b2a22','#1a0709'], panzer=disco?['#4b2585','#22093f']:ende?['#6a2410','#260a04']:['#3a3340','#0f0b14'],
+          rand=ende?'#ffe08a':'#ff8a2b', glut=disco?'#ffc4e6':ende?'#fff0a0':'#ffb02e', tief=disco?'#e0338f':ende?'#ff6a00':'#ff4d12';
     const lin=(id,a,b)=>`<linearGradient id="${k+id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
-    const defs='<defs>'+lin('h',haut[0],haut[1])+lin('p',panzer[0],panzer[1])+lin('f',ende?'#ff9a2e':'#a33216',ende?'#7a1f06':'#1d0608')+lin('k','#ffffff',tief)
+    const defs='<defs>'+lin('h',haut[0],haut[1])+lin('p',panzer[0],panzer[1])+lin('f',disco?'#7d50b8':ende?'#ff9a2e':'#a33216',disco?'#2a1152':ende?'#7a1f06':'#1d0608')+lin('k','#ffffff',tief)+(disco?lin('m','#e7b35a','#7a4214')+lin('o','#ffe9a3','#c98612')+lin('s','#f4f7fb','#8794a8'):'')
       + `<radialGradient id="${k}g"><stop offset="0" stop-color="#fff"/><stop offset="0.4" stop-color="${glut}"/><stop offset="1" stop-color="${tief}"/></radialGradient><radialGradient id="${k}b"><stop offset="0" stop-color="${tief}" stop-opacity="0.75"/><stop offset="1" stop-color="${tief}" stop-opacity="0"/></radialGradient><radialGradient id="${k}a"><stop offset="0.45" stop-color="#ffecbe" stop-opacity="0.5"/><stop offset="1" stop-color="#ffecbe" stop-opacity="0"/></radialGradient></defs>`;
-    const F=x=>'url(#'+k+x+')', p=(d,fill,sw,st,extra)=>`<path d="${d}" fill="${fill}" stroke="${st||li}" stroke-width="${sw}" stroke-linejoin="round" ${extra||""}/>`;
+    const hintenAn=dir===0, F=x=>'url(#'+k+x+')', p=(d,fill,sw,st,extra)=>`<path d="${d}" fill="${fill}" stroke="${st||li}" stroke-width="${sw}" stroke-linejoin="round" ${extra||""}/>`;
     const zwei=t=>t+'<g transform="translate(48,0) scale(-1,1)">'+t+'</g>';
     const schein='<ellipse cx="24" cy="45" rx="25" ry="5.5" fill="'+F('b')+'"/>';
     // Schwingen: Haut mit Glutadern, Knochen und Krallen an den Spitzen
@@ -2653,45 +2655,70 @@ window.addEventListener('beforeinstallprompt', function(e){
     const schwinge2=!ende?'':'<g>'+p('M18 27C11 23 3 25 -6 32C-2 32 0 34 -1 38C3 35.500 6 37 7 41C10 38 14 38 18 35Z',F('f'),0.9)+'<path d="M18 28C10 27 2 28 -6 32M17 31C10 31 4 34 -1 38" stroke="'+li+'" stroke-width="1.100" fill="none"/>'+p('M-6 32L-9.500 33.500L-6.500 29.500Z',horn,0.5)+'</g>';
     const schweif=p('M27 36C36 43 45 43 47 37.500C48.200 34 51 34.500 50.500 38C49.500 45.500 38 48 25 41Z',F('h'),0.9)+p('M47.500 37L46 31L51 33.500L55 31L53 38.500Z',ende?rand:horn,0.7);
     // Beine mit Schienen, Arme mit Stulpen, Schultern mit Dornen
-    const bein='<g class="fig-leg l">'+p('M14 32.500H22.400L21 39L23 45.800H12.600L15 39Z',haut[1],0.9)+p('M13.800 36.800L18 34.800L22 36.800L20.800 43.400H14.600Z',F('p'),0.8,rand)+p('M12 46.200L13.200 43L15 45L17 42.600L19 45L21.200 42.800L23.400 46.200Z',horn,0.5)+'</g>';
-    const arm=p('M13.400 21.500C7.500 22.500 5 27.500 6 33.500L11.400 34C11.500 30.500 13 28 15.500 27Z',F('h'),0.9)+p('M5.400 28.800L12.200 29.600L11.600 34.400L5.600 33.800Z',F('p'),0.8,rand)+p('M5.400 33.600L3.600 38.600L6.700 36L7.300 39.600L9.200 36L11.400 38.600L11.500 34.200Z',horn,0.5);
-    const schulter=p('M12 19.500L4.500 11L14.500 15.500Z M14 16.800L10.600 7L17.400 14.800Z',horn,0.7)+p('M8 25.500C6.500 17.500 12.500 13.800 19.400 17.400L18 25.600C14.600 23.600 11 23.600 8 25.500Z',F('p'),0.9,rand)+'<path d="M9.800 22.300C11.200 19 14 18 17 19" stroke="'+rand+'" stroke-width="0.8" fill="none" opacity="0.8"/>';
+    const bein=disco?'<g class="fig-leg l">'+p('M14 32.500H22.400L21 39L22 42H13.400L15 39Z',haut[1],0.9)+p('M13.600 36.400H22.200L21.400 42.600L23.600 45H11.800L14.400 42.600Z',F('s'),0.9)+p('M11.600 44.400H23.800V48H11.600Z','#e0338f',0.8)+'<path d="M14 38.600H22" stroke="#6b7688" stroke-width="0.9"/></g>':'<g class="fig-leg l">'+p('M14 32.500H22.400L21 39L23 45.800H12.600L15 39Z',haut[1],0.9)+p('M13.800 36.800L18 34.800L22 36.800L20.800 43.400H14.600Z',F('p'),0.8,rand)+p('M12 46.200L13.200 43L15 45L17 42.600L19 45L21.200 42.800L23.400 46.200Z',horn,0.5)+'</g>';
+    const arm=p('M13.400 21.500C7.500 22.500 5 27.500 6 33.500L11.400 34C11.500 30.500 13 28 15.500 27Z',F('h'),0.9)+(disco?p('M5 28.400L12.400 29.200L13 33L11.400 32L10.600 34.600L9 32.200L7.800 34.600L6.600 31.800L4.600 33Z',F('o'),0.8):p('M5.400 28.800L12.200 29.600L11.600 34.400L5.600 33.800Z',F('p'),0.8,rand))+p('M5.400 33.600L3.600 38.600L6.700 36L7.300 39.600L9.200 36L11.400 38.600L11.500 34.200Z',horn,0.5);
+    const schulter=disco?p('M7.600 25C6.200 17 12.500 13.600 19.400 17.200L18 25.200L16 23.400L14.400 26.200L12.400 23.800L10.600 26.600Z',F('o'),0.9):p('M12 19.500L4.500 11L14.500 15.500Z M14 16.800L10.600 7L17.400 14.800Z',horn,0.7)+p('M8 25.500C6.500 17.500 12.500 13.800 19.400 17.400L18 25.600C14.600 23.600 11 23.600 8 25.500Z',F('p'),0.9,rand)+'<path d="M9.800 22.300C11.200 19 14 18 17 19" stroke="'+rand+'" stroke-width="0.8" fill="none" opacity="0.8"/>';
     const leib=p('M12.200 21.500Q24 14 35.800 21.500L32.800 34Q24 39 15.200 34Z',F('h'),1);
-    const brust=p('M14.800 21.400Q19 18.400 23.300 19.600V24.500L20.200 28.200L15.600 26.200Z M33.200 21.400Q29 18.400 24.700 19.600V24.500L27.800 28.200L32.400 26.200Z',F('p'),0.8,rand)
+    const stern=(x,y,g)=>'<path d="M'+x+' '+(y-g)+'L'+(x+g*0.3)+' '+(y-g*0.3)+'L'+(x+g)+' '+y+'L'+(x+g*0.3)+' '+(y+g*0.3)+'L'+x+' '+(y+g)+'L'+(x-g*0.3)+' '+(y+g*0.3)+'L'+(x-g)+' '+y+'L'+(x-g*0.3)+' '+(y-g*0.3)+'Z" fill="#fff"/>';
+    const fransen=(y,l,r)=>{ let d='M'+l+' '+y; for(let x=l;x<r-0.1;x+=(r-l)/9) d+='L'+(x+(r-l)/18).toFixed(1)+' '+(y+4.6)+'L'+(x+(r-l)/9).toFixed(1)+' '+y; return p(d+'Z','#ffe07a',0.5,'#8a5a0a'); };
+    const brust=disco?p('M12.800 21.600Q18 17.400 21.600 17.800L24 23L26.400 17.800Q30 17.400 35.200 21.600L32.800 34Q24 39 15.200 34Z',F('o'),1)+fransen(25.600,14,34)+fransen(29.800,14.800,33.200)+stern(18.500,22,2)+stern(29.500,22,2)+stern(24,28,1.700):p('M14.800 21.400Q19 18.400 23.300 19.600V24.500L20.200 28.200L15.600 26.200Z M33.200 21.400Q29 18.400 24.700 19.600V24.500L27.800 28.200L32.400 26.200Z',F('p'),0.8,rand)
       + adern('M24 30V35M21.500 30.500L18.500 33.200M26.500 30.500L29.500 33.200M19.500 29.500L16.800 30M28.500 29.500L31.200 30',1.100)
       + '<circle cx="24" cy="27.300" r="'+(ende?4.4:3.6)+'" fill="'+F('g')+'" stroke="'+li+'" stroke-width="0.8"/>'
       + (ende?'<path d="M24 24L24.900 26.400L27.300 27.300L24.900 28.200L24 30.600L23.100 28.200L20.700 27.300L23.100 26.400Z" fill="#fff"/>':'');
-    const guertel=p('M15 33.200Q24 37.600 33 33.200L32.400 36.600Q24 40.800 15.600 36.600Z',F('p'),0.8,rand)+p('M21 35Q21 32.600 24 32.600Q27 32.600 27 35Q27 37 25.800 37.400V39H22.200V37.400Q21 37 21 35Z',horn,0.6)+'<circle cx="22.700" cy="35.400" r="0.800" fill="'+li+'"/><circle cx="25.300" cy="35.400" r="0.800" fill="'+li+'"/>';
+    const guertel=disco?p('M14.600 33Q24 37.400 33.400 33L34.600 37.600L32 41.400L29.600 38.800L27 43L24 39.600L21 43L18.400 38.800L16 41.400L13.400 37.600Z',F('o'),0.9)+p('M15 33.200Q24 37.600 33 33.200L32.700 35.600Q24 39.600 15.300 35.600Z','#e0338f',0.7)+stern(24,36.600,3):p('M15 33.200Q24 37.600 33 33.200L32.400 36.600Q24 40.800 15.600 36.600Z',F('p'),0.8,rand)+p('M21 35Q21 32.600 24 32.600Q27 32.600 27 35Q27 37 25.800 37.400V39H22.200V37.400Q21 37 21 35Z',horn,0.6)+'<circle cx="22.700" cy="35.400" r="0.800" fill="'+li+'"/><circle cx="25.300" cy="35.400" r="0.800" fill="'+li+'"/>';
     // Kopf: Widderhoerner mit Rillen, Stirnplatte, gluehende Augen, Fangzaehne mit Glut dahinter
     const widder=p('M18.800 11C9.500 13 2.500 7.500 3.600 -1.500C4.300 -6 7.500 -9.500 11.500 -10.500C8.600 -4 11.500 2.500 20.600 5Z',horn,1)+'<path d="M4.800 1.500L8.600 -0.400M6.600 5.600L10.200 2.900M10 8.800L12.600 5.200M14 10.400L15.600 6.600M4.800 -3L8.600 -3.600" stroke="#8a6a3a" stroke-width="0.9"/>';
     const horn3=ende?'':p('M20.400 6.200C18 2.400 18 -2 20 -5.500C21 -1.500 22 1.500 23.400 4.600Z',horn,0.7);
     const flamme='<g>'+p('M15.500 8C13 1 17.500 -1 17 -7.500C20 -5.500 20.500 -3 21 -0.500C21.500 -5.500 22.500 -8.500 25 -12C25 -7.500 28 -5 27.300 -1C29 -2.500 29.500 -4.500 30 -7C33 -2.500 34.500 2.500 32.500 8Z',tief,0.7,rand)+p('M18.500 7C17.500 2.500 20 1 20.200 -2C22 0 22 2 23 3C23.200 -1 24 -3.500 25.200 -5.500C25.500 -2 27.500 0 27 3C28 2 28.500 1 29 -1C30.500 2 31 4.500 29.700 7Z',glut,0)+'</g>';
-    const krone=!ende?'':p('M16 5.500L14.600 -3.500L19 0.800L20.500 -7L24 -1L27.500 -7L29 0.800L33.400 -3.500L32 5.500Q24 1.500 16 5.500Z','#ffd84d',0.9)+'<circle cx="24" cy="1.800" r="1.200" fill="#fff" stroke="'+li+'" stroke-width="0.5"/><circle cx="19.300" cy="2.700" r="0.900" fill="#7a1f06"/><circle cx="28.700" cy="2.700" r="0.900" fill="#7a1f06"/>';
+    const afro=(x,y,rx,ry,n)=>p(stAfro(x,y,rx,ry,n),F('m'),0.9), locken=l=>'<g transform="scale(0.42)">'+stLocken(l.map(q=>[q[0]/0.42,q[1]/0.42]))+'</g>';
+    const krone=disco?(hintenAn?'':afro(24,0.300,10.500,4,11)+locken([[17.500,0.500],[21,-1.500],[24.500,0.800],[28,-1.500],[31,0.500]])):!ende?'':p('M16 5.500L14.600 -3.500L19 0.800L20.500 -7L24 -1L27.500 -7L29 0.800L33.400 -3.500L32 5.500Q24 1.500 16 5.500Z','#ffd84d',0.9)+'<circle cx="24" cy="1.800" r="1.200" fill="#fff" stroke="'+li+'" stroke-width="0.5"/><circle cx="19.300" cy="2.700" r="0.900" fill="#7a1f06"/><circle cx="28.700" cy="2.700" r="0.900" fill="#7a1f06"/>';
     const kopf=p('M16.200 12.500Q16.200 4.500 24 4.500Q31.800 4.500 31.800 12.500L29.600 19.600L26 23.400H22L18.400 19.600Z',F('h'),1);
     const gesicht=p('M15.800 11.200L17 6Q24 2.800 31 6L32.200 11.200L24 14.200Z',F('p'),0.8,rand)
-      + '<path d="M17.600 11.600L10.500 8.600L18.800 15Z M30.400 11.600L37.500 8.600L29.200 15Z" fill="'+tief+'" opacity="0.7"/>'
+      + (disco?discoGesicht(disco.gesicht,p,li,tief):'<path d="M17.600 11.600L10.500 8.600L18.800 15Z M30.400 11.600L37.500 8.600L29.200 15Z" fill="'+tief+'" opacity="0.7"/>'
       + p('M17.600 11.600L23 14L18.800 15.600Z M30.400 11.600L25 14L29.200 15.600Z',ende?'#ffffff':'#ffe14d',0.6)
       + (ende?p('M21.600 9.600Q24 6.600 26.400 9.600Q24 12.600 21.600 9.600Z','#fff',0.6)+'<ellipse cx="24" cy="9.600" rx="0.700" ry="1.500" fill="'+li+'"/>':adern('M24 5.500V11',0.9))
-      + p('M18.800 17Q24 19.400 29.200 17L27.600 21Q24 23.600 20.400 21Z',tief,0.7)+'<path d="M19.400 17.200L20.600 21.200L21.900 18.100L23 20L24 18.400L25 20L26.100 18.100L27.400 21.200L28.600 17.200Q24 19.400 19.400 17.200Z" fill="#fff" stroke="'+li+'" stroke-width="0.35"/>';
+      + p('M18.800 17Q24 19.400 29.200 17L27.600 21Q24 23.600 20.400 21Z',tief,0.7)+'<path d="M19.400 17.200L20.600 21.200L21.900 18.100L23 20L24 18.400L25 20L26.100 18.100L27.400 21.200L28.600 17.200Q24 19.400 19.400 17.200Z" fill="#fff" stroke="'+li+'" stroke-width="0.35"/>');
     // Flammenschwert: gewellte Klinge mit gluehendem Saum
     const schwert=x=>'<g><g transform="translate('+x+' 0)">'
       + '<path d="M-3.400 30.500C-7 25 -2.600 21 -5.500 15.500C-7.500 10.500 -3 8 -3.500 2.500L0 -9L3.500 2.500C3 8 7.500 10.500 5.500 15.500C2.600 21 7 25 3.400 30.500Z" fill="'+tief+'" opacity="0.75"/>'
       + p('M-2.200 30.500C-4.800 25.500 -1.200 21 -3.600 15.500C-5 11 -1.600 8 -2 3L0 -5L2 3C1.600 8 5 11 3.600 15.500C1.200 21 4.800 25.500 2.200 30.500Z',F('k'),0.8)+'<path d="M0 0V29" stroke="'+tief+'" stroke-width="0.8" opacity="0.7"/>'
       + p('M-6.500 28.600Q0 32 6.500 28.600L5 33Q0 31.600 -5 33Z',ende?'#ffd84d':horn,0.7)+'<path d="M0 32.500V39.500" stroke="#2c140c" stroke-width="2.800" stroke-linecap="round"/><circle cx="0" cy="40.600" r="1.700" fill="'+F('g')+'" stroke="'+li+'" stroke-width="0.6"/></g></g>';
-    const sonne=!ende?'':'<g><circle cx="24" cy="10" r="23" fill="none" stroke="'+rand+'" stroke-width="1.600" opacity="0.9"/>'+[...Array(12).keys()].map(i=>'<path transform="rotate('+(i*30)+' 24 10)" d="M21.500 -13L24 '+(i%2?-17.5:-22)+'L26.500 -13Z" fill="'+(i%2?tief:glut)+'" stroke="'+li+'" stroke-width="0.5"/>').join('')+'</g>';
+    const mikro='<g transform="rotate(6 43 34)">'+p('M42.300 46V15H43.700V46Z','#c9d3e2',0.7)+p('M38.500 45.400H47.500V47.400H38.500Z','#8c98ab',0.7)+'<ellipse cx="43" cy="12.500" rx="3.200" ry="3.700" fill="#39304a" stroke="'+li+'" stroke-width="0.9"/><path d="M40.600 10.600L45.400 14.400M40.600 14.400L45.400 10.600" stroke="#cfd6e4" stroke-width="0.7"/></g>';
+    const sonne=!ende||disco?'':'<g><circle cx="24" cy="10" r="23" fill="none" stroke="'+rand+'" stroke-width="1.600" opacity="0.9"/>'+[...Array(12).keys()].map(i=>'<path transform="rotate('+(i*30)+' 24 10)" d="M21.500 -13L24 '+(i%2?-17.5:-22)+'L26.500 -13Z" fill="'+(i%2?tief:glut)+'" stroke="'+li+'" stroke-width="0.5"/>').join('')+'</g>';
     const funken=h=>[[4,30],[44,26],[11,8],[38,4],[30,40],[17,42]].filter((q,i)=>i%2===h).map(q=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="1.200" fill="'+glut+'"/>').join('');
     const hinten=dir===0, seite=dir===1||dir===3;
     // Jede Ebene wird einmal gemalt und danach nur noch als Ganzes bewegt. Animationen im Inneren einer Zeichnung malt der
     // Browser in jedem Bild neu – bei so vielen Einzelteilen blieb von der Bildrate nichts uebrig.
     const lage=(art,t,vorn)=>'<svg class="lage '+art+'" viewBox="-3 -7 54 55" xmlns="http://www.w3.org/2000/svg">'+(vorn||'')+t+'</svg>', rechts=t=>'<g transform="translate(48,0) scale(-1,1)">'+t+'</g>';
     const schwingen=lage('schwinge l',schwinge2+schwinge)+lage('schwinge r',rechts(schwinge2+schwinge)), kopfDreh='<g transform="translate('+(seite?2.5:0)+' 0)">';
-    const oben=zwei(schulter)+kopfDreh+(ende?'':flamme)+zwei(widder)+zwei(horn3)+kopf+(hinten?'':'<g transform="translate('+(seite?1.8:0)+' 0)">'+gesicht+'</g>')+krone+'</g>';
+    const afroGross=!disco?'':afro(24,2.500,17.500,16.500,17)+locken([[11,-3],[9.500,4],[11,11],[17,-9],[24,-11],[31,-9],[37,-3],[38.500,4],[37,11]].concat(hinten?[[18,-2],[24,-4],[30,-2],[16,5],[24,4],[32,5],[20,11],[28,11]]:[]));
+    const oben=zwei(schulter)+kopfDreh+(ende?'':flamme)+(hinten?'':afroGross)+zwei(widder)+zwei(horn3)+kopf+(hinten?'':'<g transform="translate('+(seite?1.8:0)+' 0)">'+gesicht+'</g>')+(hinten?afroGross:'')+krone+'</g>';
+    if(disco&&disco.kopf) return defs+afroGross+zwei(widder)+kopf+gesicht+krone;
     const glimmen='<circle cx="24" cy="27.300" r="8" fill="'+F('b')+'"/>'+kopfDreh+'<ellipse cx="'+(seite?25.8:24)+'" cy="13" rx="10" ry="4" fill="'+F('b')+'"/></g>';
-    return '<div class="fuerst"><div class="fuerst-innen'+(dir===3?' links':'')+'">'
+    return '<div class="fuerst'+(disco?' disco':'')+'"><div class="fuerst-innen'+(dir===3?' links':'')+'">'
       + lage('', '<circle cx="24" cy="22" r="27" fill="'+F('a')+'"/>'+schein, defs) + (ende?lage('sonne',sonne):'') + (hinten?'':schwingen)
-      + lage('', schweif+zwei(bein)+(seite?arm:zwei(arm))) + lage('waffe r',schwert(43)) + (ende?lage('waffe l',schwert(5)):'')
-      + (hinten ? lage('',leib)+schwingen+lage('',oben) : lage('',leib+guertel+brust+oben)+lage('glimmen',glimmen))
+      + lage('', schweif+zwei(bein)+(seite?arm:zwei(arm))) + (disco?(disco.l==='mikro'?lage('waffe r',mikro):''):lage('waffe r',schwert(43)) + (ende?lage('waffe l',schwert(5)):''))
+      + (hinten ? lage('',leib)+schwingen+lage('',oben) : lage('',leib+guertel+brust+oben)+(disco?'':lage('glimmen',glimmen)))
       + lage('funken',funken(0)) + lage('funken spaet',funken(1)) + '</div></div>';
+  }
+
+  // Mimik des Discodaemons auf dem Gesicht des Endgegners. Ohne besondere Laune ist es genau dessen Gesicht.
+  function discoGesicht(g, p, li, tief){
+    const B={ schock:'gross', wirr:'gross', traurig:'schraeg', wein:'schraeg', froh:'bogen', lacht:'bogen', zu:'zu', verliebt:'herz' }[g]||'schlitz';
+    const rechts=t=>'<g transform="translate(48,0) scale(-1,1)">'+t+'</g>', strich=(d,f,w)=>'<path d="'+d+'" stroke="'+f+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    const bogen=strich('M17.400 14.800Q20.200 10.800 23 14.800',li,2.600)+strich('M17.400 14.800Q20.200 10.800 23 14.800','#fff',1.300);
+    const auge={ schlitz:'<path d="M17.600 11.600L10.500 8.600L18.800 15Z" fill="'+tief+'" opacity="0.7"/>'+p('M17.600 11.600L23 14L18.800 15.600Z','#ffffff',0.6),
+      gross:'<ellipse cx="20" cy="13.400" rx="3" ry="3.300" fill="#fff" stroke="'+li+'" stroke-width="0.8"/><circle cx="'+(g==='wirr'?21.400:20.200)+'" cy="13.600" r="1" fill="'+li+'"/>',
+      schraeg:p('M17 14.800L22.800 11.400L22.900 15.200Q20 17.200 17 14.800Z','#fff',0.6)+'<circle cx="21" cy="14.300" r="0.900" fill="'+li+'"/>', bogen,
+      zu:strich('M17.400 13.200Q20.200 16.400 23 13.200',li,2.600)+strich('M17.400 13.200Q20.200 16.400 23 13.200','#fff',1.300), herz:p('M20 16.600L17.200 13.400Q16.800 10.900 18.800 11Q19.700 11.100 20 12.100Q20.300 11.100 21.200 11Q23.200 10.900 22.800 13.400Z','#ff8cc8',0.6) }[B];
+    const drittes=B==='zu'?strich('M21.600 9.600Q24 11.400 26.400 9.600','#fff',1):p('M21.600 9.600Q24 '+(B==='gross'?5.400:6.600)+' 26.400 9.600Q24 '+(B==='gross'?13:12.600)+' 21.600 9.600Z','#fff',0.6)+'<ellipse cx="24" cy="9.600" rx="0.700" ry="1.500" fill="'+li+'"/>';
+    const zahn=(y,h)=>'<path d="M20.800 '+y+'L21.700 '+(y+h)+'L22.600 '+y+'ZM25.400 '+y+'L26.300 '+(y+h)+'L27.200 '+y+'Z" fill="#fff" stroke="'+li+'" stroke-width="0.35"/>';
+    const mund=B==='gross' ? '<ellipse cx="24" cy="19.500" rx="3.600" ry="2.900" fill="'+tief+'" stroke="'+li+'" stroke-width="0.8"/>'+zahn(17.300,2)
+      : g==='wein' ? p('M19 21.600Q24 14.600 29 21.600Q24 23.200 19 21.600Z',tief,0.7)+zahn(18.600,2) : g==='traurig' ? strich('M20 20.400Q24 17.400 28 20.400',li,1.300)+zahn(19.300,2)
+      : g==='entschlossen'||g==='zu' ? strich('M19.600 18.600Q24 19.600 28.400 18.600',li,1.300)+zahn(18.900,2)
+      : p('M18.800 17Q24 19.400 29.200 17L27.600 21Q24 23.600 20.400 21Z',tief,0.7)+'<path d="M19.400 17.200L20.600 21.200L21.900 18.100L23 20L24 18.400L25 20L26.100 18.100L27.400 21.200L28.600 17.200Q24 19.400 19.400 17.200Z" fill="#fff" stroke="'+li+'" stroke-width="0.35"/>';
+    const traene=g==='wein'?p('M17.400 16.600C15.700 19.400 15.900 20.900 17.300 20.900S18.900 19.400 17.400 16.600Z','#9bdcff',0.45,'#2d6f96'):'';
+    return auge+rechts(g==='zwinker'?bogen:auge)+drittes+mund+traene+rechts(traene);
   }
 
   // Sherlock als Spielfigur im Feld-Modus. dir: 0=oben, 1=rechts, 2=unten, 3=links.
@@ -3188,7 +3215,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Laufende Versionsnummer: major.minor. Major = großer Umbau, minor = jedes Update.
   // Bei jedem veröffentlichten Update die minor-Zahl um 1 erhöhen (siehe CLAUDE.md).
-  const APP_VERSION = "1.80";
+  const APP_VERSION = "1.81";
   (function(){ const v=$('app-version'); if(v) v.textContent = 'Version ' + APP_VERSION; })();
 
   // ===================== WILLKOMMEN =====================
@@ -9381,7 +9408,6 @@ window.addEventListener('beforeinstallprompt', function(e){
     rose:{ vorn:sP('M36 122L31 98','',2,'#2f6b38')+sP('M33 108Q28 106 27 102Q32 102 33.5 106','#3f8a4a',1)+sE(30.5,94,6.5,6.3,'#c8102e',1.3)+sP('M27 93Q30.5 89 34 93Q31 97.5 28.5 95Q30 92 32 94','',1.2,'#6d0718') },
     schwert:{ hinten:'<g transform="translate(36 118) rotate(-20)">'+sP('M-2.8 0L-2.8 -56L0 -64L2.8 -56L2.8 0Z','#eef4fb',1.4)+sP('M0 -58V-2','',1,'#94a3b8')+sP('M-9 0H9','',4,'#d9a520')+sP('M0 1V11','',4,'#6b3f1d')+sE(0,13,3,3,'#d9a520',1)+'</g>' },
     mikro:{ hinten:'<g transform="translate(36 118) rotate(-8)">'+sP('M0 60V-34','',3.2,'#c9d3e2')+sP('M-9 60H9','',4,'#8c98ab')+sE(0,-41,6,7,'#39304a',1.4)+sP('M-5 -44L5 -38M-5 -38L5 -44M0 -47V-35','',0.9,'#cfd6e4')+'</g>' },
-    dreizack:{ hinten:'<g transform="translate(35 118) rotate(-6)">'+sP('M0 66V-44','',4.4)+sP('M0 66V-44','',2.4,'#a33a2a')+sP('M-13 -66L-9 -48Q-7 -42 0 -42Q7 -42 9 -48L13 -66L17 -58L13 -44Q9 -34 0 -34Q-9 -34 -13 -44L-17 -58Z','#e8edf5',1.4)+sP('M0 -74L4.500 -62L2 -38H-2L-4.500 -62Z','#e8edf5',1.4)+'</g>' },
     rakete:{ hinten:'<g transform="translate(34 112) rotate(-90)">'+sP('M-8 14H8V-40H-8Z','#59657a',1.6)+sP('M-9 -40H9V-46H-9Z','#8c98ab',1.5)+sP('M-6 -46Q-6 -60 0 -66Q6 -60 6 -46Z','#d8283f',1.5)+sP('M-8 4H8M-8 -14H8','',1.5)+sP('M-3 14V26H3V14','#39424f',1.3)+'</g>' },
     herz:{ vorn:sP('M34 104C27 98 25 94 28 91C30.5 88.5 33 90 34 92.5C35 90 37.5 88.5 40 91C43 94 41 98 34 104Z','#ff5d8f',1.2) }
   };
@@ -9411,12 +9437,12 @@ window.addEventListener('beforeinstallprompt', function(e){
         + (ruecken ? sP('M60 14C42 14 40 30 41 46C42 60 50 66 60 66C70 66 78 60 79 46C80 30 78 14 60 14Z',haar,1.5)
           : sP('M60 17C44 15 39 28 42 45C46 41 47 34 52 30C60 33 70 31 73 26C75 34 76 40 78 45C81 28 76 15 60 17Z',haar,1.4))
         + (s<3?sE(76,27,5.6,5.4,'#d81f3d',1.2)+sP('M73 26.5Q76 23 79 26.5Q76.5 30 74.5 28Q76 25.5 77.6 27.2','',1,'#6d0718')+sP('M71 31Q74 33 77 32','',1.6,'#3f8a4a'):sP('M74 22L82 28L76 32L79 37L72 33','#5a0c1c',1));
-    } else if(art==='disco' || art==='heldin'){
-      const mensch=art==='heldin', H=mensch?['#c98a5c','#9a5f3a']:['#8d5fc0','#4d2a80'];
+    } else if(art==='heldin'){                              // Gloria: lila wie der Discodaemon, aber mit ihrem eigenen Gesicht
+      const H=['#8d5fc0','#4d2a80'];
       haut=`url(#${k}h)`; aermel=haut;
       defs=sL(k+'h',H[0],H[1])+sL(k+'g','#ffe9a3','#c98612')+sL(k+'s','#f4f7fb','#8794a8')+sL(k+'m','#e7b35a','#7a4214');
       // Grosser runder Afro: hinten die Kugel, vorn der Haaransatz
-      schweif=mensch?'':sP('M66 118C86 128 98 116 100 100C101 92 108 92 108 99C106 124 88 138 64 126Z',haut,1.3)+sP('M104 98L99 88L107 91L114 85L112 96Z','#ff5d8f',1.2);
+      schweif=sP('M66 118C86 128 98 116 100 100C101 92 108 92 108 99C106 124 88 138 64 126Z',haut,1.3)+sP('M104 98L99 88L107 91L114 85L112 96Z','#ff5d8f',1.2);
       hinten=sP(stAfro(60,34,38,36,18),`url(#${k}m)`,1.6)+stLocken([[30,20],[27,36],[30,52],[38,64],[44,4],[60,0],[76,4],[90,20],[93,36],[90,52],[82,64],[37,34],[83,34],[36,10],[84,10]]);
       leib=sP('M50.5 122H59.5L58.5 164H50Z M60.5 122H69.5L70 164H61.5Z',haut,1.3)
         // Plateaustiefel
@@ -9426,26 +9452,12 @@ window.addEventListener('beforeinstallprompt', function(e){
         // Fransen in drei Lagen
         + [86,102,118].map((y,j)=>{ let d=''; const l=44+(j===0?4:j===1?3:-1), r=120-l; for(let x=l;x<r;x+=4) d+=`M${x} ${y}L${x+2} ${y+13}L${x+4} ${y}`; return sP(d,'#f7d060',0.8,'#8a5a0a'); }).join('')
         + [[52,80],[60,83],[68,80],[56,94],[64,94]].map(q=>`<path class="glitzer" d="M${q[0]} ${q[1]-2.6}L${q[0]+0.8} ${q[1]-0.8}L${q[0]+2.6} ${q[1]}L${q[0]+0.8} ${q[1]+0.8}L${q[0]} ${q[1]+2.6}L${q[0]-0.8} ${q[1]+0.8}L${q[0]-2.6} ${q[1]}L${q[0]-0.8} ${q[1]-0.8}Z" fill="#fff"/>`).join('');
-      gesicht=ruecken?'':stGesicht(g,{ frau:true, dx, iris:mensch?'#5a3413':'#ffb020', lippe:mensch?'#d3223f':'#ff4f86', lid:mensch?'#5a8fd0':'#ff7ac0', haut:H[0], braue:'#3b1d08' })
-        + (mensch?'':sP(`M${56+dx} 54.3L${57+dx} 57.3L${58.5+dx} 54.8M${61.5+dx} 54.8L${63+dx} 57.3L${64+dx} 54.3`,'#fff',0.6));
-      kopf=(mensch?'':sP('M47 24Q34 20 33 3Q37 -4 41 -6Q39 6 53 15ZM73 24Q86 20 87 3Q83 -4 79 -6Q81 6 67 15Z','#f6ead0',1.3)+sP('M35 8L41 5M39 15L45 11M85 8L79 5M81 15L75 11','',1,'#9a7c4c'))
+      gesicht=ruecken?'':stGesicht(g,{ frau:true, dx, iris:'#ffb020', lippe:'#ff4f86', lid:'#ff7ac0', haut:H[0], braue:'#3b1d08' })
+        + sP(`M${56+dx} 54.3L${57+dx} 57.3L${58.5+dx} 54.8M${61.5+dx} 54.8L${63+dx} 57.3L${64+dx} 54.3`,'#fff',0.6);
+      kopf=sP('M47 24Q34 20 33 3Q37 -4 41 -6Q39 6 53 15ZM73 24Q86 20 87 3Q83 -4 79 -6Q81 6 67 15Z','#f6ead0',1.3)+sP('M35 8L41 5M39 15L45 11M85 8L79 5M81 15L75 11','',1,'#9a7c4c')
         + schaedel(haut)+(ruecken?'':sE(43.5,52,3.2,4.2,'none',1.8,'#ffd75e')+sE(76.5,52,3.2,4.2,'none',1.8,'#ffd75e'))+gesicht
         + (ruecken ? sP(stAfro(60,36,25,27,14),`url(#${k}m)`,1.5)+stLocken([[50,22],[62,18],[72,26],[46,36],[58,34],[70,42],[52,50],[64,54]])
           : sP(stAfro(60,19,21,10,13),`url(#${k}m)`,1.4)+stLocken([[46,18],[54,13],[62,19],[70,13],[75,20]]));
-    } else if(art==='teufel'){
-      // Der boese Daemon: dieselbe Haut, dieselben Augen, Hoerner und Schweif wie der Discodaemon – nur ohne Afro und Pailletten, einfach teuflisch
-      haut=`url(#${k}h)`; aermel=haut; breit=2;
-      defs=sL(k+'h','#8d5fc0','#4d2a80')+sL(k+'c','#2a0a12','#0b0306')+sL(k+'r','#d32a2a','#6b0d12')+sL(k+'g','#ffe9a3','#c98612');
-      schweif=sP('M46 70Q30 60 27 38Q42 50 52 64H68Q78 50 93 38Q90 60 74 70L98 184L88 178L80 190L70 181L60 192L50 181L40 190L32 178L22 184Z',`url(#${k}c)`,1.6)+sP('M48 68Q36 60 32 47Q44 55 54 66ZM72 68Q84 60 88 47Q76 55 66 66Z',`url(#${k}r)`,1.1)
-        + sP('M66 118C86 128 98 116 100 100C101 92 108 92 108 99C106 124 88 138 64 126Z',haut,1.3)+sP('M104 98L99 88L107 91L114 85L112 96Z','#e0343a',1.2);
-      leib=sP('M55 55H65V70Q60 74 55 70Z',haut,1.2)
-        + sP('M47 118H73L74 160L70 184H62L60 140L58 184H50L46 160Z',`url(#${k}c)`,1.4)+sP('M50 178H59L60 196H42Q43 186 50 178Z M61 178H70Q77 186 78 196H60Z','#e9d9b4',1.3)+sP('M51 184V196M69 184V196','',1.5)
-        + sP('M43.5 71Q52 76 60 76Q68 76 76.5 71L80 82L73 102L75 120H45L47 102L40 82Z',haut,1.5)
-        + sP('M60 80V112M46 88Q53 94 60 89Q67 94 74 88M51 100H57M63 100H69M51.5 108H57M63 108H68.500','',1.2,'#2c1450')
-        + sP('M44 114H76L77 123H43Z',`url(#${k}r)`,1.3)+sP('M53 111H67V120Q60 129 53 120Z',`url(#${k}g)`,1.3)+sP('M55.5 115L59 117.500L55.5 118.500ZM64.5 115L61 117.500L64.5 118.500Z','#1b0306',0.4)+sP('M57 121.500H63','',1.2);
-      gesicht=ruecken?'':stGesicht(g,{ dx, iris:'#ffb020', haut:'#8d5fc0', braue:'#12060c' })+sP(`M${56+dx} 54.3L${57+dx} 58L${58.5+dx} 54.8M${61.5+dx} 54.8L${63+dx} 58L${64+dx} 54.3`,'#fff',0.6);
-      kopf=sP('M48 26Q32 20 30 0Q34 -10 41 -14Q38 4 55 16ZM72 26Q88 20 90 0Q86 -10 79 -14Q82 4 65 16Z','#f6ead0',1.4)+sP('M32 6L39 2M35 15L43 9M88 6L81 2M85 15L77 9','',1.1,'#9a7c4c')
-        + sP('M45 40L34 33L44 49ZM75 40L86 33L76 49Z',haut,1.2)+schaedel(haut)+gesicht+(ruecken?sP('M52 28Q60 25 68 28','',1.2,'#2c1450'):sP('M60 21L54.500 28Q60 25.500 65.500 28Z','#12060c',0.8)+sP(`M${55+dx*0.6} 58.500Q${60+dx*0.6} 61.500 ${65+dx*0.6} 58.500L${61+dx*0.6} 73Z`,'#12060c',0.9));
     } else if(art==='nixe'){
       haut=`url(#${k}h)`; aermel=haut; defs=sL(k+'h','#ffe1cf','#efb79b')+sL(k+'t','#4fe0c8','#12706f')+sL(k+'c','#ff9a7a','#c43d52');
       hinten=sP('M60 14C36 12 31 34 34 54C36 74 24 88 28 110C36 116 44 108 46 96C50 104 54 100 56 90H64C66 100 70 104 74 96C76 108 84 116 92 110C96 88 84 74 86 54C89 34 84 12 60 14Z',`url(#${k}c)`,1.5);
@@ -9503,7 +9515,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   function puppeKlein(art, dir, o){
     o=Object.assign({}, o); const seite=dir===1||dir===3; o.ruecken=dir===0; o.dx=seite?5:0;
     // Der grosse Daemon (2x2) bekommt einen laengeren Leib, die Loewenmaehne einen kleineren Kopf – sonst bliebe vom Koerper nichts uebrig
-    const lang=art==='disco'||art==='tolle'||art==='teufel', maehne=art==='heldin', t=stTeile(art, o.gesicht||'neutral', o);
+    const lang=art==='tolle', maehne=art==='heldin', t=stTeile(art, o.gesicht||'neutral', o);
     const leib=lang?'translate(50 46) scale(0.62 0.4) translate(-60 -66)':'translate(50 '+(maehne?52:54)+') scale(0.66 0.35) translate(-60 -66)', kopf=lang?'translate(50 49) scale(0.82) translate(-60 -62)':maehne?'translate(50 56) scale(0.96) translate(-60 -62)':'translate(50 57) scale(1.1) translate(-60 -62)';
     const haar=art!=='ritter' && t.hinten, inn=`<g transform="${leib}">${t.schweif}${haar?'':t.hinten}</g>${haar&&!o.ruecken?`<g transform="${kopf}">${t.hinten}</g>`:''}<g transform="${leib}">${stArm('r',t.aermel,t.haut,o.r?ST_DING[o.r]:null,t.breit)}${t.leib}${stArm('l',t.aermel,t.haut,o.l?ST_DING[o.l]:null,t.breit)}</g><g transform="${kopf}">${haar&&o.ruecken?t.hinten:''}${t.kopf}</g>`;
     return `<svg class="puppe klein" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs>${t.defs}</defs>${dir===3?`<g transform="translate(100,0) scale(-1,1)">${inn}</g>`:inn}</svg>`;
@@ -9579,7 +9591,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   function ufoSvg(kaputt, leer){
     const k='uf'+(++bildNr);
     return `<svg class="ufo-bild" viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg"><defs>${sL(k+'r','#e9eef7','#67718a')}${sL(k+'u','#8b95ab','#2f3546')}<radialGradient id="${k}g" cx="0.35" cy="0.25" r="0.9"><stop offset="0" stop-color="#e8fff6" stop-opacity="0.55"/><stop offset="1" stop-color="#57d8b0" stop-opacity="0.28"/></radialGradient></defs>`
-      +(leer?'':`<g transform="translate(64 -6) scale(0.6)">${stTeile('disco', kaputt?'wein':'schock', {}).hinten}${(t=>`<defs>${t.defs}</defs>${t.hinten}${t.kopf}`)(stTeile('disco', kaputt?'wein':'schock', {}))}</g>`)
+      +(leer?'':`<g transform="translate(70 18.500) scale(1.25)">${daemonFuerst(2,true,{gesicht:kaputt?'wein':'schock',kopf:true})}</g>`)
       +sP('M52 58Q52 4 100 4Q148 4 148 58Z',`url(#${k}g)`,2)+sP('M66 40Q70 18 88 12','',4,'#ffffff','opacity="0.8"')
       +sP('M4 66Q100 30 196 66Q170 92 100 94Q30 92 4 66Z',`url(#${k}r)`,2.4)+sP('M4 66Q100 84 196 66Q170 92 100 94Q30 92 4 66Z',`url(#${k}u)`,2)+sP('M66 92Q100 110 134 92Q100 96 66 92Z','#39404f',2)
       +[24,50,76,100,124,150,176].map((x,i)=>`<ellipse class="ufo-licht${i%2?' b':''}" cx="${x}" cy="${74+(1-Math.pow((x-100)/90,2))*5}" rx="6" ry="4.5" fill="${i%2?'#ff7ab8':'#ffe14d'}" stroke="${ST_LI}" stroke-width="1.3"/>`).join('')
@@ -9662,10 +9674,11 @@ window.addEventListener('beforeinstallprompt', function(e){
   //   ['s',id,de,en,gesicht] sprechen  ['e',de,en] erzaehlen  ['w',ms] warten  ['t',klang]  ['m',stueck]  ['fx',effekt]
   // Tippen: erst steht der Satz ganz da, dann geht es weiter. In stummen Momenten kuerzt es die Pause ab.
   const BUEHNE_B=360, BUEHNE_H=480;
-  const ST_NAME={ ritter:['Ritter','Knight','#7dd3fc',150], frau:['Die Fremde','The Stranger','#ff9db0',330], disco:['D&auml;mon','Demon','#d3b4ff',175], nixe:['Meerjungfrau','Mermaid','#7ff0dc',420], heldin:['Gloria','Gloria','#ffd98a',290], echt:['Der andere D&auml;mon','The other demon','#ffab5e',82], tolle:['Elwin','Elwin','#a9c1ff',120], klon:['Klon','Clone','#d99ac0',360] };
+  const ST_NAME={ ritter:['Ritter','Knight','#7dd3fc',150], frau:['Die Fremde','The Stranger','#ff9db0',330], disco:['D&auml;mon','Demon','#d3b4ff',175], nixe:['Meerjungfrau','Mermaid','#7ff0dc',420], heldin:['Gloria','Gloria','#ffd98a',290], echt:['Der echte D&auml;mon','The real demon','#ffab5e',82], tolle:['Elwin','Elwin','#a9c1ff',120], klon:['Klon','Clone','#d99ac0',360] };
   let buehne=null;
   function stZeichnung(art, o){
-    if(art==='echt') return puppe('teufel', Object.assign({gesicht:'boese'}, o));
+    if(art==='echt') return daemonFuerst(2, true);
+    if(art==='disco') return daemonFuerst(2, true, o);
     return puppe(art, o);
   }
   const ST_REQ={
@@ -9804,15 +9817,15 @@ window.addEventListener('beforeinstallprompt', function(e){
     ],
     // --- Nach dem Weg: Der Ritter faellt ---
     nachWeg:[
-      ['m','szene'],['k','burgweg'],['a','ritter','ritter',140,{gesicht:'schock',l:'schwert'}],['a','disco','disco',62,{gesicht:'schock'}],['a','frau','frau',300,{gesicht:'boese',blick:-1}],['w',300],['t','hieb'],['fx','blitz'],['fx','beben'],['g','frau',{x:180,ms:160}],['g','ritter',{l:null,dreh:-84,y:392,x:150,ms:420,gesicht:'schock'}],['t','fall'],['w',700],
+      ['m','szene'],['k','burgweg'],['a','ritter','ritter',160,{gesicht:'schock',l:'schwert',z:4}],['a','disco','disco',72,{gesicht:'schock'}],['a','frau','frau',300,{gesicht:'boese',blick:-1}],['w',300],['t','hieb'],['fx','blitz'],['fx','beben'],['g','frau',{x:204,ms:160}],['g','ritter',{l:null,dreh:-84,y:404,x:196,ms:420,gesicht:'schock'}],['t','fall'],['w',700],
       ['s','ritter','Aua.','Ouch.','wirr'],['s','frau','Hahaha! Der große Held! Umgefallen wie ein Kerzenständer!','Hahaha! The great hero! Toppled like a candlestick!','lacht'],['s','frau','Ich würde ja noch bleiben, aber ich habe eine Verabredung.','I would love to stay, but I have a date.','zwinker'],
       ['fx','rosen',190,310],['t','zauber'],['g','frau',{deck:0,ms:700}],['weg','frau'],['w',900],['e','Ein Wirbel aus Rosenblättern – und fort ist sie.','A whirl of rose petals – and she is gone.'],
-      ['g','disco',{x:104,ms:500,gesicht:'traurig'}],['s','disco','He. Du hättest nicht für mich kämpfen müssen. Danke.','Hey. You did not have to fight for me. Thank you.','froh'],['s','ritter','Geht schon. Nur … die Beine. Und die Arme. Und der Rest.','I am fine. Just … the legs. And the arms. And the rest.','wirr'],
-      ['s','disco','Dann trage ich dich eben. Halt dich am Afro fest!','Then I will carry you. Hold on to the afro!','entschlossen'],['g','ritter',{dreh:0,x:96,y:352,ms:500,gesicht:'schock',z:0,gr:0.86}],['g','disco',{x:112,z:3}],['w',300],['s','ritter','Das riecht nach Haarspray.','It smells of hairspray.','zu'],['g','ritter',{x:410,ms:1700,neben:1}],['g','disco',{x:424,ms:1700}]
+      ['g','disco',{x:92,ms:500,gesicht:'traurig'}],['s','disco','He. Du hättest nicht für mich kämpfen müssen. Danke.','Hey. You did not have to fight for me. Thank you.','froh'],['s','ritter','Geht schon. Nur … die Beine. Und die Arme. Und der Rest.','I am fine. Just … the legs. And the arms. And the rest.','wirr'],
+      ['s','disco','Dann trage ich dich eben. Halt dich am Afro fest!','Then I will carry you. Hold on to the afro!','entschlossen'],['g','ritter',{dreh:0,x:98,y:338,ms:500,gesicht:'schock',z:0,gr:0.86}],['g','disco',{x:112,z:3}],['w',300],['s','ritter','Das riecht nach Haarspray.','It smells of hairspray.','zu'],['g','ritter',{x:410,ms:1700,neben:1}],['g','disco',{x:424,ms:1700}]
     ],
     // --- Vor dem Tor ---
     tor:[
-      ['m','szene'],['k','tor'],['a','ritter','ritter',74,{y:362,gr:0.86,gesicht:'wirr'}],['a','disco','disco',90,{gesicht:'entschlossen'}],['w',1500],['s','disco','Das Schlosstor. Mein Liebling ist da drin, ich spüre es!','The castle gate. My darling is in there, I can feel it!','entschlossen'],
+      ['m','szene'],['k','tor'],['a','ritter','ritter',78,{y:338,gr:0.86,gesicht:'wirr'}],['a','disco','disco',90,{gesicht:'entschlossen'}],['w',1500],['s','disco','Das Schlosstor. Mein Liebling ist da drin, ich spüre es!','The castle gate. My darling is in there, I can feel it!','entschlossen'],
       ['t','kreisch'],['fx','beben'],['e','„LASS MICH LOS, DU SCHRECKSCHRAUBE!“, kreischt es hinter dem Holz.','“LET GO OF ME, YOU OLD HARRIDAN!” comes a shriek from behind the wood.'],['t','lach'],['w',800],['e','Und dann dieses Lachen.','And then that laugh.'],
       ['s','disco','Halte durch! Ich reiße das Ding aus den Angeln!','Hold on! I will tear this thing off its hinges!','wuetend'],['s','ritter','Warte. Das ist kein Tor zum Aufreißen. Das ist ein Rätsel.','Wait. This is not a gate for tearing down. It is a riddle.','entschlossen'],
       ['g','ritter',{x:286,y:400,ms:900,gr:0.94,gesicht:'neutral'}],['p','ring','schloss',180,300,150],['w',500],['s','ritter','Ringe in Ringen. Jeder dreht sich nach seiner eigenen Regel.','Rings within rings. Each one turns by its own rule.','froh'],
@@ -9822,7 +9835,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     nachTor:[
       ['m','szene'],['k','tor'],['t','riegel'],['fx','beben'],['w',600],['k','tor',{offen:1}],['a','ritter','ritter',272,{gesicht:'froh',blick:-1}],['a','disco','disco',88,{gesicht:'froh'}],['s','ritter','Klick. Bitte sehr.','Click. There you go.','froh'],
       ['k','halle'],['a','nixe','nixe',206,{gesicht:'wuetend',cls:'zappelt',z:2}],['a','frau','frau',240,{gesicht:'boese',blick:-1,z:1,al:-40}],['w',500],['s','frau','Nun zier dich nicht so. Nur ein winziger Kuss!','Do not be so coy. Just one tiny kiss!','zwinker'],['s','nixe','Eher küsse ich einen Seeigel! Lass los!','I would rather kiss a sea urchin! Let go!','wuetend'],
-      ['g','nixe',{x:188,ms:250,still:1}],['t','klopf'],['a','disco','disco',-40,{gesicht:'wuetend',z:5}],['a','ritter','ritter',-80,{gesicht:'entschlossen',l:'schwert',z:4}],['g','ritter',{x:52,ms:600,neben:1}],['g','disco',{x:112,ms:600}],['s','disco','FINGER WEG VON MEINEM LIEBLING!','HANDS OFF MY DARLING!','wuetend'],
+      ['g','nixe',{x:200,ms:250,still:1}],['g','frau',{x:262,ms:200}],['t','klopf'],['a','disco','disco',-40,{gesicht:'wuetend',z:5}],['a','ritter','ritter',-80,{gesicht:'entschlossen',l:'schwert',z:4}],['g','ritter',{x:36,ms:600,neben:1}],['g','disco',{x:100,ms:600}],['s','disco','FINGER WEG VON MEINEM LIEBLING!','HANDS OFF MY DARLING!','wuetend'],
       ['s','nixe','Du bist gekommen!','You came!','froh'],['s','ritter','Dein Liebling ist … ein Fisch?','Your darling is … a fish?','wirr'],['s','disco','Nur zur Hälfte.','Only half.','verliebt'],['s','frau','IHR schon wieder? Kann man hier nicht EINMAL ungestört sein?!','YOU again? Can one not get ONE quiet moment around here?!','wuetend'],['s','frau','Komm mit, Fischlein. Und ihr da unten: Fresst sie auf!','Come along, little fish. And you lot down there: eat them up!','boese'],
       ['g','nixe',{x:398,ms:900,neben:1,gesicht:'schock',still:1}],['g','frau',{x:430,ms:900,blick:1}],['t','lach'],['s','ritter','„Ihr da unten“? Wen meint sie mit „ihr da unten“?','“You lot down there”? Who does she mean by “you lot down there”?','schock'],['t','klavier'],['fx','beben'],['w',500],['s','disco','Frag nicht. Lauf.','Do not ask. Run.','schock']
     ],
@@ -9830,13 +9843,13 @@ window.addEventListener('beforeinstallprompt', function(e){
     nachBurg:[
       ['m','szene'],['k','halle'],['a','ritter','ritter',38,{gesicht:'entschlossen',l:'schwert',gr:0.9}],['a','disco','disco',108,{gesicht:'wuetend',gr:0.9}],['a','frau','frau',262,{gesicht:'boese',blick:-1}],['a','nixe','nixe',324,{gesicht:'traurig',blick:-1,gr:0.8,z:5}],['w',500],
       ['s','frau','Ihr seid zäh, das muss man euch lassen.','You are stubborn, I will give you that.','boese'],['s','disco','Gib sie frei, du Hexe!','Let her go, you witch!','wuetend'],['s','frau','Hexe? Hahaha! Oh, Schätzchen. Da liegst du eine ganze Gattung daneben.','Witch? Hahaha! Oh, honey. You are off by an entire species.','lacht'],
-      ['fx','dunkel'],['t','zauber'],['fx','blitz'],['fx','beben'],['g','frau',{gr:1.12,ms:300}],['weg','frau'],['g','nixe',{y:416,x:330,ms:200}],['a','echt','echt',236,{gr:0.9,blick:-1,r:'dreizack',gesicht:'lacht',z:3}],['t','daemon'],['w',800],['fx','hell'],['g','disco',{gesicht:'schock'}],['g','ritter',{gesicht:'schock'}],
-      ['s','ritter','ZWEI Dämonen?!','TWO demons?!','schock'],['g','disco',{x:132,ms:400}],['w',500],['e','Dieselben Hörner. Dieselben Augen. Derselbe Schweif. Nur der Afro und die Pailletten fehlen.','The same horns. The same eyes. The same tail. Only the afro and the sequins are missing.'],
+      ['fx','dunkel'],['t','zauber'],['fx','blitz'],['fx','beben'],['g','frau',{gr:1.12,ms:300}],['weg','frau'],['g','nixe',{y:416,x:330,ms:200}],['a','echt','echt',244,{gr:0.8,blick:-1,z:3}],['t','daemon'],['w',800],['fx','hell'],['g','disco',{gesicht:'schock'}],['g','ritter',{gesicht:'schock'}],
+      ['s','ritter','ZWEI Dämonen?!','TWO demons?!','schock'],['g','disco',{x:132,ms:400}],['w',500],['e','Dasselbe Gesicht. Dieselben Hörner. Dieselben Schwingen. Nur in Orange – und ohne Afro und Pailletten.','The same face. The same horns. The same wings. Only in orange – and without the afro and the sequins.'],
       ['s','ritter','Ihr seht ja genau gleich aus!','You two look exactly the same!','wirr'],['s','disco','Also BITTE. Ich habe Stil.','EXCUSE me. I have style.','wuetend'],
-      ['s','echt','Das ist MEIN Gesicht! Ich habe es dir angehext. Seitdem jagt jeder Held den falschen Dämon – und ich habe meine Ruhe.','That is MY face! I put it on you with a curse. Ever since, every hero has been chasing the wrong demon – and I get my peace and quiet.','boese'],
-      ['s','ritter','(Und ich Esel jage den falschen Dämon quer durch den Wald.)','(And I, like a fool, chased the wrong demon right through the forest.)','zu'],['s','echt','Nur gegen diese Frisur kam mein Fluch nicht an.','My curse just could not beat that hairdo.','wuetend'],['s','disco','Niemand kommt gegen diese Frisur an.','Nobody beats this hairdo.','zwinker'],
-      ['s','echt','Genug! Ein Dämon reicht. Her mit meinem Gesicht!','Enough! One demon will do. Give me back my face!','wuetend'],['t','zauber'],['fx','sterne',132,300],['fx','blitz'],['w',300],['weg','disco'],['a','heldin','heldin',132,{gesicht:'zu',gr:0.9}],['w',1000],
-      ['e','Hörner, Schweif und Krallen fallen ab. Der Afro bleibt. Die Pailletten auch.','Horns, tail and claws fall away. The afro stays. So do the sequins.'],['s','heldin','Viel besser. Gestatten: Gloria.','Much better. Allow me: Gloria.','zwinker'],['s','ritter','Angenehm. Äh … Ritter.','A pleasure. Er … Knight.','wirr'],
+      ['s','echt','Das ist ja auch MEINE Gestalt! Ich habe sie dir angehext. Seitdem jagt jeder Held den falschen Dämon – und ich habe meine Ruhe.','Because that is MY shape! I put it on you with a curse. Ever since, every hero has been chasing the wrong demon – and I get my peace and quiet.','boese'],
+      ['s','ritter','(Und ich Esel jage den falschen Dämon quer durch den Wald.)','(And I, like a fool, chased the wrong demon right through the forest.)','zu'],['s','echt','Nur gegen das Lila und diese Frisur kam mein Fluch nicht an.','My curse just could not beat the purple and that hairdo.','wuetend'],['s','disco','Niemand kommt gegen diese Frisur an.','Nobody beats this hairdo.','zwinker'],
+      ['s','echt','Genug! Ein Dämon reicht. Her mit meiner Gestalt!','Enough! One demon will do. Give me back my shape!','wuetend'],['t','zauber'],['fx','sterne',132,300],['fx','blitz'],['w',300],['weg','disco'],['a','heldin','heldin',122,{gesicht:'zu',gr:0.9,z:4}],['w',1000],
+      ['e','Schwingen, Pranken und Fratze sind verschwunden. Das Lila bleibt. Der Afro auch.','Wings, claws and grimace are gone. The purple stays. So does the afro.'],['s','heldin','Viel besser. Gestatten: Gloria.','Much better. Allow me: Gloria.','zwinker'],['s','ritter','Angenehm. Äh … Ritter.','A pleasure. Er … Knight.','wirr'],
       ['s','nixe','Zeig’s ihm, Liebling!','Show him, darling!','froh'],['w',400],['p','fr','frage',38,190,34,{cls:'schwebt'}],['s','ritter','(Oben. Unten. Links. Rechts. Nichts davon stimmt noch.)','(Up. Down. Left. Right. None of it is true any more.)','wirr'],
       ['s','echt','Ihr wart so widerlich glücklich! Immer nur ihr zwei! Und wer tanzt mit MIR?','You were so disgustingly happy! Always just the two of you! And who dances with ME?','wuetend'],['s','heldin','Du hättest einfach fragen können.','You could simply have asked.','traurig'],['s','echt','… Dafür ist es jetzt zu spät!','… It is too late for that now!','boese'],
       ['s','heldin','Ritter, dein Schwert. Den hier übernehme ich.','Knight, your sword. This one is mine.','wuetend'],['g','ritter',{l:null}],['g','heldin',{r:'schwert',ar:-30}],['t','hieb'],['g','heldin',{x:172,ms:260}],['fx','blitz'],['w',300]
@@ -9846,7 +9859,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       ['m','menu'],['k','halle'],['p','rauch','knall',262,370,150,{cls:'platzt'}],['t','daemonAus'],['a','heldin','heldin',96,{gesicht:'schock',r:'schwert'}],['a','nixe','nixe',258,{gesicht:'traurig',blick:-1}],['w',900],['weg','rauch'],['e','Der Dämon zerplatzt wie eine Seifenblase. Übrig bleibt eine welke Rose.','The demon pops like a soap bubble. All that is left is a wilted rose.'],
       ['g','heldin',{r:null}],['s','heldin','Schatz!','Darling!','froh'],['g','heldin',{x:206,ms:700}],['g','heldin',{ar:-55,gesicht:'zu'}],['g','nixe',{gesicht:'verliebt',x:246,still:1,ms:200}],['fx','herzen',226,240],['t','kuss'],['w',900],['t','zauber'],['fx','sterne',250,310],['w',700],['fx','blitz'],['weg','nixe'],['a','tolle','tolle',250,{gesicht:'verliebt',blick:-1}],['w',900],
       ['e','Langsam verwandelt sich die Meerjungfrau zurück – in einen sehr gut frisierten Dämon.','Slowly the mermaid turns back – into a demon with truly excellent hair.'],['s','tolle','Uh-huh. Beine! Ich habe wieder Beine!','Uh-huh. Legs! I have got legs again!','lacht'],['g','tolle',{cls:'tanzt'}],['a','ritter','ritter',42,{gesicht:'wirr'}],['w',700],
-      ['s','ritter','Moment. Die Meerjungfrau ist … dein MANN?','Hang on. The mermaid is … your HUSBAND?','schock'],['s','heldin','Natürlich. Was dachtest du denn?','Of course. What did you think?','froh'],['s','ritter','Und dein Mann ist … ein Dämon.','And your husband is … a demon.','wirr'],['s','heldin','Aber ein ganz lieber.','But a very sweet one.','verliebt'],['s','tolle','Hab tausend Dank, Blechfreund. Ohne dich säße ich noch immer im Aquarium.','Thank you, thank you very much, my tin friend. Without you I would still be in the aquarium.','froh'],['s','heldin','Danke, Ritter. Für alles. Auch für die Pailletten.','Thank you, knight. For everything. Even the sequins.','froh'],
+      ['s','ritter','Moment. Die Meerjungfrau ist … dein MANN?','Hang on. The mermaid is … your HUSBAND?','schock'],['s','heldin','Natürlich. Was dachtest du denn?','Of course. What did you think?','froh'],['s','ritter','Und ihr seid … beide Dämonen.','And you are … both demons.','wirr'],['s','heldin','Aber ganz liebe.','But very sweet ones.','verliebt'],['s','tolle','Hab tausend Dank, Blechfreund. Ohne dich säße ich noch immer im Aquarium.','Thank you, thank you very much, my tin friend. Without you I would still be in the aquarium.','froh'],['s','heldin','Danke, Ritter. Für alles. Auch für die Pailletten.','Thank you, knight. For everything. Even the sequins.','froh'],
       ['w',500],['s','ritter','…','…','wirr'],['s','ritter','Ich gehe jetzt nach Hause.','I am going home now.','zu'],['g','ritter',{x:-60,ms:1400,blick:-1}],['w',300],
       ['k','haus'],['a','ritter','ritter',400,{gr:0.72,gesicht:'wirr',blick:-1}],['g','ritter',{x:104,ms:2000}],['w',300],['k','stube'],['fx','dunkel'],['p','bett','bett',214,408,170],['w',900],['s','ritter','Es war alles nur ein Traum. Es war alles nur ein Traum. Es war …','It was all just a dream. It was all just a dream. It was …'],['p','zzz','zzz',176,330,40,{cls:'schwebt'}],['w',1100],
       ['t','klopf'],['fx','beben'],['w',900],['e','Klopf. Klopf. Klopf.','Knock. Knock. Knock.'],['s','ritter','NEIN.','NO.'],['fx','blitz'],['w',400],['e','Ende.','The End.']
@@ -10134,7 +10147,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     // ---- Spielfiguren ----
     ritter:{ bild:e=>ritterSvg(e.dir) },
     heldin:{ bild:e=>puppeKlein('heldin',e.dir,{gesicht:'entschlossen',l:'schwert'}) },
-    last:{ g:2, bild:e=>{ const r=`<div class="hu-r">${ritterSvg(e.dir)}</div>`, d=`<div class="hu-d">${puppeKlein('disco',e.dir,{gesicht:'entschlossen'})}</div>`; return `<div class="hucke d${e.dir}">${e.dir===0?d+r:r+d}</div>`; } },
+    last:{ g:2, bild:e=>{ const r=`<div class="hu-r">${ritterSvg(e.dir)}</div>`, d=`<div class="hu-d">${daemonFuerst(e.dir,true,{gesicht:'entschlossen'})}</div>`; return `<div class="hucke d${e.dir}">${e.dir===0?d+r:r+d}</div>`; } },
     // ---- Wald ----
     wolf:{ gegner:true, beruehrt:true, bild:e=>wolfSvg(e.blick||1), starr:true, takt:e=>{ const n=sfAbst(e,S.sp), x=e.x; if(n<=5) sfNaeher(e,420); else sfSchritt(e,sfWuerfel(4),420); if(e.x!==x){ e.leib.style.transform=(e.x>x)===((e.blick||1)>0)?'':'scaleX(-1)'; } return n<=5?1000:1500; } },
     fledermaus:{ gegner:true, beruehrt:true, fliegt:true, starr:true, klang:'fiep', bild:()=>ST_BILD.fledermaus(), neu:e=>{ e.dx=S.z()<0.5?1:-1; e.dy=S.z()<0.5?1:-1; },
@@ -10171,7 +10184,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     ruestung:{ gegner:true, fest:true, klang:'klirr', bild:e=>ST_BILD.ruestung(e.art_), abwehr:e=>!e.art_&&sfRichtung(e,S.sp)===e.dir, neu:e=>{ e.dir=2; }, takt:e=>{ if(e.art_) return 300; const d=sfSicht(e,6), r=sfRichtung(e,S.sp); if(d!=null){ if(!e.holt){ e.holt=true; e.dir=d; sfKlasse(e,'dreh1',d===1); sfKlasse(e,'dreh3',d===3); sfRuck(e,'holtaus',520); return 540; } e.holt=false; e.art_='ohne'; sfMalen(e); sfx('hieb'); const v=VECS[e.dir]; sfSchuss(e.x,e.y,v[0],v[1],{bild:ST_BILD.helmkopf(),e,cls:'kopf',takt:170,weit:5,weg:5,zurueck:true,grund:'kopf',fertig:()=>{ if(!e.tot&&S){ e.art_=null; sfMalen(e); e.t=S.t+1300*S.f; } }}); return 9000; }
       e.holt=false; if(sfAbst(e,S.sp)<=6) sfNaeher(e,340); e.dir=r; return 950; } },
     // ---- Der Daemon als Begleiter: steigt ueber alles hinweg, haut kraeftig – und nicht immer nur die Richtigen ----
-    freund:{ g:2, leben:3, cls:'freund', immer:true, eigen:true, neu:e=>{ e.schutz=S.t+2800; e.herzen=el('div','sf-fherz'); e.el.appendChild(e.herzen); sfFreundHerzen(e); }, bild:e=>puppeKlein('disco',e.dir,{gesicht:e.art_||'entschlossen'}), takt:e=>{
+    freund:{ g:2, leben:3, cls:'freund', immer:true, eigen:true, neu:e=>{ e.schutz=S.t+2800; e.herzen=el('div','sf-fherz'); e.el.appendChild(e.herzen); sfFreundHerzen(e); }, bild:e=>daemonFuerst(e.dir,true,{gesicht:e.art_||'entschlossen'}), takt:e=>{
       if(e.liegt) return 300; const p=S.sp; if(sfAbst(e,p)>7){ e.x=clamp(p.x-1,0,S.cols-2); e.y=Math.min(S.rows-2,p.y+2); sfStellen(e,500); return 600; }
       if(S.t>(e.pause||0)){ const opfer=S.wesen.filter(q=>!q.tot&&!q.weg&&q.def.gegner&&sfAbst(e,q)<=1); if(opfer.length){ const o=sfWahl(opfer); e.dir=sfRichtung(e,o); sfMalen(e); const l=sfVorne(e,4,1); if(sfIn(l,o)){ sfSag(e,SF_GEFAEHRTE_RUF(),1100); sfRuck(e,'holtaus',980); sfWarnen(l,1000/S.f,{e,freund:true,klang:'hieb',durch:true,fn:()=>sfRuck(e,'schnappt',260)}); e.pause=S.t+S.L.pause; return 1250; } } }
       // Lieblingsplatz: schraeg hinter dem Spieler – oder neben dem naechsten Gegner
@@ -10179,7 +10192,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       const waag=Math.abs(dx)>Math.abs(dy), hin={x:e.x+(waag?Math.sign(dx):0),y:e.y+(waag?0:Math.sign(dy)),g:2}; if(S.wesen.some(q=>!q.tot&&!q.weg&&q.def.beruehrt&&sfAuf(q,hin))) return 350;
       e.x+=waag?Math.sign(dx):0; e.y+=waag?0:Math.sign(dy); e.dir=waag?(dx>0?1:3):(dy>0?2:0); sfMalen(e); sfStellen(e,330); return 400; } },
     // ---- Endgegner im Wald ----
-    disco:{ g:2, leben:3, gegner:true, fest:true, immer:true, klang:'daemonAus', fall:1500, name:()=>T('D&auml;mon','Demon'), bild:e=>puppeKlein('disco',e.dir,{gesicht:e.art_||'wuetend',l:'mikro'}), neu:e=>{ e.max=e.leben; S.boss=e; e.kugel=0; e.fieber=0; }, takt:e=>{
+    disco:{ g:2, leben:3, gegner:true, fest:true, immer:true, klang:'daemonAus', fall:1500, name:()=>T('D&auml;mon','Demon'), bild:e=>daemonFuerst(e.dir,true,{gesicht:e.art_||'wuetend',l:'mikro'}), neu:e=>{ e.max=e.leben; S.boss=e; e.kugel=0; e.fieber=0; }, takt:e=>{
       if(!S.kampf) return 200; const p=S.sp, A=S.L.arena; e.art_=null;
       if(e.fieber>0){ const l=[], q=e.fieber%2; for(let y=0;y<A;y++) for(let x=0;x<S.cols;x++) if((x+y)%2===q) l.push([x,y]); sfWarnen(l,1000,{e,klang:'feuer',grund:'fieber',cls:'disco'+q}); e.fieber--; return 1120; }
       const d=sfRichtung(e,p), vorn=sfVorne(Object.assign({},e,{dir:d}),4,1); if(sfIn(vorn,p)){ e.dir=d; sfMalen(e); sfRuck(e,'holtaus',860); sfx('holt'); sfWarnen(vorn,875,{e,klang:'hieb',grund:'daemon',fn:()=>sfRuck(e,'schnappt',260)}); return 875+1200; }
@@ -10191,7 +10204,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     // ---- Der wahre Daemon ----
     nixe:{ fest:true, immer:true, bild:e=>puppeKlein('nixe',2,{gesicht:e.art_||'schock'}), starr:true, neu:e=>{ e.sinn=1; e.seit=0; }, takt:e=>{ if(!S.kampf||S.ende) return 300; if(!e.falsch && S.maskenball && !(e.ruf>S.t)){ e.ruf=S.t+2300*S.f; sfSag(e,T('Blubb! Hier!','Blub! Here!'),900); } return sfNixeRennt(e); },
       schild:e=>{ if(e.falsch){ sfTreffer(e.herr,'spieler'); return; } sfx('kreisch'); S.leben=0; sfVerloren(T('Du hast die Meerjungfrau getroffen! Sie rennt um ihn herum – schlag zu, wenn sie gerade vorbei ist.','You hit the mermaid! She keeps running around him – strike when she has just passed.')); } },
-    echt:{ g:2, leben:3, gegner:true, fest:true, immer:true, klang:'daemonAus', fall:1500, cls:'echt', name:()=>T('D&auml;mon','Demon'), bild:e=>puppeKlein('teufel',e.dir,{gesicht:e.art_||'boese',r:'dreizack'}),
+    echt:{ g:2, leben:3, gegner:true, fest:true, immer:true, klang:'daemonAus', fall:1500, cls:'echt', name:()=>T('D&auml;mon','Demon'), bild:e=>daemonFuerst(e.dir,true),
       neu:e=>{ e.max=e.leben; if(!e.falsch) S.boss=e; e.seite=2; e.art0=0; e.nixe=sfNeu('nixe',e.x,e.y+2,{herr:e,falsch:!!e.falsch}); sfNixeNach(e,0); },
       // Deckung: er pariert alles und schlaegt zurueck – ausser ihm ist schwindlig oder er hat gerade selbst angegriffen
       abwehr:(e,von)=>{ if(e.taumel>S.t||e.offen>S.t) return false; if(von==='spieler'){ sfWort(e.x+0.5,e.y,T('Pariert!','Parried!'),'schmerz'); if(!e.sturm&&!S.warn.some(w=>w.e===e)){ sfRuck(e,'holtaus',560); sfWarnen(sfKranz(e),600,{e,klang:'hieb',grund:'daemon',fn:()=>sfOffen(e,900)}); e.t=S.t+1250*S.f; } } return true; },
