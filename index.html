@@ -3673,7 +3673,10 @@ window.addEventListener('beforeinstallprompt', function(e){
   const KULISSE={}, GEBACKEN={};
   function svgUrl(key){ return GEBACKEN[key] ? GEBACKEN[key].src : KULISSE[key] || (KULISSE[key]='data:image/svg+xml,'+encodeURIComponent(MALEREI[key]())); }
   function kulissenBacken(){
-    const offen=Object.keys(MALEREI).filter(k=>!GEBACKEN[k]), key=offen[0]; if(!key) return;
+    const offen=Object.keys(MALEREI).filter(k=>!GEBACKEN[k]); if(!offen.length) return;
+    // Nur im Menue: waehrend einer Partie waere jedes Bild ein Ruckler. Das gewaehlte Thema kommt zuerst dran.
+    if(!document.body.classList.contains('menue-bg')){ setTimeout(kulissenBacken, 1000); return; }
+    const wahl=document.querySelector('#diff-grid .diff-card.active'), key=wahl && offen.includes(wahl.dataset.kulisse) ? wahl.dataset.kulisse : offen[0];
     const bild=new Image();
     bild.onload=()=>{ try{
       const c=document.createElement('canvas'); c.width=1200; c.height=900; c.getContext('2d').drawImage(bild,0,0,1200,900);
@@ -3718,7 +3721,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Laufende Versionsnummer: major.minor. Major = großer Umbau, minor = jedes Update.
   // Bei jedem veröffentlichten Update die minor-Zahl um 1 erhöhen (siehe CLAUDE.md).
-  const APP_VERSION = "1.81";
+  const APP_VERSION = "2.0";
   (function(){ const v=$('app-version'); if(v) v.textContent = 'Version ' + APP_VERSION; })();
 
   // ===================== WILLKOMMEN =====================
