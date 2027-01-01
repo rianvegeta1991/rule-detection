@@ -501,16 +501,16 @@ window.addEventListener('beforeinstallprompt', function(e){
   .zfleck.z2{background:radial-gradient(ellipse 34% 11% at 32% 30%, #f0fbff 0 86%, transparent), radial-gradient(ellipse 34% 11% at 68% 66%, #bfe6fa 0 86%, transparent), linear-gradient(#3b82bd,#235c98);}
   .zfleck.z3{background:linear-gradient(#34343f,#34343f) 0 48%/100% 11% no-repeat, linear-gradient(#34343f,#34343f) 40% 0/11% 48% no-repeat, linear-gradient(#34343f,#34343f) 68% 100%/11% 48% no-repeat, #a3a7b8;}
   /* Dunkler Saum: Gold auf Sand waere sonst kaum zu sehen */
-  .board-grid .cell .coin:not(.genommen){outline:1.5px solid #2a1710; outline-offset:0;}
+  .board-grid .cell .coin:not(.genommen){outline:1.5px solid #2a1710; outline-offset:0;} .klein .cell .coin:not(.genommen){outline:none; border-color:#b07a22;}
   /* Kleine Einblendung am Fundort: +1, +3, +5 */
   .fund{position:absolute; z-index:5; pointer-events:none; transform:translate(-50%,-50%); font-weight:800; font-size:1.05rem;
     color:#fef08a; text-shadow:0 1px 3px #000, 0 0 8px rgba(0,0,0,0.9); animation:fundHoch 0.85s cubic-bezier(.2,.7,.3,1) forwards;}
   .fund::before{content:''; position:absolute; left:50%; top:50%; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; z-index:-1;
     border:2.5px solid rgba(255,244,190,0.95); box-shadow:0 0 10px rgba(255,214,110,0.8), inset 0 0 8px rgba(255,214,110,0.6); animation:fundRing 0.5s ease-out forwards;}
   /* Funkeln: acht Lichtpunkte in einem Zug, die nach aussen springen */
-  .fund::after{content:''; position:absolute; left:50%; top:50%; width:5px; height:5px; margin:-2.5px 0 0 -2.5px; border-radius:50%; z-index:-1; animation:fundFunken 0.6s cubic-bezier(.15,.7,.3,1) forwards;
+  .fund::after{content:''; position:absolute; left:50%; top:50%; width:4px; height:4px; margin:-2px 0 0 -2px; border-radius:50%; z-index:-1; animation:fundFunken 0.6s cubic-bezier(.15,.7,.3,1) forwards;
     box-shadow:0 -17px 0 0 #fff7d0, 12px -12px 0 -1px #ffd75e, 17px 0 0 0 #fff7d0, 12px 12px 0 -1px #ffd75e, 0 17px 0 0 #fff7d0, -12px 12px 0 -1px #ffd75e, -17px 0 0 0 #fff7d0, -12px -12px 0 -1px #ffd75e;}
-  @keyframes fundFunken{ 0%{transform:scale(0.3) rotate(0deg); opacity:1;} 60%{opacity:1;} 100%{transform:scale(1.9) rotate(38deg); opacity:0;} }
+  @keyframes fundFunken{ 0%{transform:scale(0.3) rotate(0deg); opacity:1;} 60%{opacity:1;} 100%{transform:scale(1.55) rotate(38deg); opacity:0;} }
   .fund.schmerz::after{display:none;}
   @keyframes fundHoch{ 0%{opacity:0; transform:translate(-50%,-30%) scale(0.6);} 20%{opacity:1; transform:translate(-50%,-75%) scale(1.15);} 100%{opacity:0; transform:translate(-50%,-190%) scale(1);} }
   @keyframes fundRing{ from{transform:scale(0.3); opacity:1;} to{transform:scale(1.5); opacity:0;} }
@@ -838,11 +838,11 @@ window.addEventListener('beforeinstallprompt', function(e){
     background:radial-gradient(circle at 36% 30%, #fff3bf 0 8%, #ffd863 30%, #efb135 46%, rgba(239,177,53,0) 48%);
   }
   .cell .coin::after, .race-cell .coin::after, .race-objs .fo .coin::after{
-    content:''; position:absolute; top:-40%; bottom:-40%; left:-60%; width:55%;
+    content:''; position:absolute; top:-40%; bottom:-40%; left:-60%; width:40%;
     background:linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.9) 45%, rgba(255,255,255,0.95) 55%, rgba(255,255,255,0) 100%);
     transform:translateX(0) skewX(-18deg); animation:coinShine 2.4s ease-in-out infinite;
   }
-  @keyframes coinShine{ 0%{transform:translateX(0) skewX(-18deg);} 45%,100%{transform:translateX(320%) skewX(-18deg);} }
+  @keyframes coinShine{ 0%{transform:translateX(0) skewX(-18deg);} 45%,100%{transform:translateX(440%) skewX(-18deg);} }
   /* leicht versetzt, damit nicht alle Muenzen im Gleichtakt blitzen */
   .cell:nth-child(3n) .coin::after, .race-cell:nth-child(3n) .coin::after{animation-delay:0.8s;}
   .cell:nth-child(3n+1) .coin::after, .race-cell:nth-child(3n+1) .coin::after{animation-delay:1.6s;}
@@ -891,10 +891,10 @@ window.addEventListener('beforeinstallprompt', function(e){
   .boom::after{content:''; position:absolute; inset:10%; border-radius:50%; border:3px solid rgba(255,240,186,0.95); animation:boomRing 0.5s ease-out forwards;}
   /* Rauch: eine Traube dunkler Ballen, die aufquillt und verweht */
   .boom::before{content:''; position:absolute; inset:4%; border-radius:50%; animation:boomRauch 0.62s ease-out forwards;
-    background:radial-gradient(circle at 30% 34%, rgba(74,62,92,0.85) 0 17%, rgba(74,62,92,0) 27%), radial-gradient(circle at 70% 30%, rgba(92,78,108,0.85) 0 15%, rgba(92,78,108,0) 26%), radial-gradient(circle at 74% 68%, rgba(64,52,82,0.85) 0 17%, rgba(64,52,82,0) 28%), radial-gradient(circle at 32% 72%, rgba(92,78,108,0.85) 0 14%, rgba(92,78,108,0) 25%);}
-  @keyframes boomCore{0%{transform:scale(0.25); opacity:0.3;} 22%{opacity:1;} 100%{transform:scale(1.7); opacity:0;}}
+    background:radial-gradient(circle at 30% 34%, rgba(74,62,92,0.85) 0 9%, rgba(74,62,92,0) 17%), radial-gradient(circle at 70% 30%, rgba(92,78,108,0.85) 0 8%, rgba(92,78,108,0) 16%), radial-gradient(circle at 74% 68%, rgba(64,52,82,0.85) 0 9%, rgba(64,52,82,0) 18%), radial-gradient(circle at 32% 72%, rgba(92,78,108,0.85) 0 7%, rgba(92,78,108,0) 15%);}
+  @keyframes boomCore{0%{transform:scale(0.25); opacity:0.3;} 18%{opacity:1;} 52%{opacity:0.95;} 100%{transform:scale(1.7); opacity:0;}}
   @keyframes boomRing{0%{transform:scale(0.3); opacity:0.9;} 100%{transform:scale(2.1); opacity:0;}}
-  @keyframes boomRauch{0%{transform:scale(0.5) rotate(0deg); opacity:0;} 30%{opacity:1;} 100%{transform:scale(1.5) rotate(24deg); opacity:0;}}
+  @keyframes boomRauch{0%,42%{transform:scale(0.9) rotate(0deg); opacity:0;} 66%{opacity:1;} 100%{transform:scale(1.5) rotate(24deg); opacity:0;}}
   @keyframes pulse{from{opacity:0.6;} to{opacity:1;}}
   .board-bg{position:absolute; inset:0; border-radius:10px; background-size:cover; background-position:center;}
   .band-labels{position:absolute; inset:0; pointer-events:none;}
@@ -1090,8 +1090,8 @@ window.addEventListener('beforeinstallprompt', function(e){
      darin liegt die gemalte Taste (.pad-taste, layoutPadFrame): runde Form mit Kante, sie sinkt beim Druecken ein. */
   .pad-frame{position:relative; width:100%; flex:1 1 auto; min-height:210px; touch-action:manipulation; -webkit-tap-highlight-color:transparent; overflow:hidden;
     border-radius:24px; background-size:cover; background-position:center 42%; background-repeat:no-repeat; --pad-rgb:var(--accent-rgb,148,163,184);}
-  .pad-frame::before{content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 50%, rgba(14,9,32,0.5), rgba(14,9,32,0.62)); pointer-events:none;}
-  .mp-pad.p1{--pad-rgb:56,189,248;} .mp-pad.p2{--pad-rgb:244,114,182;}
+  .pad-frame::before{content:''; position:absolute; inset:0; background:rgba(14,9,32,0.5); pointer-events:none;}
+  .mp-pad.p1{--pad-rgb:56,189,248;} .mp-pad.p2{--pad-rgb:251,146,60;} body[data-theme="space"] .pad-frame:not(.p1):not(.p2){--pad-rgb:124,112,240;}   /* Gold auf Gold waere matschig */
   .pad-lines{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3;}
   .pad-zone{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:2; cursor:pointer; -webkit-tap-highlight-color:transparent;}
   .pad-taste{position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none;}
@@ -1129,6 +1129,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   .schlag-ic{display:none; width:44px; height:44px;} .schlag-ic svg{width:100%; height:100%; display:block;}
   .pad-frame.kampf .pad-mitte{pointer-events:auto; cursor:pointer; flex-direction:column; gap:2px; width:min(36%,136px); height:min(40%,112px);
     touch-action:manipulation; border:2.5px solid #7d7a94; color:#8f8da8; transition:color .12s, transform .1s cubic-bezier(.3,1.6,.5,1);}
+  .pad-frame.kampf .pad-mitte::after{content:''; position:absolute; inset:-2.5px;}      /* runde Nabe, aber die Trefferflaeche bleibt das volle Rechteck */
   .pad-frame.kampf .schlag-ic{display:block;} .pad-frame.kampf .pad-stay-dot{display:none;}
   .pad-frame.kampf .pad-spur .pf{width:13px; height:13px;} .pad-frame.kampf .pad-spur .zw, .pad-frame.kampf .pad-spur .ok{font-size:0.72rem;}
   .pad-frame.kampf .pad-mitte:active{transform:translate(-50%,-50%) translateY(3px) scale(0.95);}
@@ -3653,7 +3654,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Abgezaehlt wird ueber feine Fugen und ein ganz leises Schachbrett.
   // Helligkeit der Zonen (Grauwert): Wiese ~75, Wasser ~105, Pflaster ~135, Sand ~170 – plus vier verschiedene Muster.
   // Eigener Zufall: der Spielzufall ist online aus einem Seed und darf hier nicht verbraucht werden.
-  const BODEN_STAPEL=[2,0,3,1], BODEN_TON=['#cfa75f','#39662f','#2f70ad','#83879a'];
+  const BODEN_STAPEL=[2,0,3,1], BODEN_TON=['#cfa75f','#39662f','#3a82bf','#83879a'];
   // Schmuck je Thema: Blueten (Blatt, Mitte), Streugut und ein Farbhauch ueber allem
   const BODEN_ART={
     garden:{ bluete:[['#fff8ee','#f4bd3d'],['#ff8f7d','#5b1a1c'],['#cfa6ff','#fff0b0'],['#ffd75e','#a8591a']], dichte:1, streu:'muschel', hauch:null },
@@ -3683,7 +3684,7 @@ window.addEventListener('beforeinstallprompt', function(e){
           for(let s=0;s<=l;s+=6){ const x=(von+s)%S, y=y0+o+Math.sin(x/S*2*pi*q+p)*a+Math.sin(s/l*pi)*2; if(!s||x<6) g.moveTo(x,y); else g.lineTo(x,y); } g.stroke(); }); }
       [['rgba(112,72,24,0.5)',420,0.75],['rgba(255,244,212,0.75)',420,0.7]].forEach(([f,m,b])=>{ g.fillStyle=f; g.beginPath(); for(let i=0;i<m;i++){ const x=r(1,S-1),y=r(1,S-1),q=b*r(0.6,1.4); g.moveTo(x+q,y); g.arc(x,y,q,0,2*pi); } g.fill(); });
     } else if(z===2){                                      // Wasser: Lichtnetz in der Tiefe, darauf geschwungene Wellenkaemme
-      wolke(14,'rgba(12,44,98,0.5',24,54); wolke(12,'rgba(74,160,208,0.42',20,44);
+      wolke(14,'rgba(18,62,122,0.42',24,54); wolke(12,'rgba(74,160,208,0.42',20,44);
       const welle=(x,y,b,h)=>{ g.moveTo(x-b,y); g.quadraticCurveTo(x-b*0.5,y-h*2.1,x,y-h*0.2); g.quadraticCurveTo(x+b*0.5,y+h*1.5,x+b,y-h*0.5); g.quadraticCurveTo(x+b*0.5,y+h*2.3,x,y+h*0.55); g.quadraticCurveTo(x-b*0.5,y-h*1.1,x-b,y); };
       [['rgba(10,42,92,0.42)',58,2.2],['rgba(120,196,232,0.5)',52,0],['rgba(236,250,255,0.85)',40,0]].forEach(([f,m,o],j)=>{ g.fillStyle=f; g.beginPath();
         for(let i=0;i<m;i++){ const b=r(6,11)*(j===2?0.72:1), h=r(1.3,2.1); rund(r(0,S),r(0,S)+o,14,(x,y)=>welle(x,y,b,h)); } g.fill(); });
@@ -3807,7 +3808,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       if(z===2 && fein){                                   // Tiefe: je weiter vom Ufer, desto dunkler
         const weit=new Int16Array(cols*rows).fill(99), Q=[]; for(let i=0;i<zone.length;i++) if(zone[i]!==2){ weit[i]=0; Q.push(i); }
         for(let p=0;p<Q.length;p++){ const i=Q[p], x=i%cols, y=(i-x)/cols; [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{ const j=(y+b)*cols+x+a; if(drin(x+a,y+b)&&weit[j]>weit[i]+1){ weit[j]=weit[i]+1; Q.push(j); } }); }
-        hauch(cols+2,rows+2,(x,y)=>{ const d=weit[clamp(y-1,0,rows-1)*cols+clamp(x-1,0,cols-1)]; return [9,32,84,d<2?0:Math.min(74,(d-1)*26)]; });
+        hauch(cols+2,rows+2,(x,y)=>{ const d=weit[clamp(y-1,0,rows-1)*cols+clamp(x-1,0,cols-1)]; return [12,42,104,d<2?0:Math.min(60,(d-1)*22)]; });
       }
     });
     if(fein){
@@ -3831,9 +3832,10 @@ window.addEventListener('beforeinstallprompt', function(e){
       if(A.hauch){ g.save(); g.globalCompositeOperation='multiply'; g.fillStyle=A.hauch; g.fillRect(0,0,W,H); g.restore(); }
     }
     // Zum Abzaehlen: leises Schachbrett und feine, weiche Fugen mit Lichtkante
-    const hell=new Path2D(), fuge=new Path2D(), e=Math.min(7,cell*0.2);
-    for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){ const X=null0+x*schritt, Y=null0+y*schritt; if((x+y)%2) hell.rect(X,Y,schritt,schritt); fuge.roundRect(X+0.7,Y+0.7,schritt-1.4,schritt-1.4,e); }
-    g.fillStyle='rgba(255,244,214,0.075)'; g.fill(hell);
+    const hell=new Path2D(), fuge=new Path2D(), dicht=new Path2D(), hell2=new Path2D(), e=Math.min(7,cell*0.2);
+    for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){ const X=null0+x*schritt, Y=null0+y*schritt; const voll=zone[y*cols+x]%2; if((x+y)%2) (zone[y*cols+x]===3?hell2:hell).rect(X,Y,schritt,schritt); [fuge, voll?dicht:null].forEach(p=>p&&p.roundRect(X+0.7,Y+0.7,schritt-1.4,schritt-1.4,e)); }
+    g.fillStyle='rgba(255,244,214,0.08)'; g.fill(hell); g.fillStyle='rgba(255,244,214,0.13)'; g.fill(hell2);
+    g.strokeStyle='rgba(16,16,32,0.32)'; g.lineWidth=Math.max(0.9,2*u); g.stroke(dicht);            // zwischen Halmen und Steinen gingen die Fugen sonst unter
     g.save(); g.translate(0.8,0.8); g.strokeStyle='rgba(255,246,220,0.17)'; g.lineWidth=Math.max(0.6,0.8*u); g.stroke(fuge); g.restore();
     g.strokeStyle=`rgba(24,16,46,${fein?0.34:0.28})`; g.lineWidth=Math.max(0.7,1.15*u); g.stroke(fuge);
     (shared.etappen||[]).forEach(e=>bodenArena(g, e, cols, W, null0, schritt, u, S));
@@ -3844,7 +3846,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   function bodenArena(g, e, cols, W, null0, schritt, u, S){
     const h=(e.unten-e.oben)*schritt, yo=e.oben ? null0+e.oben*schritt : 0, y0=null0+e.unten*schritt, mx=W/2, my=null0+e.oben*schritt+h*0.5, R=Math.min(W*0.36, h*0.4), pi=Math.PI;
     g.save();
-    let v=g.createRadialGradient(mx,my,R*0.5,mx,my,Math.max(W,h)*0.72); v.addColorStop(0,'rgba(16,8,30,0.1)'); v.addColorStop(1,'rgba(16,8,30,0.5)'); g.fillStyle=v; g.fillRect(0,yo,W,y0-yo);
+    let v=g.createRadialGradient(mx,my,R*0.5,mx,my,Math.max(W,h)*0.72); v.addColorStop(0,'rgba(22,10,40,0.08)'); v.addColorStop(1,'rgba(22,10,40,0.42)'); g.fillStyle=v; g.fillRect(0,yo,W,y0-yo);
     v=g.createRadialGradient(mx,my,0,mx,my,R*1.18); v.addColorStop(0,'rgba(255,214,140,0.20)'); v.addColorStop(0.8,'rgba(255,190,110,0.14)'); v.addColorStop(1,'rgba(255,190,110,0)'); g.fillStyle=v; g.fillRect(mx-R*1.2,my-R*1.2,R*2.4,R*2.4);
     // erst der dunkle Schatten, dann die helle Linie: in den Stein geritzt
     const kreis=()=>{ [R,R*0.82].forEach(q=>{ g.beginPath(); g.arc(mx,my,q,0,pi*2); g.stroke(); }); g.beginPath(); for(let i=0;i<=5;i++){ const a=-pi/2+i*pi*4/5; g[i?'lineTo':'moveTo'](mx+Math.cos(a)*R*0.82, my+Math.sin(a)*R*0.82); } g.stroke();
@@ -7675,9 +7677,9 @@ window.addEventListener('beforeinstallprompt', function(e){
       let t=z.querySelector('.pad-taste'); if(!t){ t=elNS('svg'); t.setAttribute('class','pad-taste'); t.setAttribute('aria-hidden','true'); t.setAttribute('preserveAspectRatio','none'); z.appendChild(t); z.classList.add('gemalt'); }
       t.setAttribute('viewBox',`0 0 ${W} ${H}`);
       const licht=(id,st)=>`<linearGradient id="${k}${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${f1(Math.min(...E.map(p=>p[1])))}" x2="${f1(W*0.12)}" y2="${f1(Math.max(...E.map(p=>p[1])))}">${st.map(q=>`<stop offset="${q[0]}" style="stop-color:${q[1]};stop-opacity:${q[2]}"/>`).join('')}</linearGradient>`;
-      t.innerHTML='<defs>'+licht('a',[[0,'#514b80',0.74],[0.5,'#2d2954',0.7],[1,'#1b1737',0.82]])+licht('b',[[0,'rgb(var(--pad-rgb))',0.42],[0.6,'rgb(var(--pad-rgb))',0.17],[1,'rgb(var(--pad-rgb))',0.28]])+licht('c',[[0,'#fff6dc',0.95],[0.3,'#e3c987',0.55],[1,'#e3c987',0.16]])
+      t.innerHTML='<defs>'+licht('a',[[0,'#5a5490',0.66],[0.5,'#2d2954',0.58],[1,'#1b1737',0.74]])+licht('b',[[0,'rgb(var(--pad-rgb))',0.36],[0.6,'rgb(var(--pad-rgb))',0.12],[1,'rgb(var(--pad-rgb))',0.22]])+licht('c',[[0,'#fff6dc',0.95],[0.3,'#e3c987',0.55],[1,'#e3c987',0.16]])
         +`<radialGradient id="${k}d" gradientUnits="userSpaceOnUse" cx="${f1(mx)}" cy="${f1(my)}" r="${f1(Math.max(40,tief))}"><stop offset="0" stop-color="#fff3c9" stop-opacity="0.9"/><stop offset="1" stop-color="#ffd978" stop-opacity="0.12"/></radialGradient><linearGradient id="${k}e" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#fffdf2"/><stop offset="1" stop-color="#e6c47c"/></linearGradient><radialGradient id="${k}f" cx="0.5" cy="0.72" r="0.75"><stop offset="0" style="stop-color:rgb(var(--pad-rgb));stop-opacity:0.5"/><stop offset="1" stop-color="#120c26" stop-opacity="0.9"/></radialGradient><linearGradient id="${k}g" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#8a6430"/><stop offset="0.5" stop-color="#d6ae63"/><stop offset="1" stop-color="#fff0c2"/></linearGradient></defs>`
-        +`<path d="${weg}" transform="translate(0 5)" fill="#0b0719" stroke="#0b0719" stroke-width="2"/><g class="kopf"><path d="${weg}" fill="url(#${k}a)" stroke="#140d2a" stroke-width="1.600"/><path d="${weg}" fill="url(#${k}b)" stroke="url(#${k}c)" stroke-width="1.300"/>`
+        +`<path d="${weg}" fill="#0b0719" fill-opacity="0.220" stroke="#0b0719" stroke-width="${klein?8:13}" stroke-linejoin="round"/><path d="${weg}" transform="translate(0 5)" fill="none" stroke="#0b0719" stroke-width="3"/><g class="kopf"><path d="${weg}" fill="url(#${k}a)" stroke="#140d2a" stroke-width="1.600"/><path d="${weg}" fill="url(#${k}b)" stroke="url(#${k}c)" stroke-width="1.300"/>`
         +(zier?`<path d="${zier}" fill="none" stroke="#0b0719" stroke-opacity="0.450" stroke-width="1.400" transform="translate(0 -1)"/><path d="${zier}" fill="none" stroke="#f0d9a0" stroke-opacity="0.340" stroke-width="1"/>`:'')
         +`<g transform="translate(${f1(mx)} ${f1(my)}) scale(${s.toFixed(3)})"><circle r="34" fill="#0b0719" opacity="0.550"/><circle r="31" fill="url(#${k}f)" stroke="url(#${k}g)" stroke-width="2.600"/><path d="M-22 -15A27 27 0 0 1 8 -25.500" stroke="#fff6dc" stroke-opacity="0.400" stroke-width="2.400" fill="none" stroke-linecap="round"/></g>`
         +`<path class="glut" d="${weg}" fill="url(#${k}d)"/><g transform="${lage}"><g transform="scale(0.860)"><path d="${pf}" transform="rotate(${-dreh}) translate(0 3.500) rotate(${dreh})" fill="#0b0719" opacity="0.700" stroke="#0b0719" stroke-width="3"/><path d="${pf}" fill="url(#${k}e)" stroke="#1a1230" stroke-width="2.400" stroke-linejoin="round" paint-order="stroke"/></g></g></g>`;
