@@ -497,11 +497,9 @@ window.addEventListener('beforeinstallprompt', function(e){
   .zfleck{display:inline-block; width:1.05em; height:1.05em; border-radius:34%; vertical-align:-0.18em; margin-right:0.35em;
     box-shadow:0 0 0 1px #1a1230, 0 0 0 1.8px rgba(253,246,224,0.55);}
   .zfleck.z0{background:radial-gradient(circle at 24% 72%, #8a5a20 0 9%, transparent 11%), radial-gradient(circle at 76% 30%, #8a5a20 0 9%, transparent 11%), radial-gradient(ellipse 60% 22% at 42% 46%, #fff0c4 0 60%, transparent 64%), #d9b067;}
-  .zfleck.z1{background:repeating-linear-gradient(108deg,#21502b 0 2px,#4f8a3c 2px 3.4px,#9cc458 3.4px 4.2px);}
-  .zfleck.z2{background:radial-gradient(ellipse 34% 11% at 32% 30%, #f0fbff 0 86%, transparent), radial-gradient(ellipse 34% 11% at 68% 66%, #bfe6fa 0 86%, transparent), linear-gradient(#3b82bd,#235c98);}
-  .zfleck.z3{background:linear-gradient(#34343f,#34343f) 0 48%/100% 11% no-repeat, linear-gradient(#34343f,#34343f) 40% 0/11% 48% no-repeat, linear-gradient(#34343f,#34343f) 68% 100%/11% 48% no-repeat, #a3a7b8;}
-  /* Dunkler Saum: Gold auf Sand waere sonst kaum zu sehen */
-  .board-grid .cell .coin:not(.genommen){outline:1.5px solid #2a1710; outline-offset:0;} .klein .cell .coin:not(.genommen){outline:none; border-color:#b07a22;}
+  .zfleck.z1{background:repeating-linear-gradient(108deg,#163621 0 2px,#33632d 2px 3.4px,#7ea548 3.4px 4.2px);}
+  .zfleck.z2{background:radial-gradient(ellipse 34% 11% at 32% 30%, #f0fbff 0 86%, transparent), radial-gradient(ellipse 34% 11% at 68% 66%, #bfe6fa 0 86%, transparent), linear-gradient(#74bce6,#4a98cc);}
+  .zfleck.z3{background:linear-gradient(#262632,#262632) 0 48%/100% 11% no-repeat, linear-gradient(#262632,#262632) 40% 0/11% 48% no-repeat, linear-gradient(#262632,#262632) 68% 100%/11% 48% no-repeat, #7f8398;}
   /* Kleine Einblendung am Fundort: +1, +3, +5 */
   .fund{position:absolute; z-index:5; pointer-events:none; transform:translate(-50%,-50%); font-weight:800; font-size:1.05rem;
     color:#fef08a; text-shadow:0 1px 3px #000, 0 0 8px rgba(0,0,0,0.9); animation:fundHoch 0.85s cubic-bezier(.2,.7,.3,1) forwards;}
@@ -784,7 +782,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   .race-cell .rocket{will-change:transform;}
   .race-cell .rocket .rk-in{width:100%; height:100%; display:flex; align-items:center; justify-content:center; will-change:transform;}
   .race-cell .bomb svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,0.6)) drop-shadow(0 0 3px rgba(251,146,60,0.85));}
-  .race-cell .coin{position:absolute; inset:20%; border-radius:50%;}
+  .race-cell .coin{position:absolute; inset:14%; border-radius:50%;}
   /* Freie Fahrt: Hindernisse und Muenzen haengen nicht mehr in Kaestchen, sondern liegen
      als eigene Ebene mit freien Koordinaten ueber der Strecke */
   .race-objs{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:4;}
@@ -806,7 +804,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   .boom-s{position:absolute; z-index:21; left:50%; top:50%; width:15%; height:15%; margin:-7.5%; border-radius:2px; background:var(--f); animation:boomSplitter 0.62s cubic-bezier(.15,.7,.3,1) forwards;}
   @keyframes boomSplitter{ 0%{transform:rotate(var(--w)) translateY(0) scale(1.3);} 0%,55%{opacity:1;} 100%{transform:rotate(var(--w)) translateY(var(--l)) scale(0.4); opacity:0;} }
   @media (prefers-reduced-motion: reduce){ .race-wind, .rp, .rp-ring, .boom-s{display:none;} .rk-flamme, .rk-rauch, .rk-licht, .rc-spur{animation:none;} }
-  .race-objs .fo .coin{position:absolute; inset:20%; border-radius:50%;}
+  .race-objs .fo .coin{position:absolute; inset:14%; border-radius:50%;}
   /* frei fahrend wird jeden Frame neu gesetzt – eine Uebergangszeit auf left wuerde nachhinken */
   .race-car.free{transition:transform .13s ease-out;}
   /* Ohne Kaestchen kein Raster: keine Zwischenraeume, kein Rand, keine runden Ecken – der
@@ -817,13 +815,14 @@ window.addEventListener('beforeinstallprompt', function(e){
   .cell .coin, .race-cell .coin, .race-objs .fo .coin{
     overflow:hidden;
     background:
-      radial-gradient(circle at 32% 26%, rgba(255,255,255,0.95) 0 5%, rgba(255,255,255,0) 15%),
+      radial-gradient(circle at 30% 24%, #fff 0 8%, rgba(255,255,255,0) 20%),
       radial-gradient(circle, rgba(0,0,0,0) 0 47%, rgba(112,58,12,0.8) 49% 51.5%, rgba(255,246,204,0.85) 53% 55%, rgba(0,0,0,0) 57%),
       radial-gradient(circle, rgba(0,0,0,0) 58%, rgba(0,0,0,0) 59%), repeating-conic-gradient(from 0deg, rgba(122,66,14,0.42) 0 7deg, rgba(255,244,196,0.28) 7deg 15deg),
-      radial-gradient(circle at 34% 26%, #fff0b4 0%, #ffd75e 30%, #eba92a 62%, #a85f12 96%);
+      radial-gradient(circle at 34% 26%, #fff8c8 0%, #ffe14a 30%, #ffbe1f 62%, #c26a0c 96%);
     background-size:auto;
-    border:1px solid #7a4612;
-    box-shadow:0 0 7px 1px rgba(255,214,90,0.7), inset 0 1.5px 1.5px rgba(255,252,226,0.9), inset 0 -2px 3px rgba(104,48,10,0.55);
+    border:1px solid #fff2a8;
+    /* dunkler Ring und Bodenschatten: Gold auf Sand ginge sonst unter */
+    box-shadow:0 0 0 2px #24100a, 1.5px 4px 4px 2px rgba(24,8,36,0.62), inset 0 1.5px 1.5px rgba(255,252,226,0.9), inset 0 -2px 3px rgba(104,48,10,0.55);
   }
   /* glatte Mitte ueber dem gerieften Rand: eigene Scheibe im Wertzeichen */
   /* Wertzeichen in der Mitte (Stern), damit die Muenze auch klein als Muenze lesbar ist.
@@ -834,8 +833,8 @@ window.addEventListener('beforeinstallprompt', function(e){
   .cell .coin::before, .race-cell .coin::before, .race-objs .fo .coin::before{
     content:'★'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
     font-size:62%; font-size:50cqw;   /* erste Zeile ist der Rueckfall ohne Container-Einheiten */
-    line-height:1; color:#8a4b10; text-shadow:0 1px 0 rgba(255,248,210,0.85), 0 -0.5px 0 rgba(84,38,6,0.6); pointer-events:none;
-    background:radial-gradient(circle at 36% 30%, #fff3bf 0 8%, #ffd863 30%, #efb135 46%, rgba(239,177,53,0) 48%);
+    line-height:1; color:#6e3306; text-shadow:0 1px 0 rgba(255,248,210,0.85), 0 -0.5px 0 rgba(84,38,6,0.6); pointer-events:none;
+    background:radial-gradient(circle at 36% 30%, #fffbe0 0 10%, #ffe256 30%, #ffc32b 46%, rgba(255,195,43,0) 48%);
   }
   .cell .coin::after, .race-cell .coin::after, .race-objs .fo .coin::after{
     content:''; position:absolute; top:-40%; bottom:-40%; left:-60%; width:40%;
@@ -915,9 +914,10 @@ window.addEventListener('beforeinstallprompt', function(e){
   @keyframes blink{50%{opacity:0.12;}}
   /* Mauern malt feldBoden mit in die Landschaft (bodenMauer) */
   /* nur Lage/Groesse – das Aussehen der Muenze steht weiter oben (gepraegte Goldmuenze) */
-  .cell .coin{position:absolute; inset:20%; border-radius:50%;}
+  .cell .coin{position:absolute; inset:13%; border-radius:50%;}
   /* Mittel-Muenze: dieselbe Muenze, nur groesser und mit drei Sternen (drei Punkte) */
-  .cell .coin.center{inset:9%;}
+  .cell .coin.center{inset:1%;}
+  .klein .cell .coin{box-shadow:0 0 0 0.7px #24100a; border:0;}
   /* Drei Sterne im Dreieck (einer oben, zwei darunter) – ueber zwei Zeilen im selben ::before.
      37cqw statt 50cqw: die Mittel-Muenze ist um den Faktor 0,82/0,60 groesser, damit sind die
      Sterne am Ende genauso gross wie auf einer normalen Muenze – und sitzen enger beisammen. */
@@ -3652,16 +3652,17 @@ window.addEventListener('beforeinstallprompt', function(e){
   // weich und ungleichmaessig fuehren, ohne dass ein Loch bleibt. Die Muster liegen auf nahtlosen Kacheln (bodenKachel),
   // Blumen, Steine und Seerosen sind Stempel (bodenStempel) – so kostet auch die laengste Karte kaum etwas.
   // Abgezaehlt wird ueber feine Fugen und ein ganz leises Schachbrett.
-  // Helligkeit der Zonen (Grauwert): Wiese ~75, Wasser ~105, Pflaster ~135, Sand ~170 – plus vier verschiedene Muster.
+  // Helligkeit der Zonen (Grauwert, gemessen): Sand > Wasser > Pflaster > Wiese, zwischen Nachbarn mindestens 20 Stufen –
+  // so bleiben sie auch ohne Rot-Gruen-Sehen trennbar. Dazu vier verschiedene Muster. Beim Umfaerben nachmessen.
   // Eigener Zufall: der Spielzufall ist online aus einem Seed und darf hier nicht verbraucht werden.
-  const BODEN_STAPEL=[2,0,3,1], BODEN_TON=['#cfa75f','#39662f','#3a82bf','#83879a'];
+  const BODEN_STAPEL=[2,0,3,1], BODEN_TON=['#d6ae64','#2b5229','#4c9bcf','#6b6f84'];
   // Schmuck je Thema: Blueten (Blatt, Mitte), Streugut und ein Farbhauch ueber allem
   const BODEN_ART={
     garden:{ bluete:[['#fff8ee','#f4bd3d'],['#ff8f7d','#5b1a1c'],['#cfa6ff','#fff0b0'],['#ffd75e','#a8591a']], dichte:1, streu:'muschel', hauch:null },
     office:{ bluete:[['#ffffff','#f4bd3d'],['#a9cdfb','#fff6d6']], dichte:0.55, streu:'buero', hauch:'#f1f3fb' },
-    night:{ bluete:[['#ff9ad5','#fff0fa'],['#8be9ff','#ffffff'],['#ffd75e','#a8591a']], dichte:0.6, streu:'konfetti', hauch:'#ddc6e2' },
-    graveyard:{ bluete:[['#e6e9f2','#9aa3bd'],['#a99ad6','#efe9ff']], dichte:0.45, streu:'knochen', hauch:'#ced3e2' },
-    space:{ bluete:[['#8ff3ff','#ffffff'],['#ffb0f2','#fff2fd'],['#d6ff9c','#ffffff']], dichte:0.65, streu:'kristall', hauch:'#c6c2f0' }
+    night:{ bluete:[['#ff9ad5','#fff0fa'],['#8be9ff','#ffffff'],['#ffd75e','#a8591a']], dichte:0.6, streu:'konfetti', hauch:'#ead6ec' },
+    graveyard:{ bluete:[['#e6e9f2','#9aa3bd'],['#a99ad6','#efe9ff']], dichte:0.45, streu:'knochen', hauch:'#d9deea' },
+    space:{ bluete:[['#8ff3ff','#ffffff'],['#ffb0f2','#fff2fd'],['#d6ff9c','#ffffff']], dichte:0.65, streu:'kristall', hauch:'#d8d5f6' }
   };
   let bodenVorrat={};                                      // Kacheln und Stempel der letzten Brettgroesse (Geschichte malt mitten im Kampf neu)
   // Nahtlose Kachel von sechs mal sechs Feldern. Gemalt wird in Einheiten von 1/36 Feld.
@@ -3673,8 +3674,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     const rund=(x,y,w,f)=>{ for(const a of [0,-S,S]) for(const b of [0,-S,S]) if(x+a>-w&&x+a<S+w&&y+b>-w&&y+b<S+w) f(x+a,y+b); };
     const wolke=(m,farbe,a,b)=>{ for(let i=0;i<m;i++){ const q=r(a,b); rund(r(0,S),r(0,S),q,(x,y)=>{ const v=g.createRadialGradient(x,y,0,x,y,q); v.addColorStop(0,farbe+')'); v.addColorStop(1,farbe.replace(/[\d.]+$/,'0')+')'); g.fillStyle=v; g.fillRect(x-q,y-q,2*q,2*q); }); } };
     if(z===1){                                             // Wiese: viele kurze Halme in Lagen, unten dunkel, oben sonnig
-      wolke(16,'rgba(18,50,30,0.5',24,50); wolke(14,'rgba(132,160,52,0.34',20,44);
-      [['#21482a',900,1.5],['#2d5a2c',900,1.4],['#477a35',900,1.25],['#6b9a3f',520,1.1],['#9dbb54',190,0.95]].forEach(([f,m,b])=>{ g.strokeStyle=f; g.lineWidth=b; g.beginPath();
+      wolke(16,'rgba(12,38,26,0.5',24,50); wolke(14,'rgba(92,126,40,0.3',20,44);
+      [['#163621',900,1.5],['#21482a',900,1.4],['#33632d',900,1.25],['#4f8236',420,1.1],['#8aae4a',130,0.95]].forEach(([f,m,b])=>{ g.strokeStyle=f; g.lineWidth=b; g.beginPath();
         for(let i=0;i<m;i++){ const l=r(4,8.5), d=r(-2.4,3.4); rund(r(0,S),r(0,S),9,(x,y)=>{ g.moveTo(x,y); g.quadraticCurveTo(x+d*0.2,y-l*0.6,x+d,y-l); }); }
         g.stroke(); });
     } else if(z===0){                                      // Sand: vom Wind gekaemmte Rippeln, dazwischen Koerner
@@ -3684,18 +3685,18 @@ window.addEventListener('beforeinstallprompt', function(e){
           for(let s=0;s<=l;s+=6){ const x=(von+s)%S, y=y0+o+Math.sin(x/S*2*pi*q+p)*a+Math.sin(s/l*pi)*2; if(!s||x<6) g.moveTo(x,y); else g.lineTo(x,y); } g.stroke(); }); }
       [['rgba(112,72,24,0.5)',420,0.75],['rgba(255,244,212,0.75)',420,0.7]].forEach(([f,m,b])=>{ g.fillStyle=f; g.beginPath(); for(let i=0;i<m;i++){ const x=r(1,S-1),y=r(1,S-1),q=b*r(0.6,1.4); g.moveTo(x+q,y); g.arc(x,y,q,0,2*pi); } g.fill(); });
     } else if(z===2){                                      // Wasser: Lichtnetz in der Tiefe, darauf geschwungene Wellenkaemme
-      wolke(14,'rgba(18,62,122,0.42',24,54); wolke(12,'rgba(74,160,208,0.42',20,44);
+      wolke(14,'rgba(38,112,178,0.36',24,54); wolke(12,'rgba(142,216,238,0.42',20,44);
       const welle=(x,y,b,h)=>{ g.moveTo(x-b,y); g.quadraticCurveTo(x-b*0.5,y-h*2.1,x,y-h*0.2); g.quadraticCurveTo(x+b*0.5,y+h*1.5,x+b,y-h*0.5); g.quadraticCurveTo(x+b*0.5,y+h*2.3,x,y+h*0.55); g.quadraticCurveTo(x-b*0.5,y-h*1.1,x-b,y); };
-      [['rgba(10,42,92,0.42)',58,2.2],['rgba(120,196,232,0.5)',52,0],['rgba(236,250,255,0.85)',40,0]].forEach(([f,m,o],j)=>{ g.fillStyle=f; g.beginPath();
+      [['rgba(22,78,140,0.5)',58,2.2],['rgba(190,234,248,0.55)',52,0],['rgba(255,255,255,0.95)',44,0]].forEach(([f,m,o],j)=>{ g.fillStyle=f; g.beginPath();
         for(let i=0;i<m;i++){ const b=r(6,11)*(j===2?0.72:1), h=r(1.3,2.1); rund(r(0,S),r(0,S)+o,14,(x,y)=>welle(x,y,b,h)); } g.fill(); });
     } else {                                               // Pflaster: je Feld drei Reihen runder Steine, die Randfugen liegen auf den Feldgrenzen
-      g.fillStyle='#4b4b5a'; g.fillRect(0,0,S,S); wolke(20,'rgba(84,108,58,0.7',12,30);
-      const toene=['#878b9e','#9094a6','#9a9eaf','#8a8d9d','#9695a3','#a4a7b6'];
+      g.fillStyle='#353545'; g.fillRect(0,0,S,S); wolke(20,'rgba(62,86,46,0.7',12,30);
+      const toene=['#6c7086','#757990','#7f8397','#6f7286','#7b798b','#888b9f'];
       for(let ry=0;ry<n*3;ry++){ const y=ry*12; for(let fx=0;fx<n;fx++){ const o=ry%3===1?-9:0, br=zf()<0.45?[12,12,12]:zf()<0.5?[20,16]:[15,21]; let x=fx*36+o;
           br.forEach(b=>{ const jx=r(0.5,1.1), jy=r(0.5,1.1), w=b-jx-0.7, h=12-jy-0.7, e=r(3.4,5), f=toene[Math.floor(zf()*6)];
             rund(x+jx,y+jy,24,(a,c2)=>{ g.fillStyle='rgba(22,20,36,0.55)'; g.beginPath(); g.roundRect(a+0.5,c2+0.9,w,h,e); g.fill();
               g.fillStyle=f; g.beginPath(); g.roundRect(a,c2,w,h,e); g.fill();
-              g.strokeStyle='rgba(255,246,222,0.46)'; g.lineWidth=0.9; g.beginPath(); g.moveTo(a+1,c2+h*0.62); g.quadraticCurveTo(a+0.9,c2+0.9,a+e,c2+0.9); g.lineTo(a+w*0.72,c2+0.9); g.stroke();
+              g.strokeStyle='rgba(255,246,222,0.42)'; g.lineWidth=0.9; g.beginPath(); g.moveTo(a+1,c2+h*0.62); g.quadraticCurveTo(a+0.9,c2+0.9,a+e,c2+0.9); g.lineTo(a+w*0.72,c2+0.9); g.stroke();
               g.strokeStyle='rgba(38,34,58,0.34)'; g.lineWidth=1.1; g.beginPath(); g.moveTo(a+w*0.34,c2+h-0.8); g.lineTo(a+w-e*0.8,c2+h-0.8); g.quadraticCurveTo(a+w-0.7,c2+h-0.8,a+w-0.7,c2+h*0.42); g.stroke(); });
             x+=b; }); } }
       wolke(10,'rgba(30,26,54,0.26',26,50); wolke(8,'rgba(255,240,206,0.16',22,44);
@@ -3794,7 +3795,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       } else {
         const {weg,kanten}=umriss(n);
         if(fein && da[2] && n===BODEN_STAPEL.findIndex((q,i)=>i&&da[q])){         // Ufer: heller Saum im flachen Wasser, zwei Schaumlinien
-          [[0.86,'rgba(120,205,222,0.13)'],[0.56,'rgba(140,220,228,0.17)'],[0.4,'rgba(226,246,250,0.42)'],[0.335,'rgba(86,160,196,0.85)'],[0.17,'rgba(240,252,255,0.85)']].forEach(([b,f])=>{ g.strokeStyle=f; g.lineWidth=b*cell; g.stroke(weg); });
+          [[0.86,'rgba(120,205,222,0.13)'],[0.56,'rgba(140,220,228,0.17)'],[0.4,'rgba(226,246,250,0.42)'],[0.335,'rgba(112,192,222,0.85)'],[0.17,'rgba(240,252,255,0.85)']].forEach(([b,f])=>{ g.strokeStyle=f; g.lineWidth=b*cell; g.stroke(weg); });
         }
         g.save(); g.translate(0.9*u,2.6*u); g.fillStyle='rgba(20,14,44,0.34)'; g.fill(weg); g.restore();
         g.save(); g.translate(0,1.7*u); g.fillStyle=z===0?'#8a6229':z===3?'#34343f':'#1c3d22'; g.fill(weg); g.restore();
@@ -3808,7 +3809,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       if(z===2 && fein){                                   // Tiefe: je weiter vom Ufer, desto dunkler
         const weit=new Int16Array(cols*rows).fill(99), Q=[]; for(let i=0;i<zone.length;i++) if(zone[i]!==2){ weit[i]=0; Q.push(i); }
         for(let p=0;p<Q.length;p++){ const i=Q[p], x=i%cols, y=(i-x)/cols; [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{ const j=(y+b)*cols+x+a; if(drin(x+a,y+b)&&weit[j]>weit[i]+1){ weit[j]=weit[i]+1; Q.push(j); } }); }
-        hauch(cols+2,rows+2,(x,y)=>{ const d=weit[clamp(y-1,0,rows-1)*cols+clamp(x-1,0,cols-1)]; return [12,42,104,d<2?0:Math.min(60,(d-1)*22)]; });
+        hauch(cols+2,rows+2,(x,y)=>{ const d=weit[clamp(y-1,0,rows-1)*cols+clamp(x-1,0,cols-1)]; return [20,74,146,d<2?0:Math.min(34,(d-1)*13)]; });
       }
     });
     if(fein){
@@ -3834,7 +3835,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     // Zum Abzaehlen: leises Schachbrett und feine, weiche Fugen mit Lichtkante
     const hell=new Path2D(), fuge=new Path2D(), dicht=new Path2D(), hell2=new Path2D(), e=Math.min(7,cell*0.2);
     for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){ const X=null0+x*schritt, Y=null0+y*schritt; const voll=zone[y*cols+x]%2; if((x+y)%2) (zone[y*cols+x]===3?hell2:hell).rect(X,Y,schritt,schritt); [fuge, voll?dicht:null].forEach(p=>p&&p.roundRect(X+0.7,Y+0.7,schritt-1.4,schritt-1.4,e)); }
-    g.fillStyle='rgba(255,244,214,0.08)'; g.fill(hell); g.fillStyle='rgba(255,244,214,0.13)'; g.fill(hell2);
+    g.fillStyle='rgba(255,244,214,0.08)'; g.fill(hell); g.fillStyle='rgba(255,244,214,0.1)'; g.fill(hell2);
     g.strokeStyle='rgba(16,16,32,0.32)'; g.lineWidth=Math.max(0.9,2*u); g.stroke(dicht);            // zwischen Halmen und Steinen gingen die Fugen sonst unter
     g.save(); g.translate(0.8,0.8); g.strokeStyle='rgba(255,246,220,0.17)'; g.lineWidth=Math.max(0.6,0.8*u); g.stroke(fuge); g.restore();
     g.strokeStyle=`rgba(24,16,46,${fein?0.34:0.28})`; g.lineWidth=Math.max(0.7,1.15*u); g.stroke(fuge);
