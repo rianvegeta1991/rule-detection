@@ -69,7 +69,9 @@ window.addEventListener('beforeinstallprompt', function(e){
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%2394a3b8' stroke-width='1.600' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.500 4.500L6 8l3.500-3.500'/%3E%3C/svg%3E");}
   .ed-sel option{background:#131c2e; color:var(--text);}
   .ed-sel:focus-visible, .ed-inp:focus-visible{outline:2px solid rgba(253,246,224,0.85); outline-offset:1px; border-color:#e3c987;}
-  #editor-screen .ed-row label input[type=checkbox]{accent-color:var(--accent); margin-right:6px;}
+  #editor-screen .ed-row label:has(input[type=checkbox]){display:flex; align-items:center; gap:11px; min-height:44px; font-size:0.9rem; line-height:1.35; cursor:pointer;}
+  #editor-screen .ed-row label input[type=checkbox]{flex:0 0 auto; width:24px; height:24px; margin:0; accent-color:#e3c987;}
+  #editor-screen .ed-row label input[type=range]{margin-top:2px;}
   #editor-screen label.small{margin-bottom:0;}
   /* Aufklapper in Editor und Anleitung: eine Karte je Abschnitt, der Winkel dreht sich */
   .ed-adv{margin-top:10px; border:1px solid rgba(var(--champ),0.2); border-radius:15px; background:rgba(9,14,30,0.34); overflow:hidden;}
@@ -350,10 +352,10 @@ window.addEventListener('beforeinstallprompt', function(e){
   /* Kopfzeile bleibt beim Scrollen bündig oben (× immer erreichbar). */
   .modal-head{display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:2; background:var(--fenster); margin:0 -18px 8px; padding:12px 14px 12px 20px;}
   .modal-head::after{content:''; position:absolute; left:18px; right:18px; bottom:3px; height:5px; pointer-events:none;      /* Zierlinie mit Raute */
-    background:linear-gradient(45deg, transparent 34%, #e3c987 35% 65%, transparent 66%) center/5px 5px no-repeat, linear-gradient(90deg, rgba(var(--champ),0), rgba(var(--champ),0.6) 44%, transparent 48% 52%, rgba(var(--champ),0.6) 56%, rgba(var(--champ),0)) center/100% 1px no-repeat;}
+    background:radial-gradient(circle, #e3c987 1.9px, transparent 2.5px) center/7px 5px no-repeat, linear-gradient(90deg, rgba(var(--champ),0), rgba(var(--champ),0.6) 44%, transparent 48% 52%, rgba(var(--champ),0.6) 56%, rgba(var(--champ),0)) center/100% 1px no-repeat;}
   @keyframes fensterAuf{ from{opacity:0; transform:translateY(16px) scale(0.975);} }
   @keyframes schleierAuf{ from{opacity:0;} }
-  .modal-head h2{margin:0; font-size:1.35rem; font-weight:600; letter-spacing:0.02em; color:#fdf6e0;}
+  .modal-head h2{margin:0; min-width:0; font-size:clamp(1.15rem,5.2vw,1.35rem); font-weight:600; letter-spacing:0.02em; color:#fdf6e0;}
   .modal-close{width:44px; height:44px; border-radius:50%; background:rgba(9,14,30,0.45); border:1px solid rgba(var(--champ),0.3); color:#f1e6c8; font-size:1.4rem; cursor:pointer; line-height:1; flex:0 0 auto;}
   .modal-close:hover{color:#fff; background:rgba(148,163,184,0.26);}
   .modal-card label{display:flex; gap:10px; align-items:flex-start; margin-top:14px; line-height:1.45; font-size:0.9rem; cursor:pointer;}
@@ -362,6 +364,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   .modal-overlay{position:fixed; inset:0; animation:schleierAuf .2s ease-out; background:rgba(4,8,24,0.72); z-index:60; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(3px); padding:calc(16px + var(--sat)) 16px calc(16px + var(--sab)); overflow:auto;}
   .modal-overlay.hidden{display:none !important;}
   .ed-adv-item{display:flex; align-items:center; gap:8px; margin-top:8px; font-size:0.85rem; flex-wrap:wrap;}
+  #ed-zone-rows select{min-height:44px;}
   .ed-adv-item .lbl{min-width:70px; color:var(--muted); flex:none; font-weight:600;}
   .ed-adv-item select{flex:1; min-width:120px; background:#0b1220; color:var(--text); border:1px solid var(--cell-border); border-radius:8px; padding:6px 8px; font-family:inherit; font-size:0.85rem;}
   .ed-adv-item .swatch{width:14px; height:14px; border-radius:3px; flex:none; border:1px solid rgba(255,255,255,0.2);}
@@ -377,7 +380,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   #willkommen{
     position:fixed; inset:0; z-index:200;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:16px; padding:24px; text-align:center;
+    gap:14px; padding:24px 24px 34vh; box-sizing:border-box; text-align:center;      /* hebt den Gruss in den Himmel, ueber die Berge */
     /* Deckt sofort und vollstaendig ab – ein Einblenden liesse beim Start das Menue
        durchscheinen, und genau davor soll der Gruss ja stehen. Bewegung haben nur
        Lupe und Text. */
@@ -399,8 +402,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     animation:wk-text 0.7s ease-out 0.25s both;
   }
   #willkommen .wk-motto{
-    color:#cbd5e1; font-style:italic; font-size:clamp(0.95rem, 4vw, 1.15rem);
-    max-width:22ch; line-height:1.5; margin:0;
+    color:#f4ecd6; text-shadow:0 1px 6px rgba(8,14,38,0.9); font-style:italic; font-size:clamp(0.95rem, 4vw, 1.15rem);
+    max-width:34ch; line-height:1.5; margin:0;
     animation:wk-text 0.7s ease-out 0.45s both;
   }
   @keyframes wk-text{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
@@ -421,7 +424,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   @media (prefers-reduced-motion: reduce){ .logo-punkt{animation:none;} }
   .app-version{color:#b9c6dd; opacity:0.7; font-size:0.68rem; letter-spacing:0.05em; margin-top:5px;}
   .intro{background:rgba(9,14,30,0.42); border:1px solid rgba(var(--champ),0.14); border-radius:13px; padding:12px 15px; font-size:0.9rem; color:#b6c2d6; line-height:1.55; margin-top:14px;}
-  .modal-card .ed-adv > .intro, .hilfe-abschnitt > .intro{background:none; border:none; padding:0;}
+  .modal-card .ed-adv > .intro, .modal-card .hilfe-abschnitt > .intro{background:none; border:none; padding:0;}
   .intro b{color:var(--text);}
   .tab-caption{display:flex; align-items:center; gap:10px; font-size:0.72rem; font-weight:600; color:#d2dbea; text-transform:uppercase; letter-spacing:0.12em; margin:16px 4px 6px; text-shadow:0 1px 4px rgba(4,8,24,0.7);}
   .tab-caption::after{content:''; flex:1; height:1px; background:linear-gradient(90deg, rgba(var(--champ),0.5), rgba(var(--champ),0));}
@@ -1093,6 +1096,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   .game-head{position:relative; box-sizing:border-box; width:100%; display:flex; align-items:center; gap:10px; padding:5px 8px 5px 5px; border-radius:18px; background:var(--tafel); border:1px solid rgba(var(--champ),0.42); box-shadow:inset 0 1px 0 rgba(255,246,216,0.22), 0 0 0 3px rgba(8,12,28,0.4), 0 6px 16px rgba(4,8,24,0.4);}
   .game-head::after{content:''; position:absolute; left:50%; bottom:-4.5px; width:7px; height:7px; margin-left:-4px; transform:rotate(45deg); background:linear-gradient(135deg,#fff4cf,#c79b45); box-shadow:0 0 0 1.5px #141c36; pointer-events:none;}
   .game-head .stats-row{flex:1 1 auto; min-width:0;}
+  @media (min-width:681px){ .game-head{height:36px; margin:-3px 0; padding:3px 4px; border-radius:14px;} .game-head button.action.kopf-zurueck{width:38px; height:28px; border-radius:10px;} .game-head button.action.mini{height:28px; padding:0 11px; border-radius:10px; box-shadow:inset 0 1px 0 rgba(255,255,255,0.16);} }
   button.action.kopf-zurueck{position:relative; flex:0 0 auto; width:45px; height:45px; min-height:0; padding:0; display:grid; place-items:center; border-radius:14px; color:#f6ecd0;} .kopf-zurueck .ik{width:25px; height:25px; stroke-width:2.2;}
   /* Immer genau eine Zeile: braeche der Kopf bei wachsenden Zahlen um, spraenge das Brett darunter. */
   .game-head .stats-row{font-size:0.84rem; flex-wrap:nowrap; white-space:nowrap; gap:0 12px; overflow:hidden; line-height:1.4; color:#b6c2d6;} .game-head .stats-row b{color:#fffaf0; font-size:1.06em;}
@@ -1256,6 +1260,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   @media (prefers-reduced-motion: reduce){ .fin-wort span, .finale.aus .fin-wort span{animation:finDa 0.3s both;} .fin-funke, .fin-glanz{display:none;} .fin-strahlen, .fin-zeichen, .finale.aus .fin-zeichen{animation:finDa 0.3s both;} .fig.jubelt svg{animation:none;} .race-car.ins-ziel svg{animation:none;} }
   .fund.schmerz{color:#fecaca;} .fund.schmerz::before{border-color:#fecaca;}
   .kampf-leben{letter-spacing:0.02em; font-size:1.12rem; line-height:1; vertical-align:-0.06em;} .kampf-leben .hz{width:0.98em; height:0.98em; margin-right:1px; vertical-align:-0.12em; fill:currentColor; stroke:#1a1626; stroke-width:1.6; stroke-linejoin:round; overflow:visible;} .kampf-leben .aus{fill:rgba(9,14,30,0.55); stroke:#7f8ca6; stroke-width:2;}
+  #race-stats .kampf-leben, #sf-stats .kampf-leben{color:#fda4af;}
   @media (prefers-reduced-motion: reduce){ .pad-frame.kampf .pad-mitte.bereit{animation:none; box-shadow:0 0 18px 4px rgba(250,204,21,0.9);} }
   /* Protokoll im Feld: was jede Richtung in welcher Zone bewirkt hat */
   .sp-tab{width:100%; border-collapse:separate; border-spacing:4px; table-layout:fixed;}
@@ -1322,7 +1327,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   .panel{background:linear-gradient(180deg, rgba(36,48,84,0.94), rgba(20,28,54,0.95)); border:var(--tafel-rand); border-radius:20px; box-shadow:var(--tafel-tiefe); padding:14px 16px;}
   .stats-row{display:flex; flex-wrap:wrap; gap:8px 16px; font-size:0.85rem; color:var(--muted);}
   .stats-row b{color:var(--text);}
-  .banner{background:#134e4a; border:1px solid var(--accent); color:#ccfbf1; border-radius:10px; padding:10px 12px; font-size:0.85rem; line-height:1.5;}
+  .banner{background:rgba(24,66,84,0.94); border:1px solid rgba(var(--champ),0.4); color:#e4f4f6; border-radius:14px; padding:10px 12px; font-size:0.85rem; line-height:1.5;}
   .banner ul{margin:4px 0 0 18px; padding:0;}
   .btn-row{display:flex; flex-wrap:wrap; gap:6px;} .btn-row > .ed-inp, .btn-row > .ed-sel{min-width:0;}
   #editor-screen .panel + .panel{margin-top:12px;}
@@ -1435,7 +1440,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   /* multiplayer */
   .mp-screen{max-width:1160px; width:100%;}
   .mp-top{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px;}
-  .mp-title{font-weight:700; font-size:1.05rem;}
+  .mp-title{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif; font-weight:700; font-size:1.15rem; color:#fdf6e0;}
   .mp-title small{color:var(--muted); font-weight:400; font-size:0.82rem;}
   .mp-wrap{display:flex; gap:26px; justify-content:center; flex-wrap:wrap;}
   .mp-col{display:flex; flex-direction:column; align-items:center; gap:8px;}
@@ -1463,7 +1468,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   #onl-conn.ok{background:rgba(19,78,74,0.95); border-color:var(--good); color:#ccfbf1;}
   #onl-create, #onl-join, #onl-code, #onl-theme, #onl-mode, #onl-gvariant, #onl-wincond, #onl-profile{min-height:44px;}
   #onl-code{font-size:1.1rem;}
-  #onl-msg.err{background:#7f1d1d; border-color:var(--bad); color:#fecaca;}
+  #onl-msg.err{background:rgba(74,28,44,0.96); border:1.5px solid #f0a3ab; color:#ffe4e6;}
   #onl-turn.mine{background:#134e4a; border-color:var(--good); color:#ccfbf1;}
   #onl-turn.theirs{background:#3f3352; border-color:#7c3aed; color:#ddd6fe;}
   #onl-turn.over{background:#334155; border-color:var(--cell-border); color:var(--muted);}
@@ -1502,6 +1507,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     .game-head{display:grid; grid-template-columns:45px minmax(0,1fr); grid-template-rows:19px 26px; gap:0 9px; height:57px; padding:5px 56px 5px 5px;}   /* rechts sitzt das Zahnrad */
     .game-head .kopf-zurueck{grid-row:1 / 3;}
     .game-head .stats-row{font-size:0.79rem; gap:0 10px; line-height:19px;} .head-actions{justify-content:flex-start; flex-wrap:nowrap; align-self:end;}
+    .game-head .stats-row:has(.st:nth-child(4)){gap:0 7px; font-size:0.72rem;} .stats-row:has(.st:nth-child(4)) .kampf-leben{font-size:0.9rem;}      /* vier Werte: etwas enger, damit die Farbe ganz dasteht */
     .game-head button.action.mini{height:25px; padding:0 10px; font-size:0.76rem; border-radius:9px; box-shadow:inset 0 1px 0 rgba(255,255,255,0.16), 0 1px 0 #0d1530;}
     body.playing:has(.game-screen:not(.hidden)) #gear-btn{top:calc(14px + var(--sat)); right:16px; width:45px; height:45px; border-radius:14px; box-shadow:inset 0 1px 0 rgba(255,246,216,0.2);}
     .sidebar{min-width:0; width:100%; max-width:100%;}
@@ -1549,15 +1555,20 @@ window.addEventListener('beforeinstallprompt', function(e){
     #onl-steps{justify-content:center;}
   }
   /* Hohe Telefone: der freie Platz kommt dem Bild zugute */
-  @media (max-width:680px) and (min-height:830px){ .hero{margin-bottom:10px;} .hero-ring{width:80px; height:80px;} .hero h1{font-size:1.85rem;} .hero .tagline{font-size:0.9rem;} .mc-preview{height:164px;} }
+  @media (max-width:680px) and (min-height:830px){ .hero{margin-bottom:10px;} .hero-ring{width:calc(80px - 0.4*var(--sat)); height:calc(80px - 0.4*var(--sat));} .hero h1{font-size:1.85rem;} .hero .tagline{font-size:0.9rem;} .mc-preview{height:calc(164px - 0.6*var(--sat));} }
+  @media (max-width:680px){ .stand-karte{margin-top:calc(13px - 0.1*var(--sat)); padding:12px 12px 13px;} .stand-siegel, .stand-fuss{margin-top:9px;} .stand-siegel span{width:calc(40px - 0.15*var(--sat)); height:calc(40px - 0.15*var(--sat));} }
+  @media (min-width:681px){ #abenteuer-hinweis:not(.hidden){display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:4px 24px; padding:13px 18px;} #abenteuer-hinweis .stand-siegel{grid-column:2; grid-row:1 / 3;} #abenteuer-hinweis .stand-fuss{grid-column:1 / 3; margin-top:8px;} #abenteuer-hinweis .stand-siegel{margin:0;}
+    .stand-weg{max-width:560px; margin-left:auto; margin-right:auto;} }
+  @media (min-width:681px) and (max-height:860px){ .hero-ring{width:60px; height:60px;} .hero{margin-bottom:6px;} .mc-preview{height:150px;} }
   /* Niedrige Telefone: Kopf und Vorschau geben nach, damit alles ohne Scrollen passt */
   @media (max-width:680px) and (max-height:740px){
     .hero-ring{width:46px; height:46px;} .hero h1{font-size:1.4rem;} .hero .tagline{font-size:0.74rem; margin-top:0;} .app-version{margin-top:0;}
     .mc-preview{height:122px;} .diff-carousel .diff-card{height:74px;} .tab-caption{margin:6px 2px 3px;} .mode-tab{padding:7px 6px;}
+    .stand-karte{margin-top:9px; padding:8px 10px 10px;} #abenteuer-hinweis .stand-text{display:none;} .stand-siegel, .stand-fuss{margin-top:7px;} .stand-siegel span{width:32px; height:32px; border-radius:11px;} .stand-siegel .ik{width:18px; height:18px;}
     .start-wege{margin-top:9px;} .weg{padding:7px 11px;}
   }
   @media (max-width: 380px){
-    .game-head .stats-row{gap:0 7px;} .game-head{column-gap:7px;} .head-actions{gap:5px;} .game-head button.action.mini{padding:0 8px;}
+    .game-head .stats-row{gap:0 7px;} .game-head{column-gap:7px;} .game-head .stats-row:has(.st:nth-child(4)){gap:0 5px; font-size:0.68rem;} .head-actions{gap:5px;} .game-head button.action.mini{padding:0 8px;}
     .mp-steps button{min-width:42px; min-height:44px; padding:6px 8px; font-size:0.95rem;}
   }
   /* ===================== STORY ===================== */
@@ -3453,7 +3464,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     const {z,von,F,L,E,R,D,feld,oval,laub,gras,V,G,bild}=malPinsel(1907);
     const raster=[], hell=[]; for(let y=30;y<560;y+=45) for(let x=0;x<=900;x+=45) if(!(x===585&&y===480)) (((x/45*7+y/45*3)%11<1)?hell:raster).push([x,y]);
     const wald=(n,x0,x1,y,h0,h1)=>{ let d=''; for(let i=0;i<n;i++){ const x=x0+(x1-x0)*i/(n-1)+von(-8,8), h=von(h0,h1), t=y+von(-4,6); d+=`M${z(x-h*.26)} ${z(t)}Q${z(x-h*.1)} ${z(t-h*.4)} ${z(x)} ${z(t-h)}Q${z(x+h*.1)} ${z(t-h*.4)} ${z(x+h*.26)} ${z(t)}Z`; } return d; };
-    const nacht=['#0b1430','#16264a','#27406a','#5f83ab'], vorn=['#050a1a','#0a1530','#132447','#2c4a72'];
+    const nacht=['#0b1430','#16264a','#27406a','#3d5c86'], vorn=['#050a1a','#0a1530','#132447','#2c4a72'];
     const laterne=(x,y,g)=>E(x,y-26*g,34*g,34*g,'url(#la)')+E(x,y+2*g,30*g,7*g,'url(#la)','opacity=".8"')+L(`M${x} ${y}V${z(y-20*g)}`,'#060b1a',3*g)+F(`M${z(x-4.5*g)} ${z(y-32*g)}h${z(9*g)}l${z(-1.5*g)} ${z(12*g)}h${z(-6*g)}Z`,'#ffe2a0','stroke="#060b1a" stroke-width="'+z(1.6*g)+'"')+L(`M${z(x-6*g)} ${z(y-33*g)}L${x} ${z(y-39*g)}L${z(x+6*g)} ${z(y-33*g)}`,'#060b1a',2.6*g);
     const pilz=(x,y,g)=>L(`M${x} ${y}v${-9*g}`,'#c9b9a0',5*g)+F(`M${z(x-11*g)} ${z(y-8*g)}Q${z(x-9*g)} ${z(y-21*g)} ${x} ${z(y-21*g)}T${z(x+11*g)} ${z(y-8*g)}Q${x} ${z(y-4*g)} ${z(x-11*g)} ${z(y-8*g)}Z`,'#8c3b46','stroke="#070c1c" stroke-width="1.500"')+D([[x-5*g,y-13*g],[x+1*g,y-17*g],[x+6*g,y-11*g]],3*g,'#f3e2c4');
     return bild(900,900, V('h',['#080e26',0],['#101b40',.34],['#2b3e73',.53],['#81789a',.615],['#dcae7a',.66],'#dcae7a')+G('mo','#b9cdfb',.3,'#7f9be0')+G('wa','#ffdf9f',.85,'#f0a860')+G('la','#ffe09a',.95,'#ffb35a')+V('f1','#6d79a6','#4d5f92')+V('f2','#3f5488','#2b3f70')+V('f3','#223a66','#14264a')+V('f4','#15284c','#0a1531')+V('f5','#0c1733','#050a1a')+V('se',['#e8bd8c',0],['#7284b4',.5],'#3b5288')+V('wg','#d9bd92',['#8f8294',.35],'#474a70')+G('n','#c6d3f2',.34)+G('d','#04081a',.8),
@@ -8094,7 +8105,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   function abSieg(acts, msgEl, diffKey){
     const pw=AB_PASSWORT[diffKey]||'';
     const thema=THEMES[diffKey];
-    if(msgEl) msgEl.innerHTML = `<div class="win-line">${T('Abenteuer bestanden!','Adventure complete!')}</div>`
+    if(msgEl) msgEl.innerHTML = endeTitel(T('Abenteuer bestanden!','Adventure complete!'))
       + T(`Alle drei Partien gewonnen &ndash; <b>${themeTitle(thema)}</b>.`,`All three rounds won &ndash; <b>${themeTitle(thema)}</b>.`)
       + `<div class="pw-box"><div class="pw-label">${T('Dein Passwort','Your password')}</div>`
       + `<code id="ab-pw">${pw}</code>`
@@ -8113,7 +8124,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     const neu=el('button','action primary'); neu.textContent=T('Nochmal','Again'); neu.onclick=()=>abStart(diffKey); acts.appendChild(neu);
     const bk=el('button','action'); bk.textContent=T('Zurück zur Auswahl','Back to the menu'); bk.onclick=backToMenu; acts.appendChild(bk);
   }
-  // Kleines Feuerwerk: ein paar Bursts aus je zwoelf Funken, die sich selbst wieder abraeumen.
+  // Kleines Feuerwerk: ein paar Garben aus zwei Ringen Funken um einen Blitz, die sich selbst wieder abraeumen.
   function feuerwerk(host){
     // Die Funken liegen absolut im Gastgeber – der muss dafuer selbst positioniert sein
     if(getComputedStyle(host).position==='static') host.style.position='relative';
@@ -8654,7 +8665,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     teardownActive(); hideAllScreens(); $('online').classList.remove('hidden'); startBg();
     onlMsg('');
     onlShow('onl-lobby');
-    if(!fbInit()){ onlMsg('Keine Verbindung zum Online-Dienst. Der Online-Modus braucht Internet – offline funktionieren aber alle anderen Modi.', true); return; }
+    if(!fbInit()){ onlMsg(T('Keine Verbindung zum Online-Dienst. Der Online-Modus braucht Internet – offline funktionieren aber alle anderen Modi.','No connection to the online service. Online mode needs internet – all other modes work offline.'), true); return; }
     onlWatchConnection(); onlWatchLobby(); onlCleanupStale();
   }
 
@@ -10807,7 +10818,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     for(let i=1;i<=n;i++){ const ok=!!story.fertig[ST_LEVEL[i].key], jetzt=!alle && i===hier;
       kette+=(i>1?`<i class="${i<=story.weiter?'da':''}"></i>`:'')+`<span class="${jetzt?'hier':ok?'ok':''}">${ok&&!jetzt?ik('haken'):i}</span>`; }
     const l=ST_LEVEL[hier], stufe=THEMES[story.stufe];
-    return `<span class="stand-kopf">${storyStandText()}</span><span class="stand-weg" aria-hidden="true">${kette}</span>`
+    return `<span class="stand-kopf">${storyStandText().replace(/ \(\d\/7\)$/,'')}</span><span class="stand-weg" aria-hidden="true">${kette}</span>`
       + (neu||alle ? '' : `<span class="stand-text">${T(l.text[0],l.text[1])}</span>`)
       + `<span class="stand-fuss"><span class="stand-chip">${ik('karte')}${neu ? T('Reise beginnen','Begin the journey') : T('Zur Karte','To the map')}</span>${stufe&&!neu ? `<span class="stand-chip">${T('Stufe','Level')}: <b>${themeSub(stufe)}</b></span>` : ''}</span>`;
   }
@@ -10816,7 +10827,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     const h=$('abenteuer-hinweis'), an=currentMode==='adventure'; h.classList.toggle('hidden', !an); if(!an) return;
     const key=selectedDiffKey||'leicht', zu=k=>BONI.find(b=>b.pw===AB_PASSWORT[k]), b=zu(key), frei=b && boni.frei[b.id];
     h.innerHTML=`<span class="stand-kopf">${T('Drei Partien am St&uuml;ck','Three rounds in a row')}</span>`
-      + `<span class="stand-text">${T('Feld, Racing und Kreis &ndash; die Reihenfolge bestimmst du. Eine Niederlage, und der Lauf beginnt von vorn.','Field, racing and circle &ndash; you choose the order. One defeat and the run starts over.')}</span>`
+      + `<span class="stand-text">${T('Freie Reihenfolge. Wer verliert, beginnt neu.','Any order. Lose once and you start over.')}</span>`
       + `<span class="stand-siegel" aria-hidden="true">${DIFF_KEYS.filter(k=>!THEMES[k].bonus||bonusAn(THEMES[k].bonus)).map(k=>{ const q=zu(k), f=q&&boni.frei[q.id]; return `<span class="${f?'frei':''}${k===key?' hier':''}">${ik(f?q.ik:'schloss')}</span>`; }).join('')}</span>`
       + (b ? `<span class="stand-fuss"><span class="stand-chip">${ik(frei?'haken':'geschenk')}${frei ? T('Schon freigeschaltet','Already unlocked') : T('Zu gewinnen','Up for grabs')}: <b>${T(b.zu,b.zuEn)}</b></span></span>` : '');
   }
