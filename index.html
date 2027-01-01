@@ -971,37 +971,40 @@ window.addEventListener('beforeinstallprompt', function(e){
   .herz-anzeige{display:inline-flex; align-items:center; gap:3px; color:#f9a8d4; font-weight:700;}
   .herz-anzeige.knapp{color:#fca5a5; animation:pulse 0.8s infinite alternate;}
   /* Grosse Lebensanzeige: sitzt im Kreis-Modus zwischen Brett und Steuerung, wo der Blick ohnehin ist */
+  :root{--herz-voll:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-12%20-11%2024%2022.6%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22h%22%20cx%3D%220.34%22%20cy%3D%220.24%22%20r%3D%220.95%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffc2da%22%2F%3E%3Cstop%20offset%3D%220.42%22%20stop-color%3D%22%23ff5f9e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a5155a%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%209.4C-3.4%206.2-10.4%202.2-10.4-3.4C-10.4-7.2-7.8-9.2-5.1-9.2C-2.8-9.2-0.9-7.9%200-6C0.9-7.9%202.8-9.2%205.1-9.2C7.8-9.2%2010.4-7.2%2010.4-3.4C10.4%202.2%203.4%206.2%200%209.4Z%22%20transform%3D%22translate(0.8%201.4)%22%20fill%3D%22%231a0a24%22%20opacity%3D%220.6%22%2F%3E%3Cpath%20d%3D%22M0%209.4C-3.4%206.2-10.4%202.2-10.4-3.4C-10.4-7.2-7.8-9.2-5.1-9.2C-2.8-9.2-0.9-7.9%200-6C0.9-7.9%202.8-9.2%205.1-9.2C7.8-9.2%2010.4-7.2%2010.4-3.4C10.4%202.2%203.4%206.2%200%209.4Z%22%20fill%3D%22url(%23h)%22%20stroke%3D%22%231a1626%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M-7.2-3C-7.2-5-6-6.4-4.4-6.4%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"); --herz-leer:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-12%20-11%2024%2022.6%22%3E%3Cpath%20d%3D%22M0%209.4C-3.4%206.2-10.4%202.2-10.4-3.4C-10.4-7.2-7.8-9.2-5.1-9.2C-2.8-9.2-0.9-7.9%200-6C0.9-7.9%202.8-9.2%205.1-9.2C7.8-9.2%2010.4-7.2%2010.4-3.4C10.4%202.2%203.4%206.2%200%209.4Z%22%20fill%3D%22%23170c22%22%20fill-opacity%3D%220.65%22%20stroke%3D%22%238d6f8f%22%20stroke-width%3D%221.5%22%20stroke-dasharray%3D%223%202.2%22%2F%3E%3C%2Fsvg%3E");}
   .leben-bar{display:flex; align-items:center; gap:9px; width:100%; max-width:440px; margin:0 auto; flex:0 0 auto;
-    padding:6px 12px; border-radius:14px; box-sizing:border-box;
-    background:linear-gradient(180deg, rgba(157,23,77,0.30), rgba(11,18,32,0.82));
-    border:1px solid rgba(244,114,182,0.32); box-shadow:0 6px 18px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.10);}
-  .leben-bar .lb-txt{flex:0 0 auto; color:#f9a8d4; font-size:0.8rem; font-weight:700; white-space:nowrap;}
-  .leben-bar .lb-num{font-size:1.7rem; font-weight:800; color:#fbcfe8; font-variant-numeric:tabular-nums; margin-right:3px;}
+    padding:5px 14px 6px; border-radius:99px; box-sizing:border-box;
+    background:linear-gradient(180deg, rgba(255,214,232,0.16), rgba(255,214,232,0) 46%), linear-gradient(180deg, #5a1c45, #2c1233);
+    box-shadow:inset 0 0 0 1.5px rgba(255,196,222,0.42), 0 0 0 1.5px #1a1626, 0 7px 14px rgba(8,6,24,0.45);}
+  .leben-bar .lb-txt{flex:0 0 auto; color:#f6bfd8; font-size:0.8rem; font-weight:700; white-space:nowrap;}
+  .leben-bar .lb-num{font-size:1.7rem; font-weight:800; color:#fff0f7; font-variant-numeric:tabular-nums; margin-right:3px; text-shadow:0 2px 0 rgba(26,10,38,0.7);}
   .leben-bar .lb-pips{display:flex; flex-wrap:wrap; gap:2px; justify-content:flex-end; align-items:center; flex:1 1 auto; min-width:0;}
-  /* Immer alle neun Plaetze: was fehlt, steht ausgegraut daneben */
-  .lb-herz{font-size:1.35rem; line-height:1; color:#f472b6; text-shadow:0 0 6px rgba(244,114,182,0.75);}
-  .lb-herz.leer{color:#3f4a5c; text-shadow:none;}
-  .leben-bar.knapp{border-color:var(--bad); animation:pulse 0.8s infinite alternate;}
-  .leben-bar.knapp .lb-num, .leben-bar.knapp .lb-txt{color:#fca5a5;}
+  /* Immer alle neun Plaetze: volle Herzen sind prall und glaenzen, fehlende nur noch eine leere Fassung */
+  .lb-herz{font-size:1.35rem; width:1.06em; height:1em; flex:none; background:var(--herz-voll) center/contain no-repeat;}
+  .lb-herz.leer{background-image:var(--herz-leer);}
+  .lb-herz.neu{animation:herzNeu .55s cubic-bezier(.2,1.5,.4,1);} .lb-herz.weg{animation:herzWeg .5s ease-out;}
+  @keyframes herzNeu{ 0%{transform:scale(0.2);} 55%{transform:scale(1.35);} 100%{transform:scale(1);} }
+  @keyframes herzWeg{ 0%{transform:scale(1.45);} 40%{transform:scale(0.7) rotate(-14deg);} 100%{transform:none;} }
+  .leben-bar.knapp{animation:pulse 0.8s infinite alternate; background:linear-gradient(180deg, #96233f, #4a0f26);}
+  .leben-bar.knapp .lb-txt{color:#ffd9d9;}
   /* Zug-Uhr im Weltraum: gleiche Bauform wie die Lebensanzeige, direkt darunter */
-  .uhr-bar{display:flex; align-items:center; gap:11px; width:100%; max-width:440px; margin:6px auto 0; flex:0 0 auto;
-    padding:6px 12px; border-radius:14px; box-sizing:border-box;
-    background:linear-gradient(180deg, rgba(161,98,7,0.34), rgba(11,18,32,0.8));
-    border:1px solid rgba(250,204,21,0.55); box-shadow:0 3px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.07);}
-  .uhr-bar .uhr-txt{flex:0 0 auto; color:#fde68a; font-size:0.8rem; font-weight:700; white-space:nowrap;}
-  .uhr-bar .uhr-txt b{font-size:1.7rem; font-weight:800; color:#fef3c7; font-variant-numeric:tabular-nums; margin-right:2px;}
-  .uhr-bar .uhr-spur{flex:1 1 auto; min-width:0; height:12px; border-radius:6px; background:rgba(148,163,184,0.22); overflow:hidden;}
-  .uhr-bar .uhr-spur i{display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,#fde047,#f59e0b);}
-  .uhr-bar.knapp{border-color:var(--bad); animation:pulse 0.8s infinite alternate;}
-  .uhr-bar.knapp .uhr-txt, .uhr-bar.knapp .uhr-txt b{color:#fca5a5;}
-  .uhr-bar.knapp .uhr-spur i{background:linear-gradient(90deg,#f87171,#dc2626);}
+  .uhr-bar{display:flex; align-items:center; gap:11px; width:100%; max-width:440px; margin:0 auto; flex:0 0 auto;
+    padding:5px 14px 6px 9px; border-radius:99px; box-sizing:border-box;
+    background:linear-gradient(180deg, rgba(255,240,196,0.16), rgba(255,240,196,0) 46%), linear-gradient(180deg, #3d3470, #1d1840);
+    box-shadow:inset 0 0 0 1.5px rgba(227,201,135,0.6), 0 0 0 1.5px #1a1626, 0 7px 14px rgba(8,6,24,0.45);}
+  .uhr-bar .uhr-txt{flex:0 0 auto; display:flex; align-items:center; gap:4px; color:#f1dca4; font-size:0.8rem; font-weight:700; white-space:nowrap;}
+  .uhr-bar .uhr-txt svg{width:31px; height:31px; display:block;}
+  .uhr-bar .uhr-txt b{font-size:1.7rem; line-height:1.15; min-width:0.62em; font-weight:800; color:#fdf6e0; font-variant-numeric:tabular-nums; text-shadow:0 2px 0 rgba(20,14,50,0.7);}
+  .uhr-bar .uhr-spur{flex:1 1 auto; min-width:0; height:13px; padding:2px; box-sizing:border-box; border-radius:8px; background:#120e28; box-shadow:0 0 0 1px rgba(227,201,135,0.45); overflow:hidden;}
+  .uhr-bar .uhr-spur i{display:block; height:100%; border-radius:6px; background:linear-gradient(180deg,#fff6bd,#ffd23f 55%,#d99a1f);}
+  .uhr-bar.knapp{animation:pulse 0.8s infinite alternate; background:linear-gradient(180deg, #96233f, #4a0f26);}
+  .uhr-bar.knapp .uhr-spur i{background:linear-gradient(180deg,#fff,#ffb0a4);}
   /* Waehrend der Zug laeuft, steht die Uhr still – das zeigt sie auch */
   .uhr-bar.pause{opacity:0.6;}
-  .leben-bar.knapp .lb-herz:not(.leer){color:#f87171; text-shadow:0 0 7px rgba(248,113,113,0.9);}
   /* In den Duell-Spalten ist weniger Platz – dort alles eine Nummer kleiner */
   .leben-bar.kompakt{gap:5px; padding:4px 8px;}
   .leben-bar.kompakt .lb-txt{font-size:0.7rem;} .leben-bar.kompakt .lb-num{font-size:1.2rem;}
-  .leben-bar.kompakt .lb-pips{gap:1px;} .leben-bar.kompakt .lb-herz{font-size:1.05rem;}
+  .leben-bar.kompakt .lb-pips{gap:0; flex-wrap:nowrap;} .leben-bar.kompakt .lb-herz{flex:0 1 auto; min-width:0;} .leben-bar.kompakt .lb-herz{font-size:1.05rem;}
   /* Protokoll: neun Zuege passen nicht mehr auf einen Blick – also scrollen lassen */
   .log-scroll{max-height:62vh; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;}
   /* Gesperrt: dunkles Eisen mit Gitterstaeben. Das eine offene Feld leuchtet. */
@@ -1058,7 +1061,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     width:var(--mitte,var(--dc-size,70px)); aspect-ratio:1; border-radius:50%;
     background:radial-gradient(circle at 38% 30%, #fffbe8 0%, rgb(var(--pose,250,204,21)) 46%, rgba(var(--pose,250,204,21),0.82) 100%); box-shadow:inset 0 -5px 9px rgba(27,20,56,0.42), inset 0 2px 3px rgba(255,255,255,0.7);
   }
-  .detective-center::before{content:''; position:absolute; inset:-34%; z-index:-1; border-radius:50%; pointer-events:none; background:radial-gradient(circle, rgba(var(--pose,250,204,21),0.75) 52%, rgba(var(--pose,250,204,21),0) 72%); animation:pulse 1.4s infinite alternate;}
+  .detective-center::before{content:''; position:absolute; inset:-9%; z-index:-1; border-radius:50%; pointer-events:none; background:radial-gradient(circle, rgba(var(--pose,250,204,21),0.9) 60%, rgba(var(--pose,250,204,21),0) 71%); animation:pulse 1.4s infinite alternate;}
   /* Welche Haltung gilt, zeigen Farbe UND ein bis drei Punkte am Sockel */
   .detective-center::after{content:''; position:absolute; left:50%; bottom:-7%; width:30%; height:13%; transform:translateX(-50%); border-radius:99px; background:radial-gradient(circle, #fffdf0 0 42%, transparent 50%) center/33.3% 100% repeat-x, #1a1626; box-shadow:0 0 0 1px #e3c987;}
   .detective-center.pose-c0::after{width:17%; background-size:100% 100%;} .detective-center.pose-c1::after{width:25%; background-size:50% 100%;}
@@ -1080,25 +1083,30 @@ window.addEventListener('beforeinstallprompt', function(e){
   .control-area{width:100%; display:flex; align-items:center; justify-content:center;}
   .btn-row.big{display:flex; gap:8px; width:100%; max-width:440px; justify-content:center;}
   .btn-row.big button{flex:1 1 0; min-height:64px; font-size:1.35rem; font-weight:800; border-radius:12px;}
-  /* Kreis-Schrittknöpfe thematisch: Motiv (per JS als background-image) + Farbe des Schwierigkeitsgrads */
+  /* Kreis-Schrittknöpfe: gewoelbte Tasten wie im Racing, dazu das Motiv (per JS als background-image) und die Farbe des Grads */
   /* Die Zahl steckt im Motiv (SVG) – der Button-Text selbst bleibt nur für Screenreader. */
   #circle-steps button[data-step], .mp-steps button[data-step]{
-    background-color:#131c2e;
-    background-image:var(--motiv, none), radial-gradient(120% 70% at 50% 100%, rgba(var(--accent-rgb,148,163,184),0.50), rgba(var(--accent-rgb,148,163,184),0) 72%), linear-gradient(180deg, rgba(71,85,105,0.62), rgba(17,25,41,0.30) 55%);
-    background-repeat:no-repeat; background-position:center; background-size:contain, cover, cover;
-    border:1px solid rgba(255,255,255,0.16);
-    box-shadow:0 6px 16px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -2px 0 rgba(0,0,0,0.28);
+    background-color:#1d2750;
+    background-image:var(--motiv, none), radial-gradient(90% 46% at 50% 100%, rgba(var(--accent-rgb,148,163,184),0.55), rgba(var(--accent-rgb,148,163,184),0) 78%), radial-gradient(120% 62% at 32% 0%, rgba(255,246,218,0.28), rgba(255,246,218,0) 62%), linear-gradient(180deg, #3b4a78, #222c52 62%, #1a2243);
+    background-repeat:no-repeat; background-position:center; background-size:contain, cover, cover, cover;
+    border:none;
+    box-shadow:inset 0 0 0 1.5px var(--tr,rgba(227,201,135,0.85)), inset 0 3px 2px rgba(255,255,255,0.25), inset 0 -4px 8px rgba(8,8,30,0.4), 0 5px 0 #0d1129, 0 6px 0 1px rgba(227,201,135,0.3), 0 11px 14px rgba(4,4,20,0.45);
     display:flex; align-items:center; justify-content:center; padding:3px;
-    font-size:0; color:transparent; transition:transform .09s, filter .18s, opacity .18s, border-color .12s, box-shadow .12s;}
-  #circle-steps{height:100%; min-height:64px; max-height:128px; align-items:stretch;}
-  #circle-steps button[data-step]{border-radius:18px; background-origin:content-box, border-box, border-box; background-clip:content-box, border-box, border-box; padding:5px 4px;}
-  .mp-steps.p1 button[data-step]{border-color:rgba(56,189,248,0.7);} .mp-steps.p2 button[data-step]{border-color:rgba(244,114,182,0.7);}
-  #circle-steps button[data-step]:hover:not(:disabled), .mp-steps button[data-step]:hover:not(:disabled){filter:brightness(1.12);}
+    font-size:0; color:transparent; transition:transform .08s, filter .18s, opacity .18s, box-shadow .08s;}
+  #circle-steps{height:calc(100% - 10px); min-height:64px; max-height:146px; align-items:stretch; padding-bottom:6px; box-sizing:border-box;}
+  #circle-steps button[data-step]{border-radius:22px; background-origin:content-box, border-box, border-box, border-box; background-clip:content-box, border-box, border-box, border-box; padding:7px 5px;}
+  .mp-steps.p1 button[data-step]{--tr:rgba(86,200,255,0.9);} .mp-steps.p2 button[data-step]{--tr:rgba(255,136,196,0.9);}
+  #circle-steps button[data-step]:hover:not(:disabled), .mp-steps button[data-step]:hover:not(:disabled){filter:brightness(1.1);}
   #circle-steps button[data-step]:active:not(:disabled), .mp-steps button[data-step]:active:not(:disabled), #circle-steps button.gewaehlt:disabled{
-    transform:translateY(2px) scale(0.96); border-color:rgb(var(--accent-rgb,148,163,184)); box-shadow:0 2px 6px rgba(0,0,0,0.4), 0 0 16px rgba(var(--accent-rgb,148,163,184),0.55), inset 0 1px 0 rgba(255,255,255,0.2);}
+    transform:translateY(4px); background-color:#f1dca4; background-image:var(--motiv, none), radial-gradient(120% 90% at 40% 6%, #fffdf2, #e9d091 60%, #b98e45), none, none;
+    box-shadow:inset 0 0 0 1.5px #fff6d8, inset 0 3px 6px rgba(110,70,20,0.4), 0 1px 0 #0d1129, 0 0 16px rgba(var(--accent-rgb,148,163,184),0.7);}
   /* Waehrend der Zug laeuft: die gedrueckte Taste bleibt an, die anderen treten zurueck */
   #circle-steps button[data-step]:disabled{opacity:0.5; filter:saturate(0.6);}
   #circle-steps button.gewaehlt:disabled{opacity:1; filter:none;}
+  /* Stimmung hinter Kreis und Strecke: das Themenbild steht deutlicher da als im Feld, mit Schein in der Themenfarbe
+     hinter dem Brett und dunklem Fuss. Steht still, kostet also nichts. */
+  #sp-circle::before, #mp-circle::before, #mpcg::before, #racing::before{content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(75% 40% at 50% 36%, rgba(var(--accent-rgb,148,163,184),0.30), rgba(var(--accent-rgb,148,163,184),0) 100%), linear-gradient(180deg, rgba(14,14,38,0.88), rgba(18,16,44,0.64) 38%, rgba(14,12,36,0.70) 78%, rgba(8,8,26,0.9)), var(--kulisse,none) center 60%/cover no-repeat #10122a;}
   /* Feld-Steuerkreuz unter dem Brett: vier Trapez-Tasten um eine tote Mitte, füllt den Raum. */
   /* Der Rahmen trägt das Themen-Artwork (per JS gesetzt); die Tasten liegen halbtransparent darüber. */
   .pad-frame{position:relative; width:100%; flex:1 1 auto; min-height:210px; touch-action:manipulation; -webkit-tap-highlight-color:transparent; overflow:hidden;
@@ -1236,14 +1244,32 @@ window.addEventListener('beforeinstallprompt', function(e){
   .sp-zuege{display:flex; flex-wrap:wrap; gap:6px;}
   .sp-zug{display:inline-flex; align-items:center; gap:4px; background:#0b1220; border:1px solid var(--cell-border); border-radius:8px; padding:4px 8px; font-size:0.82rem;}
   .sp-zug .zfleck{margin:0;} .sp-zug .nr{color:var(--muted); font-size:0.68rem; font-variant-numeric:tabular-nums;} .sp-zug .weit{color:#fbbf24; font-weight:700;}
-  /* Kreis: der letzte Zug auf einen Blick, zwischen Leben und Schrittknoepfen */
-  .letzter-zug{display:none; width:100%; max-width:440px; margin:0 auto; padding:8px 12px; min-height:86px; box-sizing:border-box; cursor:pointer;
-    background:rgba(11,18,32,0.72); border:1px solid var(--cell-border); border-radius:14px; color:var(--muted); font:inherit; font-size:0.78rem; text-align:left;}
-  .letzter-zug .lz-titel{display:block; font-size:0.66rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:5px;}
-  .letzter-zug .lz-reihe{display:flex; flex-wrap:wrap; gap:5px;}
-  @media (min-height:760px){
+  /* Kreis: der letzte Zug auf einen Blick, zwischen Leben und Schrittknoepfen. Gedrueckt, gelaufen, und je Ring eine
+     kleine Scheibe mit Drehpfeil – still stehende Ringe bleiben blass. */
+  .letzter-zug{display:none; flex:0 0 auto; width:100%; max-width:440px; margin:0 auto; padding:7px 12px 9px; min-height:clamp(86px,13.5dvh,118px); box-sizing:border-box; cursor:pointer;
+    background:linear-gradient(180deg, rgba(62,74,122,0.62), rgba(20,22,52,0.82)); border:none; border-radius:20px; box-shadow:inset 0 0 0 1.5px rgba(227,201,135,0.32), 0 0 0 1.5px #1a1626, 0 7px 14px rgba(8,6,24,0.4); color:#cdd5ea; font:inherit; font-size:0.84rem; line-height:1.45; text-align:left;}
+  .letzter-zug .lz-titel{display:block; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:5px; color:#e3c987;}
+  .letzter-zug .lz-reihe{display:flex; align-items:stretch; gap:4px;}
+  .lz-k{flex:1 1 0; max-width:58px; min-width:0; display:flex; flex-direction:column; align-items:center; gap:1px; font-size:0.62rem; line-height:1.2; color:#b9c3dd; text-align:center; white-space:nowrap;}
+  .lz-k svg{width:100%; max-width:46px; display:block;} .lz-k.ruht{opacity:0.5;}
+  .lz-k.haupt{flex:1.25 1 0;} .lz-pfeil{align-self:center; flex:none; color:#e3c987; font-size:1rem; margin:0 -2px 12px;} .lz-trenn{flex:none; width:1.5px; margin:4px 2px; background:rgba(227,201,135,0.3); border-radius:2px;}
+  @media (min-height:760px), (min-width:900px){
     #sp-circle .letzter-zug{display:block;}
   }
+  /* Der Kreis fuellt, was Breite und Hoehe hergeben – auf jedem Grad gleich gross */
+  #spc-host{width:min(100%, max(250px, 100dvh - 310px - var(--sat) - var(--sab)));} #spc-host .rings-svg{width:100% !important;}
+  @media (min-height:760px){ #spc-host{width:min(100%, 100dvh - 400px - var(--sat) - var(--sab));} }
+  /* Querformat und Rechner: Kreis links, alles andere rechts daneben */
+  @media (min-width:900px), (min-width:640px) and (max-height:560px){
+    #sp-circle{display:grid; max-width:1080px; grid-template-columns:auto minmax(290px,420px); grid-template-rows:auto; grid-auto-rows:auto; column-gap:34px; row-gap:14px; align-content:center; justify-content:center; align-items:center;}
+    #sp-circle.hidden{display:none;}
+    #sp-circle .game-head{grid-column:1 / -1;} #sp-circle .board-wrap{display:contents;}
+    #spc-host{grid-column:1; grid-row:2 / span 6; width:min(56vw, 620px, calc(100dvh - 120px));}
+    #sp-circle > .leben-bar, #sp-circle > .uhr-bar, #sp-circle > .letzter-zug, #sp-circle > .control-area, #spc-overlay{grid-column:2;}
+    #circle-steps{height:140px;}
+  }
+  @media (max-height:560px){ #sp-circle .letzter-zug{display:none !important;} #circle-steps{height:104px;} }
+  @media (min-width:681px){ #mpcg .mp-steps{flex-wrap:nowrap; width:100%; min-width:230px; max-width:320px;} #mpcg .mp-steps button[data-step]{flex:1 1 0; min-width:0; height:62px;} }
   /* Rundenende */
   #sp-circle.vorbei .letzter-zug, #sp-circle.vorbei .uhr-bar, #sp-circle.vorbei .control-area{display:none;}
   .ende-titel{font-family:'Palatino Linotype','Book Antiqua',Georgia,serif; font-size:1.55rem; font-weight:700; color:var(--gold); line-height:1.2; margin-bottom:4px;}
@@ -1271,7 +1297,7 @@ window.addEventListener('beforeinstallprompt', function(e){
      und weil ein SVG mit blossem viewBox keine Eigengroesse hat, fiel der Kreis auf null zusammen –
      im Online-Kreisduell war er dadurch unsichtbar. Der Kreis ist quadratisch, die Breitengrenze
      deckelt also zugleich die Hoehe. */
-  #onl-csolo-host svg{max-width:min(100%, 40vh); height:auto;}
+  #onl-csolo-host{width:min(100%, 40vh);} #onl-csolo-host svg{height:auto;}      /* am Rahmen begrenzt: so bleibt der Detektiv in der Mitte */
   .onl-solo-ctrl{display:flex; gap:8px; width:100%; align-items:stretch; height:29vh; min-height:180px;}
   .onl-solo-ctrl .pad-frame{flex:1 1 auto; min-height:0;}
   .onl-solo-ctrl .mp-steps{flex:1 1 auto; align-content:center; margin-top:0;}
@@ -1364,22 +1390,22 @@ window.addEventListener('beforeinstallprompt', function(e){
   .log-dots button.aktiv{background:var(--accent); border-color:var(--accent); box-shadow:0 0 6px rgba(var(--accent-rgb),0.8);}
   .zug-karte{margin-bottom:4px;}
   .zk-kopf{display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:center;}
-  .zk-ringe{position:relative; width:100%; max-width:330px; aspect-ratio:1/1; margin:10px auto 6px;}
+  .zk-ringe{position:relative; width:100%; max-width:330px; aspect-ratio:1/1; margin:10px auto 6px; border-radius:50%; background:radial-gradient(circle, #2a3462 0, #141a38 58%, #e3c987 58.4%, #e3c987 59%, #1a1626 59.4%, #1a1626 60%, transparent 60.4%);}
   .zk-ring{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); border-radius:50%;
-    border-style:solid; border-color:rgba(148,163,184,0.26); box-sizing:border-box;}
-  .zk-ring.dreht{border-color:rgba(251,191,36,0.5);}
-  .zk-ring.katzenring{box-shadow:0 0 0 2px rgba(56,189,248,0.85), 0 0 14px rgba(56,189,248,0.3);}
+    border-style:solid; border-color:#4b5a8c #3a4774 #2c3760 #43517f; box-sizing:border-box; box-shadow:0 0 0 1px #0d0b1c, inset 0 0 0 1px #0d0b1c;}
+  .zk-ring.dreht{border-color:#f1dca4 #d5b467 #a9813e #e3c987;}
+  .zk-ring.katzenring{box-shadow:0 0 0 2px #7dd3fc, inset 0 0 0 1px #0d0b1c, 0 0 14px rgba(125,211,252,0.45);}
   .zk-mitte{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:19%; height:19%;
-    border-radius:50%; display:flex; align-items:center; justify-content:center; line-height:0;
-    background:radial-gradient(circle, rgba(var(--pose,250,204,21),0.95) 0%, rgba(var(--pose,250,204,21),0.4) 62%, transparent 82%);}
-  .zk-mitte svg{filter:drop-shadow(0 2px 4px rgba(0,0,0,0.55));}
+    border-radius:50%; display:flex; align-items:center; justify-content:center; line-height:0; box-shadow:0 0 0 1.5px #1a1626, 0 0 0 3px #e3c987, inset 0 -4px 8px rgba(27,20,56,0.4);
+    background:radial-gradient(circle at 38% 30%, #fffbe8 0, rgb(var(--pose,250,204,21)) 50%);}
+  .zk-mitte svg{filter:drop-shadow(1px 2px 1.5px rgba(27,20,56,0.55)); height:92%; width:auto;}
   .zk-chip{position:absolute; transform:translate(-50%,-50%); display:inline-flex; align-items:center; gap:3px; line-height:1.15;
-    background:#0b1220; border:1px solid var(--cell-border); border-radius:6px; padding:1px 5px; white-space:nowrap;}
-  .zk-chip .k{color:var(--muted); font-size:0.58rem; text-transform:uppercase; letter-spacing:0.03em;}
-  .zk-chip b{font-size:0.78rem; font-weight:800; color:#fbbf24; font-variant-numeric:tabular-nums;}
-  .zk-chip.zero{opacity:0.42;} .zk-chip.zero b{color:var(--muted);}
-  .zk-chip.katze{border-color:#38bdf8; background:#0b1a26;}
-  .zk-chip.katze b{color:#7dd3fc;} .zk-chip.katze .ic{font-size:0.9rem;}
+    background:#1a1f42; border:1px solid #e3c987; border-radius:99px; padding:1px 7px; white-space:nowrap; box-shadow:0 2px 4px rgba(8,6,24,0.5);}
+  .zk-chip .k{color:#b9c3dd; font-size:0.58rem; text-transform:uppercase; letter-spacing:0.03em;}
+  .zk-chip b{font-size:0.78rem; font-weight:800; color:#ffd98a; font-variant-numeric:tabular-nums;}
+  .zk-chip.zero{border-color:#56638f;} .zk-chip.zero b{color:#98a4c4;}
+  .zk-chip.katze{border-color:#7dd3fc; background:#12304a;}
+  .zk-chip.katze b{color:#c9efff;} .kk{width:1.25em; height:1.25em; color:#7dd3fc; vertical-align:-0.25em; overflow:visible;} .herz-i{width:0.95em; height:0.95em; vertical-align:-0.1em; fill:#ff8fbb;}
   .zk-fuss{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; align-items:center;}
   .zk-pose{display:inline-flex; align-items:center; gap:5px; font-size:0.76rem; font-weight:700;
     border:1px solid rgba(var(--pose,148,163,184),0.8); border-radius:6px; padding:2px 8px;
@@ -1970,7 +1996,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   </div>
   <!-- Zug-Uhr (nur Weltraum): gross zwischen Leben und Steuerung, dort schaut man beim Ziehen hin -->
   <div class="uhr-bar hidden" id="spc-uhr-box">
-    <span class="uhr-txt">&#9203; <b id="spc-uhr">7</b>&nbsp;s</span>
+    <span class="uhr-txt"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3H25M7 29H25" stroke="#1a1626" stroke-width="6" stroke-linecap="round"/><path d="M9 4H23C23 11 18 13 18 16S23 21 23 28H9C9 21 14 19 14 16S9 11 9 4Z" fill="#cfe9ff" stroke="#1a1626" stroke-width="2.200" stroke-linejoin="round"/><path d="M11.500 8H20.500C19.500 11.500 16.500 13 16 15.500C15.500 13 12.500 11.500 11.500 8ZM10.500 27C11 23 14 22 16 20.500C18 22 21 23 21.500 27Z" fill="#ffcf4a"/><path d="M7 3H25M7 29H25" stroke="#e3c987" stroke-width="3.200" stroke-linecap="round"/><path d="M11.800 6.500Q12 10 14 12" stroke="#fff" stroke-width="1.400" stroke-linecap="round" fill="none"/></svg><b id="spc-uhr">7</b>&nbsp;s</span>
     <span class="uhr-spur"><i id="spc-uhr-fill"></i></span>
   </div>
   <button class="letzter-zug" id="spc-letzter"></button>
@@ -4665,13 +4691,13 @@ window.addEventListener('beforeinstallprompt', function(e){
     const num=bar.querySelector('.lb-num'); if(num) num.textContent=n;
     const pips=bar.querySelector('.lb-pips');
     if(pips){
-      let h='';
-      for(let i=0;i<CIRCLE_HEARTS_MAX;i++) h+='<span class="lb-herz'+(i<voll?'':' leer')+'">&#9829;</span>';
-      pips.innerHTML=h;
+      // Die neun Herzen bleiben stehen, nur wer sich aendert, huepft oder zuckt. Beim Aufbau bewegt sich nichts.
+      const neu=pips.childElementCount!==CIRCLE_HEARTS_MAX;
+      if(neu) pips.innerHTML='<span class="lb-herz"></span>'.repeat(CIRCLE_HEARTS_MAX);
+      [...pips.children].forEach((h,i)=>{ const leer=i>=voll; if(!neu && h.classList.contains('leer')===leer) return;
+        h.className='lb-herz'+(leer?' leer':'')+(neu?'':leer?' weg':' neu'); });
     }
   }
-  // Herz einsammeln. `st` traegt die Ringe/Darstellung, `fig` die Position + den Herzvorrat –
-  // im Einzelspieler ist beides dasselbe Objekt, im Gerangel sind es Zustand und Spieler.
   function grabHeart(st, fig){
     if(fig.hearts==null) return false;
     if(fig.hearts>=CIRCLE_HEARTS_MAX) return false;   // voll: das Feld bleibt liegen, statt zu verpuffen
@@ -5183,7 +5209,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     }
     if(e.ring!=null && e.ring<n){
       const p=punkt(rad(e.ring), 0);                    // die Katze rechts – dort steht keine Ringzahl
-      h+=`<div class="zk-chip katze" style="left:${p.x}%; top:${p.y}%;"><span class="ic">&#128008;</span><b>${fmtDelta(e.figActual)}</b></div>`;
+      h+=`<div class="zk-chip katze" style="left:${p.x}%; top:${p.y}%;">${figurKlein()}<b>${fmtDelta(e.figActual)}</b></div>`;
     }
     return h+'</div>';
   }
@@ -5193,7 +5219,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     let h='<div class="zug-karte"><div class="zk-kopf">'
       + `<span class="log-move">${T('Zug','Move')} ${e.move}</span>`
       + logChip(T('Auswahl','Pick'), fmtDelta(e.choice), 'choice');
-    if(e.hearts!=null) h+=logChip('&#9829;', e.hearts+(e.heart?' (+2)':''), e.heart?'rot':'zero');
+    if(e.hearts!=null) h+=logChip(HERZ_KLEIN, e.hearts+(e.heart?' (+2)':''), e.heart?'rot':'zero');
     if(e.mode==='move') h+=`<span class="log-mode">${T('nur Figur','figure only')}</span>`;
     else if(e.mode==='rotate') h+=`<span class="log-mode">${T('nur Rotation','rotation only')}</span>`;
     h+='</div>'+zugKarteRinge(e)+'<div class="zk-fuss">'
@@ -5204,7 +5230,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(e.sabotage){ let t=`${T('Sabotage','Sabotage')} &rarr; ${T('Gegner','opponent')} ${fmtDelta(e.sabotage.amount)}`; if(e.sabotage.hop) t+=` (${T('Ebene','level')} ${e.sabotage.hop.from}&rarr;${e.sabotage.hop.to})`; h+=`<div class="zk-out sabo">${t}</div>`; }
     if(e.outcome==='center') h+=`<div class="zk-out win">${T('&rarr; ins Zentrum!','&rarr; into the centre!')}</div>`;
     else if(e.outcome) h+=`<div class="zk-out hop">${T('&rarr; Sprung Ring','&rarr; hop ring')} ${e.outcome.from+1}&rarr;${e.outcome.to+1}${e.outcome.randomTie?' ('+T('Zufall','random')+')':''}`
-      + (e.frei?` <span class="zk-gratis">&#9829; ${T('kostenlos','free')}</span>`:'') + '</div>';
+      + (e.frei?` <span class="zk-gratis">${HERZ_KLEIN} ${T('kostenlos','free')}</span>`:'') + '</div>';
     return h+'</div>';
   }
   function openLog(get){ pauseForReveal(); logView={ get, folgen:true, idx:0, zug:null }; logDraw(); $('log-modal').classList.remove('hidden'); }
@@ -6220,22 +6246,22 @@ window.addEventListener('beforeinstallprompt', function(e){
       // Margerite: zwei Blaetterkraenze, Zahl in der gelben Mitte
       garden:()=>V('a','#ffffff','#d5e6cf')+V('b','#fef08a','#eab308')+V('c','#86efac','#15803d')+'</defs>'
         +`<path d="M30 50 C20 48 9 52 5 61 C17 63 27 60 32 52 Z M34 50 C44 48 55 52 59 61 C47 63 37 60 32 52 Z" fill="url(#c)"/>`
-        +kranz(9,20,5.6,11,13.5,'#b9d3b0')+kranz(9,0,5.8,11.6,13.2,'url(#a)',' stroke="#7fa577" stroke-width="0.6"')
-        +`<circle cx="32" cy="32" r="14" fill="url(#b)" stroke="#a16207" stroke-width="1.2"/>`+txt(32.5,18,'#3b2503'),
+        +kranz(9,20,5.6,11,13.5,'#b9d3b0')+kranz(9,0,5.8,11.6,13.2,'url(#a)',' stroke="#4b6650" stroke-width="1"')
+        +`<circle cx="32" cy="32" r="14" fill="url(#b)" stroke="#1a1626" stroke-width="1.5"/><path d="M21.500 29A11 11 0 0 1 28 21.800" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-opacity="0.800"/>`+txt(32.5,18,'#3b2503'),
       // Wecker: Glocken, Fuesse, helles Zifferblatt
       office:()=>V('a','#e2ecf9','#6f8db3')+V('b','#ffffff','#dbe6f4')+'</defs>'
         +`<path d="M15 53 L10 60 M49 53 L54 60" stroke="#8aa4c6" stroke-width="4.2" stroke-linecap="round"/><path d="M32 3.5 V9" stroke="#8aa4c6" stroke-width="3.2" stroke-linecap="round"/>`
-        +`<path d="M7.5 20 A11 11 0 0 1 23.5 7.5 Z M56.500 20 A11 11 0 0 0 40.500 7.500 Z" fill="url(#a)" stroke="#33496a" stroke-width="1"/>`
-        +`<circle cx="32" cy="34" r="24" fill="url(#a)" stroke="#33496a" stroke-width="1"/><circle cx="32" cy="34" r="19.500" fill="url(#b)" stroke="#33496a" stroke-width="0.800"/>`
+        +`<path d="M7.5 20 A11 11 0 0 1 23.5 7.5 Z M56.500 20 A11 11 0 0 0 40.500 7.500 Z" fill="url(#a)" stroke="#1a1626" stroke-width="1.500" stroke-linejoin="round"/>`
+        +`<circle cx="32" cy="34" r="24" fill="url(#a)" stroke="#1a1626" stroke-width="1.600"/><path d="M11.500 28A21.500 21.500 0 0 1 24 14.300" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-opacity="0.900"/><circle cx="32" cy="34" r="19.500" fill="url(#b)" stroke="#33496a" stroke-width="0.800"/>`
         +Array.from({length:12},(_,i)=>`<path d="M32 16.300 V${i%3?18.2:19.6}" stroke="#33496a" stroke-width="${i%3?1:2}" stroke-linecap="round" transform="rotate(${i*30} 32 34)"/>`).join('')+txt(34.5,20,'#14233b'),
       // Flasche hinter der Bar: Glas mit Gegenlicht, Zahl auf dem Etikett
       night:()=>V('a','#fcd34d','#92400e')+V('b','#fffaf0','#f3dfbd')+V('c','#b91c1c','#7f1d1d')+'</defs>'
-        +`<path d="M27.500 9 H36.500 V18 C36.500 22 52 22 52 32 V57 A5 5 0 0 1 47 62 H17 A5 5 0 0 1 12 57 V32 C12 22 27.500 22 27.500 18 Z" fill="url(#a)" stroke="#fecaca" stroke-width="1.400" stroke-linejoin="round"/>`
-        +`<rect x="26" y="2.500" width="12" height="8.500" rx="2" fill="url(#c)" stroke="#fecaca" stroke-width="0.900"/><path d="M16.500 34 C16.500 29.500 21 27.500 25 26" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="2.200" stroke-linecap="round"/>`
+        +`<path d="M27.500 9 H36.500 V18 C36.500 22 52 22 52 32 V57 A5 5 0 0 1 47 62 H17 A5 5 0 0 1 12 57 V32 C12 22 27.500 22 27.500 18 Z" fill="url(#a)" stroke="#1a1626" stroke-width="1.800" stroke-linejoin="round"/>`
+        +`<rect x="26" y="2.500" width="12" height="8.500" rx="2" fill="url(#c)" stroke="#1a1626" stroke-width="1.500"/><path d="M16.500 34 C16.500 29.500 21 27.500 25 26" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="2.200" stroke-linecap="round"/>`
         +`<rect x="14.500" y="34" width="35" height="22" rx="2.500" fill="url(#b)" stroke="#7c2d12" stroke-width="0.800"/><path d="M18 37 H46 M18 53 H46" stroke="#b91c1c" stroke-width="0.900"/>`+txt(45.3,17.5,'#450a0a'),
       // Totenkopf: Zahl auf der Stirn, darunter Augen, Nase und Zaehne
       graveyard:()=>V('a','#fbfdf8','#98a597')+'</defs>'
-        +`<path d="M32 3 C48 3 57.500 13 57.500 27 C57.500 36 54 41.500 48.500 44.500 V54 C48.500 58 46 60.500 42.500 60.500 H21.500 C18 60.500 15.500 58 15.500 54 V44.500 C10 41.500 6.500 36 6.500 27 C6.500 13 16 3 32 3 Z" fill="url(#a)" stroke="#3f4a40" stroke-width="1.200"/>`
+        +`<path d="M32 3 C48 3 57.500 13 57.500 27 C57.500 36 54 41.500 48.500 44.500 V54 C48.500 58 46 60.500 42.500 60.500 H21.500 C18 60.500 15.500 58 15.500 54 V44.500 C10 41.500 6.500 36 6.500 27 C6.500 13 16 3 32 3 Z" fill="url(#a)" stroke="#1a1626" stroke-width="1.600"/><path d="M11.500 23C12.500 14 18 8.500 25 7.300" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/>`
         +`<ellipse cx="21.500" cy="38" rx="6.200" ry="5.600" fill="#0d1510"/><ellipse cx="42.500" cy="38" rx="6.200" ry="5.600" fill="#0d1510"/><circle cx="22.500" cy="38" r="1.500" fill="#d9f99d"/><circle cx="41.500" cy="38" r="1.500" fill="#d9f99d"/>`
         +`<path d="M32 41 L28.800 47 H35.200 Z" fill="#0d1510"/><path d="M24.500 51.500 V60 M29.500 51.500 V60 M34.500 51.500 V60 M39.500 51.500 V60" stroke="#3f4a40" stroke-width="1.500" stroke-linecap="round"/>`+txt(20,19.5,'#141c15'),
       // Ritterschild (Geschichte, Tor): Stahlrand mit Nieten, blaues Feld mit weissem Kreuz, Zahl auf dem Buckel
@@ -6248,7 +6274,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       // Ringplanet: der Ring laeuft hinten herum und vorne unter der Zahl durch
       space:()=>V('a','#a5b4fc','#312e81','<stop offset="0.500" stop-color="#6366f1"/>')+V('b','#fef9c3','#f59e0b')+'</defs>'
         +`<g fill="#fef9c3"><circle cx="8" cy="12" r="1.400"/><circle cx="55" cy="9" r="1.800"/><circle cx="58" cy="52" r="1.200"/><circle cx="12" cy="56" r="1.600"/></g>`
-        +`<g transform="rotate(-16 32 32)"><path d="M2.500 38 A29.500 8.500 0 0 1 61.500 38" fill="none" stroke="#b45309" stroke-width="4"/></g><circle cx="32" cy="31" r="21" fill="url(#a)" stroke="#1e1b4b" stroke-width="1"/>`
+        +`<g transform="rotate(-16 32 32)"><path d="M2.500 38 A29.500 8.500 0 0 1 61.500 38" fill="none" stroke="#b45309" stroke-width="4"/></g><circle cx="32" cy="31" r="21" fill="url(#a)" stroke="#1a1626" stroke-width="1.600"/><path d="M14.500 25A18.500 18.500 0 0 1 25 14" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-opacity="0.800"/>`
         +`<path d="M14 21 Q32 27 50 20 M12 38 Q30 45 51 39" fill="none" stroke="#c7d2fe" stroke-opacity="0.400" stroke-width="3" stroke-linecap="round"/>`
         +`<g transform="rotate(-16 32 32)"><path d="M2.500 38 A29.500 9.500 0 0 0 61.500 38" fill="none" stroke="url(#b)" stroke-width="4.200" stroke-linecap="round"/></g>`+txt(28.5,21,'#fff','#1e1b4b')
     };
@@ -6275,6 +6301,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     // Jedes Steuerkreuz zeigt das Themen-Artwork hinter den halbtransparenten Tasten.
     const art=`url("${svgUrl(theme.svg)}")`;
     document.querySelectorAll('.pad-frame').forEach(f=>{ f.style.backgroundImage=art; });
+    document.documentElement.style.setProperty('--kulisse', art);      // Hintergrund von Kreis und Racing
   }
   function setThemeBg(theme){
     document.body.classList.remove('menue-bg');
@@ -7784,12 +7811,23 @@ window.addEventListener('beforeinstallprompt', function(e){
     } else ov.classList.add('hidden');
   }
   // Was hat der letzte Zug bewirkt? Dieselben Zahlen wie im Protokoll, nur ohne Umweg.
+  // Kleine Scheibe fuer "Letzter Zug": der Bogen zeigt Drehsinn und Weite, die Zahl steht in der Mitte
+  function zugScheibe(d, f1, f2, innen){
+    const w=Math.min(3,Math.abs(d))*48+18, e=polarToXY(24,24,18.5,w), s=polarToXY(24,24,18.5,0);
+    const bogen=d?`<g${d<0?' transform="translate(48 0) scale(-1 1)"':''}><path d="M${s.x} ${s.y}A18.500 18.500 0 0 1 ${e.x.toFixed(2)} ${e.y.toFixed(2)}" fill="none" stroke="#fff3c4" stroke-width="4" stroke-linecap="round"/><path d="M-5.500 -5L2.500 0L-5.500 5Z" transform="translate(${e.x.toFixed(2)} ${e.y.toFixed(2)}) rotate(${w})" fill="#fff3c4" stroke="#fff3c4" stroke-width="1.500" stroke-linejoin="round"/></g>`:'';
+    return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="25" cy="26" r="22" fill="#0a0820" opacity="0.450"/><circle cx="24" cy="24" r="22.500" fill="${f2}" stroke="#1a1626" stroke-width="1.500"/><circle cx="24" cy="24" r="14" fill="${f1}" stroke="#1a1626" stroke-width="1.200"/><path d="M13.500 20A11.500 11.500 0 0 1 20 13.200" fill="none" stroke="#fff" stroke-opacity="0.550" stroke-width="2" stroke-linecap="round"/>${bogen}`
+      + `<text x="24" y="24.800" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="800" fill="${innen||'#fff'}">${fmtDelta(d)}</text></svg>`;
+  }
+  // Die Figur vom Ring im Kleinen – Katze, Blume oder Kralle, je nachdem wer gerade laeuft
+  function figurKlein(){ const g=makeCatMarker(1/1.45), t=g.querySelector('.step-label'); if(t) t.remove(); return `<svg class="kk" viewBox="-12 -13 24 23" aria-hidden="true">${g.innerHTML}</svg>`; }
+  const HERZ_KLEIN=`<svg class="herz-i" viewBox="-11.500 -10.500 23 21" aria-hidden="true"><path d="${HERZ_D}"/></svg>`;
   function letzterZugZeigen(cs){
     const box=$('spc-letzter'), e=(cs.log||[])[0];
     const kopf=`<span class="lz-titel">${e ? T('Letzter Zug','Last move') : T('Beobachte','Watch closely')}</span>`;
+    const teil=(svg,txt,cls)=>`<span class="lz-k${cls||''}">${svg}<span>${txt}</span></span>`;
     box.innerHTML = kopf + (e
-      ? '<span class="lz-reihe">'+logChip(T('Auswahl','Pick'), fmtDelta(e.choice), 'choice')+logChip((storyLauf ? T('Kralle','Claw') : T('Katze','Cat')), fmtDelta(e.figActual), 'fig')
-        + (e.rotActuals||[]).map((d,i)=>logChip('R'+(i+1), fmtDelta(d), d?'rot':'zero')).join('')+'</span>'
+      ? '<span class="lz-reihe">'+teil(zugScheibe(e.choice,'#e3c987','#8a6a34','#241a33'), T('Auswahl','Pick'), ' haupt')+'<span class="lz-pfeil">&rarr;</span>'+teil(zugScheibe(e.figActual,'#8adcff','#256a93','#0d2236'), storyLauf ? T('Kralle','Claw') : T('Katze','Cat'), ' haupt')+'<span class="lz-trenn"></span>'
+        + (e.rotActuals||[]).map((d,i)=>teil(zugScheibe(d,d?'#3f4f86':'#2c3458',d?'#5c4a8a':'#3a4268'), 'R'+(i+1), d?'':' ruht')).join('')+'</span>'
       : T(storyLauf ? 'Hier steht nach jedem Zug, wie weit die Kralle wanderte und wie sich jeder Ring (R1 innen) gedreht hat.' : 'Hier steht nach jedem Zug, wie weit die Katze lief und wie sich jeder Ring (R1 innen) gedreht hat.',storyLauf ? 'After each move this shows how far the claw went and how each ring (R1 innermost) turned.' : 'After each move this shows how far the cat went and how each ring (R1 innermost) turned.'));
   }
   async function spcMove(choice){
