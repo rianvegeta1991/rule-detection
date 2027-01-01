@@ -1090,7 +1090,7 @@ window.addEventListener('beforeinstallprompt', function(e){
      darin liegt die gemalte Taste (.pad-taste, layoutPadFrame): runde Form mit Kante, sie sinkt beim Druecken ein. */
   .pad-frame{position:relative; width:100%; flex:1 1 auto; min-height:210px; touch-action:manipulation; -webkit-tap-highlight-color:transparent; overflow:hidden;
     border-radius:24px; background-size:cover; background-position:center 42%; background-repeat:no-repeat; --pad-rgb:var(--accent-rgb,148,163,184);}
-  .pad-frame::before{content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 50%, rgba(14,9,32,0.2), rgba(14,9,32,0.62)); pointer-events:none;}
+  .pad-frame::before{content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 50%, rgba(14,9,32,0.5), rgba(14,9,32,0.62)); pointer-events:none;}
   .mp-pad.p1{--pad-rgb:56,189,248;} .mp-pad.p2{--pad-rgb:244,114,182;}
   .pad-lines{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3;}
   .pad-zone{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:2; cursor:pointer; -webkit-tap-highlight-color:transparent;}
@@ -3659,7 +3659,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     garden:{ bluete:[['#fff8ee','#f4bd3d'],['#ff8f7d','#5b1a1c'],['#cfa6ff','#fff0b0'],['#ffd75e','#a8591a']], dichte:1, streu:'muschel', hauch:null },
     office:{ bluete:[['#ffffff','#f4bd3d'],['#a9cdfb','#fff6d6']], dichte:0.55, streu:'buero', hauch:'#f1f3fb' },
     night:{ bluete:[['#ff9ad5','#fff0fa'],['#8be9ff','#ffffff'],['#ffd75e','#a8591a']], dichte:0.6, streu:'konfetti', hauch:'#ddc6e2' },
-    graveyard:{ bluete:[['#e6e9f2','#9aa3bd'],['#a99ad6','#efe9ff']], dichte:0.45, streu:'knochen', hauch:'#c3cbd6' },
+    graveyard:{ bluete:[['#e6e9f2','#9aa3bd'],['#a99ad6','#efe9ff']], dichte:0.45, streu:'knochen', hauch:'#ced3e2' },
     space:{ bluete:[['#8ff3ff','#ffffff'],['#ffb0f2','#fff2fd'],['#d6ff9c','#ffffff']], dichte:0.65, streu:'kristall', hauch:'#c6c2f0' }
   };
   let bodenVorrat={};                                      // Kacheln und Stempel der letzten Brettgroesse (Geschichte malt mitten im Kampf neu)
@@ -3688,8 +3688,8 @@ window.addEventListener('beforeinstallprompt', function(e){
       [['rgba(10,42,92,0.42)',58,2.2],['rgba(120,196,232,0.5)',52,0],['rgba(236,250,255,0.85)',40,0]].forEach(([f,m,o],j)=>{ g.fillStyle=f; g.beginPath();
         for(let i=0;i<m;i++){ const b=r(6,11)*(j===2?0.72:1), h=r(1.3,2.1); rund(r(0,S),r(0,S)+o,14,(x,y)=>welle(x,y,b,h)); } g.fill(); });
     } else {                                               // Pflaster: je Feld drei Reihen runder Steine, die Randfugen liegen auf den Feldgrenzen
-      g.fillStyle='#3b3c48'; g.fillRect(0,0,S,S); wolke(20,'rgba(74,104,48,0.75',12,30);
-      const toene=['#797d90','#868a9c','#9094a5','#7f8292','#8b8a98','#9a9dad'];
+      g.fillStyle='#4b4b5a'; g.fillRect(0,0,S,S); wolke(20,'rgba(84,108,58,0.7',12,30);
+      const toene=['#878b9e','#9094a6','#9a9eaf','#8a8d9d','#9695a3','#a4a7b6'];
       for(let ry=0;ry<n*3;ry++){ const y=ry*12; for(let fx=0;fx<n;fx++){ const o=ry%3===1?-9:0, br=zf()<0.45?[12,12,12]:zf()<0.5?[20,16]:[15,21]; let x=fx*36+o;
           br.forEach(b=>{ const jx=r(0.5,1.1), jy=r(0.5,1.1), w=b-jx-0.7, h=12-jy-0.7, e=r(3.4,5), f=toene[Math.floor(zf()*6)];
             rund(x+jx,y+jy,24,(a,c2)=>{ g.fillStyle='rgba(22,20,36,0.55)'; g.beginPath(); g.roundRect(a+0.5,c2+0.9,w,h,e); g.fill();
@@ -3725,7 +3725,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     s.wiese.push(neu(20,14,g=>stein(g,0,7,7,'#9498a8',true)), neu(18,12,g=>{ schatten(g,0,-1,6.5,2); for(let i=0;i<7;i++){ const x=r(-6,6),y=r(-7.5,-2.5); [[-1.1,0],[1.1,0],[0,-1.4]].forEach(q=>oval(g,x+q[0],y+q[1],1.35,1.2,i%2?'#4f9140':'#6fae4c')); } }));
     if(art!=='office') s.wiese.push(neu(18,16,g=>{ schatten(g,0,-0.8,6,1.8); const hut=art==='space'?'#54e0e6':art==='night'?'#e66bc4':art==='graveyard'?'#9d8fc2':'#cf4a3c'; [[-3,8.5,4.6],[3.8,5.4,3.3]].forEach(([x,h,q])=>{ g.fillStyle='#efe2c8'; g.beginPath(); g.roundRect(x-q*0.3,-h*0.8,q*0.6,h*0.8,q*0.25); g.fill(); oval(g,x,-h*0.78,q,q*0.3,'rgba(28,18,46,0.5)'); g.fillStyle=hut; g.beginPath(); g.ellipse(x,-h*0.8,q,q*0.95,0,pi,2*pi); g.fill(); oval(g,x-q*0.35,-h*0.8-q*0.52,q*0.22,q*0.16,'#fff6e6'); oval(g,x+q*0.34,-h*0.8-q*0.34,q*0.17,q*0.13,'#fff6e6'); }); }));
     // Sand: Kiesel, Strandhafer und etwas zum Thema
-    s.sand.push(neu(20,9,g=>{ stein(g,-4.4,3.9,3.9,'#b9a88c'); stein(g,2.6,2.7,2.9,'#a59a9c'); stein(g,7.2,1.7,1.9,'#d6c6a4'); }), neu(18,15,g=>{ schatten(g,0,-0.8,6.5,1.7); halme(g,10,13,12.5,duerr); }));
+    s.sand.push(neu(20,9,g=>{ stein(g,-4.4,3.9,3.9,'#b9a88c'); stein(g,2.6,2.7,2.9,'#a59a9c'); stein(g,7.2,1.7,1.9,'#d6c6a4'); }), neu(12,9,g=>stein(g,0,3.4,3.6,'#a7937c')), neu(18,11,g=>{ stein(g,4.6,2.2,2.3,'#c9b48c'); stein(g,-1,4.6,4.8,'#9c8f92'); stein(g,-6.6,1.5,1.5,'#d2c19c'); }), neu(18,15,g=>{ schatten(g,0,-0.8,6.5,1.7); halme(g,10,13,12.5,duerr); }));
     const streu={
       muschel:[g=>{ schatten(g,0,-1.4,6,2); g.fillStyle='#f7d9c8'; g.strokeStyle='#b26f5d'; g.lineWidth=0.7; g.beginPath(); g.moveTo(0,-0.8); g.bezierCurveTo(-8.5,-5,-6,-11.5,0,-11.5); g.bezierCurveTo(6,-11.5,8.5,-5,0,-0.8); g.fill(); g.stroke(); g.beginPath(); [-4,-2,0,2,4].forEach(x=>{ g.moveTo(0,-1.2); g.lineTo(x,-10.4+Math.abs(x)*0.3); }); g.stroke(); },
         g=>{ g.translate(0,-6.5); [['rgba(40,20,50,0.35)',0.9],['#e8794e',0]].forEach(([f,o])=>{ g.fillStyle=f; g.beginPath(); for(let i=0;i<10;i++){ const w=i*pi/5-pi/2+0.2, q=i%2?2.5:6.2; g[i?'lineTo':'moveTo'](Math.cos(w)*q+o,Math.sin(w)*q+o); } g.closePath(); g.fill(); g.lineWidth=1.6; g.strokeStyle=f; g.stroke(); }); for(let i=0;i<5;i++){ const w=i*2*pi/5-pi/2+0.2; oval(g,Math.cos(w)*2.8,Math.sin(w)*2.8,0.6,0.6,'#ffd3a6'); } }],
@@ -3764,7 +3764,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     let V=null, S=null;
     if(fein){ const key=[cell,k].join('|'); if(bodenVorrat.key!==key) bodenVorrat={ key, kachel:[], stempel:{} }; V=bodenVorrat; S=V.stempel[art]||(V.stempel[art]=bodenStempel(cell,k,art)); }
     const farbe=z=>{ if(!fein) return BODEN_TON[z]; const t=V.kachel[z]||(V.kachel[z]=bodenKachel(z,schritt,k)), p=g.createPattern(t,'repeat'), f=6*schritt/t.width; p.setTransform(new DOMMatrix([f,0,0,f,null0,null0])); return p; };
-    const stempel=(s,x,y,f,w)=>{ const b=s.b*u*f, h=s.h*u*f; if(w==null) g.drawImage(s.c,x-b/2,y-h,b,h); else { g.save(); g.translate(x,y); g.rotate(w); g.drawImage(s.c,-b/2,-h,b,h); g.restore(); } };
+    const stempel=(s,x,y,f,w)=>{ const b=s.b*u*f, h=s.h*u*f; if(w==null){ if(x*7%2<1) g.drawImage(s.c,x-b/2,y-h,b,h); else { g.save(); g.translate(x,0); g.scale(-1,1); g.drawImage(s.c,-b/2,y-h,b,h); g.restore(); } } else { g.save(); g.translate(x,y); g.rotate(w); g.drawImage(s.c,-b/2,-h,b,h); g.restore(); } };
     // Umriss aller Felder mit Rang >= n: an den Feldkanten entlang, leicht verwackelt, Ecken rund. Das Wackeln haengt nur am Ort,
     // damit sich die Raender uebereinanderliegender Lagen decken. Am Brettrand laeuft die Flaeche ueber das Bild hinaus.
     const wackel=(a,b)=>{ const s=Math.sin(a*127.1+b*311.7)*43758.5453; return (s-Math.floor(s)-0.5)*cell*0.13; };
@@ -3812,18 +3812,18 @@ window.addEventListener('beforeinstallprompt', function(e){
     });
     if(fein){
       // Licht und Schatten ziehen in grossen weichen Flecken ueber alles hinweg
-      hauch(cols*2+4, rows*2+4, ()=>zf()<0.5 ? [255,232,176,r(0,40)] : [26,16,60,r(0,58)]);
+      hauch(cols*2+4, rows*2+4, ()=>zf()<0.5 ? [255,234,178,r(0,44)] : [52,26,58,r(0,50)]);
       // Streugut sitzt auf den Ecken und Kanten der Felder – die Feldmitte bleibt ruhig fuer Figuren und Muenzen
       const gefleckt=(x,y)=>Math.sin(x*0.9+1.3)*Math.cos(y*0.7+x*0.35)+0.35;       // Blumen wachsen in Nestern
       for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){
         const z=zone[y*cols+x]; if(mauer(x,y)) continue;
         for(let e=0;e<4;e++){
-          const ox=e%2, oy=e>>1, wurf=zf(), welche=zf(), f=r(0.78,1.06), jx=r(0.02,0.16), jy=r(0.02,0.14);
-          const px=null0+(x+(ox?1-jx:jx))*schritt, py=null0+(y+(oy?1-jy*0.2:jy+0.2))*schritt; if(px<5||px>W-5||py>H-2||py<10*u) continue;
+          const ox=e%2, oy=e>>1, wurf=zf(), welche=zf(), f=r(0.7,1.1), jx=r(0.02,0.2), jy=r(0,0.2);
+          const px=null0+(x+(ox?1-jx:jx))*schritt, py=null0+(y+(oy?1-jy*0.6:jy+0.16))*schritt; if(px<5||px>W-5||py>H-2||py<10*u) continue;
           const nx=x+(ox?1:-1), ny=y+(oy?1:-1); if(drin(nx,y)&&zone[y*cols+nx]!==z || drin(x,ny)&&zone[ny*cols+x]!==z){ if(z===2||wurf>0.3) continue; }
           const aus=l=>l[Math.floor(welche*l.length)], nest=gefleckt(x+ox*0.5,y+oy*0.5);
           if(z===1){ if(wurf<0.1+nest*0.3*A.dichte) stempel(aus(S.bluete),px,py,f); else if(wurf<0.52) stempel(aus(S.bueschel),px,py,f*0.92); else if(wurf<0.57) stempel(aus(S.wiese),px,py,f*0.9); }
-          else if(z===0){ if(wurf<0.13) stempel(S.sand[welche<0.6?0:1],px,py,f*0.9); else if(wurf<0.175) stempel(aus(S.sand.slice(2)),px,py,f*0.85); }
+          else if(z===0){ if(wurf<0.13) stempel(S.sand[welche<0.2?0:welche<0.42?1:welche<0.56?2:3],px,py,f*0.88); else if(wurf<0.18) stempel(aus(S.sand.slice(4)),px,py,f*0.88); }
           else if(z===2){ if(wurf<0.06) stempel(S.wasser[welche<0.5?0:1],px,py,f); else if(wurf<0.14) stempel(S.wasser[welche<0.45?2:3],px,py,f); }
           else { if(wurf<0.2) stempel(S.pflaster[welche<0.72?0:1],px,py,f*0.9); }
         }
@@ -3849,8 +3849,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     // erst der dunkle Schatten, dann die helle Linie: in den Stein geritzt
     const kreis=()=>{ [R,R*0.82].forEach(q=>{ g.beginPath(); g.arc(mx,my,q,0,pi*2); g.stroke(); }); g.beginPath(); for(let i=0;i<=5;i++){ const a=-pi/2+i*pi*4/5; g[i?'lineTo':'moveTo'](mx+Math.cos(a)*R*0.82, my+Math.sin(a)*R*0.82); } g.stroke();
       for(let i=0;i<20;i++){ const a=i*pi/10, q=R*0.91, w=R*0.038; g.save(); g.translate(mx+Math.cos(a)*q,my+Math.sin(a)*q); g.rotate(a+pi/2); g.beginPath(); if(i%4===0){ g.moveTo(-w,w); g.lineTo(0,-w); g.lineTo(w,w); } else if(i%4===1){ g.arc(0,0,w*0.8,0,pi*2); } else if(i%4===2){ g.moveTo(0,-w); g.lineTo(0,w); g.moveTo(-w,-w*0.2); g.lineTo(w,-w*0.2); } else { g.moveTo(-w,-w); g.lineTo(w,w); g.moveTo(w,-w); g.lineTo(-w,w); } g.stroke(); g.restore(); } };
-    g.save(); g.translate(1.2*u,1.4*u); g.strokeStyle='rgba(18,8,32,0.6)'; g.lineWidth=Math.max(1,2.6*u); kreis(); g.restore();
-    g.strokeStyle='rgba(255,226,160,0.28)'; g.lineWidth=Math.max(1.5,5*u); kreis(); g.strokeStyle='rgba(255,244,214,0.86)'; g.lineWidth=Math.max(0.8,1.5*u); kreis();
+    g.save(); g.translate(1.2*u,1.4*u); g.strokeStyle='rgba(18,8,32,0.42)'; g.lineWidth=Math.max(1,2.2*u); kreis(); g.restore();
+    g.strokeStyle='rgba(255,214,140,0.2)'; g.lineWidth=Math.max(1.5,4.4*u); kreis(); g.strokeStyle='rgba(255,242,208,0.7)'; g.lineWidth=Math.max(0.8,1.3*u); kreis();
     for(let i=0;i<5;i++){ const a=-pi/2+i*pi*2/5, x=mx+Math.cos(a)*R, y=my+Math.sin(a)*R, q=8*u; v=g.createRadialGradient(x,y,0,x,y,q*1.9); v.addColorStop(0,'rgba(255,206,110,0.75)'); v.addColorStop(1,'rgba(255,170,70,0)'); g.fillStyle=v; g.fillRect(x-2*q,y-2*q,4*q,4*q);   // Kerzen an den Zacken
       g.fillStyle='#f4ead2'; g.beginPath(); g.roundRect(x-1.7*u,y-1*u,3.4*u,5.4*u,1.2*u); g.fill(); g.fillStyle='rgba(60,40,70,0.35)'; g.fillRect(x+0.5*u,y-0.6*u,1.2*u,4.6*u); g.fillStyle='#ffb23e'; g.beginPath(); g.ellipse(x,y-3.2*u,1.3*u,2.5*u,0,0,pi*2); g.fill(); g.fillStyle='#fff7d6'; g.beginPath(); g.ellipse(x,y-2.6*u,0.65*u,1.3*u,0,0,pi*2); g.fill(); }
     // Schwelle: behauene Steine mit Goldrauten, Schatten nach unten, Moos in den Fugen
@@ -7667,17 +7667,20 @@ window.addEventListener('beforeinstallprompt', function(e){
       // Trapez nach innen ruecken: aussen der Rahmen, seitlich die halbe Fuge, innen Abstand zur Nabe
       const ab=[rand,luft,naht,luft], n=P.length, ger=P.map((p,i)=>{ const q=P[(i+1)%n], dx=q[0]-p[0], dy=q[1]-p[1], l=Math.hypot(dx,dy)||1, a=-dy/l, b=dx/l; return [a,b,a*(p[0]+a*ab[i])+b*(p[1]+b*ab[i])]; });
       const E=ger.map((g2,i)=>{ const g1=ger[(i+n-1)%n], d=g1[0]*g2[1]-g2[0]*g1[1]; return [(g1[2]*g2[1]-g2[2]*g1[1])/d, (g1[0]*g2[2]-g2[0]*g1[2])/d]; });
-      const weg=E.map((p,i)=>{ const v=E[(i+n-1)%n], q=E[(i+1)%n], zu=(a,e)=>{ const l=Math.hypot(a[0]-p[0],a[1]-p[1])||1, k=Math.min(e,l*0.42)/l; return [p[0]+(a[0]-p[0])*k, p[1]+(a[1]-p[1])*k]; }, e=i<2?ecke:ecke*0.62, a=zu(v,e), b=zu(q,e); return `${i?'L':'M'}${f1(a[0])} ${f1(a[1])}Q${f1(p[0])} ${f1(p[1])} ${f1(b[0])} ${f1(b[1])}`; }).join('')+'Z';
+      const form=(E,ecke)=>E.map((p,i)=>{ const v=E[(i+n-1)%n], q=E[(i+1)%n], zu=(a,e)=>{ const l=Math.hypot(a[0]-p[0],a[1]-p[1])||1, k=Math.min(e,l*0.42)/l; return [p[0]+(a[0]-p[0])*k, p[1]+(a[1]-p[1])*k]; }, e=i<2?ecke:ecke*0.62, a=zu(v,e), b=zu(q,e); return `${i?'L':'M'}${f1(a[0])} ${f1(a[1])}Q${f1(p[0])} ${f1(p[1])} ${f1(b[0])} ${f1(b[1])}`; }).join('')+'Z', weg=form(E,ecke);
+      const zier=klein?0:form(E.map((p,i)=>{ const v=E[(i+n-1)%n], q=E[(i+1)%n], e=(a,b)=>{ const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1; return [(b[0]-a[0])/l,(b[1]-a[1])/l]; }, a=e(p,v), b=e(p,q), s=Math.abs(a[0]*b[1]-a[1]*b[0])||1; return [p[0]+(a[0]+b[0])*7/s, p[1]+(a[1]+b[1])*7/s]; }),ecke*0.72);
       // Pfeil: runde Spitze in der Mitte des sichtbaren Streifens
-      const quer=dreh%180===0, tief=quer?(dreh?H-B:T):(dreh===90?W-R:L), mx=quer?W/2:(dreh===90?W-tief*0.47:tief*0.47), my=quer?(dreh?H-tief*0.47:tief*0.47):H/2, s=Math.max(0.42,Math.min(1.15,tief/92, (quer?W:H)/190)), k='pt'+(++bildNr);
+      const quer=dreh%180===0, tief=quer?(dreh?H-B:T):(dreh===90?W-R:L), mx=quer?W/2:(dreh===90?W-tief*0.47:tief*0.47), my=quer?(dreh?H-tief*0.47:tief*0.47):H/2, s=Math.max(0.42,Math.min(1.1,tief/96, (quer?W:H)/190)), k='pt'+(++bildNr);
       const pf='M0 -15C2.600 -15 4.200 -13.600 5.600 -11.400L17.600 7.200C20.600 12 18 15.600 12.800 14.400C4.600 12.400 -4.600 12.400 -12.800 14.400C-18 15.600 -20.600 12 -17.600 7.200L-5.600 -11.400C-4.200 -13.600 -2.600 -15 0 -15Z', lage=`translate(${f1(mx)} ${f1(my)}) scale(${s.toFixed(3)}) rotate(${dreh})`;
       let t=z.querySelector('.pad-taste'); if(!t){ t=elNS('svg'); t.setAttribute('class','pad-taste'); t.setAttribute('aria-hidden','true'); t.setAttribute('preserveAspectRatio','none'); z.appendChild(t); z.classList.add('gemalt'); }
       t.setAttribute('viewBox',`0 0 ${W} ${H}`);
       const licht=(id,st)=>`<linearGradient id="${k}${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${f1(Math.min(...E.map(p=>p[1])))}" x2="${f1(W*0.12)}" y2="${f1(Math.max(...E.map(p=>p[1])))}">${st.map(q=>`<stop offset="${q[0]}" style="stop-color:${q[1]};stop-opacity:${q[2]}"/>`).join('')}</linearGradient>`;
-      t.innerHTML='<defs>'+licht('a',[[0,'#4b4676',0.86],[0.5,'#2b2750',0.86],[1,'#1b1737',0.9]])+licht('b',[[0,'rgb(var(--pad-rgb))',0.5],[0.6,'rgb(var(--pad-rgb))',0.2],[1,'rgb(var(--pad-rgb))',0.3]])+licht('c',[[0,'#fff6dc',0.95],[0.3,'#e3c987',0.55],[1,'#e3c987',0.16]])
-        +`<radialGradient id="${k}d" gradientUnits="userSpaceOnUse" cx="${f1(mx)}" cy="${f1(my)}" r="${f1(Math.max(40,tief))}"><stop offset="0" stop-color="#fff3c9" stop-opacity="0.9"/><stop offset="1" stop-color="#ffd978" stop-opacity="0.12"/></radialGradient><linearGradient id="${k}e" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#fffdf2"/><stop offset="1" stop-color="#e6c47c"/></linearGradient></defs>`
+      t.innerHTML='<defs>'+licht('a',[[0,'#514b80',0.74],[0.5,'#2d2954',0.7],[1,'#1b1737',0.82]])+licht('b',[[0,'rgb(var(--pad-rgb))',0.42],[0.6,'rgb(var(--pad-rgb))',0.17],[1,'rgb(var(--pad-rgb))',0.28]])+licht('c',[[0,'#fff6dc',0.95],[0.3,'#e3c987',0.55],[1,'#e3c987',0.16]])
+        +`<radialGradient id="${k}d" gradientUnits="userSpaceOnUse" cx="${f1(mx)}" cy="${f1(my)}" r="${f1(Math.max(40,tief))}"><stop offset="0" stop-color="#fff3c9" stop-opacity="0.9"/><stop offset="1" stop-color="#ffd978" stop-opacity="0.12"/></radialGradient><linearGradient id="${k}e" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#fffdf2"/><stop offset="1" stop-color="#e6c47c"/></linearGradient><radialGradient id="${k}f" cx="0.5" cy="0.72" r="0.75"><stop offset="0" style="stop-color:rgb(var(--pad-rgb));stop-opacity:0.5"/><stop offset="1" stop-color="#120c26" stop-opacity="0.9"/></radialGradient><linearGradient id="${k}g" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#8a6430"/><stop offset="0.5" stop-color="#d6ae63"/><stop offset="1" stop-color="#fff0c2"/></linearGradient></defs>`
         +`<path d="${weg}" transform="translate(0 5)" fill="#0b0719" stroke="#0b0719" stroke-width="2"/><g class="kopf"><path d="${weg}" fill="url(#${k}a)" stroke="#140d2a" stroke-width="1.600"/><path d="${weg}" fill="url(#${k}b)" stroke="url(#${k}c)" stroke-width="1.300"/>`
-        +`<path class="glut" d="${weg}" fill="url(#${k}d)"/><g transform="${lage}"><path d="${pf}" transform="rotate(${-dreh}) translate(0 3.500) rotate(${dreh})" fill="#0b0719" opacity="0.700" stroke="#0b0719" stroke-width="3"/><path d="${pf}" fill="url(#${k}e)" stroke="#1a1230" stroke-width="2.400" stroke-linejoin="round" paint-order="stroke"/></g></g>`;
+        +(zier?`<path d="${zier}" fill="none" stroke="#0b0719" stroke-opacity="0.450" stroke-width="1.400" transform="translate(0 -1)"/><path d="${zier}" fill="none" stroke="#f0d9a0" stroke-opacity="0.340" stroke-width="1"/>`:'')
+        +`<g transform="translate(${f1(mx)} ${f1(my)}) scale(${s.toFixed(3)})"><circle r="34" fill="#0b0719" opacity="0.550"/><circle r="31" fill="url(#${k}f)" stroke="url(#${k}g)" stroke-width="2.600"/><path d="M-22 -15A27 27 0 0 1 8 -25.500" stroke="#fff6dc" stroke-opacity="0.400" stroke-width="2.400" fill="none" stroke-linecap="round"/></g>`
+        +`<path class="glut" d="${weg}" fill="url(#${k}d)"/><g transform="${lage}"><g transform="scale(0.860)"><path d="${pf}" transform="rotate(${-dreh}) translate(0 3.500) rotate(${dreh})" fill="#0b0719" opacity="0.700" stroke="#0b0719" stroke-width="3"/><path d="${pf}" fill="url(#${k}e)" stroke="#1a1230" stroke-width="2.400" stroke-linejoin="round" paint-order="stroke"/></g></g></g>`;
     });
     // Rahmen: Goldleiste mit Lichtseite, Eckblueten und Perlen auf den Fugen
     const k='pr'+(++bildNr), q=klein?0.7:1, perle=(x,y,g2)=>`<circle cx="${f1(x)}" cy="${f1(y+1)}" r="${g2+1.2}" fill="#140d2a"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${g2}" fill="url(#${k}p)"/>`, mitte=(a,b)=>[a[0]+(b[0]-a[0])*0.52,a[1]+(b[1]-a[1])*0.52];
