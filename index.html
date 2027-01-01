@@ -155,12 +155,11 @@ window.addEventListener('beforeinstallprompt', function(e){
   @keyframes nachtGlimmen{ 0%,100%{opacity:0.05;} 50%{opacity:0.40;} }
   /* Im Kreis sind die Felder SVG-Pfade: dort atmet die Fuellung selbst. Die Grundfarbe wird
      dafuer angehoben, damit der Tiefpunkt dem normalen Aussehen entspricht. */
-  .nacht .ring-field{fill:rgba(var(--feld-rgb),0.40); animation:nachtRing 3s ease-in-out infinite;}
-  .nacht .ring-field.wechsel{fill:rgba(var(--feld-rgb),0.24);}
-  .nacht .ring-field.star{fill:rgba(250,190,10,0.72);}
-  .nacht .ring-field.star.tor{fill:#fde047;}
-  .nacht .ring-field.heart{fill:rgba(236,72,153,0.66);}
-  .nacht .ring-field.wall{fill:rgba(148,163,184,0.20); animation:none;}
+  .nacht .ring-field{fill:color-mix(in srgb, var(--fa) 76%, #fff); animation:nachtRing 3s ease-in-out infinite;}
+  .nacht .ring-field.wechsel{fill:color-mix(in srgb, var(--fb) 82%, #fff);}
+  .nacht .ring-field.star{fill:#ffc83a;} .nacht .ring-field.star.tor{fill:#ffe98a;}
+  .nacht .ring-field.heart{fill:#dd4a8d;}
+  .nacht .ring-field.wall{fill:#2a2b40; animation:none;}
   @keyframes nachtRing{ 0%,100%{fill-opacity:0.72;} 50%{fill-opacity:1;} }
   /* Gespeicherte Farbregel (B) im Racing: dieselbe Aura, nur weiter und heller */
   .nacht .race-car.bubbled::before{inset:-46%;
@@ -945,22 +944,29 @@ window.addEventListener('beforeinstallprompt', function(e){
   @keyframes dogLegB{0%,100%{transform:rotate(0deg);} 20%{transform:rotate(-38deg);} 48%{transform:rotate(40deg);} 76%{transform:rotate(-22deg);}}
   @keyframes dogBob{0%,100%{transform:none;} 22%{transform:translateY(-11%) rotate(-6deg) scale(1.1,0.94);} 50%{transform:translateY(0) rotate(3deg) scale(0.94,1.05);} 76%{transform:translateY(-8%) rotate(-3deg) scale(1.08,0.95);}}
 
-  .rings-svg{display:block; max-width:100%; height:auto;}
+  /* Der Kreis ist ein Geraet aus Metall und Email: Fassung, Zier und Trennreifen liegen als stehendes Bild hinter dem SVG
+     (kreisFassung), die Ringe darueber drehen sich. --fa/--fb sind die zwei Emailtoene des Themas. */
+  .rings-svg{display:block; max-width:100%; height:auto; background:center/100% 100% no-repeat; overflow:visible;}
   /* Felder im Wechsel heller und dunkler – so lassen sich Schritte abzaehlen */
-  .rings-svg{--feld-rgb:var(--accent-rgb);}
-  body[data-theme="space"] .rings-svg{--feld-rgb:129,140,248;}      /* Gelb gehoert den Sternenfeldern */
-  .ring-field{fill:rgba(var(--feld-rgb),0.30); transition:fill .18s;}
-  .ring-field.wechsel{fill:rgba(var(--feld-rgb),0.17);}
-  .ring-field.star{fill:rgba(245,184,0,0.56); stroke:#fde047; stroke-width:1.6;}
-  .ring-bahn{fill:none; stroke:rgba(2,6,14,0.55);}
-  .ring-glut{fill:none; stroke:rgb(var(--accent-rgb)); opacity:0; transition:opacity .25s;}      /* leuchtet, waehrend der Ring dreht */
-  .ring-gruppe.dreht .ring-glut{opacity:0.38;}
+  .ring-field{fill:var(--fa,#3b638c); stroke:#0d0b1c; stroke-width:0.8;}
+  .ring-field.wechsel{fill:var(--fb,#26405e);}
+  .ring-field.star{fill:#f6b81f; stroke:#fff3b8; stroke-width:1.8;}
+  .ring-bahn{fill:none; stroke:#0a0818;}
+  .ring-glut{fill:none; stroke:#ffe9a8; opacity:0; transition:opacity .25s;}      /* leuchtet in den Fugen, waehrend der Ring dreht */
+  .ring-gruppe.dreht .ring-glut{opacity:0.9;}
   .ring-field.geholt{animation:feldBlitz .75s ease-out;}
-  @keyframes feldBlitz{ 0%{fill:#fffbeb;} 100%{fill:rgba(245,184,0,0.56);} }
-  .fz-stern{fill:#fde047; stroke:#713f12; stroke-width:0.8; stroke-linejoin:round;}
-  .fz-herz{fill:#fbcfe8; stroke:#831843; stroke-width:0.8; stroke-linejoin:round;}
-  /* Herzfeld: hebt den Schrittvorrat wieder an */
-  .ring-field.heart{fill:rgba(219,39,119,0.50);}
+  @keyframes feldBlitz{ 0%,18%{fill:#fffdf0;} 100%{fill:#f6b81f;} }
+  .fz-stern{fill:#fffbe0; stroke:#6b3d08; stroke-width:1.1; stroke-linejoin:round;}
+  .fz-herz{fill:#fff3f8; stroke:#5c0a35; stroke-width:1.3; stroke-linejoin:round;}
+  .fz-platte{fill:var(--fg,#0a1020); fill-opacity:0.42; stroke:#fff; stroke-opacity:0.16;}
+  /* Herzfeld: hebt den Schrittvorrat wieder an. Dunkler als ein Sternenfeld, mit weissem Herz und gestricheltem Saum –
+     so bleiben beide auch in Graustufen auseinander. */
+  .ring-field.heart{fill:#c02f73; stroke:#ffc4de; stroke-width:1.6; stroke-dasharray:4 3;}
+  .kf{pointer-events:none;} .kf-ring{fill:none; stroke:#fff6cf; stroke-width:5; animation:kfRing .7s ease-out both;} .kf-teil{fill:#ffdf6b; stroke:#6b3d08; stroke-width:1.5; animation:kfTeil .75s cubic-bezier(.15,.7,.35,1) both;}
+  .kf.herz .kf-ring{stroke:#ffd3e6;} .kf.herz .kf-teil{fill:#ff7fb2; stroke:#5c0a35;}
+  @keyframes kfRing{ from{transform:scale(0.3); opacity:1;} to{transform:scale(1.9); opacity:0;} }
+  @keyframes kfTeil{ 0%{transform:translate(0,0) scale(0.2) rotate(0);} 40%{opacity:1;} 100%{transform:translate(var(--x),var(--y)) scale(0.62) rotate(var(--w)); opacity:0;} }
+  @media (prefers-reduced-motion: reduce){ .kf{display:none;} }
   .m-erschoepft{opacity:0.35; filter:grayscale(1);}
   .herz-anzeige{display:inline-flex; align-items:center; gap:3px; color:#f9a8d4; font-weight:700;}
   .herz-anzeige.knapp{color:#fca5a5; animation:pulse 0.8s infinite alternate;}
@@ -998,13 +1004,14 @@ window.addEventListener('beforeinstallprompt', function(e){
   .leben-bar.kompakt .lb-pips{gap:1px;} .leben-bar.kompakt .lb-herz{font-size:1.05rem;}
   /* Protokoll: neun Zuege passen nicht mehr auf einen Blick – also scrollen lassen */
   .log-scroll{max-height:62vh; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;}
-  .ring-field.wall{fill:rgba(148,163,184,0.20); pointer-events:none;}
-  .ring-field.tor{fill:#fde047; stroke:#fffbeb;}
-  .ring-field.tor + .fz, .fz-tor{fill:#713f12; stroke:none;}
-  .ring-field.current{stroke:#f8fafc; stroke-width:3;}
-  .field-label{fill:#e2e8f0; opacity:0.82; font-weight:600; text-anchor:middle; dominant-baseline:middle; pointer-events:none; font-family:inherit;}
-  /* Kreiszentrum glüht in der Pose-Farbe (Standard Gold), damit es sich mit der Detektiv-Aura deckt */
-  .svg-goal{fill:rgb(var(--pose,250,204,21)); filter:drop-shadow(0 0 9px rgba(var(--pose,250,204,21),0.95)); animation:pulse 1s infinite alternate;}
+  /* Gesperrt: dunkles Eisen mit Gitterstaeben. Das eine offene Feld leuchtet. */
+  .ring-field.wall{fill:#2a2b40; stroke:#0d0b1c; pointer-events:none;}
+  .ring-field.tor{fill:#ffe169; stroke:#fffdf0; stroke-width:1.8;}
+  .ring-field.tor + .fz, .fz-tor{fill:#5d3608; stroke:none;}
+  .ring-field.current{stroke:#ffffff; stroke-width:3.4; stroke-dasharray:none;}
+  .field-label{fill:#fff8e6; opacity:0.95; font-weight:700; text-anchor:middle; dominant-baseline:middle; pointer-events:none; font-family:inherit;}
+  /* Kreiszentrum: Schmuckstein in der Pose-Farbe (Standard Gold). Der Schein dazu liegt als HTML-Ebene auf .detective-center */
+  .svg-schloss{fill:#241a33; opacity:0.85; pointer-events:none;}
   circle.ring-marker{fill:var(--accent); stroke:transparent; stroke-width:4; filter:drop-shadow(0 0 4px rgba(var(--accent-rgb),0.9));}
   circle.ring-marker.flash-good{stroke:var(--good);}
   circle.ring-marker.flash-bad{stroke:var(--bad);}
@@ -1048,11 +1055,16 @@ window.addEventListener('beforeinstallprompt', function(e){
     position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
     display:flex; align-items:center; justify-content:center;
     cursor:pointer; user-select:none; z-index:5; line-height:0; padding:0;
-    width:var(--dc-size,70px); height:var(--dc-size,70px); border-radius:50%;
-    background:radial-gradient(circle, rgba(var(--pose,250,204,21),0.95) 0%, rgba(var(--pose,250,204,21),0.42) 60%, transparent 82%);
+    width:var(--mitte,var(--dc-size,70px)); aspect-ratio:1; border-radius:50%;
+    background:radial-gradient(circle at 38% 30%, #fffbe8 0%, rgb(var(--pose,250,204,21)) 46%, rgba(var(--pose,250,204,21),0.82) 100%); box-shadow:inset 0 -5px 9px rgba(27,20,56,0.42), inset 0 2px 3px rgba(255,255,255,0.7);
   }
-  .detective-center svg{width:auto; display:block; margin:0 auto; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.55));}
-  .detective-center:hover svg{filter:drop-shadow(0 0 6px rgba(var(--pose,250,204,21),0.85));}
+  .detective-center::before{content:''; position:absolute; inset:-34%; z-index:-1; border-radius:50%; pointer-events:none; background:radial-gradient(circle, rgba(var(--pose,250,204,21),0.75) 52%, rgba(var(--pose,250,204,21),0) 72%); animation:pulse 1.4s infinite alternate;}
+  /* Welche Haltung gilt, zeigen Farbe UND ein bis drei Punkte am Sockel */
+  .detective-center::after{content:''; position:absolute; left:50%; bottom:-7%; width:30%; height:13%; transform:translateX(-50%); border-radius:99px; background:radial-gradient(circle, #fffdf0 0 42%, transparent 50%) center/33.3% 100% repeat-x, #1a1626; box-shadow:0 0 0 1px #e3c987;}
+  .detective-center.pose-c0::after{width:17%; background-size:100% 100%;} .detective-center.pose-c1::after{width:25%; background-size:50% 100%;}
+  .detective-center > svg{width:auto; height:100% !important; display:block; margin:0 auto; filter:drop-shadow(1px 2px 1.5px rgba(27,20,56,0.55));}
+  .detective-center > .tor-ritter{height:122% !important; margin-top:-16%;}
+  .detective-center:hover > svg{transform:translateY(-3%);} .detective-center:active{transform:translate(-50%,-50%) scale(0.94);}
 
   /* ===== game layout ===== */
   /* Einzelspieler-Ansichten (Feld & Kreis): Spalte, Steuerung füllt den Raum unter dem Brett. */
@@ -4444,9 +4456,9 @@ window.addEventListener('beforeinstallprompt', function(e){
     return `M ${p0o.x} ${p0o.y} A ${rOut} ${rOut} 0 ${la} 1 ${p1o.x} ${p1o.y} L ${p1i.x} ${p1i.y} A ${rIn} ${rIn} 0 ${la} 0 ${p0i.x} ${p0i.y} Z`;
   }
   function easeInOut(p){ return p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2; }
-  function tween(durationMs, onUpdate){
+  function tween(durationMs, onUpdate, gleich){                       // gleich: p laeuft gleichmaessig, die Kurve macht der Aufrufer
     return new Promise(res=>{ if(durationMs<=10){ onUpdate(1); res(); return; } const t0=performance.now();
-      (function frame(){ const p=Math.min(1,(performance.now()-t0)/durationMs); onUpdate(easeInOut(p)); if(p<1) setTimeout(frame,16); else res(); })(); });
+      (function frame(){ const p=Math.min(1,(performance.now()-t0)/durationMs); onUpdate(gleich?p:easeInOut(p)); if(p<1) setTimeout(frame,16); else res(); })(); });
   }
   function ringMidR(cs,ri){ return cs.geo.mid[ri]; }
   function ringOffsetNow(ring){ return (ring.offsetVisual!==null && ring.offsetVisual!==undefined)?ring.offsetVisual:ring.offset; }
@@ -4669,7 +4681,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     const neu=moveHeart(r, fig.index);          // taucht gegenueber wieder auf
     if(neu!=null) r.hearts.push(neu);
     r.hearts.sort((a,b)=>a-b);
-    fig.hearts=Math.min(CIRCLE_HEARTS_MAX, fig.hearts+2); refreshHearts(st); sfx('coin');
+    fig.hearts=Math.min(CIRCLE_HEARTS_MAX, fig.hearts+2); refreshHearts(st); kreisFunken(st,fig.ringIdx,fig.index,'herz'); sfx('coin');
     return true;
   }
   function moveHeart(ring, altIdx){
@@ -4723,15 +4735,67 @@ window.addEventListener('beforeinstallprompt', function(e){
       +` L ${P(rIn+eck,sE(rIn+eck))} Q ${P(rIn,iE)} ${P(rIn,iE-wa(rIn,eck))} A ${rIn} ${rIn} 0 0 0 ${P(rIn,iA+wa(rIn,eck))}`
       +` Q ${P(rIn,iA)} ${P(rIn+eck,sA(rIn+eck))} L ${P(rOut-eck,sA(rOut-eck))} Q ${P(rOut,oA)} ${P(rOut,oA+wa(rOut,eck))} Z`;
   }
-  // Was auf einem Feld steht: Stern, Herz oder die Nummer. Stern und Herz sind gezeichnet statt
+  // Was auf einem Feld steht: Stern, Herz oder die Nummer auf ihrer Plakette. Stern und Herz sind gezeichnet statt
   // geschrieben – als Schriftzeichen macht das iPhone daraus gern ein buntes Emoji.
+  const sternPfad=(k,tief)=>{ let d=''; for(let i=0;i<10;i++){ const q=i%2?k*(tief||0.48):k, a=i*Math.PI/5; d+=(i?'L':'M')+(q*Math.sin(a)).toFixed(2)+' '+(-q*Math.cos(a)).toFixed(2); } return d+'Z'; };
+  const STERN_D=sternPfad(11.5), STERN_TOR=sternPfad(5.2), HERZ_D='M0 9.4C-3.4 6.2-10.4 2.2-10.4-3.4C-10.4-7.2-7.8-9.2-5.1-9.2C-2.8-9.2-0.9-7.9 0-6C0.9-7.9 2.8-9.2 5.1-9.2C7.8-9.2 10.4-7.2 10.4-3.4C10.4 2.2 3.4 6.2 0 9.4Z';
   function feldZeichen(art, nr, x, y, s){
     const t=`transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${s.toFixed(3)})"`;
-    if(art==='stern'||art==='tor'){ const k=art==='tor'?5.4:11.5; let d='';
-      for(let i=0;i<10;i++){ const q=i%2?k*0.45:k, a=i*Math.PI/5; d+=(i?'L':'M')+(q*Math.sin(a)).toFixed(2)+' '+(-q*Math.cos(a)).toFixed(2)+' '; }
-      return `<path class="${art==='tor'?'fz-tor':'fz-stern'}" ${t} d="${d}Z"/>`; }
-    if(art==='herz') return `<path class="fz-herz" ${t} d="M0 8.6 C-3 5.6 -9.6 1.8 -9.6 -3.2 C-9.6 -6.6 -7.2 -8.6 -4.7 -8.6 C-2.6 -8.6 -0.9 -7.4 0 -5.6 C0.9 -7.4 2.6 -8.6 4.7 -8.6 C7.2 -8.6 9.6 -6.6 9.6 -3.2 C9.6 1.8 3 5.6 0 8.6 Z"/>`;
-    return `<text class="field-label" x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-size="${(14.5*s).toFixed(1)}">${nr}</text>`;
+    if(art==='tor') return `<path class="fz-tor" ${t} d="${STERN_TOR}"/>`;
+    if(art==='stern') return `<g ${t}><path d="${STERN_D}" transform="translate(1.2 2)" fill="#5d3608" opacity="0.5"/><path class="fz-stern" d="${STERN_D}"/><path d="M0-11.500L3.240-4.470L0 0ZM10.940-3.550L5.250 1.700L0 0ZM6.760 9.300L0 5.520V0ZM-6.760 9.300L-5.250 1.700L0 0ZM-10.940-3.550L-3.240-4.470L0 0Z" fill="#e79a14" opacity="0.750"/></g>`;
+    if(art==='herz') return `<g ${t}><path d="${HERZ_D}" transform="translate(1.2 2)" fill="#3d0524" opacity="0.5"/><path class="fz-herz" d="${HERZ_D}"/><path d="M-6.900-2.600C-7-4.700-5.900-6-4.300-6" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></g>`;
+    return `<circle class="fz-platte" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(10.5*s).toFixed(2)}" stroke-width="${(1.1*s).toFixed(2)}"/><text class="field-label" x="${x.toFixed(2)}" y="${(y+0.6*s).toFixed(2)}" font-size="${(13.5*s).toFixed(1)}">${nr}</text>`;
+  }
+  // ---- Das Geraet: Werkstoff je Thema ----
+  // m = Metall (hell, mittel, dunkel), a/b = Email der Felder im Wechsel hell/dunkel, g = Grund unter den Ringen.
+  // Gold bleibt allein den Sternenfeldern; das Metall der Fassung ist deshalb matter und liegt nie in den Feldern.
+  const KREIS_STOFF={
+    garden:{ m:['#f6e8bd','#bf9a55','#5d4426'], a:'#3c8a60', b:'#24604b', g:['#1d4638','#0a1c1b'] },
+    office:{ m:['#f4f8ff','#9fb2cd','#3f4e6c'], a:'#5d8cb8', b:'#3b638c', g:['#26395a','#0c1428'] },
+    night:{ m:['#ffe3c4','#c08a5c','#54262c'], a:'#9a3050', b:'#651d3b', g:['#4a1630','#160614'] },
+    graveyard:{ m:['#eef2e6','#98a396','#3f4a48'], a:'#657a72', b:'#425450', g:['#283533','#0b1113'] },
+    space:{ m:['#e9e2ff','#9a8fd0','#3a2f6e'], a:'#5f62cf', b:'#3c3a95', g:['#2a2466','#0a0828'] },
+    tor:{ m:['#f0f4fb','#8f9bb4','#333c57'], a:'#5a6a9c', b:'#3a466f', g:['#242b4a','#0a0d1e'] }
+  };
+  // Schmuck in den vier Ecken, um (0,0) gezeichnet, rund 24 Einheiten gross. Die erste Form sitzt in der Mitte der Ecke.
+  const KREIS_ZIER=(()=>{
+    const D='#1a1626', blatt=(w,f,l)=>`<path d="M0 0C-5 -4 -5 -11 0 -${l||16}C5 -11 5 -4 0 0Z" fill="${f}" stroke="${D}" stroke-width="1" transform="rotate(${w})"/><path d="M0 -2V-${(l||16)-4}" stroke="#d9efb0" stroke-width="0.800" opacity="0.600" transform="rotate(${w})"/>`;
+    const blume=(f,m)=>[0,60,120,180,240,300].map(w=>`<ellipse cx="0" cy="-5.600" rx="3.700" ry="5" fill="${f}" stroke="${D}" stroke-width="0.800" transform="rotate(${w})"/>`).join('')+`<circle r="3.600" fill="${m}" stroke="${D}" stroke-width="0.800"/><circle cx="-1" cy="-1.200" r="1" fill="#fff" opacity="0.800"/>`;
+    const rad=(f,f2)=>Array.from({length:8},(_,i)=>`<rect x="-2.400" y="-12" width="4.800" height="6" rx="1" fill="${f}" stroke="${D}" stroke-width="0.900" transform="rotate(${i*45})"/>`).join('')+`<circle r="8.400" fill="${f}" stroke="${D}" stroke-width="1"/><path d="M-5.600 -1.500A5.800 5.800 0 0 1 -1.500 -5.600" fill="none" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity="0.800"/><circle r="3.200" fill="${f2}" stroke="${D}" stroke-width="0.900"/>`;
+    const birne=f=>`<circle r="13" fill="${f}" opacity="0.160"/><circle r="8" fill="${f}" opacity="0.280"/><circle r="4.800" fill="${f}" stroke="${D}" stroke-width="1"/><circle r="2.600" fill="#fff" opacity="0.850"/><circle cx="-1.400" cy="-1.600" r="1" fill="#fff"/>`;
+    const planet=(a,b,ring)=>(ring?`<ellipse rx="13" ry="4" fill="none" stroke="#1a1626" stroke-width="3.400" transform="rotate(-20)"/><ellipse rx="13" ry="4" fill="none" stroke="#f2d89a" stroke-width="2" transform="rotate(-20)"/>`:'')+`<circle r="7.500" fill="${a}" stroke="${D}" stroke-width="1"/><path d="M-6.200 2.500Q0 5 6.800 1.500A7.500 7.500 0 0 1 -6.200 2.500Z" fill="${b}"/><path d="M-4.800 -2.500A5.600 5.600 0 0 1 -1.500 -5" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" opacity="0.800"/>`+(ring?`<path d="M-12.200 4.400A13 4 -20 0 0 12.200 -4.400" fill="none" stroke="#f2d89a" stroke-width="2"/>`:'');
+    const funke=`<path d="M0 -8Q0.900 -0.900 8 0Q0.900 0.900 0 8Q-0.900 0.900 -8 0Q-0.900 -0.900 0 -8Z" fill="#fff6cf"/>`;
+    const pilz=`<path d="M-3 1Q-3.500 8 -4 10H4Q3.500 8 3 1Z" fill="#efe6d2" stroke="${D}" stroke-width="1"/><path d="M-10 2Q-9 -9 0 -9.500Q9 -9 10 2Q0 5 -10 2Z" fill="#8a6fb0" stroke="${D}" stroke-width="1"/><circle cx="-4" cy="-3" r="1.700" fill="#f4eaff"/><circle cx="2.500" cy="-5" r="1.400" fill="#f4eaff"/><circle cx="5" cy="-0.500" r="1.200" fill="#f4eaff"/>`;
+    const kerze=`<circle cy="-8" r="11" fill="#ffd98a" opacity="0.220"/><path d="M-3.600 -3H3.600V10H-3.600Z" fill="#f4ecd6" stroke="${D}" stroke-width="1" stroke-linejoin="round"/><path d="M-3.600 -3Q-2 1 -1 -2T3.600 -2V-4H-3.600Z" fill="#fffaf0"/><path d="M0 -12Q4 -7.500 0 -4.400Q-4 -7.500 0 -12Z" fill="#ffc34d" stroke="#b8561e" stroke-width="0.700"/>`;
+    const niete=`<circle r="6.500" fill="#8f9bb4" stroke="${D}" stroke-width="1.200"/><circle cx="-1.600" cy="-1.800" r="2.400" fill="#f0f4fb"/>`;
+    const glied=`<ellipse rx="9" ry="5.400" fill="none" stroke="${D}" stroke-width="5"/><ellipse rx="9" ry="5.400" fill="none" stroke="#a9b4ca" stroke-width="2.800"/><path d="M-8 -2.500Q-4 -5.600 1 -5.400" fill="none" stroke="#fff" stroke-width="1.200"/>`;
+    const A='#2f7d55', B='#4f9a5c', C='#7fbf68';
+    return {
+      garden:[blatt(-50,A,20)+blatt(50,A,20)+blatt(-20,B,21)+blatt(22,C,21)+blatt(130,A)+blatt(-130,B)+blume('#fff8fb','#ffd257'), blatt(-60,B)+blatt(40,C)+blatt(160,A)+`<g transform="scale(0.8)">${blume('#f59ac4','#ffe9a8')}</g>`, blatt(-40,A)+blatt(70,C)+blatt(180,B)+`<g transform="scale(0.7)">${blume('#c9a2f2','#ffe9a8')}</g>`, blatt(-30,C,13)+blatt(50,A,13)+blatt(150,B,12)],
+      office:[`<g transform="scale(1.35)">${rad('#c9d5e8','#5d8cb8')}</g>`, rad('#e6cf96','#8a6a3a'), `<g transform="scale(0.75)">${rad('#9fb2cd','#33496a')}</g>`, `<g transform="scale(0.62)">${rad('#e6cf96','#8a6a3a')}</g>`],
+      night:[`<path d="${sternPfad(15,0.5)}" fill="#ffcf8a" stroke="${D}" stroke-width="1.400" stroke-linejoin="round"/><path d="${sternPfad(9,0.5)}" fill="#ff5f7e"/>`, birne('#ffd98a'), birne('#ff86a6'), birne('#ffd98a')],
+      graveyard:[blatt(-70,'#3f5c4c',15)+blatt(70,'#3f5c4c',15)+kerze, pilz, blatt(-50,'#4f6f58')+blatt(20,'#3f5c4c')+blatt(120,'#5f8264'), blatt(-20,'#3f5c4c',13)+blatt(90,'#5f8264',13)+blatt(200,'#4f6f58',12)],
+      space:[`<g transform="scale(1.3)">${planet('#ff9f7a','#c95f77',1)}</g>`, funke, `<g transform="scale(0.85)">${planet('#7fe0d6','#3a90b0')}</g>`, `<g transform="scale(0.6)">${funke}</g>`],
+      tor:[glied+`<g transform="translate(0 0) rotate(90) scale(0.7)">${glied}</g>`, niete, glied, niete]
+    };
+  })();
+  // Alles, was sich nicht dreht, wird als EIN Bild hinter die Ringe gelegt: Fassung, Zier, Grund, Trennreifen, Fassung
+  // der Mitte. So muss der Browser es beim Drehen nicht neu malen.
+  function kreisFassung(key, size, geo, s){
+    const F=KREIS_STOFF[key], c=size/2, R=geo.rOut[geo.rOut.length-1], f=x=>x.toFixed(2);
+    const kr=(r,x)=>`<circle cx="${f(c)}" cy="${f(c)}" r="${f(r)}" ${x}/>`;
+    let h=`<defs><linearGradient id="m" x1="0.12" y1="0.08" x2="0.88" y2="0.94"><stop offset="0" stop-color="${F.m[0]}"/><stop offset="0.34" stop-color="${F.m[1]}"/><stop offset="0.52" stop-color="${F.m[0]}"/><stop offset="0.66" stop-color="${F.m[1]}"/><stop offset="1" stop-color="${F.m[2]}"/></linearGradient><linearGradient id="n" x1="0.88" y1="0.94" x2="0.12" y2="0.08"><stop offset="0" stop-color="${F.m[0]}"/><stop offset="0.5" stop-color="${F.m[1]}"/><stop offset="1" stop-color="${F.m[2]}"/></linearGradient><radialGradient id="g"><stop offset="0" stop-color="${F.g[0]}"/><stop offset="1" stop-color="${F.g[1]}"/></radialGradient><radialGradient id="s"><stop offset="0.86" stop-color="#080618" stop-opacity="0.62"/><stop offset="1" stop-color="#080618" stop-opacity="0"/></radialGradient></defs>`;
+    h+=`<circle cx="${f(c+3*s)}" cy="${f(c+5*s)}" r="${f(R+22*s)}" fill="url(#s)"/>`;
+    const tief=(R+22*s)*1.414-(R+19*s), e=tief/56, zier=KREIS_ZIER[key];      // Platz in der Ecke, entlang der Diagonale
+    [45,135,225,315].forEach((w0,ei)=>{ [[-19,0.10,3],[19,0.10,3],[-10,0.27,ei%2?2:1],[10,0.27,ei%2?1:2],[0,0.50,0]].forEach(([dw,d,i])=>{ const p=polarToXY(c,c,R+19*s+tief*d*0.92,w0+dw);
+      h+=`<g transform="translate(${f(p.x)} ${f(p.y)}) scale(${f(e*(i?0.86:1))}) rotate(${i===0&&key!=='garden'?0:(key==='graveyard'&&i===1)?0:w0+dw})">${zier[i]}</g>`; }); });
+    h+=kr(R+19*s,`fill="#1a1626"`)+kr(R+17.6*s,`fill="url(#m)"`)+kr(R+10.6*s,`fill="url(#n)"`)+kr(R+9*s,`fill="#1a1626"`)+kr(R+8*s,`fill="url(#g)"`);
+    let st='', gr=''; for(let i=0;i<72;i++){ if(i%6===0) continue; const a=i*5, p=polarToXY(c,c,R+12*s,a), q=polarToXY(c,c,R+(i%3?14.6:16)*s,a); st+=`M${f(p.x)} ${f(p.y)}L${f(q.x)} ${f(q.y)}`; }
+    for(let i=0;i<12;i++){ const p=polarToXY(c,c,R+14.1*s,i*30); gr+=`<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${f(3.1*s)}" fill="${F.g[1]}"/><circle cx="${f(p.x)}" cy="${f(p.y)}" r="${f(2.3*s)}" fill="${F.a}"/><circle cx="${f(p.x-0.8*s)}" cy="${f(p.y-0.9*s)}" r="${f(0.8*s)}" fill="#fff" opacity="0.900"/>`; }
+    h+=`<path d="${st}" stroke="${F.m[2]}" stroke-width="${f(1.3*s)}" stroke-linecap="round"/>`+gr;
+    geo.rOut.forEach((ro,i)=>{ if(i<geo.rOut.length-1) h+=kr(ro+geo.gap/2,`fill="none" stroke="#0c0a1c" stroke-width="${f(5*s)}"`)+kr(ro+geo.gap/2,`fill="none" stroke="url(#m)" stroke-width="${f(1.7*s)}"`); });
+    const ri=geo.rIn[0]; h+=kr(ri-1.5*s,`fill="#1a1626"`)+kr(ri-2.5*s,`fill="url(#m)"`)+kr(ri-5.6*s,`fill="url(#n)"`)+kr(ri-7*s,`fill="#140f26"`);
+    return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f(size)} ${f(size)}">${h}</svg>`)}")`;
   }
   function circleBuildRings(cs, host, scale){
     const s=scale||1;
@@ -4743,30 +4807,31 @@ window.addEventListener('beforeinstallprompt', function(e){
     const outerR=rOut[rOut.length-1];
     const size=(outerR+22*s)*2; const cx=size/2, cy=size/2;
     cs.geo={ rIn, rOut, mid, gap, cx, cy, scale:s };
+    const key=storyLauf==='tor' ? 'tor' : (cs.theme && KREIS_STOFF[cs.theme.svg]) ? cs.theme.svg : 'office', F=KREIS_STOFF[key];
     const svg=elNS('svg'); svg.setAttribute('viewBox',`0 0 ${size} ${size}`); svg.setAttribute('class','rings-svg'); svg.style.width=size+'px'; svg.style.maxWidth='100%';
-    // Fassung: dunkle Scheibe, Metallrand mit Teilstrichen. Verlaeufe brauchen je Bild eigene Kennungen.
+    svg.style.backgroundImage=kreisFassung(key, size, cs.geo, s); svg.style.setProperty('--fa',F.a); svg.style.setProperty('--fb',F.b); svg.style.setProperty('--fg',F.g[1]);
+    // Die Mitte passt sich dem gezeigten Kreis an: bei sechs Ringen auf dem Handy ist er auf gut die Haelfte verkleinert
+    host.style.setProperty('--mitte',(2*(firstInner-5.5*s)/size*100).toFixed(2)+'%');
+    // Verlaeufe brauchen je Bild eigene Kennungen
     const kn='kr'+(++bildNr), rund=(rr,attr)=>`<circle cx="${cx}" cy="${cy}" r="${rr}" ${attr}/>`;
-    let striche=''; for(let i=0;i<72;i++){ const a=i*5, p=polarToXY(cx,cy,outerR+(i%6?12:10)*s,a), q=polarToXY(cx,cy,outerR+16*s,a); striche+=`M${p.x.toFixed(1)} ${p.y.toFixed(1)}L${q.x.toFixed(1)} ${q.y.toFixed(1)}`; }
     const fassung=elNS('g');
-    fassung.innerHTML=`<defs><linearGradient id="${kn}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset="0.45" stop-color="#334155"/><stop offset="1" stop-color="#1e293b"/></linearGradient>`
-      +`<radialGradient id="${kn}g"><stop offset="0" stop-color="#1b2740"/><stop offset="1" stop-color="#070c17"/></radialGradient>`
-      +`<linearGradient id="${kn}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.13"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.26"/></linearGradient>`
-      +cs.rings.map((q,ri)=>{ const a=rIn[ri]/rOut[ri]; return `<radialGradient id="${kn}w${ri}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${rOut[ri]}"><stop offset="${a.toFixed(3)}" stop-color="#000" stop-opacity="0.34"/><stop offset="${(a+(1-a)*0.45).toFixed(3)}" stop-color="#000" stop-opacity="0"/><stop offset="${(a+(1-a)*0.7).toFixed(3)}" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0.20"/></radialGradient>`; }).join('')
-      +`</defs>`+rund(outerR+18*s, `fill="url(#${kn}m)"`)+rund(outerR+8.5*s, `fill="url(#${kn}g)" stroke="#020617" stroke-width="${1.5*s}"`)
-      +`<path d="${striche}" stroke="rgb(var(--accent-rgb))" stroke-width="${1.3*s}" stroke-linecap="round" style="stroke:rgb(var(--accent-rgb)); filter:brightness(1.6);"/>`;
+    fassung.innerHTML=`<defs><linearGradient id="${kn}l" x1="0.15" y1="0.1" x2="0.85" y2="0.92"><stop offset="0" stop-color="#ffe9b8" stop-opacity="0.34"/><stop offset="0.38" stop-color="#ffe9b8" stop-opacity="0.04"/><stop offset="0.6" stop-color="#1b1438" stop-opacity="0.04"/><stop offset="1" stop-color="#1b1438" stop-opacity="0.42"/></linearGradient>`
+      +`<radialGradient id="${kn}p" cx="0.38" cy="0.32" r="0.8"><stop offset="0" stop-color="#fffbe8"/><stop offset="0.34" style="stop-color:rgb(var(--pose,250,204,21))"/><stop offset="1" style="stop-color:rgb(var(--pose,250,204,21))" stop-opacity="0.62"/></radialGradient>`
+      +cs.rings.map((q,ri)=>{ const a=rIn[ri]/rOut[ri], b=1-a, z=(t,f,o)=>`<stop offset="${(a+b*t).toFixed(3)}" stop-color="${f}" stop-opacity="${o}"/>`; return `<radialGradient id="${kn}w${ri}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${rOut[ri]}">${z(0,'#0a0620',0.55)}${z(0.10,'#0a0620',0.30)}${z(0.42,'#0a0620',0)}${z(0.66,'#fff',0)}${z(0.88,'#fff',0.20)}${z(0.945,'#fff',0.42)}${z(0.965,'#fff',0.08)}${z(1,'#0a0620',0.25)}</radialGradient>`; }).join('')+`</defs>`;
     svg.appendChild(fassung);
     cs.fieldPaths=[]; cs.ringGroups=[]; cs.ringLabels=[];
     cs.rings.forEach((ring,ri)=>{
       const rInR=rIn[ri], rOutR=rOut[ri], fc=ring.fieldCount, sa=360/fc;
       const group=elNS('g'); group.setAttribute('class','ring-gruppe'); const arr=[]; const labs=[], zeichen=[];
-      const band=rOutR-rInR;
-      group.innerHTML=rund(mid[ri], `class="ring-bahn" stroke-width="${band+2*s}"`)+rund(mid[ri], `class="ring-glut" stroke-width="${band}"`);
+      const band=rOutR-rInR; let gitter='';
+      group.innerHTML=rund(mid[ri], `class="ring-bahn" stroke-width="${band+1.5*s}"`)+rund(mid[ri], `class="ring-glut" stroke-width="${band+4*s}"`);
       for(let i=0;i<fc;i++){
         const a0=i*sa, a1=(i+1)*sa, isStar=ring.starIndices.includes(i);
-        const path=elNS('path'); path.setAttribute('d',zellPfad(cx,cy,rInR,rOutR,a0,a1,3.2*s,(ring.gate?2.5:5.5)*s)); group.appendChild(path);
-        // Tor-Ring: nur das Sternenfeld ist echt, der Rest ist eine undurchdringliche Wand ohne Label.
+        const path=elNS('path'); path.setAttribute('d',zellPfad(cx,cy,rInR,rOutR,a0,a1,3.2*s,(ring.gate?2.5:6.5)*s)); group.appendChild(path);
+        // Tor-Ring: nur das Sternenfeld ist echt, der Rest ist ein verschlossenes Gitter ohne Label.
         if(ring.gate && !isStar){
           path.setAttribute('class','ring-field wall');
+          for(let k=1;k<7;k++){ const a=a0+sa*k/7, p=polarToXY(cx,cy,rInR+1.6*s,a), q=polarToXY(cx,cy,rOutR-1.6*s,a); gitter+=`M${p.x.toFixed(1)} ${p.y.toFixed(1)}L${q.x.toFixed(1)} ${q.y.toFixed(1)}`; }
           arr.push(path); labs.push({el:null, px:0, py:0});
         } else {
           const isHeart=!isStar && (ring.hearts||[]).includes(i);
@@ -4776,13 +4841,17 @@ window.addEventListener('beforeinstallprompt', function(e){
           arr.push(path); labs.push({el:label, px:pos.x, py:pos.y});
         }
       }
-      // Woelbung: aussen Licht, innen Schatten. Rund, darf also mitdrehen; die Zeichen liegen darueber.
+      // Gitterstaebe vor den gesperrten Feldern, mit einem Riegel quer darueber
+      if(gitter){ const t=elNS('g'); t.setAttribute('pointer-events','none'); t.innerHTML=`<path d="${gitter}" stroke="#12101f" stroke-width="${3.4*s}"/><path d="${gitter}" stroke="#aab3c8" stroke-width="${1.7*s}"/>`; group.insertBefore(t, arr.find(p=>p.classList.contains('tor'))||null); }
+      // Woelbung: aussen Lichtkante, innen Schatten. Rund, darf also mitdrehen; die Zeichen liegen darueber.
       const w=elNS('circle'); w.setAttribute('cx',cx); w.setAttribute('cy',cy); w.setAttribute('r',mid[ri]); w.setAttribute('fill','none'); w.setAttribute('stroke',`url(#${kn}w${ri})`); w.setAttribute('stroke-width',band); w.setAttribute('pointer-events','none'); group.appendChild(w);
       zeichen.forEach(z=>group.appendChild(z));
       svg.appendChild(group); cs.fieldPaths.push(arr); cs.ringGroups.push(group); cs.ringLabels.push(labs);
     });
-    const licht=elNS('g'); licht.setAttribute('pointer-events','none'); licht.innerHTML=rund(outerR+18*s, `fill="url(#${kn}l)"`); svg.appendChild(licht);
-    const goal=elNS('circle'); goal.setAttribute('cx',cx); goal.setAttribute('cy',cy); goal.setAttribute('r',Math.max(6,rIn[0]-8*s)); goal.setAttribute('class','svg-goal'); svg.appendChild(goal);
+    // Das Licht steht still, waehrend sich die Ringe darunter drehen – daran haengt der Eindruck von Metall und Email
+    const licht=elNS('g'); licht.setAttribute('pointer-events','none'); licht.innerHTML=rund(outerR+2*s, `fill="url(#${kn}l)"`)+`<path d="M${polarToXY(cx,cy,outerR-3*s,288).x} ${polarToXY(cx,cy,outerR-3*s,288).y}A${outerR-3*s} ${outerR-3*s} 0 0 1 ${polarToXY(cx,cy,outerR-3*s,345).x} ${polarToXY(cx,cy,outerR-3*s,345).y}" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="${2.2*s}" stroke-linecap="round"/>`; svg.appendChild(licht);
+    const goal=elNS('circle'); goal.setAttribute('cx',cx); goal.setAttribute('cy',cy); goal.setAttribute('r',Math.max(6,rIn[0]-8*s)); goal.setAttribute('class','svg-goal'); goal.setAttribute('fill',`url(#${kn}p)`); svg.appendChild(goal);
+    const schloss=elNS('g'); schloss.setAttribute('class','svg-schloss'); schloss.innerHTML=`<path transform="translate(${cx} ${cy}) scale(${1.25*s})" d="M0-12A7 7 0 0 1 3.600 1L6 12H-6L-3.600 1A7 7 0 0 1 0-12Z"/>`; svg.appendChild(schloss);   // Schluesselloch, im Einzelspiel vom Detektiv verdeckt
     // Rotationsanzeigen je Ring (ausserhalb der drehenden Gruppen, damit sie lesbar bleiben)
     cs.rotLabels=[];
     cs.rings.forEach((ring,ri)=>{
@@ -4795,6 +4864,21 @@ window.addEventListener('beforeinstallprompt', function(e){
     host.innerHTML=''; host.appendChild(svg);
     applyRingTransforms(cs); positionMarker(cs);
     if(!cs.players) updateHighlight(cs);              // eigenes Feld von Anfang an markiert (Gerangel macht das selbst)
+  }
+  // Die Ringe haben Gewicht: sie laufen an, schwingen ein paar Grad ueber und pendeln sich ein. Alles in derselben
+  // Zeit wie frueher, am Ende steht jeder Ring genau auf seinem Platz. weg = Drehung in Grad, p laeuft gleichmaessig 0..1.
+  function ringSchwung(weg, p){
+    if(!weg) return 0;
+    const q=Math.min(1,p/0.70), lauf=weg*easeInOut(q); if(p<=0.56) return lauf;
+    const u=(p-0.56)/0.44; return lauf+Math.sign(weg)*Math.min(3.4,Math.abs(weg)*0.09)*Math.sin(u*Math.PI*2.5)*(1-u)*(1-u)*Math.min(1,u*6);
+  }
+  // Rueckmeldung am Feld: ein Ring laeuft aus, kleine Sterne oder Herzen springen heraus. Blockiert nichts.
+  function kreisFunken(cs, ri, i, art){
+    if(!cs.svg || !cs.svg.isConnected || !cs.geo) return;
+    const ring=cs.rings[ri], g=cs.geo, s=g.scale, p=polarToXY(g.cx,g.cy,g.mid[ri],(i+0.5)*360/ring.fieldCount+ringOffsetNow(ring)), e=elNS('g'), herz=art==='herz';
+    e.setAttribute('class','kf'+(herz?' herz':'')); e.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${s})`);
+    e.innerHTML='<circle class="kf-ring" r="26"/>'+Array.from({length:herz?6:9},(_,n,w=n*(herz?60:40)+14,d=38+(n%3)*9)=>`<path class="kf-teil" style="--x:${(Math.cos(w*Math.PI/180)*d).toFixed(1)}px;--y:${(Math.sin(w*Math.PI/180)*d).toFixed(1)}px;--w:${n%2?160:-160}deg" d="${herz?HERZ_D:STERN_D}"/>`).join('');
+    cs.svg.insertBefore(e, cs.marker||null); setTimeout(()=>e.remove(), 800);
   }
   // Herzfelder wandern im Spiel – Beschriftung und Farbe danach nachziehen
   function refreshHearts(cs){
@@ -4848,7 +4932,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   function markerMoving(m, on){ if(m && m.classList) m.classList.toggle('moving', !!on); }
   function showStepLabel(m, delta){ if(!m) return; const t=m.querySelector('.step-label'); if(!t) return; t.textContent=fmtDelta(delta); t.classList.add('show'); }
   function hideStepLabel(m){ if(!m) return; const t=m.querySelector('.step-label'); if(t) setTimeout(()=>t.classList.remove('show'), Math.max(700, dur(1100))); }
-  function feldBlitz(cs, ri, i){ const p=cs.fieldPaths&&cs.fieldPaths[ri]&&cs.fieldPaths[ri][i]; if(!p) return; p.classList.remove('geholt'); void p.getBoundingClientRect(); p.classList.add('geholt'); setTimeout(()=>p.classList.remove('geholt'), 800); }
+  function feldBlitz(cs, ri, i){ const p=cs.fieldPaths&&cs.fieldPaths[ri]&&cs.fieldPaths[ri][i]; if(!p) return; p.classList.remove('geholt'); void p.getBoundingClientRect(); p.classList.add('geholt'); setTimeout(()=>p.classList.remove('geholt'), 800); kreisFunken(cs,ri,i,'stern'); }
   function showRotLabels(cs, rots){ (cs.ringGroups||[]).forEach((g,i)=>g.classList.toggle('dreht', !!rots[i])); (cs.rotLabels||[]).forEach((t,i)=>{ const d=rots[i]||0; if(!d){ t.classList.remove('show'); return; } t.textContent=fmtDelta(d); t.classList.add('show'); }); }
   function hideRotLabels(cs){ (cs.ringGroups||[]).forEach(g=>g.classList.remove('dreht')); setTimeout(()=>{ (cs.rotLabels||[]).forEach(t=>t.classList.remove('show')); }, Math.max(700, dur(1100))); }
   function setMarkerPos(m, x, y){
@@ -4921,7 +5005,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     const startOffsets=cs.rings.map(r=>r.offset);
     if(rotActuals.some(d=>d!==0)){
       showRotLabels(cs, rotActuals);                          // Drehung je Ring
-      await tween(dur(700), p=>{ if(!cs.mounted) return; cs.rings.forEach((r,i)=>{ r.offsetVisual=startOffsets[i]+rotActuals[i]*(360/r.fieldCount)*p; }); applyRingTransforms(cs); positionMarker(cs); });
+      await tween(dur(700), p=>{ if(!cs.mounted) return; cs.rings.forEach((r,i)=>{ r.offsetVisual=startOffsets[i]+ringSchwung(rotActuals[i]*(360/r.fieldCount),p); }); applyRingTransforms(cs); positionMarker(cs); }, true);
       hideRotLabels(cs);
       if(!cs.mounted) return false;
       cs.rings.forEach((r,i)=>{ r.offset=((startOffsets[i]+rotActuals[i]*(360/r.fieldCount))%360+360)%360; r.offsetVisual=null; });
@@ -8140,7 +8224,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     const startOffsets=gs.rings.map(r=>r.offset);
     if(rotActuals.some(d=>d!==0)){
       showRotLabels(gs, rotActuals);
-      await tween(dur(700), p=>{ if(!gs.mounted) return; gs.rings.forEach((r,i)=>{ r.offsetVisual=startOffsets[i]+rotActuals[i]*(360/r.fieldCount)*p; }); applyRingTransforms(gs); positionMarkerG(gs,pl); positionMarkerG(gs,opp); });
+      await tween(dur(700), p=>{ if(!gs.mounted) return; gs.rings.forEach((r,i)=>{ r.offsetVisual=startOffsets[i]+ringSchwung(rotActuals[i]*(360/r.fieldCount),p); }); applyRingTransforms(gs); positionMarkerG(gs,pl); positionMarkerG(gs,opp); }, true);
       hideRotLabels(gs);
       if(!gs.mounted) return false;
       gs.rings.forEach((r,i)=>{ r.offset=((startOffsets[i]+rotActuals[i]*(360/r.fieldCount))%360+360)%360; r.offsetVisual=null; });
@@ -8185,7 +8269,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       if(oT!==null){
         await animateHopG(gs,opp,opp.ringIdx,opp.index,oT,oS);
         if(!gs.mounted) return null;
-        opp.ringIdx=oT; opp.index=oS; positionMarkerG(gs,opp);
+        opp.ringIdx=oT; opp.index=oS; positionMarkerG(gs,opp); feldBlitz(gs,oT,oS);
       }
       saboInfo={ amount:choice, hop: oT!==null?{from:oFrom+1,to:oT+1,randomTie:oRand}:null };
       if(opp.ringIdx===0 && gs.rings[0].starIndices.includes(opp.index)){
