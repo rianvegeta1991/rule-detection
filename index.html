@@ -696,10 +696,10 @@ window.addEventListener('beforeinstallprompt', function(e){
      Streifen, Rahmen und Wachsen tragen die Aussage – nicht der Farbton. */
   .cell .warn{position:absolute; inset:0; z-index:1; border-radius:7px; overflow:hidden; border:2px solid #fff; box-shadow:0 0 0 1px #0b0710;
     background:repeating-linear-gradient(45deg, rgba(8,4,14,0.82) 0 5px, rgba(255,196,64,0.55) 5px 9px);}
-  .cell .warn::before{content:''; position:absolute; inset:0; background:rgba(255,244,214,0.82); animation:warnWaechst var(--holt,1000ms) linear var(--seit,0ms) both;}
+  .cell .warn::before{content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,252,240,0.92),rgba(255,226,160,0.84)); box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3.5px rgba(150,40,10,0.75); animation:warnWaechst var(--holt,1000ms) linear var(--seit,0ms) both;}
   @keyframes warnWaechst{ from{transform:scale(0);} to{transform:scale(1);} }
   .cell .warn.bahn::before{animation:none; opacity:0.45;}
-  .cell .warn.jetzt{background:#fff; animation:warnJetzt 0.3s ease-out var(--seit,0ms) both;} .cell .warn.jetzt::before{display:none;}
+  .cell .warn.jetzt{background:radial-gradient(circle,#fff 0 30%,#ffe89a 48%,#ff9a3a 72%,#b8341a 100%); border-color:#fff; animation:warnJetzt 0.3s ease-out var(--seit,0ms) both;} .cell .warn.jetzt::before{display:none;}
   @keyframes warnJetzt{ 0%{opacity:1; transform:scale(1.12);} 100%{opacity:0.1; transform:none;} }
   .board-outer.bebt{animation:beben 0.36s linear;}
   .spur-ansage{position:absolute; z-index:7; left:50%; top:34%; transform:translate(-50%,-50%); padding:9px 20px; text-align:center; white-space:nowrap; pointer-events:none; border-radius:14px;
@@ -1786,9 +1786,10 @@ window.addEventListener('beforeinstallprompt', function(e){
     .sf-ding.bricht > *{ animation:st-platzt 0.4s both; } .sf-ding.hinweis{ z-index:330; animation:st-funkelt 1.3s ease-in-out infinite; } .sf-ding.hinweis::before{ content:''; position:absolute; inset:-45%; border-radius:50%; background:radial-gradient(circle,rgba(255,236,150,0.75),rgba(255,236,150,0) 66%); } .sf-ding.gefunden{ opacity:0; transition:opacity 0.45s; }
   @keyframes st-funkelt{ 50%{ opacity:0.72; } } .sf-ding.fundstueck{ z-index:15; } .sf-herz{ position:absolute; inset:14%; animation:st-schwebt 1.1s infinite; } .sf-ding.dornen{ z-index:19; } .sf-ding.spiegelkugel{ z-index:290; animation:none; } .sf-ding.spiegelkugel > svg{ animation:st-dreh 1.5s linear infinite; }
   .sf-warn{ z-index:12; border-radius:4px; overflow:hidden; box-sizing:border-box; border:2px solid #fff; border-radius:7px; box-shadow:0 0 0 1.5px rgba(20,8,20,0.8),inset 0 0 0 1px rgba(20,8,20,0.45); background:repeating-linear-gradient(45deg,rgba(8,4,14,0.82) 0 5px,rgba(255,196,64,0.55) 5px 9px); } .sf-brett.wald .sf-warn{ z-index:325; }
-  .sf-warn::before{ content:''; position:absolute; inset:0; background:rgba(255,244,214,0.82); animation:warnWaechst var(--holt,1000ms) linear both; }
+  .sf-warn::before{ content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,252,240,0.92),rgba(255,226,160,0.84)); box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3.5px rgba(150,40,10,0.75); animation:warnWaechst var(--holt,1000ms) linear both; }
   .sf-warn.freund{ border-style:dotted; border-color:#e6d4ff; background:radial-gradient(circle,rgba(211,180,255,0.9) 0 18%,rgba(40,16,72,0.72) 21% 100%); background-size:33% 33%; } .sf-warn.freund::before{ background:rgba(211,180,255,0.75); border-radius:50%; }
-  .sf-warn.jetzt{ background:#fff; opacity:0; transition:opacity 0.24s ease-in; } .sf-warn.jetzt::before{ display:none; }
+  .sf-warn.jetzt{ background:#fff; border-color:#fff; opacity:0; transition:opacity 0.24s ease-in; } .sf-warn.j-hieb{ background:linear-gradient(115deg,transparent 0 22%,#7a1a10 22% 26%,transparent 26% 44%,#7a1a10 44% 50%,transparent 50% 68%,#7a1a10 68% 72%,transparent 72%),radial-gradient(circle,#fff 30%,#ffe2a0 62%,#ffae4a); } .sf-warn.j-feuer{ background:radial-gradient(circle at 50% 62%,#fff 0 20%,#ffe46a 36%,#ff8a1f 62%,#c4280c 92%); } .sf-warn.j-zart{ background:radial-gradient(circle,#fff 24%,#d9bcff 60%,#7a4fc0); }
+  .sf-warn.j-laser{ border-color:transparent; box-shadow:none; background:none; overflow:visible; } .sf-warn.j-laser::after{ content:''; position:absolute; inset:-4px; background:radial-gradient(circle,#fff 0 26%,#ffb3cf 44%,#ff2f7a 60%,transparent 70%); } .sf-warn.j-laser.qu::after{ background:linear-gradient(180deg,transparent 14%,#ff2f7a 20%,#ffb3cf 32%,#fff 40% 60%,#ffb3cf 68%,#ff2f7a 80%,transparent 86%); } .sf-warn.j-laser.ho::after{ background:linear-gradient(90deg,transparent 14%,#ff2f7a 20%,#ffb3cf 32%,#fff 40% 60%,#ffb3cf 68%,#ff2f7a 80%,transparent 86%); } .sf-warn.j-laser.qu.ho::after{ background:radial-gradient(circle,#fff 0 40%,#ffb3cf 58%,#ff2f7a 78%,transparent 90%); } .sf-warn.jetzt::before{ display:none; }
   .sf-wesen{ transition:transform var(--t,130ms) linear; color:#38bdf8; } .sf-wesen.sf-held{ transition-timing-function:ease-out; } .sf-leib{ position:absolute; inset:-9%; } .sf-leib > svg,.sf-leib > i > svg{ width:100%; height:100%; overflow:visible; display:block; position:absolute; inset:0; }
   .sf-leib i{ position:absolute; inset:0; } .sf-held::before{ content:''; position:absolute; left:8%; right:8%; bottom:-3%; height:26%; border-radius:50%; background:rgba(255,255,255,0.32); border:2px solid rgba(255,255,255,0.75); }
   .sf-wesen.lauf .sf-leib{ animation:st-huepf 0.15s ease-out; } @keyframes st-huepf{ 0%{ transform:scale(1.05,0.93); } 45%{ transform:translateY(-10%) scale(0.96,1.06); } 80%{ transform:scale(1.05,0.94); } } .sf-wesen.stoss .sf-leib{ animation:st-stoss 0.19s ease-out; } @keyframes st-stoss{ 45%{ transform:translate(var(--sx,0),var(--sy,0)); } }
@@ -1836,6 +1837,28 @@ window.addEventListener('beforeinstallprompt', function(e){
   @media (prefers-reduced-motion:reduce){ .fig:not(.walking):not(.faellt):not(.jubelt) svg,.dog:not(.walking) svg,.hase:not(.walking) svg,.sf-wesen .sf-leib > svg{ animation:none !important; } .fig .staub,.hieb .blitzer{ display:none; } }
   .st-weg{ display:none !important; }
   .sf-leib .fuerst{ position:absolute; inset:-4%; } .sf-brett.wald .sf-held{ z-index:330 !important; } .sf-brett.kampf .sf-dunkel{ opacity:0.45; } .sf-dunkel{ transition:transform var(--t,160ms) ease-out, opacity 0.8s; } .race-laser.an{ opacity:0.86; }
+  /* --- Bosse, Einschlaege, Materialien --- Bewegt werden nur transform und opacity */
+  .boss-leiste{ position:absolute; left:7%; right:7%; top:4px; z-index:6; height:var(--h,15px); opacity:0.96; display:flex; align-items:center; gap:7px; padding:0 10px; pointer-events:none; box-sizing:border-box; clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%); background:linear-gradient(180deg,#f6dc92,#8a5a22 14%,rgba(28,12,34,0.74) 15% 85%,#a8742c 86%,#4a2c10); transition:opacity 0.3s; animation:boss-leiste-an 0.45s ease-out; }
+  .sf-brett .boss-leiste{ z-index:5; } .boss-leiste.blass{ opacity:0.4; } .boss-leiste.weg{ opacity:0; }
+  .boss-leiste b{ flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-family:'Palatino Linotype','Book Antiqua',Georgia,serif; font-size:calc(var(--h,15px)*0.68); line-height:1; color:#fff3cf; text-shadow:0 1px 1px #000,0 0 3px #000; }
+  .boss-leiste span{ flex:1 0 34%; display:flex; gap:3px; height:52%; } .boss-leiste i{ position:relative; flex:1; transform:skewX(-24deg); border:1px solid #1a0a14; background:rgba(10,4,16,0.75); } .boss-leiste i.voll{ background:linear-gradient(180deg,#fff6d0,#ffb52e 40%,#d9480f); } .boss-leiste i.leer{ background:repeating-linear-gradient(90deg,rgba(255,240,210,0.28) 0 1px,rgba(10,4,16,0.75) 1px 4px); }
+  .boss-leiste i.frisch::after{ content:''; position:absolute; inset:-2px; background:#fff; animation:boss-leiste-ab 0.6s ease-out both; } @keyframes boss-leiste-an{ from{ opacity:0; } } @keyframes boss-leiste-ab{ to{ opacity:0; transform:scaleY(2.4); } }
+  .boss-auftritt{ position:absolute; z-index:18; pointer-events:none; } .boss-auftritt i{ position:absolute; border-radius:50%; } .boss-auftritt .welle{ inset:-20%; box-sizing:border-box; border:5px solid #fff3c4; box-shadow:0 0 0 2px rgba(60,16,10,0.65),inset 0 0 0 2px rgba(60,16,10,0.65); animation:boss-welle 0.75s cubic-bezier(0.15,0.7,0.3,1) both; } .boss-auftritt .welle.zwei{ animation-delay:0.2s; border-width:3px; }
+  .boss-auftritt .strahlen{ inset:-85%; background:repeating-conic-gradient(rgba(255,226,140,0.8) 0 7deg,rgba(255,150,50,0) 15deg 30deg); -webkit-mask-image:radial-gradient(circle,#000 20%,transparent 68%); mask-image:radial-gradient(circle,#000 20%,transparent 68%); animation:boss-strahlen 1.2s ease-out both; }
+  @keyframes boss-welle{ from{ transform:scale(0.3); opacity:1; } to{ transform:scale(2.5); opacity:0; } } @keyframes boss-strahlen{ 0%{ transform:scale(0.3); opacity:0; } 25%{ opacity:1; } 100%{ transform:scale(1.1) rotate(38deg); opacity:0; } }
+  .boss-band{ position:absolute; left:0; right:0; top:26%; z-index:7; padding:7px 0 8px; text-align:center; pointer-events:none; color:#fff3cf; background:linear-gradient(90deg,rgba(20,6,26,0) 0,rgba(20,6,26,0.6) 22% 78%,rgba(20,6,26,0)); animation:boss-band 2s both; } .boss-band::before,.boss-band::after{ content:''; position:absolute; left:10%; right:10%; height:2px; background:linear-gradient(90deg,transparent,#f6cb5c 30% 70%,transparent); } .boss-band::before{ top:0; } .boss-band::after{ bottom:0; }
+  .boss-band b{ display:block; font-family:'Palatino Linotype','Book Antiqua',Georgia,serif; font-size:1.25rem; letter-spacing:0.03em; text-shadow:0 2px 0 #3a0a10,0 0 8px #000; } .boss-band span{ font-size:0.8rem; color:#f0dcc0; text-shadow:0 1px 2px #000; } @keyframes boss-band{ 0%{ opacity:0; transform:scaleY(0.2); } 9%{ opacity:1; transform:scaleY(1.12); } 14%,82%{ opacity:1; transform:none; } 100%{ opacity:0; transform:none; } }
+  .sf-wesen.glotzer .sf-leib{ inset:-19%; }
+  .spur-ansage.boss{ border-color:#f6cb5c; background:linear-gradient(180deg,rgba(74,18,30,0.94),rgba(16,6,22,0.94)); box-shadow:0 12px 40px rgba(0,0,0,0.6),inset 0 0 0 3px rgba(16,6,22,0.9),inset 0 0 0 4px rgba(246,203,92,0.5); } .spur-ansage.boss b{ color:#fff3cf; text-shadow:0 2px 0 #3a0a10; }
+  .boss-siegel{ position:absolute; pointer-events:none; opacity:0.34; } .boss-siegel svg{ width:100%; height:100%; display:block; }
+  .einschlag{ position:absolute; left:0; top:0; z-index:13; pointer-events:none; --f:#ffd75e; } .sf-brett .einschlag{ z-index:305; } .sf-brett.wald .einschlag{ z-index:326; } .einschlag u{ position:absolute; box-sizing:border-box; border-radius:50%; border:4px solid #fff6d8; box-shadow:0 0 0 2px var(--f),inset 0 0 0 2px var(--f); animation:einschlag-welle 0.42s cubic-bezier(0.15,0.7,0.3,1) both; }
+  .einschlag i{ position:absolute; width:7px; height:7px; margin:-3.5px; border-radius:50% 50% 50% 0; background:radial-gradient(circle,#fff 30%,var(--f) 70%); animation:sf-funke 0.48s cubic-bezier(0.1,0.7,0.3,1) both; } .einschlag.feuer{ --f:#ff7a1f; } .einschlag.laser{ --f:#ff4f8d; } .einschlag.laser u{ display:none; } .einschlag.zart{ --f:#c9a4ff; } @keyframes einschlag-welle{ from{ transform:scale(0.2); opacity:1; } to{ transform:scale(1); opacity:0; } }
+  .sf-funken.fell{ --f:#b8c2d6; } .sf-funken.fell i{ width:12px; height:5px; margin:-2.5px -6px; border-radius:0 100% 0 100%; } .sf-funken.feder{ --f:#ff8fc0; } .sf-funken.feder i{ width:16px; height:6px; margin:-3px -8px; border-radius:100% 0 100% 0; } .sf-funken.gold{ --f:#f6c33c; } .sf-funken.gold i:nth-child(even){ --f:#9fdcff; border-radius:1px; transform:rotate(45deg); } .sf-funken.metall{ --f:#8fa2c4; } .sf-funken.metall i{ border-radius:1px 6px 1px 4px; } .sf-funken.holz{ --f:#fff3d6; } .sf-funken.holz i{ width:14px; height:6px; margin:-3px -7px; border-radius:1px; border:1px solid #1a0a12; } .sf-funken.holz i:nth-child(even){ background:#2a0e18; }
+  .sf-funken.rose{ --f:#ff6f9c; } .sf-funken.rose i{ width:10px; height:10px; margin:-5px; border-radius:70% 10% 70% 50%; } .sf-funken.glitzer{ --f:#ffd75e; } .sf-funken.glitzer i{ border-radius:1px; } .sf-funken.glitzer i:nth-child(even){ --f:#c68bff; } .sf-funken.glut{ --f:#ff7a1f; } .sf-funken.glut i{ width:10px; height:7px; border-radius:50% 50% 50% 0; }
+  .sf-wesen.zuckt::after{ content:''; position:absolute; inset:-20%; background:repeating-conic-gradient(#fff 0 9deg,rgba(255,232,150,0) 20deg 45deg); -webkit-mask-image:radial-gradient(circle,#000 24%,transparent 62%); mask-image:radial-gradient(circle,#000 24%,transparent 62%); animation:sf-treffer 0.22s ease-out both; } @keyframes sf-treffer{ from{ transform:scale(0.35) rotate(0); opacity:1; } to{ transform:scale(1.15) rotate(20deg); opacity:0; } }
+  .scherbe{ position:absolute; inset:0; } .scherbe > svg,.scherbe > div,.scherbe > i{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .scherbe .schatten{ display:none; } .sf-wesen.bricht-auf .sf-leib{ animation:none; } .scherbe.a{ clip-path:polygon(-20% -60%,62% -60%,38% 44%,-20% 58%); animation:scherbe-a 0.5s ease-in both; } .scherbe.b{ clip-path:polygon(62% -60%,120% -60%,120% 66%,38% 44%); animation:scherbe-b 0.5s ease-in both; } .scherbe.c{ clip-path:polygon(-20% 58%,38% 44%,120% 66%,120% 120%,-20% 120%); animation:scherbe-c 0.5s ease-in both; }
+  @keyframes scherbe-a{ 25%{ transform:translate(-9%,-10%) rotate(-7deg); opacity:1; } 100%{ transform:translate(-46%,40%) rotate(-64deg); opacity:0; } } @keyframes scherbe-b{ 25%{ transform:translate(9%,-12%) rotate(8deg); opacity:1; } 100%{ transform:translate(48%,46%) rotate(78deg); opacity:0; } } @keyframes scherbe-c{ 25%{ transform:scale(1.04,0.94); opacity:1; } 100%{ transform:translateY(12%) scale(1.16,0.34); opacity:0; } }
+  @media (prefers-reduced-motion:reduce){ .boss-auftritt .strahlen,.einschlag i,.sf-wesen.zuckt::after{ display:none; } .boss-leiste,.boss-band{ animation:none; } .scherbe{ animation-name:scherbe-c; } }
   .sf-wesen.offen::before,.sf-wesen.taumelt::before{ content:''; position:absolute; inset:-9%; border-radius:50%; border:4px dashed #fff; box-shadow:0 0 14px #fff, inset 0 0 14px #fff; animation:st-dreh 1.4s linear infinite; }
 </style>
 </head>
@@ -2870,7 +2893,9 @@ window.addEventListener('beforeinstallprompt', function(e){
     return `<svg viewBox="0 -1 24 24" xmlns="http://www.w3.org/2000/svg">${defs}${face<0?fSpiegel(inner):inner}</svg>`;
   }
   function lebenSvg(){ const k='hz'+(++bildNr); return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="${k}" cx="0.32" cy="0.24" r="0.9"><stop offset="0" stop-color="#ff9db0"/><stop offset="0.35" stop-color="#f43f5e"/><stop offset="1" stop-color="#9f1239"/></radialGradient></defs><path d="M12 21C5 15.600 2.400 12 2.400 8.200C2.400 5.200 4.700 3 7.400 3C9.300 3 11 4 12 5.700C13 4 14.700 3 16.600 3C19.300 3 21.600 5.200 21.600 8.200C21.600 12 19 15.600 12 21Z" fill="url(#${k})" stroke="#3b0a1e" stroke-width="3.200" stroke-linejoin="round" paint-order="stroke"/><path d="M12 21C5 15.600 2.400 12 2.400 8.200C2.400 5.200 4.700 3 7.400 3C9.300 3 11 4 12 5.700C13 4 14.700 3 16.600 3C19.300 3 21.600 5.200 21.600 8.200C21.600 12 19 15.600 12 21Z" fill="url(#${k})" stroke="#fff" stroke-width="1.300" stroke-linejoin="round"/><ellipse cx="7.200" cy="7.300" rx="2.300" ry="1.500" transform="rotate(-36 7.200 7.300)" fill="#fff" opacity="0.920"/><path d="M19.300 9.500C18.700 12.400 16.700 14.700 14.200 16.800" stroke="#ffb3c2" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.700"/></svg>`; }
-  function daemonSvg(dir, stufe){ return !DAEMON[stufe] || !DAEMON[stufe].gross ? daemonKlein(dir, stufe) : stufe==='schwer' ? daemonGross(dir) : daemonFuerst(dir, stufe==='verrueckt'); }
+  const DAEMON_BILD={};                                   // je Blick und Grad einmal gebaut: das Brett zeichnet sehr oft neu
+  function daemonSvg(dir, stufe){ const k=dir+stufe; return DAEMON_BILD[k]||(DAEMON_BILD[k]=daemonBauen(dir, stufe)); }
+  function daemonBauen(dir, stufe){ return !DAEMON[stufe] || !DAEMON[stufe].gross ? daemonKlein(dir, stufe) : stufe==='schwer' ? daemonGross(dir) : daemonFuerst(dir, stufe==='verrueckt'); }
   function feuerballSvg(){
     figFarben('fbF','<radialGradient id="fbK" cx="0.6" cy="0.42" r="0.62"><stop offset="0" stop-color="#ffffff"/><stop offset="0.35" stop-color="#ffe86a"/><stop offset="0.75" stop-color="#ff7a1c"/><stop offset="1" stop-color="#b8240c"/></radialGradient><linearGradient id="fbS" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ff8a1c"/><stop offset="0.6" stop-color="#e8350f"/><stop offset="1" stop-color="#7a1038"/></linearGradient>');
     return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">`
@@ -2977,7 +3002,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     const krone=disco?(hintenAn?'':afro(24,0.300,10.500,4,11)+locken([[17.500,0.500],[21,-1.500],[24.500,0.800],[28,-1.500],[31,0.500]])):!ende?'':m('M16 5.500L14.600 -3.500L19 0.800L20.500 -7L24 -1L27.500 -7L29 0.800L33.400 -3.500L32 5.500Q24 1.500 16 5.500Z',gd,0.9)+p('M15.800 3.400Q24 -0.600 32.200 3.400L32 5.800Q24 1.800 16 5.800Z',gd,0.6)+zug('M16.200 -0.400L16.900 3.600M20.400 -4L19.800 0.800M27 -4.600L27.300 -0.600',0.8,'#fff',0.85)+'<circle cx="24" cy="1.800" r="1.200" fill="#fff" stroke="'+li+'" stroke-width="0.5"/><circle cx="19.300" cy="2.700" r="0.900" fill="#7a1f06"/><circle cx="28.700" cy="2.700" r="0.900" fill="#7a1f06"/>';
     const kopf=(disco&&!disco.kopf?'':gR('M16.200 12.500Q16.200 4.500 24 4.500Q31.800 4.500 31.800 12.500L29.600 19.600L26 23.400H22L18.400 19.600Z',saum,2.200,0.7))+m('M16.200 12.500Q16.200 4.500 24 4.500Q31.800 4.500 31.800 12.500L29.600 19.600L26 23.400H22L18.400 19.600Z',F('h'),1)+(hintenAn?zug('M24 5V22.500M20.400 6.500Q19.400 12 21 18.500M27.600 6.500Q28.600 12 27 18.500',0.9,li,0.4)+zug('M18 10Q18.600 7.400 20.600 6.200',1,0,0.6):zug('M17.600 15.200L19.200 19.200L22.400 22.400',0.9,0,0.45)+zug('M22.600 15.200L23.200 16.200H24.800L25.400 15.200',0.6,li,0.6));
     const gesicht=m('M15.800 11.200L17 6Q24 2.800 31 6L32.200 11.200L24 14.200Z',F('p'),0.9)+zug('M16.500 10.800L17.500 6.500Q24 3.700 30.500 6.500L31.500 10.800L24 13.500Z',0.9,rand,1)+zug('M18 9.800Q18.600 7.400 20.600 6.900M30 9.800Q29.400 7.400 27.400 6.900',0.7,rand,0.8)+zug('M17.900 7.400Q20 5.800 22.600 5.500',0.6,'#fff',0.7)+zug('M17.600 16.600L20 17.300M30.400 16.600L28 17.300M18.800 19.600L20.600 20.400M29.200 19.600L27.400 20.400',0.7,li,0.45)
-      + (disco?discoGesicht(disco.gesicht,p,li,tief):'<path d="M17.600 11.600L10.500 8.600L18.800 15Z M30.400 11.600L37.500 8.600L29.200 15Z" fill="'+tief+'" opacity="0.7"/>'
+      + p('M16.400 10.700L23.400 13.500H24.600L31.600 10.700L30.400 16.600L25 15.400H23L17.600 16.600Z',li,0,'','opacity="0.8"')+ (disco?discoGesicht(disco.gesicht,p,li,tief):'<path d="M17.600 11.600L10.500 8.600L18.800 15Z M30.400 11.600L37.500 8.600L29.200 15Z" fill="'+tief+'" opacity="0.7"/>'
       + p('M17.600 11.600L23 14L18.800 15.600Z M30.400 11.600L25 14L29.200 15.600Z',ende?'#ffffff':'#ffe14d',0.6)
       + (ende?p('M21.600 9.600Q24 6.600 26.400 9.600Q24 12.600 21.600 9.600Z','#fff',0.6)+'<ellipse cx="24" cy="9.600" rx="0.700" ry="1.500" fill="'+li+'"/>':adern('M24 5.500V11',0.9))
       + p('M18.800 17Q24 19.400 29.200 17L27.600 21Q24 23.600 20.400 21Z',tief,0.7)+'<path d="M19.400 17.200L20.600 21.200L21.900 18.100L23 20L24 18.400L25 20L26.100 18.100L27.400 21.200L28.600 17.200Q24 19.400 19.400 17.200ZM21.700 22L22.300 20.400L23 22.300ZM26.300 22L25.700 20.400L25 22.300Z" fill="#fff" stroke="'+li+'" stroke-width="0.35"/>');
@@ -3081,6 +3106,7 @@ window.addEventListener('beforeinstallprompt', function(e){
 
   // Klassische Bombe: runder schwarzer Körper, Zündschnur, Funke
   // Gemalt mit Kugelglanz, Messingkragen und Funkenstern; Verlaeufe brauchen je Bild eigene Kennungen.
+  let BOMBE='';
   function bombSvg(){ gGold(); figFarben('boF','<radialGradient id="boK" cx="0.32" cy="0.26" r="0.86"><stop offset="0" stop-color="#a29ec4"/><stop offset="0.22" stop-color="#4f4b70"/><stop offset="0.62" stop-color="#221e38"/><stop offset="1" stop-color="#0c0818"/></radialGradient>'); return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">`
     + `<ellipse cx="12.200" cy="22" rx="8.400" ry="1.700" fill="#120a26" opacity="0.450"/><path d="M12.600 6.200C14.200 2.700 17.400 3 18.400 5.600" stroke="#1a0e10" stroke-width="2.900" fill="none" stroke-linecap="round"/><path class="fuse" d="M12.600 6.200C14.200 2.700 17.400 3 18.400 5.600" stroke="#f0c07a" stroke-width="1.500" fill="none" stroke-linecap="round" stroke-dasharray="1.500 0.900"/>`
     + `<circle cx="10.800" cy="14.600" r="8.800" fill="#ffe3b0" opacity="0.900"/><circle cx="10.800" cy="14.600" r="7.900" fill="url(#boK)" stroke="#0a0614" stroke-width="0.900"/><path d="M17.300 12.200A7.200 7.200 0 0 1 8.400 21.400" stroke="#a594e6" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.900"/>`
@@ -4470,7 +4496,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     const dogMs=Math.max(80, Math.min(Math.round(dur(400)), Math.round((s.hazardTick||900)*0.6)));
     const nah=o=>!b.sicht || Math.abs(o.y-b.figs[0].y)<=b.sicht;
     b.hazards.forEach(hh=>{ if(!nah(hh)){ hh.renderedAt=null; return; } const hund=istHund(s,hh), hz=el('div', (hund?'dog':'bomb')+(hh.gross?' riese':'')); const pi=hh.y*s.cols+hh.x;
-      if(hund){ bildHinein(hz, wolfSvg(hh.face||1, hh.lauf, hh.gross)); hz.style.setProperty('--takt', -(now%1600)+'ms'); } else { hz.innerHTML=bombSvg(); }
+      if(hund){ bildHinein(hz, wolfSvg(hh.face||1, hh.lauf, hh.gross)); hz.style.setProperty('--takt', -(now%1600)+'ms'); } else bildHinein(hz, BOMBE||(BOMBE=bombSvg()));
       b.cells[pi].appendChild(hz);
       if(hund && glideFromCell(b, hz, hh, pi, dogMs, pend)){ hz.classList.add('walking'); hz.style.setProperty('--walk', dogMs+'ms'); }
     });
@@ -4516,12 +4542,16 @@ window.addEventListener('beforeinstallprompt', function(e){
   }
   // Das Fenster folgt der Figur, sie steht dabei im unteren Teil: nach oben sieht man weiter. Beim Laufen faehrt die
   // Karte genauso schnell wie die Figur gleitet, nach einem Sprung (neu aufgestellt) in einem weichen Bogen.
+  // Die Bossleiste liegt mit auf der Karte, faehrt ihr aber genau entgegen – so steht sie am oberen Rand still
+  function leisteHalten(b, oben){ b.leiste.style.transition=b.lage.style.transition; b.leiste.style.transform=`translateY(${oben*(b.cellSize+GAP)}px)`; b.leiste.classList.toggle('blass', b.figs[0].y<=oben); }
   function kameraZeigen(b){
     const f=b.figs[0], s=b.shared, oben=clamp(f.y-Math.floor(b.sicht*0.64), 0, s.rows-b.sicht);
+    if(b.leiste) b.leiste.classList.toggle('blass', f.y<=oben);
     if(b.kamera===oben) return;
     const weit=b.kamera==null ? 0 : Math.abs(oben-b.kamera), ms=!weit ? 0 : weit<=2 ? Math.max(70, Math.round(dur(230))) : 620;
     b.lage.style.transition = ms ? `transform ${ms}ms ${weit<=2?'linear':'cubic-bezier(.4,0,.2,1)'}` : 'none';
     b.lage.style.transform=`translateY(${-oben*(b.cellSize+GAP)}px)`;
+    if(b.leiste) leisteHalten(b, oben);
     b.kamera=oben;
     b.cells.forEach((c,i)=>{ const y=Math.floor(i/s.cols); c.classList.toggle('fern', y<oben-2 || y>oben+b.sicht+1); });
   }
@@ -4785,6 +4815,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     b.hasen.forEach(h=>{ if(!nah(h)){ h.renderedAt=null; return; }
       const e=el('div','hase'); bildHinein(e, haseSvg(h.face)); e.style.setProperty('--takt', -(now%2600)+'ms'); zelle(h.x,h.y).appendChild(e);
       if(glideFromCell(b, e, h, h.y*s.cols+h.x, ms, pend)){ e.classList.add('walking'); e.style.setProperty('--walk', ms+'ms'); } });
+    if(b.cellSize>=15){ const d=b.daemon, an=d&&d.leben>0&&d.zust!=='schlaeft', neu=an&&!b.leiste; bossLeiste(b, b.lage, b.cellSize, an?d.stufe:null, an?d.leben:0, an?d.max:0); if(neu) leisteHalten(b, b.kamera||0); }
     // Der Zwischenboss bleibt nach seinem Ende liegen, bis er verraucht ist
     b.bosse.filter((d,i)=>i===b.etappe || i<b.etappe && now-d.fallAb<1200).concat(b.waechter).forEach(d=>{ if(nah(d)) daemonZeichnen(b, d, now, zelle, pend); else d.renderedAt=null; });
   }
@@ -4794,7 +4825,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(d.leben>0 && (d.zust==='holt'||d.zust==='schlaegt'||flug)) d.felder.forEach(p=>{ const c=zelle(p.x,p.y); if(!c) return;
       const w=el('div','warn'+(flug?' bahn':d.zust==='schlaegt'?' jetzt':'')); w.style.setProperty('--holt', d.dauer+'ms'); w.style.setProperty('--seit', seit); c.appendChild(w); });
     const e=el('div','daemon'+(d.gross?' gross':'')+(d.stufe==='experte'||d.stufe==='verrueckt'?' edel':'')+(d.leben<=0?' faellt':d.zust==='weg'?' taucht':' '+d.zust)+(d.strahl&&d.zust==='holt'?' feuert':''));
-    e.innerHTML=daemonSvg(d.face, d.stufe)+(d.strahl&&d.zust==='holt'?'<i class="glutball"></i>':'');
+    bildHinein(e, daemonSvg(d.face, d.stufe)); if(d.strahl&&d.zust==='holt') e.appendChild(el('i','glutball'));
     e.style.setProperty('--takt', -(now%2400)+'ms'); e.style.setProperty('--holt', d.dauer+'ms'); e.style.setProperty('--seit', d.leben<=0 ? (d.fallAb-now)+'ms' : seit);
     zelle(d.x,d.y).appendChild(e);
     if(d.zust!=='weg' && glideFromCell(b, e, d, d.y*s.cols+d.x, Math.max(80, Math.round(dur(320))), pend)){ e.classList.add('walking'); e.style.setProperty('--walk', Math.round(dur(320))+'ms'); }
@@ -4807,13 +4838,14 @@ window.addEventListener('beforeinstallprompt', function(e){
     const d=b.daemon;
     if(d && d.zust==='schlaeft' && f.y<d.unten){
       daemonZust(d, 'erwacht', 900); sfx('daemon');
-      spurAnsage(b, T(`Der ${bossName(b)} erwacht`,`The ${bossName(b)} awakes`), kampfLeben(d));
+      const z=b.cellSize+GAP, n=d.gross?2:1; if(b.cellSize>=15) bossAuftritt(b.lage, null, PAD+d.x*z, PAD+d.y*z, n*z-GAP, d.stufe);
+      spurAnsage(b, bossText(d.stufe,0), `${T(`Der ${bossName(b)} erwacht`,`The ${bossName(b)} awakes`)} ${kampfLeben(d)}`, 'boss');
       if(!sfxStumm) musicSetTrack('kampf');
     }
   }
-  function spurAnsage(b, titel, unten){
+  function spurAnsage(b, titel, unten, cls){
     const alt=b.outer.querySelector('.spur-ansage'); if(alt) alt.remove();
-    const e=el('div','spur-ansage'); e.innerHTML=`<b>${titel}</b><span>${unten}</span>`; b.outer.appendChild(e); setTimeout(()=>e.remove(), 1500);
+    const e=el('div','spur-ansage'+(cls?' '+cls:'')); e.innerHTML=`<b>${titel}</b><span>${unten}</span>`; b.outer.appendChild(e); setTimeout(()=>e.remove(), 1500);
   }
   // Der Hieb des Ritters. Rueckgabe: das Feld, auf dem eine Bombe hochgeht (gezeichnet wird sie danach)
   function spurHieb(b, f, ziel){
@@ -4828,7 +4860,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   }
   function umfallen(b, h, svg, n){
     const z=b.cellSize, e=el('div','umgefallen'); e.style.left=(PAD+1+h.x*(z+GAP))+'px'; e.style.top=(PAD+1+h.y*(z+GAP))+'px'; e.style.width=e.style.height=(n*z+(n-1)*GAP)+'px';
-    e.innerHTML=svg; b.lage.appendChild(e); setTimeout(()=>e.remove(), 640); funkenImFeld(b, h.x, h.y, n);
+    e.innerHTML=svg; b.lage.appendChild(e); setTimeout(()=>e.remove(), 640); funkenImFeld(b, h.x, h.y, n, n>1?14:10, h.hund?'fell':h.stufe?'rot':'');
   }
   // Rueckgabe wie figErwischt: ist er ausgeschieden?
   function ritterVerletzt(b, f, von){
@@ -4901,7 +4933,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(d.zeit>0) return false;
     if(d.zust==='holt' && d.strahl){ feuerWerfen(b,d); d.strahl=null; d.feuerAb=d.w.feuer; daemonZust(d,'wirft',300); }
     else if(d.zust==='holt'){
-      daemonZust(d,'schlaegt',300); sfx('hieb');
+      daemonZust(d,'schlaegt',300); sfx('hieb'); { const z=b.cellSize+GAP; if(b.cellSize>=15) einschlagZeigen(b.lage, d.felder.map(q=>[PAD+(q.x+0.5)*z, PAD+(q.y+0.5)*z]), b.cellSize, d.stufe==='leicht'||d.stufe==='mittel'?'hieb':'feuer'); }
       b.outer.classList.remove('bebt'); void b.outer.offsetWidth; b.outer.classList.add('bebt');
       if(d.felder.some(p=>p.x===f.x&&p.y===f.y)){ f.grund=d.boss?'daemon':'waechter'; sfx('crash'); ritterVerletzt(b, f, d.face); }
     }
@@ -4976,7 +5008,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(d.zust==='erwacht' || d.zust==='schlaeft') return;  // gerade erst erschienen: noch unverwundbar
     d.leben--; d.strahl=null; sfx('crash'); fundImFeld(b, d.x, d.y, d.boss?'\u2212\u2665':'\u2605');
     if(!d.boss){ b.waechter.splice(b.waechter.indexOf(d),1); f.daemonen++; umfallen(b, d, daemonSvg(d.face,d.stufe), 1); return; }
-    funkenImFeld(b, d.x, d.y, d.gross?2:1, 14);
+    funkenImFeld(b, d.x, d.y, d.gross?2:1, 16, 'glut');
     if(d.leben>0){ daemonZust(d,'weg',900); return; }
     d.fallAb=Date.now(); sfx('daemonAus'); baelleWeg(b);
     if(letzteEtappe(b)){ stopDogTimer(b); f.done=true; f.doneAtMove=f.moves; return; }
@@ -5034,6 +5066,36 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(!host) return;
     const d=el('div','fund'+(cls?' '+cls:'')); d.textContent=txt; d.style.left=x+'px'; d.style.top=y+'px'; host.appendChild(d);
     setTimeout(()=>d.remove(), 900);
+  }
+  // ---- Bosse: Auftritt, Kopfleiste, Siegel, Einschlag ---- Alles reiner Schmuck: kein rnd(), keine Spielzeit, keine Eingabe.
+  // Jeder Boss hat Namen und Untertitel. Die Leiste (Name, ein Rautenfeld je Leben) liegt halb durchsichtig auf dem oberen Brettrand.
+  const BOSS_NAMEN={ leicht:['Knirps der Schreckliche','Imp the Terrible','Klein, aber gemein','Small but mean'], mittel:['Rotzahn','Redfang','Mit dem linken Huf aufgestanden','Got up on the wrong hoof'],
+    schwer:['Hornbert der Schwere','Hornbert the Heavy','Wirft mit Feuer um sich','Throws fire around'], experte:['Der Lavafürst','The Lava Lord','Glüht vor Vorfreude','Glowing with anticipation'], verrueckt:['Der Höllenkaiser','The Infernal Emperor','Zwei Schwerter, kein Erbarmen','Two swords, no mercy'],
+    disco:['Der Discodämon','The Disco Demon','Tanzt auf deinen Nerven','Dances on your nerves'], echt:['Der wahre Dämon','The True Demon','Pariert alles – fast alles','Parries everything – almost'], klavier:['Das Klavier des Grauens','The Piano of Dread','Beißt, wer zu nahe kommt','Bites whoever comes close'] };
+  const bossText=(k,i)=>T(BOSS_NAMEN[k][i*2], BOSS_NAMEN[k][i*2+1]);
+  // halter merkt sich die Leiste (halter.leiste); k=null nimmt sie weg
+  function bossLeiste(halter, ziel, zelle, k, leben, max){
+    const stand=k?k+leben+'/'+max+T('d','e'):''; if(halter.leisteStand===stand) return; halter.leisteStand=stand; let d=halter.leiste;
+    if(!k){ if(d){ d.classList.add('weg'); setTimeout(()=>d.remove(), 500); halter.leiste=null; } return; }
+    if(!d){ d=halter.leiste=el('div','boss-leiste'); d.style.setProperty('--h', clamp(Math.round(zelle*0.42),14,19)+'px'); d.setAttribute('aria-hidden','true'); ziel.appendChild(d); }
+    let h='<b>'+bossText(k,0)+'</b><span>'; for(let i=0;i<max;i++) h+=`<i class="${i<leben?'voll':i===leben&&halter.leisteAlt>leben?'leer frisch':'leer'}"></i>`; halter.leisteAlt=leben; d.innerHTML=h+'</span>';
+  }
+  // Druckwelle und Strahlenkranz unter dem Boss, dazu sein Name als Band. x/y/g in Pixeln auf der Kartenebene
+  function bossAuftritt(lage, band, x, y, g, k){
+    const d=el('div','boss-auftritt'); d.style.cssText=`left:${x}px;top:${y}px;width:${g}px;height:${g}px`; d.innerHTML='<i class="strahlen"></i><i class="welle"></i><i class="welle zwei"></i>'; lage.appendChild(d); setTimeout(()=>d.remove(), 1300);
+    if(!band) return; const alt=band.querySelector('.boss-band'); if(alt) alt.remove();
+    const e=el('div','boss-band'); e.innerHTML=`<b>${bossText(k,0)}</b><span>${bossText(k,1)}</span>`; band.appendChild(e); setTimeout(()=>e.remove(), 2000);
+  }
+  // Bodensiegel im Thronsaal (die uebrigen Arenen malen ihres in feldBoden): nur Linien, hell und dunkel nebeneinander – die Helligkeit der Farbzone bleibt im Mittel dieselbe
+  function bossSiegel(x, y, g){
+    const d=el('div','boss-siegel'), p=(w,f,a)=>`<g fill="none" stroke="${f}" stroke-width="${w}" stroke-linejoin="round" opacity="${a}"><circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="39"/><circle cx="50" cy="50" r="17"/><path d="${gS(50,50,39,4,0.42)}${gS(50,50,17,3,0.5)}${[...Array(12).keys()].map(i=>{ const a=(i+0.5)*Math.PI/6, c=Math.cos(a), s=Math.sin(a); return `M${gZ(50+c*41)} ${gZ(50+s*41)}L${gZ(50+c*45)} ${gZ(50+s*45)}`; }).join('')}"/></g>`;
+    d.style.cssText=`left:${x}px;top:${y}px;width:${g}px;height:${g}px`; d.innerHTML='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">'+`<g transform="translate(0.6 0.7)">${p(1.3,'#140a24',0.9)}</g>`+p(0.9,'#fff2c8',0.95)+'</svg>'; return d;
+  }
+  // Ein Einschlag: eine Welle und Glutstuecke auf hoechstens acht Feldern. punkte: Feldmitten in Pixeln
+  function einschlagZeigen(lage, punkte, z, art){
+    if(!punkte.length) return; const n=punkte.length, mx=punkte.reduce((a,q)=>a+q[0],0)/n, my=punkte.reduce((a,q)=>a+q[1],0)/n, w=z*clamp(Math.sqrt(n)*1.5,1.8,6), d=el('div','einschlag '+(art||'')), schritt=Math.max(1,Math.ceil(n/8));
+    let h=`<u style="left:${Math.round(mx-w/2)}px;top:${Math.round(my-w/2)}px;width:${Math.round(w)}px;height:${Math.round(w)}px"></u>`; for(let i=0;i<n;i+=schritt){ const a=(i*137)%360; h+=`<i style="left:${Math.round(punkte[i][0])}px;top:${Math.round(punkte[i][1])}px;--w:${a}deg;--r:${Math.round(z*(0.5+(i%3)*0.2))}px"></i><i style="left:${Math.round(punkte[i][0])}px;top:${Math.round(punkte[i][1])}px;--w:${a+150}deg;--r:${Math.round(z*(0.7-(i%3)*0.12))}px"></i>`; }
+    d.innerHTML=h; lage.appendChild(d); setTimeout(()=>d.remove(), 520);
   }
   function fundImFeld(b, x, y, txt, cls){ const s=b.cellSize; fundZeigen(b.lage, PAD+1+x*(s+GAP)+s/2, PAD+1+y*(s+GAP)+s/2, txt, cls); }
   // ---- Protokoll im Feld ----
@@ -11163,7 +11225,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   // ---------- Darstellung ----------
   function sfEl(cls,g,x,y,html){ const d=el('div',cls), w=S.cell*g+GAP*(g-1); d.style.width=d.style.height=w+'px'; d.style.transform=`translate(${sfP(x)}px,${sfP(y)}px)`; if(html) d.innerHTML=html; S.lage.appendChild(d); return d; }
   function sfStellen(e,ms){ e.el.style.setProperty('--t',(ms==null?130:ms)+'ms'); e.el.style.transform=`translate(${sfP(e.x)}px,${sfP(e.y)}px)`; e.el.style.zIndex=20+(e.y+e.g)*2+(e.pfeil?200:e.def&&e.def.fliegt?90:e.held?70:0); }
-  function sfMalen(e){ const k=(e.def.starr?'':e.dir)+'|'+(e.art_||''); if(k!==e.gemalt){ e.gemalt=k; e.leib.innerHTML=e.def.bild(e); } }
+  function sfMalen(e){ const k=(e.def.starr?'':e.dir)+'|'+(e.art_||''); if(k!==e.gemalt){ e.gemalt=k; bildHinein(e.leib, e.def.bild(e)); } }
   function sfKlasse(e,cls,an){ e.el.classList.toggle(cls,!!an); }
   function sfRuck(e,cls,ms){ e.el.classList.remove(cls); void e.el.offsetWidth; e.el.classList.add(cls); sfSpaeter(ms||300,()=>e.el.classList.remove(cls)); }
   function sfNeu(art,x,y,o){
@@ -11178,12 +11240,19 @@ window.addEventListener('beforeinstallprompt', function(e){
   function sfFunken(x,y,n,cls){ const d=el('div','sf-funken '+(cls||'')); d.style.left=(sfP(x)+S.cell/2)+'px'; d.style.top=(sfP(y)+S.cell/2)+'px'; let h=''; for(let i=0;i<(n||9);i++) h+=`<i style="--w:${(i*360/(n||9)+(i%2)*14).toFixed(0)}deg;--r:${(S.cell*(0.7+(i%3)*0.35)).toFixed(0)}px"></i>`; d.innerHTML=h; S.lage.appendChild(d); setTimeout(()=>d.remove(),620); }
   function sfKamera(sofort){
     const p=S.sp, h=S.cell+GAP, ziel=clamp((p.y+p.g/2)*h-S.sichtH*0.6, 0, Math.max(0,S.rows*h+2*PAD-GAP-S.sichtH));
-    S.lage.style.setProperty('--t', sofort?'0ms':'230ms'); S.lage.style.transform=`translateY(${-Math.round(ziel)}px)`;
+    S.lage.style.setProperty('--t', sofort?'0ms':'230ms'); S.lage.style.transform=`translateY(${-Math.round(ziel)}px)`; S.kameraY=ziel;
     if(S.dunkel){ S.dunkel.style.setProperty('--t', sofort?'0ms':'160ms'); S.dunkel.style.transform=`translate(${sfP(p.x)+S.cell*p.g/2}px,${sfP(p.y)+S.cell*p.g/2}px)`; }
+  }
+  // Anfuehrer erwacht (rein optisch): das Klavier, sobald man in seine Naehe kommt; die grossen Bosse, sobald ihr Kampf laeuft
+  function sfBossBild(boss){
+    const p=S.sp; let k=boss&&!boss.falsch?boss.art:null, e=boss;
+    if(!k){ const nah=S.wesen.filter(q=>q.art==='klavier'&&!q.tot&&sfAbst(q,p)<=8).sort((a,b)=>sfAbst(a,p)-sfAbst(b,p))[0]; if(nah){ k='klavier'; e=nah; if(!e.max) e.max=e.leben; } }
+    if(k&&!e.begruesst&&!S.regie&&(k==='disco'||S.t>2700)){ e.begruesst=true; bossAuftritt(S.lage, k==='disco'?null:S.aussen, sfP(e.x), sfP(e.y), S.cell*e.g+GAP*(e.g-1), k); if(k==='klavier') sfx('klavier'); sfBeben(); }
+    const an=k&&!S.regie; bossLeiste(S, S.aussen, S.cell, an?k:null, an?Math.max(0,e.leben):0, an?e.max:0); if(S.leiste) S.leiste.classList.toggle('blass', p.y*(S.cell+GAP)<(S.kameraY||0)+S.cell*0.6);
   }
   function sfKopf(){
     S.aussen.classList.toggle('kampf',S.kampf);
-    const p=S.sp, z=S.zoneOf(p.x,p.y+(p.g-1)), boss=S.boss&&!S.boss.tot&&S.kampf ? S.boss : null; let r='';
+    const p=S.sp, z=S.zoneOf(p.x,p.y+(p.g-1)), boss=S.boss&&!S.boss.tot&&S.kampf ? S.boss : null; let r=''; sfBossBild(boss);
     if(boss) r=`<span class="st">${boss.def.name()} <b class="sf-boss">${'&#9670;'.repeat(Math.max(0,boss.leben))}<i>${'&#9671;'.repeat(Math.max(0,boss.max-boss.leben))}</i></b></span>`;
     else if(S.L.kopf) r=S.L.kopf();
     else r=kopfWert(T('Weg','Way'), Math.round(100*clamp((S.start[1]-p.y)/Math.max(1,S.start[1]-(S.L.ziel||0)),0,1))+'&nbsp;%');
@@ -11201,7 +11270,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     S.leben=S.max; if(L.spieler==='heldin') S.sterne=0; S.zoneOf=(x,y)=>S.zonen[clamp(y,0,S.rows-1)*S.cols+clamp(x,0,S.cols-1)];
     sfZonen(st==='leicht'||st==='mittel'?3:4); sfMass();
     const host=$('sf-host'); host.innerHTML=''; S.aussen=el('div','board-outer fenster sf-brett '+(L.stil||'')); S.aussen.style.width=S.breite+'px'; S.aussen.style.height=S.sichtH+'px';
-    S.lage=el('div','board-lage sf-lage'); S.lage.style.width=S.breite+'px'; S.lage.style.height=S.hoch+'px'; S.aussen.appendChild(S.lage); host.appendChild(S.aussen); sfBoden();
+    S.lage=el('div','board-lage sf-lage'); S.lage.style.width=S.breite+'px'; S.lage.style.height=S.hoch+'px'; S.aussen.appendChild(S.lage); host.appendChild(S.aussen); sfBoden(); if(key==='thron'){ const g=Math.min(S.breite,S.hoch)*0.92; S.lage.appendChild(bossSiegel((S.breite-g)/2, (S.hoch-g)/2, g)); }
     let start=[Math.floor(S.cols/2),S.rows-2], nr=0; const leichter=st==='leicht'?3:st==='mittel'?5:0, neu=[];
     for(let y=0;y<S.rows;y++) for(let x=0;x<S.cols;x++){ const c=S.feld[y][x];
       if(c==='.') continue; if('#GMVFJN'.includes(c)){ sfDing(c,x,y); continue; }
@@ -11253,7 +11322,10 @@ window.addEventListener('beforeinstallprompt', function(e){
   function sfFaellig(w){
     S.warn=S.warn.filter(q=>q!==w); const aus=w.e && (w.e.tot||w.e.taumel>S.t);
     if(aus){ w.els.forEach(d=>d.remove()); return; }
-    w.els.forEach(d=>{ d.classList.add('jetzt'); setTimeout(()=>d.remove(),260); });
+    // Aussehen des Einschlags: Strahlen liegen in ihrer Bahn, Feuer glueht, alles andere kracht
+    const art=w.cls==='strahl'?'laser':w.freund?'zart':w.klang==='feuer'?'feuer':'hieb', hat=(x,y)=>w.felder.some(q=>q[0]===x&&q[1]===y);
+    w.els.forEach((d,i)=>{ const [x,y]=w.felder[i]; d.classList.add('jetzt','j-'+art); if(art==='laser'){ d.classList.toggle('qu',hat(x-1,y)||hat(x+1,y)); d.classList.toggle('ho',hat(x,y-1)||hat(x,y+1)); } setTimeout(()=>d.remove(),260); });
+    if(!w.bahn) einschlagZeigen(S.lage, w.felder.map(q=>[sfP(q[0])+S.cell/2, sfP(q[1])+S.cell/2]), S.cell, art);
     if(w.klang) sfx(w.klang);
     if(w.freund) S.wesen.filter(e=>!e.tot&&e.def.gegner&&sfIn(w.felder,e)).forEach(e=>sfTreffer(e,'freund'));
     if(w.freund) w.felder.forEach(([x,y])=>{ if('MV'.includes(sfZeichen(x,y))) sfRaeumen(x,y); });
@@ -11321,13 +11393,20 @@ window.addEventListener('beforeinstallprompt', function(e){
       : hiebBild(p.art==='heldin'?'#ffd98a':'#7dd3fc', heldRitter());
     S.lage.appendChild(d); setTimeout(()=>d.remove(),370);
   }
+  const SF_STOFF={ wolf:'fell', fledermaus:'fell', pflanze:'laub', kugel:'laub', statue:'stein', leuchter:'gold', klavier:'holz', flamingo:'feder', glotzer:'feder', ruestung:'metall', klon1:'rose', klon2:'rose', klon3:'rose', klon4:'rose', disco:'glitzer', echt:'glut' }, SF_BRICHT=/^(stein|gold|holz|metall)$/;
+  // Hartes zerbricht in drei Scherben, Weiches verpufft. Die Bosse spruehen noch eine Weile nach.
+  function sfZerfall(e, stoff){
+    const mx=e.x+(e.g-1)/2, my=e.y+(e.g-1)/2; sfFunken(mx,my,e.g>1?18:14,stoff);
+    if(SF_BRICHT.test(stoff)){ e.el.classList.add('bricht-auf'); const bild=e.leib.innerHTML; e.leib.innerHTML=''; ['a','b','c'].forEach(k=>{ const s=el('div','scherbe '+k); bildHinein(s, bild); e.leib.appendChild(s); }); }
+    if(stoff==='glitzer'||stoff==='glut'&&!e.falsch){ const s=S; [220,480,760].forEach((ms,i)=>setTimeout(()=>{ if(S===s) sfFunken(mx+(i-1)*0.6,my+(i%2?0.5:-0.4),12,stoff); }, ms)); }
+  }
   function sfTreffer(e,von){
     if(e.schutz>S.t){ sfx('stoss'); return; }
     if(e.def.abwehr && e.def.abwehr(e,von)){ sfx('klirr'); sfRuck(e,'zuckt',200); return; }
     if(e.def.hase){ if(von==='freund') return; e.tot=true; e.el.remove(); sfx('hase'); sfHerz(e.x,e.y); sfFunken(e.x,e.y,8); return; }
     if(e.def.schild){ e.def.schild(e); return; }
-    e.leben--; S.treffer++; sfFunken(e.x+(e.g-1)/2,e.y+(e.g-1)/2,9); sfRuck(e,'zuckt',240);
-    if(e.leben<=0){ e.tot=true; sfx(e.def.klang||'wolf'); e.el.classList.add('faellt'); const w=e.el; setTimeout(()=>w.remove(),e.def.fall||520); S.warn.filter(q=>q.e===e).forEach(q=>{ q.els.forEach(d=>d.remove()); }); S.warn=S.warn.filter(q=>q.e!==e); if(e.def.stirbt) e.def.stirbt(e); if(S&&S.freund&&S.freund.taeter===e) sfFreundAuf(); }
+    const stoff=SF_STOFF[e.art]||''; e.leben--; S.treffer++; if(e.leben>0) sfFunken(e.x+(e.g-1)/2,e.y+(e.g-1)/2,10,stoff); sfRuck(e,'zuckt',240);
+    if(e.leben<=0){ e.tot=true; sfx(e.def.klang||'wolf'); e.el.classList.add('faellt'); const w=e.el; sfZerfall(e,stoff); setTimeout(()=>w.remove(),e.def.fall||520); S.warn.filter(q=>q.e===e).forEach(q=>{ q.els.forEach(d=>d.remove()); }); S.warn=S.warn.filter(q=>q.e!==e); if(e.def.stirbt) e.def.stirbt(e); if(S&&S.freund&&S.freund.taeter===e) sfFreundAuf(); }
     else { sfx('hieb'); if(e.def.verletzt) e.def.verletzt(e); }
   }
   // ---------- Der Gefaehrte: drei Leben. Danach liegt er, bis der Gegner faellt, der ihn umgehauen hat – dann steht er mit drei Leben wieder auf. ----------
