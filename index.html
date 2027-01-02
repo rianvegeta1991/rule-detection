@@ -7650,7 +7650,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Der Kopf bleibt fest aufgebaut: kaeme mit der ersten Muenze ein Feld dazu, wuerde die Zeile
   // umbrechen und das Brett darunter springen. Wie viel die Muenzen bringen, steht in der Anleitung.
   function raceRenderStats(){
-    if(race.ov && race.ov.story){ const h=ufoKopf(); if(race.kopfHtml!==h){ race.kopfHtml=h; $('race-stats').innerHTML=h; } return; }
+    if(race.ov && race.ov.story){ const h=ufoKopf(); if(race.kopfHtml!==h){ race.kopfHtml=h; $('race-stats').innerHTML=h; raceRenderDuel(); } return; }
     $('race-stats').innerHTML=abPrefix()+`<span class="st" style="color:#f6ead0">${kampfLeben(race)}</span>`+kopfWert(T('Punkte','Score'), race.score)+kopfWert(T('M&uuml;nzen','Coins'), race.coins)+kopfZone(raceCarRowData().zone);
     raceRenderDuel();
   }
