@@ -11322,6 +11322,8 @@ window.addEventListener('beforeinstallprompt', function(e){
     return puppe(art, o);
   }
   // Die Bazooka der Fremden: schwarzer Lack, Goldbeschlag, Rosen. Sie zeigt nach rechts, der Drehpunkt (Schulterstuetze) liegt unten in der Mitte
+  // Die vordere Hand haelt das Rohr: Der Arm dahinter gehoert zur Puppe, hier liegen nur die Finger davor
+  const stBazGriff=()=>[0,1,2,3].map(i=>sP(`M${136+i*6} 12.500q-0.500 -4.500 3 -4.500t3 4.500V${29-Math.abs(i-1.5)*1.6}q-0.600 3.600 -3 3.600t-3 -3.600Z`,'#2c2336',1.4)+sP(`M${138+i*6} 13.500V20`,'',1,'#7d6c92')).join('')+sP('M133.500 8.500H162.500V13H133.500Z','#f2c14e',1.2);
   function stBazooka(leer){
     const k='bz'+(++bildNr), ring=(x,b)=>sP(maRR(x,13,b,26,2.5),`url(#${k}g)`,1.5)+maL(`M${x+1.6} 16V35`,'#fffbe0',1.1,0.8);
     return `<defs>${maV(k,[[0,'#8a7aa8'],[0.22,'#4a3c66'],[0.6,'#241a38'],[1,'#0f0a1c']])}${maV(k+'g',[[0,'#fff3bd'],[0.4,'#e8b44a'],[1,'#8a5414']])}${maV(k+'r',[[0,'#ff8a9c'],[0.5,'#d9294a'],[1,'#7a0f2c']])}</defs>`
@@ -11331,7 +11333,7 @@ window.addEventListener('beforeinstallprompt', function(e){
       // Ranke mit Rosen auf dem Rohr
       +maL('M84 30Q92 22 100 28T116 25M134 29Q142 21 150 27T164 25','#e8b44a',1.5)+maRose(92,25.500,4.200)+maRose(108,27.500,3.600)+maRose(142,25,4.200)+maRose(156,27,3.600)+maRose(54,26,5.600)
       // Visier, Zuendgriff, Schulterstuetze
-      +sP('M126 13V3H140V13','',2.6)+sP('M126 13V3H140V13','',1.3,'#e8b44a')+maL('M133 3V13M126 8H140','#ffe9a8',0.9)+sP('M92 37H101L99 54H91Z','#5a3320',1.5)+maL('M93.500 41H99M93 46H98.500M92.600 51H98','#c98a54',1.1)+sP('M101 38Q111 39 108 47H102','',1.9)+sP('M136 37H145L143 52H136Z','#5a3320',1.5)+sP('M60 37H84Q84 46 74 46Q62 46 60 37Z','#3a2c56',1.5);
+      +sP('M126 13V3H140V13','',2.6)+sP('M126 13V3H140V13','',1.3,'#e8b44a')+maL('M133 3V13M126 8H140','#ffe9a8',0.9)+sP('M92 37H101L99 54H91Z','#5a3320',1.5)+maL('M93.500 41H99M93 46H98.500M92.600 51H98','#c98a54',1.1)+sP('M101 38Q111 39 108 47H102','',1.9)+sP('M136 37H145L143 52H136Z','#5a3320',1.5)+sP('M60 37H84Q84 46 74 46Q62 46 60 37Z','#3a2c56',1.5)+stBazGriff();
   }
   // Ihre Rakete im Flug, Spitze rechts
   const stGeschoss=()=>{ const k='gs'+(++bildNr); return `<defs>${maV(k,[[0,'#ff9aac'],[0.5,'#d9294a'],[1,'#7a0f2c']])}${maV(k+'g',[[0,'#fff3bd'],[0.5,'#e8b44a'],[1,'#8a5414']])}</defs>`+sP('M6 2L20 11H10ZM6 30L20 21H10Z',`url(#${k}g)`,1.3)+sP('M10 10H40Q56 11 62 16Q56 21 40 22H10Z',`url(#${k})`,1.6)+maL('M14 12.600H42Q50 13 56 15','#ffe0e6',1.7,0.9)+sP('M26 10V22M31 10V22','',2,'#fff6dc')+maRose(18,16,3.400); };
@@ -11578,9 +11580,9 @@ window.addEventListener('beforeinstallprompt', function(e){
       ['s','held',HW('Der Hauptverdächtige … hebt ab!','Es fliegt davon!'),HW('The prime suspect is … taking off!','It is getting away!'),'schock',{nah:2}],
       // Die Bazooka: Auftritt im Gegenlicht, Visier, Muendung, Schuss
       ['total'],['licht','gegen',{x:110,y:290,f:'150,240,214'}],['g','held',{x:28,ms:200}],['a','frau','frau',-80,{gesicht:'wuetend',z:5}],['g','frau',{x:112,ms:800}],['licht'],['s','frau','Nicht, solange ICH hier bin.','Not while I am here.','boese',{nah:2.1}],
-      ['total'],['g','frau',{ar:-96,al:-20}],['t','schnapp'],['p','baz','bazooka',120,266,140,{cls:'klappt',z:6}],['fx','sterne',130,250],['w',350],
+      ['total'],['g','frau',{ar:-88,al:86}],['t','schnapp'],['p','baz','bazooka',120,266,140,{cls:'klappt',z:6}],['fx','sterne',130,250],['w',350],
       ['s','held','Woher habt Ihr eine BAZOOKA?!','Where did you get a BAZOOKA?!','schock',{nah:2.4}],['s','frau','Aus der Handtasche.','From my handbag.','zwinker',{nah:2.1}],
-      ['balken','eng'],['gross','visier'],['t','holt'],['w',1350],['t','riegel'],['w',250],['gross','rohr'],['g','ufo',{x:300,y:140,gr:0.8}],['w',650],['gross'],['balken'],['blick',140,232,1.75,0],['g','baz',{dreh:-40}],['g','frau',{gesicht:'boese'}],['w',260],
+      ['balken','eng'],['gross','visier'],['t','holt'],['w',1350],['t','riegel'],['w',250],['gross','rohr'],['g','ufo',{x:300,y:140,gr:0.8}],['w',650],['gross'],['balken'],['blick',140,232,1.75,0],['g','baz',{dreh:-40}],['g','frau',{gesicht:'boese',ar:-132,al:92}],['w',260],
       ['t','feuer'],['fx','feuerstoss',166,206,{w:-40}],['fx','feuerstoss',62,294,{w:140}],['fx','puff',60,296],['fx','puff',46,308],['fx','puff',74,290],['fx','linien',166,206],['g','baz',{cls:'rueckstoss',leer:1}],['g','frau',{cls:'rueckstoss'}],['fx','beben'],['p','rak','geschoss',176,214,50,{dreh:-40,z:7}],['total',560],['flug','rak',{x:290,y:122,ms:620}],['weg','rak'],['t','crash'],['treffer',298,112],
       ['p','knall','knall',298,176,160,{cls:'platzt'}],['fx','truemmer',298,116],['g','ufo',{kaputt:1,dreh:14,y:176,ms:420,neben:1}],['zeit',0.3],['w',480],['zeit'],['w',380],['weg','knall'],['g','baz',{cls:''}],['g','frau',{cls:''}],
       ['s','frau','Treffer! Jetzt kommt es nicht mehr hoch hinaus.','Bullseye! It will not climb any higher now.','lacht',{nah:1.7}],['total'],['flug','ufo',{x:480,y:160,ms:900}],['weg','ufo'],['p','moto','moto',206,404,170],['t','motor'],['fx','staub',156,404],['w',250],
