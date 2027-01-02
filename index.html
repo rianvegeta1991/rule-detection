@@ -1814,11 +1814,47 @@ window.addEventListener('beforeinstallprompt', function(e){
   .sf-blitz{ position:absolute; inset:0; z-index:8; background:#fff; pointer-events:none; animation:st-blitz 0.65s both; } .sf-blitz.disco{ background:repeating-conic-gradient(from 0deg,#fff 0 12deg,rgba(255,255,255,0.15) 12deg 24deg); }
   .sf-brett.steht *,.sf-brett.steht *::before,.sf-brett.steht *::after{ animation-play-state:paused !important; } .fund.stern{ color:#ffe14d; } .fund.gut{ color:#fff; }
   /* --- Racing und Kreis in der Geschichte --- */
-  .race-ufo{ position:absolute; left:0; z-index:4; transition:transform 0.5s ease-in-out; } .race-ufo svg{ width:100%; display:block; animation:st-schwebt 1.6s ease-in-out infinite; } .race-ufo.stuerzt{ transition:none; animation:ufo-ab 0.65s ease-in both; } @keyframes ufo-ab{ to{ top:46%; rotate:24deg; opacity:0.6; } }
-  .race-laser{ position:absolute; top:0; bottom:0; z-index:2; box-sizing:border-box; border:solid #fff; border-width:0 2px; background:repeating-linear-gradient(45deg,rgba(26,22,38,0.52) 0 7px,rgba(255,206,84,0.46) 7px 13px); } .race-laser::before{ content:''; position:absolute; inset:0; background:rgba(255,244,214,0.42); transform-origin:50% 50%; animation:laser-voll var(--holt,950ms) linear both; } @keyframes laser-voll{ from{ transform:scaleX(0); } }
-  .race-laser.an{ background:linear-gradient(90deg,#ff2f7a,#ffb3cf 18%,#fff 36% 64%,#ffb3cf 82%,#ff2f7a); border-color:#ffd6e5; box-shadow:0 0 14px 3px #ff4f8d, 0 0 46px 10px rgba(255,79,141,0.5); } .race-laser.an::before{ display:none; }
+  /* Ufo der Jagd: aussen die Spalte, darin Naehe (Groesse je Schadensstufe), darin das Schlingern. Bild, Lampen, Rauch und Luke sind eigene
+     Ebenen, bewegt wird nur transform/opacity. Es wird hoechstens so gross, wie es immer war – es verdeckt also keine Reihe mehr als frueher. */
+  .race-ufo{ position:absolute; left:0; top:1px; z-index:4; transition:transform 0.5s ease-in-out; } .uf-naeh{ transform:scale(0.88); transform-origin:50% 0; transition:transform 1.6s ease-in-out; } .race-ufo.s2 .uf-naeh{ transform:scale(0.92); } .race-ufo.s3 .uf-naeh{ transform:scale(0.96); } .race-ufo.s4 .uf-naeh{ transform:scale(1); }
+  .uf-wank{ position:relative; aspect-ratio:200/110; transform-origin:50% 40%; animation:uf-wank 2.6s ease-in-out infinite; } .race-ufo.s2 .uf-wank{ animation:uf-wank2 2.1s ease-in-out infinite; } .race-ufo.s3 .uf-wank{ animation:uf-wank3 1.7s ease-in-out infinite; } .race-ufo.s4 .uf-wank{ animation:uf-wank4 1.15s ease-in-out infinite; }
+  @keyframes uf-wank{ 0%,100%{ transform:rotate(-1.6deg); } 50%{ transform:translateY(2%) rotate(1.6deg); } } @keyframes uf-wank2{ 0%,100%{ transform:rotate(-3deg); } 35%{ transform:translate(2%,2%) rotate(2.4deg); } 70%{ transform:translate(-2%,0) rotate(-0.6deg); } }
+  @keyframes uf-wank3{ 0%,100%{ transform:translateX(-2%) rotate(-5deg); } 40%{ transform:translate(3%,2%) rotate(4deg); } 62%{ transform:translate(0,-1%) rotate(-2deg); } 80%{ transform:translate(-1%,2%) rotate(3deg); } } @keyframes uf-wank4{ 0%,100%{ transform:translate(-3%,0) rotate(-8deg); } 22%{ transform:translate(3%,2%) rotate(5deg); } 45%{ transform:translate(-1%,0) rotate(-5deg); } 72%{ transform:translate(3%,1%) rotate(8deg); } }
+  .uf-bild, .uf-licht{ position:absolute; inset:0; } .uf-bild svg, .uf-licht{ width:100%; height:100%; display:block; overflow:visible; } .uf-licht.a{ animation:uf-blinkt 0.7s ease-in-out infinite alternate; } .uf-licht.b{ animation:uf-blinkt 0.7s ease-in-out -0.7s infinite alternate; } @keyframes uf-blinkt{ from{ opacity:0; } to{ opacity:1; } }
+  .race-ufo.s4 .uf-licht{ animation-duration:0.22s; }
+  .uf-strahlen{ position:absolute; left:50%; top:88%; width:96%; aspect-ratio:1; margin:-48% 0 0 -48%; border-radius:50%; opacity:0.5; background:repeating-conic-gradient(rgba(255,160,214,0.55) 0 9deg,transparent 9deg 30deg,rgba(255,232,140,0.5) 30deg 39deg,transparent 39deg 60deg,rgba(160,232,255,0.5) 60deg 69deg,transparent 69deg 90deg); -webkit-mask-image:radial-gradient(circle,#000 12%,transparent 68%); mask-image:radial-gradient(circle,#000 12%,transparent 68%); animation:uf-dreht 9s linear infinite; } @keyframes uf-dreht{ to{ transform:rotate(360deg); } }
+  .uf-rauch i{ position:absolute; display:none; width:26%; aspect-ratio:1; left:74%; top:34%; border-radius:50%; background:radial-gradient(circle at 36% 30%,rgba(150,136,170,0.9),rgba(64,50,84,0.72) 52%,rgba(40,28,58,0) 72%); animation:uf-rauch 1.5s ease-out infinite; } @keyframes uf-rauch{ from{ transform:scale(0.35); opacity:0.95; } to{ transform:translate(var(--rx,34%),170%) scale(1.5) rotate(50deg); opacity:0; } }
+  .uf-rauch i:nth-child(1),.race-ufo.s2 .uf-rauch i:nth-child(-n+3),.race-ufo.s3 .uf-rauch i:nth-child(-n+5),.race-ufo.s4 .uf-rauch i{ display:block; } .uf-rauch i:nth-child(2){ animation-delay:-0.75s; } .uf-rauch i:nth-child(3){ left:8%; top:42%; --rx:-40%; animation-delay:-0.4s; } .uf-rauch i:nth-child(4){ left:42%; top:52%; --rx:10%; animation-delay:-1.1s; } .uf-rauch i:nth-child(5){ left:10%; top:42%; --rx:-30%; animation-delay:-1.15s; } .uf-rauch i:nth-child(6){ left:60%; top:50%; --rx:24%; animation-delay:-0.2s; }
+  .race-ufo.s3 .uf-rauch i:nth-child(4),.race-ufo.s4 .uf-rauch i:nth-child(even){ background:radial-gradient(circle at 46% 30%,#fff3b0,#ffb03c 30%,rgba(232,84,42,0.8) 52%,rgba(120,40,60,0) 72%); animation-duration:0.8s; }
+  .uf-luke{ position:absolute; left:50%; top:93%; width:36%; aspect-ratio:1; margin:-18% 0 0 -18%; border-radius:50%; opacity:0; background:radial-gradient(circle,#fff 0 16%,#ffd0e4 30%,rgba(255,79,141,0.75) 48%,rgba(255,79,141,0) 70%); } .race-ufo.zielt .uf-luke{ animation:uf-laedt var(--holt,1200ms) ease-in both; } @keyframes uf-laedt{ from{ transform:scale(0.15); opacity:0.5; } to{ transform:scale(1.25); opacity:1; } } .race-ufo.feuert .uf-luke{ animation:uf-blitzt 0.3s ease-out both; } @keyframes uf-blitzt{ from{ transform:scale(1.5); opacity:1; } to{ transform:scale(0.7); opacity:0; } }
+  .race-ufo.zielt .uf-wank{ animation-play-state:paused; } .uf-knall{ position:absolute; z-index:5; }
+  .race-ufo.stuerzt .uf-naeh{ transform:scale(1); } .race-ufo.stuerzt .uf-wank{ animation:ufo-ab 1.6s cubic-bezier(.45,.05,.7,.6) both; } .race-ufo.stuerzt .uf-strahlen{ display:none; } .race-ufo.stuerzt .uf-licht{ animation-duration:0.13s; } .race-ufo.wrack .uf-licht{ display:none; } .race-ufo.wrack .uf-bild{ filter:brightness(0.62) saturate(0.7); }
+  @keyframes ufo-ab{ 0%{ transform:rotate(-8deg); } 16%{ transform:translate(-16%,-6%) rotate(-24deg) scale(1.06); } 36%{ transform:translate(20%,24%) rotate(21deg) scale(1.1); } 56%{ transform:translate(-18%,74%) rotate(-30deg) scale(1.08); } 78%{ transform:translate(14%,140%) rotate(18deg) scale(1); } 94%{ transform:translate(2%,214%) rotate(-24deg) scale(0.9); } 100%{ transform:translate(0,208%) rotate(-17deg) scale(0.9); } }
+  .ufo-blitz{ position:absolute; inset:0; z-index:8; pointer-events:none; background:radial-gradient(circle at 50% 30%,#fff,#ffe9b0 40%,rgba(255,170,90,0.6)); animation:st-blitz 0.45s ease-out both; }
+  .ufo-glut{ position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; border-radius:inherit; background:radial-gradient(ellipse 74% 66% at 50% 56%,rgba(255,120,60,0) 62%,rgba(255,120,60,0.5) 88%,rgba(190,40,80,0.8) 100%); } .endspurt .ufo-glut{ animation:ufo-glut 1s ease-in-out infinite; } @keyframes ufo-glut{ 0%,100%{ opacity:0.4; } 18%{ opacity:1; } 34%{ opacity:0.55; } 48%{ opacity:0.9; } } .endspurt .race-wind{ opacity:0.95 !important; }
+  .uf-teil{ position:absolute; top:-8%; border-radius:22%; background:linear-gradient(135deg,#fff,var(--f) 40%,#3a2a52); box-shadow:0 0 0 1.5px #1a1626; animation:uf-teil 0.85s linear both; } @keyframes uf-teil{ to{ transform:translateY(calc(var(--h)*1.15)) rotate(var(--w)); } }
+  /* Laser: die Spalte laeuft mit hellen Streifen voll, dann brennt der Strahl. Der helle Rahmen traegt die Warnung auch in Grau. */
+  .race-laser{ position:absolute; top:0; bottom:0; z-index:4; pointer-events:none; box-sizing:border-box; border:solid #fff; border-width:0 2.5px; background:repeating-linear-gradient(45deg,rgba(26,22,38,0.56) 0 7px,rgba(255,206,84,0.5) 7px 13px); } .race-laser::before{ content:''; position:absolute; inset:0; background:rgba(255,244,214,0.46); transform-origin:50% 50%; animation:laser-voll var(--holt,950ms) linear both; } @keyframes laser-voll{ from{ transform:scaleX(0); } }
+  .race-laser::after{ content:''; position:absolute; inset:0 -3px; border:solid #ff4f8d; border-width:0 3px; animation:laser-rand 0.2s linear infinite alternate; } @keyframes laser-rand{ from{ opacity:0.2; } to{ opacity:1; } }
+  .race-laser.an{ z-index:6; opacity:0.9; background:linear-gradient(90deg,#ff2f7a,#ffb3cf 18%,#fff 34% 66%,#ffb3cf 82%,#ff2f7a); border-color:#ffd6e5; box-shadow:0 0 14px 3px #ff4f8d, 0 0 46px 10px rgba(255,79,141,0.5); } .race-laser.an::before{ inset:0 -120%; transform-origin:50% 100%; background:repeating-linear-gradient(0deg,rgba(255,255,255,0) 0 26px,rgba(255,214,229,0.5) 30px,rgba(255,255,255,0) 36px); -webkit-mask-image:linear-gradient(90deg,transparent,#000 42% 58%,transparent); mask-image:linear-gradient(90deg,transparent,#000 42% 58%,transparent); animation:laser-welle 0.12s linear infinite; } @keyframes laser-welle{ to{ transform:translateY(36px); } }
+  .race-laser.an::after{ inset:auto -70% -6px; height:90px; border:0; background:radial-gradient(ellipse 50% 60% at 50% 100%,#fff,rgba(255,179,207,0.75) 40%,rgba(255,79,141,0) 72%); }
   .race-akku{ position:absolute; left:14px; right:14px; bottom:7px; height:12px; z-index:7; box-sizing:border-box; padding:2px; border-radius:8px; overflow:hidden; background:#1a1626; box-shadow:0 0 0 1.5px #e3c987, 0 3px 8px rgba(8,6,24,0.6); } .race-akku i{ display:block; height:100%; border-radius:6px; background:linear-gradient(180deg,#fff6bd,#ffd23f 55%,#d99a1f); transform-origin:0 50%; } .race-akku::after{ content:''; position:absolute; inset:2px; background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1.5px),rgba(26,22,38,0.75) calc(10% - 1.5px) 10%); } .race-akku.knapp i{ background:repeating-linear-gradient(90deg,#fff 0 6px,#ff7a5a 6px 12px); }
-  .fo.lade{ border-radius:14px; box-sizing:border-box; border:2.5px solid #fffbe6; background:radial-gradient(circle at 50% 50%,rgba(140,255,214,0.95) 0,rgba(64,196,160,0.55) 24%,transparent 46%), repeating-linear-gradient(115deg,#1f2a4d 0 9px,#2c3b6a 9px 18px); box-shadow:0 0 0 2px #1a1626, 0 0 18px 3px rgba(150,255,220,0.75), inset 0 -4px 6px rgba(8,8,30,0.5); display:grid; place-items:center; } .race-objs .fo.lade svg{ height:106%; filter:drop-shadow(1px 2px 1px rgba(26,22,38,0.6)); } .fo.lade.voll{ background:#fffbe6; box-shadow:0 0 0 2px #1a1626, 0 0 34px 12px #fff3b0; }
+  .race-akku::before{ content:''; position:absolute; inset:0; z-index:1; opacity:0; background:linear-gradient(90deg,#ef9d9d,#f4bb88,#f5dd90,#b4dca0,#8fd3d8,#9db4ee,#c8a5ea); } .race-akku.laedt::before{ animation:akku-laedt 1s ease-out; } @keyframes akku-laedt{ 0%,60%{ opacity:0.9; } 30%{ opacity:0.35; } 100%{ opacity:0; } }
+  /* Ladeflaeche: liegt auf dem Boden unter Linien und Hindernissen und faehrt mit dem Gitter mit */
+  .ufo-boden{ position:absolute; inset:0; z-index:0; pointer-events:none; } .lade-flaeche{ position:absolute; top:0; will-change:transform; } .lade-flaeche > svg{ position:absolute; inset:0; width:100%; height:100%; display:block; } .lf-schein{ position:absolute; inset:-9%; border-radius:26px; background:radial-gradient(ellipse at 50% 50%,rgba(255,250,224,0.95) 52%,rgba(255,236,190,0.4) 62%,rgba(255,236,190,0) 72%); animation:lf-schein 0.9s ease-in-out infinite alternate; } @keyframes lf-schein{ from{ opacity:0.45; } to{ opacity:1; } }
+  .lf-fenster{ position:absolute; inset:2.5%; overflow:hidden; border-radius:12px; } .lf-welle{ position:absolute; left:0; right:0; top:100%; height:60%; opacity:0.75; background:linear-gradient(0deg,rgba(255,255,255,0),rgba(255,255,255,0.9) 72%,rgba(255,255,255,0)); clip-path:polygon(0 56%,50% 0,100% 56%,100% 100%,50% 44%,0 100%); animation:lf-welle 0.8s linear infinite; will-change:transform; } @keyframes lf-welle{ to{ transform:translateY(-270%); } }
+  .lade-flaeche.voll .lf-schein{ animation:lf-voll 0.7s ease-out both; } @keyframes lf-voll{ from{ transform:scale(1); opacity:1; } to{ transform:scale(1.5,1.3); opacity:0; } } .lade-flaeche.voll .lf-welle{ animation-duration:0.28s; }
+  .lade-ruf{ position:absolute; top:0; bottom:0; z-index:1; pointer-events:none; animation:ruf-da 0.35s ease-out both; } @keyframes ruf-da{ from{ opacity:0; } } .lade-ruf.weg{ opacity:0; transition:opacity 0.3s; animation:none; }
+  .lr-bahn{ position:absolute; inset:0; overflow:hidden; border:solid rgba(255,251,230,0.75); border-width:0 2px; background:linear-gradient(180deg,rgba(255,247,214,0.24),rgba(255,247,214,0.03) 88%); } .lr-bahn::before{ content:''; position:absolute; inset:0 0 calc(var(--sp)*-3); background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'%3E%3Cpath d='M28 96L75 62L122 96' fill='none' stroke='%231a1626' stroke-opacity='.45' stroke-width='15' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M28 96L75 62L122 96' fill='none' stroke='%23fffbe6' stroke-opacity='.85' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% calc(var(--sp)*3); animation:ruf-zug 1.1s linear infinite; } @keyframes ruf-zug{ to{ transform:translateY(calc(var(--sp)*-3)); } }
+  .lade-ruf b{ position:absolute; left:50%; top:calc(var(--sp)*1.95); transform:translateX(-50%); display:flex; align-items:center; gap:4px; white-space:nowrap; padding:3px 9px 3px 7px; border-radius:12px; font-size:0.86rem; line-height:1.2; color:#fffaf0; background:#1d2450; box-shadow:0 0 0 1.5px #1a1626, 0 0 0 3px #e3c987, 0 4px 10px rgba(8,6,24,0.5); } .lade-ruf b svg{ width:11px; height:15px; } .lade-ruf b path{ fill:#ffe98a; stroke:#1a1626; stroke-width:1; }
+  .lf-funke{ position:absolute; width:9px; height:9px; margin:-4.5px; border-radius:50%; background:radial-gradient(circle,#fff 0 30%,var(--f) 55%); box-shadow:0 0 0 1px rgba(26,22,38,0.55); animation:lf-funke 0.5s cubic-bezier(.5,0,.9,.5) both; } @keyframes lf-funke{ 0%{ transform:translate(var(--dx),var(--dy)) scale(0.4); opacity:0; } 25%{ opacity:1; } 100%{ transform:translate(0,0) scale(1.1); opacity:0.9; } }
+  .lf-aura{ position:absolute; inset:-46%; border-radius:50%; opacity:0; pointer-events:none; background:conic-gradient(#ef9d9d,#f4bb88,#f5dd90,#b4dca0,#8fd3d8,#9db4ee,#c8a5ea,#ef9d9d); -webkit-mask-image:radial-gradient(circle,transparent 42%,#000 52% 60%,transparent 70%); mask-image:radial-gradient(circle,transparent 42%,#000 52% 60%,transparent 70%); } .race-car.laedt .lf-aura{ animation:lf-aura 0.85s ease-out both; } @keyframes lf-aura{ 0%{ transform:scale(1.9); opacity:0; } 35%{ transform:scale(1) rotate(90deg); opacity:1; } 65%{ transform:scale(0.9) rotate(150deg); opacity:1; } 100%{ transform:scale(1.7) rotate(240deg); opacity:0; } } .race-car.laedt svg{ filter:drop-shadow(0 0 5px #fff6c8) brightness(1.12); }
+  .fund.zeit{ font-size:1.5rem; color:#fff3a8; z-index:9; animation-duration:0.9s; } .fund.laden{ font-size:1.35rem; color:#fff; z-index:9; animation-duration:0.9s; }
+  /* Wehendes Tuch am Motorrad: nur die Ebene bewegt sich */
+  .race-car .mt-tuch{ position:absolute; left:50%; top:62%; width:42%; margin-left:-21%; transform-origin:50% 4%; animation:mt-tuch 0.42s ease-in-out infinite alternate; } .race-car .mt-tuch svg{ width:100%; height:auto; filter:none; } @keyframes mt-tuch{ from{ transform:rotate(-9deg) scaleY(0.94); } to{ transform:rotate(10deg) scaleY(1.06); } } .race-car.skid .mt-tuch{ display:none; } .race-car.lean-l .mt-tuch{ rotate:-16deg; } .race-car.lean-r .mt-tuch{ rotate:16deg; } .race-car .mt-tuch{ transition:rotate 0.2s; } .race-car.wrack .mt-tuch{ animation-play-state:paused; }
+  /* Kopf der Ufo-Jagd: feste Breiten, damit beim Zaehlen nichts wandert */
+  .ufo-w b{ display:inline-block; min-width:2.7em; } .ufo-w.zeit b{ min-width:2.1em; } .ufo-w.puls b{ animation:ufo-zeitpuls 0.7s ease-out both; animation-delay:var(--da,0ms); } @keyframes ufo-zeitpuls{ 0%{ transform:scale(1); } 22%{ transform:scale(1.34); color:#ffe27a; text-shadow:0 0 8px rgba(255,226,122,0.95); } 60%{ transform:scale(1.08); color:#ffe27a; } 100%{ transform:scale(1); } }
+  @media (prefers-reduced-motion: reduce){ .uf-wank, .uf-strahlen, .uf-licht, .lf-welle, .lr-bahn::before, .race-car .mt-tuch, .endspurt .ufo-glut, .race-laser::after{ animation:none !important; } .endspurt .ufo-glut{ opacity:0.5; } .uf-teil, .lf-funke, .ufo-blitz, .uf-rauch{ display:none !important; } .race-ufo.stuerzt .uf-wank{ transform:translate(0,208%) rotate(-17deg) scale(0.9); } }
   .sf-ding.beet{ z-index:11; } .sf-ding.beet > svg{ inset:-14%; width:128%; height:128%; } .sf-ding.beet.welk{ filter:grayscale(1) brightness(0.6); opacity:0.7; } .sf-ding.keim{ z-index:14; } .sf-ding.keim > svg{ transform:scale(0); } .sf-ding.keim.waechst > svg{ animation:sf-keimt var(--holt,2000ms) ease-in both; } @keyframes sf-keimt{ from{ transform:scale(0.08) rotate(-120deg); } to{ transform:scale(0.92) rotate(0); } }
   .sf-ding.burgtor{ z-index:19; filter:drop-shadow(0 5px 6px rgba(0,0,0,0.6)); }
   .sf-brett.amtor .spur-ansage{ top:66%; } .tor-fahrt{ position:fixed; z-index:75; pointer-events:none; } .tor-fahrt .sf-brett{ margin:0; background:#101a18; } .tor-fahrt .sf-wesen,.tor-fahrt .spur-ansage{ opacity:0; transition:opacity 0.5s 0.1s; } .tor-fahrt.faehrt{ opacity:0; transition:opacity 0.6s 1.05s; }
@@ -1835,7 +1871,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   .sf-wesen:is(.sf-held,.wolf,.hase,.klon,.flamingo,.nixe) .sf-leib > svg{ transform-origin:50% 96%; animation:figAtem 2.3s ease-in-out infinite; } .sf-wesen:is(.wolf,.hase) .sf-leib > svg{ animation-duration:1.5s; } .sf-wesen:is(.faellt,.liegt,.fort){ background:none; }
   @media (prefers-reduced-motion:reduce){ .fig:not(.walking):not(.faellt):not(.jubelt) svg,.dog:not(.walking) svg,.hase:not(.walking) svg,.sf-wesen .sf-leib > svg{ animation:none !important; } .fig .staub,.hieb .blitzer{ display:none; } }
   .st-weg{ display:none !important; }
-  .sf-leib .fuerst{ position:absolute; inset:-4%; } .sf-brett.wald .sf-held{ z-index:330 !important; } .sf-brett.kampf .sf-dunkel{ opacity:0.45; } .sf-dunkel{ transition:transform var(--t,160ms) ease-out, opacity 0.8s; } .race-laser.an{ opacity:0.86; }
+  .sf-leib .fuerst{ position:absolute; inset:-4%; } .sf-brett.wald .sf-held{ z-index:330 !important; } .sf-brett.kampf .sf-dunkel{ opacity:0.45; } .sf-dunkel{ transition:transform var(--t,160ms) ease-out, opacity 0.8s; }
   .sf-wesen.offen::before,.sf-wesen.taumelt::before{ content:''; position:absolute; inset:-9%; border-radius:50%; border:4px dashed #fff; box-shadow:0 0 14px #fff, inset 0 0 14px #fff; animation:st-dreh 1.4s linear infinite; }
 </style>
 </head>
@@ -3149,24 +3185,26 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Verlaeufe brauchen Kennungen. Jedes Bild bekommt eigene: zeigten mehrere auf dieselbe, verschwaende
   // die Farbe, sobald das erste davon (etwa die Vorschau) ausgeblendet ist.
   const verlauf=(id,farben)=>`<linearGradient id="${id}">${farben.map((f,i)=>`<stop offset="${Math.round(100*i/(farben.length-1))}%" stop-color="${f}"/>`).join('')}</linearGradient>`;
-  function carSvg(){ const k='rc'+(++bildNr);
-    const rad=(x,y,h,c)=>`<g${c?' class="car-rad"':''}><rect x="${x}" y="${y}" width="3.900" height="${h}" rx="1.700" fill="#1a1626"/><path d="M${x+0.9} ${y+1.6}H${x+3}M${x+0.9} ${y+h/2}H${x+3}M${x+0.9} ${y+h-1.6}H${x+3}" stroke="#5b6078" stroke-width="0.600" stroke-linecap="round"/></g>`;
+  function carSvg(){ const k='rc'+(++bildNr), D='#1a1626';
+    const rad=(x,y,h,c)=>`<g${c?' class="car-rad"':''}><rect x="${x}" y="${y}" width="3.900" height="${h}" rx="1.700" fill="${D}"/><path d="M${x+0.9} ${y+1.6}H${x+3}M${x+0.9} ${y+h/2}H${x+3}M${x+0.9} ${y+h-1.6}H${x+3}" stroke="#5b6078" stroke-width="0.600" stroke-linecap="round"/><path d="M${x+0.55} ${y+1.700}V${y+h-1.700}" stroke="#8088a4" stroke-width="0.350" stroke-linecap="round"/></g>`;
     return `<svg viewBox="0 0 24 34" xmlns="http://www.w3.org/2000/svg"><defs>${verlauf(k,['#ff9a9c','#f2415d','#dd1f48','#a3123c','#6f0d33'])}`
-    + `<linearGradient id="${k}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2fbff"/><stop offset="0.45" stop-color="#8fd2ee"/><stop offset="1" stop-color="#2c6c93"/></linearGradient>`
-    + `<radialGradient id="${k}h" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#d9a866"/><stop offset="1" stop-color="#7a4d28"/></radialGradient></defs>`
+    + `<linearGradient id="${k}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2fbff"/><stop offset="0.45" stop-color="#8fd2ee"/><stop offset="1" stop-color="#2c6c93"/></linearGradient>${verlauf(k+'c',['#7d879c','#ffffff','#b9c3d6','#5b657e'])}`
+    + `<radialGradient id="${k}h" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#f3dcaa"/><stop offset="0.55" stop-color="#cfa668"/><stop offset="1" stop-color="#7a4d28"/></radialGradient></defs>`
     + rad(2.2,5.800,7.400,1)+rad(17.9,5.800,7.400,1)+rad(1.8,21.400,8,0)+rad(18.3,21.400,8,0)
-    + `<path d="M12 1C16.400 1 18.600 2.800 19 7.200C19.200 10 18.300 12 18.600 15C18.900 18 20.200 20 20 25C19.800 30.600 17.400 33 12 33S4.200 30.600 4 25C3.800 20 5.100 18 5.400 15C5.700 12 4.800 10 5 7.200C5.400 2.800 7.600 1 12 1Z" fill="url(#${k})" stroke="#1a1626" stroke-width="0.900"/>`
-    + `<path d="M10.300 1.500Q12 1.200 13.700 1.500L13.300 11.500H10.700ZM10.800 27H13.200L13.500 32.600Q12 32.900 10.500 32.600Z" fill="#fff4dc"/>`
+    + `<path d="M12 1C16.400 1 18.600 2.800 19 7.200C19.200 10 18.300 12 18.600 15C18.900 18 20.200 20 20 25C19.800 30.600 17.400 33 12 33S4.200 30.600 4 25C3.800 20 5.100 18 5.400 15C5.700 12 4.800 10 5 7.200C5.400 2.800 7.600 1 12 1Z" fill="url(#${k})" stroke="${D}" stroke-width="0.900"/>`
+    + `<path d="M10.300 1.500Q12 1.200 13.700 1.500L13.300 11.500H10.700ZM10.800 27H13.200L13.500 32.600Q12 32.900 10.500 32.600Z" fill="#fff4dc"/><path d="M9.850 1.700L10.300 11.400M14.150 1.700L13.700 11.400M10.350 27.200L10.050 32.300M13.650 27.200L13.950 32.300" stroke="#f2c14e" stroke-width="0.400"/>`
     + `<path d="M6.300 8C6.400 4.800 7.600 2.900 9.300 2.400M5.400 24.500C5.300 21.500 6.400 19.500 6.600 17" fill="none" stroke="#ffe3dc" stroke-width="1" stroke-linecap="round" opacity="0.900"/><path d="M18.300 26.500C18 29.300 16.800 30.900 14.800 31.500" fill="none" stroke="#4a0b2c" stroke-width="1" stroke-linecap="round" opacity="0.600"/>`
-    + `<path d="M6.700 14.600Q12 8.800 17.300 14.600L16.500 16.400Q12 13.700 7.500 16.400Z" fill="url(#${k}g)" stroke="#1a1626" stroke-width="0.650" stroke-linejoin="round"/><path d="M8.600 13.900Q10 12.500 11.300 12.100" stroke="#fff" stroke-width="0.800" stroke-linecap="round" fill="none"/>`
-    + `<path d="M7.400 17.200Q12 14.700 16.600 17.200L17.200 23.300Q17 26.400 12 26.400T6.800 23.300Z" fill="#3a2032" stroke="#1a1626" stroke-width="0.650"/><path d="M8 23.600Q12 25.600 16 23.600" fill="none" stroke="#f3d9a6" stroke-width="1.300" stroke-linecap="round"/>`
+    // Haube mit Kuehlschlitzen, Tuerfugen, Kofferraum und Chromleisten
+    + `<path d="M7.400 6.800Q7 9.600 7.500 12M16.600 6.800Q17 9.600 16.500 12M5.700 17.300L7.300 17.700M18.300 17.300L16.700 17.700M6.800 27.400Q12 29.600 17.200 27.400" fill="none" stroke="#6f0d33" stroke-width="0.450" stroke-linecap="round" opacity="0.850"/><path d="M8.300 7.800H9.500M8.300 8.900H9.500M8.300 10H9.500M14.500 7.800H15.700M14.500 8.900H15.700M14.500 10H15.700" stroke="#4a0b2c" stroke-width="0.500" stroke-linecap="round"/><path d="M5 21.300L5.800 21.500M19 21.300L18.200 21.500" stroke="#fff3dc" stroke-width="0.700" stroke-linecap="round"/><path d="M7.600 1.950Q12 0.100 16.400 1.950" fill="none" stroke="url(#${k}c)" stroke-width="0.900" stroke-linecap="round"/>`
+    + `<path d="M6.700 14.600Q12 8.800 17.300 14.600L16.500 16.400Q12 13.700 7.500 16.400Z" fill="url(#${k}g)" stroke="${D}" stroke-width="0.650" stroke-linejoin="round"/><path d="M8.600 13.900Q10 12.500 11.300 12.100M14.400 12.900L15.300 13.700" stroke="#fff" stroke-width="0.800" stroke-linecap="round" fill="none"/>`
+    + `<path d="M7.400 17.200Q12 14.700 16.600 17.200L17.200 23.300Q17 26.400 12 26.400T6.800 23.300Z" fill="#3a2032" stroke="${D}" stroke-width="0.650"/><path d="M8 23.600Q12 25.600 16 23.600" fill="none" stroke="#f3d9a6" stroke-width="1.300" stroke-linecap="round"/><path d="M9.500 24.050V24.900M12 24.300V25.300M14.500 24.050V24.900" stroke="#8a5a34" stroke-width="0.350"/><path d="M9.700 16.700Q12 15.600 14.300 16.700" fill="none" stroke="#1a1626" stroke-width="0.900" stroke-linecap="round"/><path d="M9.800 16.600Q12 15.600 14.200 16.600" fill="none" stroke="#d9a866" stroke-width="0.450" stroke-linecap="round"/>`
     // Am Steuer, von oben: Sherlock mit Schal und Muetze, sonst der Helm des Ritters mit Busch
-    + (heldRitter() ? `<path d="M8.800 21.200Q12 18.600 15.200 21.200L14.700 23.400Q12 24.700 9.300 23.400Z" fill="#2b9bdc" stroke="#1a1626" stroke-width="0.450"/><circle cx="12" cy="19.600" r="3.100" fill="#cfdbec" stroke="#1a1626" stroke-width="0.600"/><path d="M10.100 18.600Q10.700 17.500 11.700 17.300" fill="none" stroke="#fff" stroke-width="0.700" stroke-linecap="round"/><path d="M12 18.400Q10.500 20.600 11 23.200Q11.300 24.600 12 25.200Q13.400 23.600 13.300 21.400Q13.100 19.400 12 18.400Z" fill="#48c2f5" stroke="#1a1626" stroke-width="0.450"/>` : `<path d="M8.800 21.200Q12 18.600 15.200 21.200L14.700 23.400Q12 24.700 9.300 23.400Z" fill="#4c86a8" stroke="#1a1626" stroke-width="0.450"/><path d="M12 15.600Q14.200 15.900 14 17.800H10Q9.800 15.900 12 15.600ZM12 24Q13.900 23.700 13.700 22H10.300Q10.100 23.700 12 24Z" fill="#8a5a30" stroke="#1a1626" stroke-width="0.450"/>`
-    + `<circle cx="12" cy="19.800" r="2.900" fill="url(#${k}h)" stroke="#1a1626" stroke-width="0.500"/><path d="M12 17V22.600M9.200 19.800H14.800" stroke="#5f3a1f" stroke-width="0.450" opacity="0.800"/><circle cx="12" cy="19.800" r="0.600" fill="#f3d9a6"/>`)
-    + `<ellipse cx="7.700" cy="4.300" rx="1.500" ry="1.150" fill="#fff8d6" stroke="#1a1626" stroke-width="0.450"/><ellipse cx="16.300" cy="4.300" rx="1.500" ry="1.150" fill="#fff8d6" stroke="#1a1626" stroke-width="0.450"/>`
-    + `<path d="M4.800 13.400L3.300 12.700M19.200 13.400L20.700 12.700" stroke="#1a1626" stroke-width="1.500" stroke-linecap="round"/><path d="M6.400 30.300L8.200 31.400M17.600 30.300L15.800 31.400" stroke="#ffd27a" stroke-width="1.200" stroke-linecap="round"/></svg>`; }
+    + (heldRitter() ? `<path d="M8.800 21.200Q12 18.600 15.200 21.200L14.700 23.400Q12 24.700 9.300 23.400Z" fill="#2b9bdc" stroke="${D}" stroke-width="0.450"/><circle cx="12" cy="19.600" r="3.100" fill="#cfdbec" stroke="${D}" stroke-width="0.600"/><path d="M9.300 19.100Q12 17.500 14.700 19.100" fill="none" stroke="#f2c14e" stroke-width="0.500"/><path d="M10.100 18.400Q10.700 17.400 11.700 17.200" fill="none" stroke="#fff" stroke-width="0.700" stroke-linecap="round"/><path d="M12 18.400Q10.500 20.600 11 23.200Q11.300 24.600 12 25.200Q13.400 23.600 13.300 21.400Q13.100 19.400 12 18.400Z" fill="#48c2f5" stroke="${D}" stroke-width="0.450"/><path d="M12.100 19.600Q11.700 22 12.100 24.200" fill="none" stroke="#dff5ff" stroke-width="0.400"/>` : `<path d="M8.400 21.400Q12 18.400 15.600 21.400L15.200 23.400Q12 24.700 8.800 23.400Z" fill="#8a5636" stroke="${D}" stroke-width="0.450"/><path d="M9.900 21.900Q12 23.300 14.100 21.900L14.300 23.300Q12 24.500 9.700 23.300Z" fill="#4a9fd0" stroke="${D}" stroke-width="0.400"/><path d="M12.700 23L14.700 26.300L13 26.100L12.400 27.200L11.400 23.300Z" fill="#4a9fd0" stroke="${D}" stroke-width="0.400" stroke-linejoin="round"/><path d="M12 15.700Q14.200 15.900 14 17.800H10Q9.800 15.900 12 15.700ZM12 23.600Q13.800 23.400 13.700 22H10.300Q10.200 23.400 12 23.600Z" fill="#976b3e" stroke="${D}" stroke-width="0.450"/>`
+    + `<circle cx="12" cy="19.700" r="2.800" fill="url(#${k}h)" stroke="${D}" stroke-width="0.500"/><path d="M12 17V22.400M9.300 19.700H14.700M10.300 17.700Q9.900 19.700 10.300 21.700M13.700 17.700Q14.100 19.700 13.700 21.700" fill="none" stroke="#8a5a34" stroke-width="0.350" opacity="0.900"/><path d="M10.200 18.800Q10.600 17.900 11.400 17.600" stroke="#fffbe8" stroke-width="0.500" stroke-linecap="round" fill="none"/><circle cx="12" cy="19.700" r="0.600" fill="#f3d9a6" stroke="#5f3a1f" stroke-width="0.250"/>`)
+    + `<ellipse cx="7.700" cy="4.300" rx="1.650" ry="1.300" fill="url(#${k}c)" stroke="${D}" stroke-width="0.450"/><ellipse cx="16.300" cy="4.300" rx="1.650" ry="1.300" fill="url(#${k}c)" stroke="${D}" stroke-width="0.450"/><ellipse cx="7.700" cy="4.250" rx="1.100" ry="0.850" fill="#fff8d6"/><ellipse cx="16.300" cy="4.250" rx="1.100" ry="0.850" fill="#fff8d6"/>`
+    + `<path d="M4.800 13.400L3.300 12.700M19.200 13.400L20.700 12.700" stroke="${D}" stroke-width="1.500" stroke-linecap="round"/><path d="M4.500 13.100L3.400 12.600M19.500 13.100L20.600 12.600" stroke="#cfe4f0" stroke-width="0.600" stroke-linecap="round"/><path d="M6.400 30.300L8.200 31.400M17.600 30.300L15.800 31.400" stroke="${D}" stroke-width="1.700" stroke-linecap="round"/><path d="M6.400 30.300L8.200 31.400M17.600 30.300L15.800 31.400" stroke="#ffd27a" stroke-width="1" stroke-linecap="round"/></svg>`; }
   // Im Rennen traegt das Auto zusaetzlich Scheinwerfer und Spur
-  function raceCarBild(){ return '<div class="rc-spur"></div>'+(storyLauf==='ufo' ? '<div class="rc-licht"></div>'+motoObenSvg() : gartenBlume() ? blumeSvg(2) : '<div class="rc-licht"></div>'+carSvg()); }
+  function raceCarBild(){ return '<div class="rc-spur"></div>'+(storyLauf==='ufo' ? '<div class="rc-licht"></div><div class="lf-aura"></div>'+motoObenSvg()+motoTuch() : gartenBlume() ? blumeSvg(2) : '<div class="rc-licht"></div>'+carSvg()); }
 
   // Rakete: runder, dunkler Metallrumpf, glutroter Sprengkopf nach unten (Richtung Auto). Heller Rand und
   // gelbes Band halten sie auf jedem Boden erkennbar, auch ohne sicheres Rot-Gruen-Sehen.
@@ -6605,6 +6643,11 @@ window.addEventListener('beforeinstallprompt', function(e){
       case 'kuss': tone(520,0.07,'sine',t,0.2,1250); tone(1500,0.05,'triangle',t+0.09,0.12,900); break;
       case 'zauber': [523,784,1047,1397,1760].forEach((f,i)=>tone(f,0.24,'sine',t+i*0.055,0.13,f*1.03)); break;
       case 'ufo': tone(220,1.1,'sine',t,0.2,880); tone(227,1.1,'triangle',t,0.1,900); break;
+      case 'zeit': tone(988,0.07,'square',t,0.16); tone(1568,0.3,'triangle',t+0.07,0.24,784); tone(2093,0.16,'sine',t+0.09,0.1); break;
+      case 'ruf': [659,880].forEach((f,i)=>{ tone(f,0.13,'triangle',t+i*0.13,0.2); tone(f*2,0.1,'sine',t+i*0.13,0.06); }); break;
+      case 'lade': tone(180,0.55,'sawtooth',t,0.09,1150); [523,659,784,988,1319].forEach((f,i)=>tone(f,0.2,'triangle',t+0.1+i*0.06,0.2)); tone(1976,0.4,'sine',t+0.42,0.08); break;
+      case 'zisch': noiseBurst(0.16,0.14); tone(760,0.16,'sawtooth',t,0.035,210); break;
+      case 'sturz': tone(980,1.5,'sawtooth',t,0.09,120); tone(1010,1.5,'triangle',t,0.14,110); noiseBurst(0.5,0.4); break;
       case 'motor': tone(62,0.9,'sawtooth',t,0.2,150); tone(93,0.9,'square',t,0.06,220); break;
       case 'eule': [0,0.26,0.4].forEach((q,i)=>tone(i===0?392:370,i===1?0.1:0.24,'sine',t+q,0.34,i===0?349:330)); break;
       case 'kreisch': tone(1250,0.55,'sawtooth',t,0.1,1900); tone(1310,0.55,'square',t,0.05,1750); break;
@@ -7319,7 +7362,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   function raceElapsed(){ return (performance.now()-race.startTime)/1000; }
   // Die Tempo-Rampe ist nach 90 Fahrsekunden ausgereizt
   function raceInterval(){ const sp=race.speed||RACE_SPEED[race.diffKey]||RACE_SPEED.mittel; const t=Math.min(1, raceElapsed()/90); return Math.round(sp.s+(sp.e-sp.s)*t); }
-  function raceBombProb(){ const base=(race.bombBase!=null?race.bombBase:(RACE_BOMB[race.diffKey]||0.15)); const extra=Math.max(0,(raceElapsed()-120)/120)*0.18; return Math.min(0.6, base+extra); }
+  function raceBombProb(){ const base=(race.bombBase!=null?race.bombBase:(RACE_BOMB[race.diffKey]||0.15)); const extra=race.ufo?0:Math.max(0,(raceElapsed()-120)/120)*0.18; return Math.min(0.6, base+extra); }
   // Online bekommt jede Reihe ihren eigenen Zufall aus Seed und Reihennummer. Mit einem fortlaufenden
   // Zufall liefen die Strecken auseinander, sobald ein Geraet einen Wurf mehr verbraucht – etwa weil
   // dort eine getroffene Rakete fehlt.
@@ -7366,7 +7409,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   const RACE_LEBEN=2, RACE_SCHUTZ=1600;
   // Eine Muenze zaehlt fuer Punkte, Zaehler und (im endenden Rennen) fuer die Ziellinie
   function raceMuenze(){
-    race.coins++; race.score+=5; sfx('coin');
+    race.coins++; race.score+=5; if(race.ufo){ ufoMuenze(); return; } sfx('coin');
     if(race.carEl) fundZeigen(race.carEl.parentNode, race.carEl.offsetLeft+race.carEl.offsetWidth/2, race.carEl.offsetTop, '+5');
     if(!race.endless && !race.zielGesetzt) race.zielFrueher+=RACE_ZIEL_BONUS_S;
   }
@@ -7504,7 +7547,7 @@ window.addEventListener('beforeinstallprompt', function(e){
     if(!a) return { dx:0, dy:0, grad:0 };
     const p=(now-a.t0)/a.ms; if(p>=1) return { dx:0, dy:0, grad:0 };
     const q=Math.max(0,p), rest=1-q*q*(3-2*q);
-    return { dx:a.dx*rest, dy:(a.dy||0)*rest, grad:a.dx*17*Math.sin(Math.PI*q) };
+    return { dx:a.dx*rest, dy:(a.dy||0)*rest, grad:clamp(a.dx*17,-55,55)*Math.sin(Math.PI*q) };
   }
   // Jedes Bild: nur die Raketen bewegen sich gegen das Gitter, alles andere faehrt mit ihm mit.
   function raceRaketenBild(){
@@ -7517,7 +7560,6 @@ window.addEventListener('beforeinstallprompt', function(e){
     const d=el('div','fo '+t);
     if(t==='coin') d.appendChild(el('div','coin')); else d.innerHTML = t==='rocket' ? rocketSvg(race.rocketThrust) : bombSvg();
     d.style.width=race.cell+'px'; d.style.height=race.cell+'px';
-    if(t==='lade'){ d.style.width=(race.stepPx*3-race.gap)+'px'; d.innerHTML='<svg viewBox="0 0 24 24"><path d="M14 1L4 14H11L9 23L20 9H13Z" fill="#ffe14d" stroke="#1b0f1d" stroke-width="1.4" stroke-linejoin="round"/></svg>'; }
     return d;
   }
   // Gleicht die Ebene mit den Daten ab. Elemente bleiben bestehen, solange ihr Objekt lebt – frueher
@@ -7530,7 +7572,6 @@ window.addEventListener('beforeinstallprompt', function(e){
       for(let x=0;x<RACE_COLS;x++){ const o=row.objs[x];
         if(o==='coin' || (row.unter && row.unter[x]==='coin')) soll['c'+x]='coin';
         if(o==='bomb') soll['b'+x]='bomb'; else if(o==='rocket') soll['r'+x]='rocket'; }
-      if(row.lade!=null) soll['l'+row.lade]='lade';
       Object.keys(els).forEach(k=>{ if(soll[k]) return; const e=els[k]; delete els[k];
         if(k[0]==='r') uebrig.push({ e, x:+k.slice(1), y });
         else if(k[0]==='c'){ e.classList.add('geholt'); setTimeout(()=>e.remove(),210); }
@@ -7592,11 +7633,12 @@ window.addEventListener('beforeinstallprompt', function(e){
     else lean = race.leanDir && Date.now()<race.leanUntil ? (race.leanDir<0?' lean-l':' lean-r') : '';
     return 'race-car'+(race.free?' free':'')+(race.imZiel?' ins-ziel':'')+(race.airborne>0?' air':'')
       +((race.skid>0||race.skidUntil)?' skid':'')
-      +(race.bubble>0?' bubbled':'')+(flash?' bub-flash':'')+(race.wrack?' wrack':(Date.now()<race.schutzBis?' schutz':'')+lean);
+      +(race.bubble>0?' bubbled':'')+(race.ufo&&Date.now()<race.ufo.laedtBis?' laedt':'')+(flash?' bub-flash':'')+(race.wrack?' wrack':(Date.now()<race.schutzBis?' schutz':'')+lean);
   }
   function raceRender(){
     if(!race||!race.cells.length) return;
     if(race.gitterLage) raceObjAbgleich();
+    if(race.ufo) ufoFeldStellen();
     if(race.carEl){
       const kl=raceCarClass(); if(race.carEl.className!==kl) race.carEl.className=kl;
       const st=RACE_STAUB[raceCarRowData().zone]; if(race.staub!==st){ race.staub=st; race.carEl.parentNode.style.setProperty('--staub', st); }
@@ -7608,7 +7650,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   // Der Kopf bleibt fest aufgebaut: kaeme mit der ersten Muenze ein Feld dazu, wuerde die Zeile
   // umbrechen und das Brett darunter springen. Wie viel die Muenzen bringen, steht in der Anleitung.
   function raceRenderStats(){
-    if(race.ov && race.ov.story){ $('race-stats').innerHTML=ufoKopf(); return; }
+    if(race.ov && race.ov.story){ const h=ufoKopf(); if(race.kopfHtml!==h){ race.kopfHtml=h; $('race-stats').innerHTML=h; } return; }
     $('race-stats').innerHTML=abPrefix()+`<span class="st" style="color:#f6ead0">${kampfLeben(race)}</span>`+kopfWert(T('Punkte','Score'), race.score)+kopfWert(T('M&uuml;nzen','Coins'), race.coins)+kopfZone(raceCarRowData().zone);
     raceRenderDuel();
   }
@@ -7672,7 +7714,8 @@ window.addEventListener('beforeinstallprompt', function(e){
         const dir=(race.seed!=null ? raceReihenZufall(row.py*8+x, race.tickCount)() : Math.random())<0.5?-1:1, nx=x+dir;
         if(!rkFrei(row,nx)){ if(alt[x]) anim[x]=alt[x]; return; }   // blockiert: die Rakete bleibt stehen
         rkFreigeben(row,x); rkBelegen(row,nx);
-        anim[nx]={dx:x-nx, dy:rkVersatz(alt[x],now).dy, t0:now, ms};
+        const v=rkVersatz(alt[x],now), rest=v.dx ? alt[x].t0+alt[x].ms-now : 0;    // rest: kommt noch quer aus dem Ufo geflogen
+        anim[nx]={dx:x-nx+v.dx, dy:v.dy, t0:now, ms:Math.max(ms,rest)};
       });
       row.rkAnim=anim;
     }
@@ -10555,36 +10598,93 @@ window.addEventListener('beforeinstallprompt', function(e){
     ranke:()=>sS('0 0 40 40',sP('M-2 22C8 8 14 34 22 20S34 12 42 20','',6.5,'#10281a')+sP('M-2 22C8 8 14 34 22 20S34 12 42 20','',4,'#4f9a4d')+maL('M0 18.5C8 9 14 31 21 18','#b0e08a',1.2,0.8)+sP('M8 15L6 5L13 14ZM16 26L16 37L21 25ZM28 16L32 5L34 15Z','#fff3d6',1)+maRose(22,20,5.5))
   };
   const ST_KOPF=sP('M13 6Q13 -4 20 -4Q27 -4 27 6L25.5 11Q20 13.5 14.5 11Z','#9aa3b8',1)+sP('M14.5 2H25.5L25 6H15Z','#0d0a14',0.8)+sE(17.5,4,1.3,1,'#7dffb0',0)+sE(22.5,4,1.3,1,'#7dffb0',0)+sP('M18 -4Q20 -9 25 -7Q22 -6 22 -3.5Z','#b1121f',0.8);
-  // Ufo mit Dämonenpilotin; `kaputt` raucht und haengt schief
+  // Disco-Ufo mit dem Discodaemon unter der Glaskuppel. `kaputt`: false = heil, true oder 1–4 = Schaden in Stufen (Raketentreffer,
+  // Beule, Loch, Feuer). Mit `leer` sitzt niemand drin. Lampen, Rauch und Lichtkegel der Ufo-Jagd liegen als eigene Ebenen darueber.
+  const UFO_LAMPEN=[20,38,58,79,100,121,142,162,180];
   function ufoSvg(kaputt, leer){
-    const k='uf'+(++bildNr);
-    return `<svg class="ufo-bild" viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg"><defs>${sL(k+'r','#e9eef7','#67718a')}${sL(k+'u','#8b95ab','#2f3546')}<radialGradient id="${k}g" cx="0.35" cy="0.25" r="0.9"><stop offset="0" stop-color="#e8fff6" stop-opacity="0.55"/><stop offset="1" stop-color="#57d8b0" stop-opacity="0.28"/></radialGradient></defs>`
-      +(leer?'':`<g transform="translate(70 18.500) scale(1.25)">${daemonFuerst(2,true,{gesicht:kaputt?'wein':'schock',kopf:true})}</g>`)
-      +sP('M52 58Q52 4 100 4Q148 4 148 58Z',`url(#${k}g)`,2)+sP('M64 42Q67 19 88 11.5','',4.5,'#ffffff','opacity="0.85"')+sP('M97 9.5L102 9.300M138 50Q139 32 128 20','',2.5,'#ffffff','opacity="0.55"')
-      +sP('M4 66Q100 30 196 66Q170 92 100 94Q30 92 4 66Z',`url(#${k}r)`,2.4)+sP('M4 66Q100 84 196 66Q170 92 100 94Q30 92 4 66Z',`url(#${k}u)`,2)+maL('M14 64Q100 34 186 64','#ffffff',2.4,0.85)+maL('M30 83Q100 97 170 83','#a8b4cc',1.3,0.5)+maL('M70 49L62 63M130 49L138 63','#7d879c',1.2,0.8)+maF([40,84,116,160].map(x=>maK(x,61-(1-Math.pow((x-100)/90,2))*5,1.3)).join(''),'#5b657a')+sP('M66 92Q100 110 134 92Q100 96 66 92Z','#39404f',2)+maE(100,98,19,2.6,'#9ff5d8',0.85)
-      +[24,50,76,100,124,150,176].map((x,i)=>`<ellipse class="ufo-licht${i%2?' b':''}" cx="${x}" cy="${74+(1-Math.pow((x-100)/90,2))*5}" rx="6" ry="4.5" fill="${i%2?'#ff7ab8':'#ffe14d'}" stroke="${ST_LI}" stroke-width="1.3"/>`).join('')
-      +(kaputt?sP('M146 52L158 60L150 64L164 74L152 70L142 74L146 64L136 60Z','#1b0f1d',1.5)+sP('M30 58L42 64L36 68','',2):'')+'</svg>';
+    const k='uf'+(++bildNr), s=kaputt===true?2:+kaputt||0, U=x=>`url(#${k}${x})`, GR='#5a2f08', gold=(d,w,x)=>sP(d,'',w+1.3,GR)+sP(d,'',w,'#f2c14e',x), y=(x,o)=>o+(1-Math.pow((x-100)/90,2))*5, st=(x,y,r,f)=>{ let d=''; for(let i=0;i<10;i++){ const w=i*Math.PI/5-Math.PI/2, q=i%2?r*0.45:r; d+=(i?'L':'M')+(x+Math.cos(w)*q).toFixed(1)+' '+(y+Math.sin(w)*q).toFixed(1); } return sP(d+'Z',f||'#ffe27a',0.7,GR); };
+    const defs=`<defs>${fV(k+'r','#fbf6ff','#b9a6dd','#57418a')}${fV(k+'u','#6a4aa0','#3b2468','#150b2c')}${fV(k+'o','#fff3bd','#f2c14e','#94590f')}${fV(k+'t','#8a5fc8','#55318c','#2c1554')}<linearGradient id="${k}q"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.35" stop-color="#fff" stop-opacity="0"/><stop offset="0.7" stop-color="#1b0f3a" stop-opacity="0"/><stop offset="1" stop-color="#1b0f3a" stop-opacity="0.55"/></linearGradient>`
+      +`<radialGradient id="${k}i" cx="0.5" cy="0.62" r="0.72"><stop offset="0" stop-color="#ff8fd0"/><stop offset="0.42" stop-color="#8b3fa8"/><stop offset="1" stop-color="#2a1250"/></radialGradient><radialGradient id="${k}g" cx="0.3" cy="0.2" r="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.34"/><stop offset="0.5" stop-color="#c9f4ff" stop-opacity="0.06"/><stop offset="1" stop-color="#9be8ff" stop-opacity="0.3"/></radialGradient><radialGradient id="${k}b" cx="0.34" cy="0.28" r="0.85"><stop offset="0" stop-color="#fff"/><stop offset="0.45" stop-color="#cfd3ee"/><stop offset="1" stop-color="#4b4478"/></radialGradient></defs>`;
+    const kuppel='M52 58Q52 4 100 4Q148 4 148 58Z';
+    // Cockpit: Lichtkegel, Sitz, Pilot mit Goldschultern, Pult mit Hebeln
+    const innen=sP(kuppel,U('i'),0)+maF('M100 4L78 58H92ZM100 4L108 58H124Z','#ffd9f2',0.22)
+      +(leer ? sP('M84 58V38Q84 28 100 28T116 38V58Z',U('t'),1.5)+maL('M89 42Q90 33 99 32.500','#d3b2f5',1.6,0.8)+gold('M84 50Q100 55 116 50',1.4)+sE(100,15,6,6,U('b'),1)+sP('M94.500 13Q100 15.500 105.500 13M94.500 17Q100 19.500 105.500 17M98 9.500Q96.500 15 98 20.500M102 9.500Q103.500 15 102 20.500','',0.6,'#5b5488')
+        : sP('M78 60Q78 46 90 45H110Q122 46 122 60Z',U('t'),1.4)+sP('M76 55Q75 45.500 86 44.500L92 47L88 57ZM124 55Q125 45.500 114 44.500L108 47L112 57Z',U('o'),1.1)+`<g transform="translate(70 18.500) scale(1.25)">${daemonFuerst(2,true,{gesicht:['entschlossen','traurig','wein','wein','schock'][s]||'wein',kopf:true})}</g>`)
+      +sP('M70 58Q74 50.500 84 51H116Q126 50.500 130 58Z',U('u'),1.2)+[[80,'#ffe14d'],[88,'#ff7ab8'],[112,'#8fe9ff'],[120,'#ffe14d']].map(q=>sE(q[0],54.800,1.7,1.5,q[1],0.6)).join('');
+    const glas=sP(kuppel,U('g'),2)+sP('M62 44Q64 20 85 11.500','',4.200,'#ffffff','opacity="0.9"')+sP('M92 9L97 8M141 50Q142 30 129 18','',2.200,'#ffffff','opacity="0.65"')+gold('M52 56.500Q100 47 148 56.500',2)+sP('M56 48Q53 30 64 18M144 48Q147 30 136 18','',0.8,'#fff','opacity="0.35"');
+    // Rumpf: Emaille in Flieder, Goldkante mit Boegen, unten Spiegelplaettchen
+    const rumpf='M4 66Q100 30 196 66Q170 92 100 94Q30 92 4 66Z', bauch='M4 66Q100 84 196 66Q170 92 100 94Q30 92 4 66Z';
+    const bogen=[...Array(12).keys()].map(i=>{ const a=18+i*13.700, b=a+13.700, m=(a+b)/2; return `M${a.toFixed(1)} ${y(a,60.500).toFixed(1)}Q${m.toFixed(1)} ${(y(m,60.500)-5.500).toFixed(1)} ${b.toFixed(1)} ${y(b,60.500).toFixed(1)}`; }).join('');
+    const plaettchen=[...Array(21).keys()].map(i=>{ const x=36+i*6.100, o=82.500+(1-Math.pow((x-100)/78,2))*3.600, f=['#ffffff','#c8b8f0','#ff9fd2','#8f7bd0','#a8ecff'][(i*3)%5]; return `<rect x="${x.toFixed(1)}" y="${o.toFixed(1)}" width="5" height="3.800" rx="0.700" fill="${f}" opacity="${i>15?0.55:0.95}"/>`; }).join('');
+    const schiff=sP(rumpf,U('r'),2.400)+sP(rumpf,U('q'),0)+maL('M14 63.500Q100 34 186 63.500','#ffffff',2.200,0.9)+maL('M70 49L60 62M84 46.500L79 61M116 46.500L121 61M130 49L140 62','#8a78b8',1,0.7)+sP(bogen,'',1,'#a8741c','opacity="0.8"')+[46,154].map(x=>st(x,57.500,3.800)).join('')
+      +sP(bauch,U('u'),2)+gold('M5 66Q100 84 195 66',2.300)+plaettchen+maL('M30 84.500Q100 97 170 84.500','#b79be6',1,0.55)
+      +sP('M4 66Q-1 63 -2 57.500Q5 57 11 63.200ZM196 66Q201 63 202 57.500Q195 57 189 63.200Z',U('o'),1.1)
+      +UFO_LAMPEN.map((x,i)=>sE(x,y(x,72.500),5.200,4,'#2a1446',0.9,GR)+sE(x,y(x,72.500),3.900,2.900,i%2?'#ff7ab8':'#ffe14d',0)+sE(x-1.200,y(x,71.500),1.100,0.8,'#fff',0)).join('');
+    // Unterseite: Luke und Spiegelkugel
+    const luke=sP('M66 91.500Q100 108 134 91.500Q100 95.500 66 91.500Z','#281546',1.700)+gold('M68 92.500Q100 106.500 132 92.500',1)+sP('M100 94V98','',1.6)+sE(100,102.500,7.200,7.200,U('b'),1.200)+sP('M93.500 100Q100 103 106.500 100M93.500 105Q100 108 106.500 105M97.500 96Q95.500 102.500 97.500 109M102.500 96Q104.500 102.500 102.500 109','',0.65,'#5b5488')+sE(97.500,99.500,1.500,1.200,'#fff',0)+maF('M101 101H104V103.500H101Z','#ff9fd2')+maF('M96 103.500H99V106H96Z','#a8ecff');
+    const russ=(x,o,r,w)=>`<ellipse cx="${x}" cy="${o}" rx="${r}" ry="${r*0.55}" fill="#1b0f2a" opacity="0.55" transform="rotate(${w||0} ${x} ${o})"/>`;
+    const schaden=(s>=1?russ(150,58,15,12)+sP('M143 52L150 55L157 51L156 58L163 62L154 62.500L150 68L147 61.500L139 60L145 57Z','#1b0f2a',1.200)+maL('M146 57L151 58.500L155 56','#ff9a3c',1.500,0.95)+maL('M139 60L132 63M163 62L170 61','#1b0f2a',1.100,0.9):'')
+      +(s>=2?russ(44,62,13,-10)+sP('M30 58L39 62L35 66L45 68M39 62L46 58.500','',1.600,'#1b0f2a')+sP('M52 52L64 47.500L67 54.500L55 59Z','#8fa0b8',1.100)+[[55.500,53],[63,50],[58,57.300],[65,54]].map(q=>maK(q[0],q[1],0.8)).map(d=>maF(d,'#39404f')).join(''):'')
+      +(s>=3?sP('M131 20L124 28L130 33L122 42M124 28L117 27M130 33L138 36','',1.300,'#ffffff')+russ(106,70,16,4)+sP('M96 62L104 65L111 61L110 69L117 73L107 74L102 80L99 73L91 71L98 68Z','#1b0f2a',1.200)+maL('M99 68L104 70.500L109 67.500','#ffd257',1.800,0.95)+sE(121,y(121,72.500),3.900,2.900,'#39304f',0)+sE(58,y(58,72.500),3.900,2.900,'#39304f',0):'')
+      +(s>=4?sP('M70 88L78 84L84 90L92 86L96 92L84 94Z','#1b0f2a',1.100)+maL('M76 88.500L84 91L90 89.500','#ff9a3c',1.600,0.95)+russ(176,68,10,-20):'');
+    return `<svg class="ufo-bild" viewBox="0 0 200 110" style="overflow:visible" xmlns="http://www.w3.org/2000/svg">${defs}${luke}${innen}${glas}${schiff}${schaden}</svg>`;
   }
-  // Motorrad von der Seite (Buehne) mit Ritter darauf oder leer
+  // Nur die Lichter der Lampen, jede zweite: zwei solche Ebenen blinken im Wechsel, ohne dass das grosse Bild neu gemalt wird
+  function ufoLampen(h){ const k='ul'+(++bildNr); return `<svg class="uf-licht ${h?'b':'a'}" viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="${k}"><stop offset="0" stop-color="#fff"/><stop offset="0.35" stop-color="${h?'#ffb3dc':'#fff0a0'}"/><stop offset="1" stop-color="${h?'#ff5fae':'#ffc93c'}" stop-opacity="0"/></radialGradient></defs>${UFO_LAMPEN.filter((x,i)=>i%2===h).map(x=>`<ellipse cx="${x}" cy="${(72.500+(1-Math.pow((x-100)/90,2))*5).toFixed(1)}" rx="11" ry="9" fill="url(#${k})"/>`).join('')}</svg>`; }
+  // Motorrad der Schurkin von der Seite (Buehne): Weinrot und Schwarz mit Goldranken, Held darauf oder leer
   function motorradSvg(fahrer){
-    const k='mo'+(++bildNr), rad=x=>`<g class="moto-rad">${sE(x,86,20,20,'#17131c',2)+sE(x,86,13,13,'#4b5366',1.5)+sP(`M${x-13} 86H${x+13}M${x} 73V99M${x-9} 77L${x+9} 95M${x-9} 95L${x+9} 77`,'',1.5,'#c9d3e2')+sE(x,86,3.5,3.5,'#e0b04a',1)}</g>`;
-    // Der Reiter sitzt: Rumpf und Kopf aus der Buehnenfigur (ohne Beine), Arm und Bein eigens gezeichnet
-    const r=fahrer?(t=>`<defs>${t.defs}<clipPath id="${k}q"><path d="M-40 -60H160V121H-40Z"/></clipPath></defs>${sP('M62 48Q82 52 88 58L80 82','',11,'#1b0f1d')+sP('M62 48Q82 52 88 58L80 82','',8,'#c5cfdd')+sP('M76 82H92V88H74Z','#dfe6ef',1.3)}<g transform="translate(60 52) rotate(20) scale(0.56) translate(-60 -118)"><g clip-path="url(#${k}q)">${sP('M48 74L20 96Q10 118 22 140L58 112Z','#174a78',2)}${t.leib}</g>${t.kopf}</g>${sP('M69 32Q80 44 104 33','',9,'#1b0f1d')+sP('M69 32Q80 44 104 33','',6,'#dfe6ef')+sE(105,32,4,4,'#c5cfdd',1.2)}`)(stTeile(heldArt(), fahrer, {dx:4})):'';
-    return `<svg class="moto-bild" viewBox="0 0 170 110" xmlns="http://www.w3.org/2000/svg"><defs>${sL(k,'#ff4f6e','#8d0f2a')}${sL(k+'c','#f4f7fb','#7a869c')}</defs>`+rad(30)+rad(138)+sP('M138 86L118 36L106 32','',5,'#1b0f1d')+sP('M138 86L118 36L106 32','',2.6,`#dfe6ef`)+sP('M30 86L66 80L98 84','',6,'#1b0f1d')+sP('M30 86L66 80L98 84','',3,'#c9d3e2')
-      +sP('M56 64H98L104 86H60Z',`url(#${k}c)`,1.8)+[66,74,82,90].map(x=>sP(`M${x} 66V82`,'',1.3,'#39404f')).join('')+sP('M60 88H18Q12 88 10 82','',5,'#1b0f1d')+sP('M60 88H18Q12 88 10 82','',2.6,'#c9d3e2')
-      +sP('M14 54Q34 44 56 56L70 60H98L122 48L116 34Q92 34 82 46L56 48Q40 38 22 42Z',`url(#${k})`,2)+sP('M40 46Q52 42 78 48L74 55Q56 52 42 52Z','#241018',1.3)+sP('M92 42L104 40L96 52Z','#ffd75e',1)+sE(124,46,7,6,'#fff8d6',1.6)+sP('M100 30L112 30','',4,'#1b0f1d')+r+'</svg>';
+    const k='mo'+(++bildNr), U=x=>`url(#${k}${x})`, GR='#5a2f08', li='#1b0f1d', gold=(d,w)=>sP(d,'',w+1.200,GR)+sP(d,'',w,'#f2c14e')+sP(d,'',w*0.35,'#fff3bd','opacity="0.8"'), rohr=(d,w,f)=>sP(d,'',w+2,li)+sP(d,'',w,f||'#c9d3e2')+sP(d,'',w*0.3,'#ffffff','opacity="0.85" transform="translate(-0.300 -0.600)"');
+    const rad=x=>`<g class="moto-rad">${sE(x,86,20,20,'#17131c',2)+sE(x,86,16.500,16.500,'none',1,'#4b4658','stroke-dasharray="2.600 2.200"')+sE(x,86,14,14,'#fff8e6',1)+sE(x,86,12,12,'#2a2236',1)+sE(x,86,12.800,12.800,'none',1.500,'#f2c14e')+[0,30,60,90,120,150].map(w=>`<path d="M${x-12} 86H${x+12}" stroke="#d9e0ec" stroke-width="0.900" transform="rotate(${w} ${x} 86)"/>`).join('')+sE(x,86,6.500,6.500,'#8b95ab',1)+[0,72,144,216,288].map(w=>`<circle cx="${x}" cy="81.700" r="0.900" fill="#2a2236" transform="rotate(${w} ${x} 86)"/>`).join('')+sE(x,86,2.800,2.800,'#f2c14e',0.9)}</g>`;
+    const ritter=heldRitter(), bein=ritter?'#c5cfdd':'#4a3a48', beinL=ritter?'#ffffff':'#8a7486', arm=ritter?'#dfe6ef':'#8a5636', armL=ritter?'#ffffff':'#cf9a6c';
+    // Der Reiter sitzt: Rumpf und Kopf aus der Buehnenfigur (ohne Beine), Arm, Bein und wehendes Tuch eigens gezeichnet
+    const glied=(d,f,l,w)=>sP(d,'',w+3,li)+sP(d,'',w,f)+sP(d,'',w*0.28,l,'opacity="0.75" transform="translate(-0.900 -1.400)"');
+    const r=fahrer?(t=>`<defs>${t.defs}<clipPath id="${k}q"><path d="M-40 -60H160V121H-40Z"/></clipPath>${ritter?fV(k+'w','#7fd6ff','#2b9bdc','#10466f'):fV(k+'w','#9adcf7','#3f8fc0','#1b4d72')}</defs>`
+      +(ritter ? sP('M62 24Q44 15 28 22T0 21Q7 29 2 37Q14 36 23 43T50 52Q60 44 62 24Z',U('w'),1.600)+sP('M46 27Q32 26 20 31M46 38Q34 37 22 38','',1.200,'#eaf7ff','opacity="0.6"')
+               : sP('M67 21Q52 8 38 13T8 5Q13 10.500 8 16Q24 14 37 21T64 31Z',U('w'),1.500)+sP('M62 23Q49 12 37 16.500T17 10.500','',1.100,'#eaf7ff','opacity="0.75"')+sP('M15 7.500L13.500 14M20 8.500L18.500 14.500','',1.200,'#eaf7ff','opacity="0.85"')+sP('M50 34Q38 36 31 43T12 44Q17 49 13 54Q21 54 24 60Q30 59 34 65Q44 63 55 62Z','#74452d',1.600)+sP('M46 40Q38 42 32 48T19 48M48 47Q40 49 35 54T27 57','',1.300,'#c48a5c','opacity="0.75"')+sP('M49 54Q43 55 38 60','',1.300,'#43241b','opacity="0.8"'))
+      +glied('M60 48Q80 50 87 58L79 81',bein,beinL,8.500)+(ritter?sP('M73 81L92 82.500V88H72Z','#dfe6ef',1.400)+sE(86,58,4,4,'#f2c14e',1.100):sP('M74 76H84L85 82Q93 82.500 93.500 88H73Z','#5a3424',1.400)+sP('M74.500 79H84','',1.200,'#c48a5c'))
+      +`<g transform="translate(60 52) rotate(20) scale(0.56) translate(-60 -118)"><g clip-path="url(#${k}q)">${t.leib}</g>${t.kopf}</g>`
+      +glied('M68 31Q80 43 103 33',arm,armL,7)+(ritter?sP('M94 31L100 41L107 38L103 29Z','#93a2bd',1.100):sP('M94.500 33L97.500 40.500L102.500 38.800L100 31Z','#976b3e',1.100))+sE(105.500,32.500,4.200,3.900,ritter?'#c5cfdd':'#5a3424',1.300)+sP('M103.500 30.500Q105.500 29.500 107.500 30.800','',0.9,'#fff','opacity="0.6"'))(stTeile(heldArt(), fahrer, {dx:4})):'';
+    return `<svg class="moto-bild" viewBox="0 0 170 110" style="overflow:visible" xmlns="http://www.w3.org/2000/svg"><defs>${fV(k,'#ff6f86','#c4183f','#4d0820')}${fV(k+'c','#ffffff','#a9b5cc','#4b5570')}${fV(k+'s','#5a3a55','#2c1a30','#120912')}${fV(k+'o','#fff3bd','#f2c14e','#94590f')}</defs>`
+      +rad(30)+rad(138)
+      // Schwinge, Gabel, Auspuffrohre
+      +rohr('M30 86L66 79L100 85',3)+rohr('M137 86L119 40',3.600)+rohr('M132.500 75L128 62',1.800,'#f2c14e')+sP('M116 56Q134 50 152 60Q156 64 157 70Q140 61 122 66Z',U(''),1.600)+gold('M121 61Q136 55.500 151 62',0.9)
+      +sP('M96 80Q84 92 62 91H20Q10 91 7 84L14 83Q16 86.500 22 86.500H62Q78 86.500 88 77Z',U('o'),1.500)+sP('M66 88.700H22','',0.9,'#fff8dc','opacity="0.85"')+sP('M7 84L3 81.500M12 91L8 94','',1.400,'#94590f')
+      // Motor: zwei Zylinder mit Kuehlrippen, Deckel mit Goldring
+      +sP('M58 66H100L105 85H62Z',U('s'),1.600)+`<g transform="rotate(-16 72 72)">${sP('M64 60H80V80H64Z',U('c'),1.400)+[64,67.500,71,74.500].map(y=>sP(`M62.500 ${y}H81.500`,'',1.100,'#39404f')).join('')}</g><g transform="rotate(16 91 72)">${sP('M83 60H99V80H83Z',U('c'),1.400)+[64,67.500,71,74.500].map(y=>sP(`M81.500 ${y}H100.500`,'',1.100,'#39404f')).join('')}</g>`+sE(81.500,81,8,8,U('c'),1.500)+sE(81.500,81,5.200,5.200,'none',1.200,'#f2c14e')+sE(81.500,81,1.800,1.800,'#f2c14e',0.7)+sP('M77 77Q79 75 82 75','',1,'#fff')
+      // Heck mit Schwinge, Sattel mit Nieten, Tank mit Ranke und Wappen
+      +sP('M8 46Q20 46 30 50Q44 48 58 55L72 60L64 68Q46 62 34 63Q18 66 12 58L20 56Q10 54 8 46Z',U(''),1.800)+gold('M15 50Q26 52 32 55.500Q46 54 62 61',1)+sP('M10 47.500Q18 48 26 51','',1.100,'#ffc2cc','opacity="0.8"')+sE(12.500,59,2.700,2.200,'#ffd6a0',1)
+      +sP('M36 48Q42 40 50 46Q62 52 80 47L84 54Q66 60 50 56Q40 54 36 48Z',U('s'),1.600)+[44,51,58,65,72].map((x,i)=>sE(x,[52.500,54.500,55.500,55,53.500][i],1.100,1.100,'#f2c14e',0.5)).join('')+sP('M41 46.500Q46 44 52 48.500','',1.200,'#a98aa5','opacity="0.8"')
+      +sP('M76 48Q82 34 100 33Q114 32 122 42L120 52Q108 62 94 62Q80 61 76 48Z',U(''),1.900)+sP('M82 46Q87 38 99 36.800','',2.400,'#ffd0d6','opacity="0.9"')+gold('M85 54Q94 58 104 54Q112 50 116 43M90 52Q92 46 98 47Q102 49 99 52Q96 53.500 95 51M108 48Q112 45 109 41.500',1)+sP('M104 43L106 39.500L109.500 40L107.500 43L109 46L105.500 45.500Z',U('o'),0.7)
+      // Lenker, Lampe mit Goldfassung, Spiegel
+      +rohr('M119 42Q113 30 103 32',2.600)+rohr('M111 31Q113 24 110 20',1.200)+sE(109,18,4.200,2.900,'#bfe8f7',1.200,li,'transform="rotate(-20 109 18)"')+sP('M102 32H95','',4.500,li)+sE(125.500,46,7.500,7,U('o'),1.500)+sE(127.500,46,5.200,5.400,'#fff8d6',1)+sP('M125.500 43.500Q127.500 41.800 130 43','',1.200,'#fff')+sP('M134 41L146 36M135.500 46.500H149M134 52L145 57','',1.500,'#fff3bd','opacity="0.55"')+r+'</svg>';
   }
-  // Motorrad von oben – im Racing-Level statt des Autos
-  function motoObenSvg(){ const k='mt'+(++bildNr), D='#1a1626', p=(d,f,b,s)=>sP(d,f,b==null?0.8:b,s||D);
-    return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs>${verlauf(k,['#ff9a9c','#f2415d','#c9194a','#7b0f36'])}${verlauf(k+'u',['#4ea0dc','#2f78ba','#1c5490','#143c6c'])}<radialGradient id="${k}s" cx="0.34" cy="0.28" r="0.85"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#c3cede"/><stop offset="1" stop-color="#6c7891"/></radialGradient></defs>`
-      +`<rect x="10" y="-2.800" width="4" height="8.400" rx="1.900" fill="${D}"/><rect x="9.800" y="18.600" width="4.400" height="8.400" rx="2" fill="${D}"/>`+p('M10.9 -1H13.1M10.9 1H13.1M10.9 23.400H13.1M10.9 25.400H13.1','',0.6,'#5b6078')
-      +p('M3.800 4.600Q12 0.800 20.200 4.600','',2.4)+p('M4 4.600Q12 1 20 4.600','',1.1,'#dfe6ef')+p('M3.600 4.700L5.400 4M20.400 4.700L18.600 4','',1.900,'#3a2032')
-      +p('M9 3.800Q9.200 0.600 12 0.400Q14.800 0.600 15 3.800L15.800 11H8.200Z',`url(#${k})`)+`<ellipse cx="12" cy="1.900" rx="1.700" ry="1.100" fill="#fff8d6" stroke="${D}" stroke-width="0.500"/>`+p('M9.900 5Q9.500 7.500 9.400 9.500','',0.9,'#ffd6d2')
-      +p('M7.400 11.500Q5 17 4.900 22.800Q7 23.800 8.600 22.600Q10.200 24.200 12 23Q13.800 24.200 15.400 22.600Q17 23.800 19.100 22.800Q19 17 16.600 11.500Z',`url(#${k}u)`)+p('M8.900 14.500Q8.400 18.500 8.600 21.600M15.100 14.500Q15.600 18.500 15.400 21.600M12 17V22','',0.7,'#123459')+p('M7.400 15Q6.400 18.500 6.200 21.800','',0.8,'#9fd0f2')
-      +p('M7.200 11.500Q4.400 9.400 4.700 5.800M16.800 11.500Q19.600 9.400 19.300 5.800','',3.5)+p('M7.200 11.500Q4.400 9.400 4.700 5.800M16.800 11.500Q19.600 9.400 19.300 5.800','',2.1,'#c5cfdd')+p('M6.300 10Q4.700 8.300 4.500 6.400','',0.7,'#fff')
-      +`<ellipse cx="7.300" cy="11.700" rx="2.600" ry="2.300" fill="url(#${k}s)" stroke="${D}" stroke-width="0.700"/><ellipse cx="16.700" cy="11.700" rx="2.600" ry="2.300" fill="url(#${k}s)" stroke="${D}" stroke-width="0.700"/>`
-      +`<circle cx="12" cy="11.300" r="4.200" fill="url(#${k}s)" stroke="${D}" stroke-width="0.850"/>`+p('M9.300 8.800Q12 7.300 14.700 8.800','',1,'#2b2a40')+p('M9.400 11.400Q9.500 9.900 10.600 9.300','',0.8,'#fff')
-      +p('M12 10.200Q9.500 13.200 10.300 17.400Q10.900 20 12.300 21.200Q14.400 18.500 14 14.600Q13.600 11.700 12 10.200Z','#48c2f5',0.7)+p('M12.100 12Q11.600 16 12.300 19.600M11.100 15L12 16M13.200 14.800L12.200 16.200M11.300 17.400L12.200 18.200','',0.5,'#dff5ff')+'</svg>'; }
+  // Motorrad von oben mit dem Helden am Lenker – im Racing-Level statt des Autos. Das wehende Tuch ist eine eigene Ebene (.mt-tuch).
+  function motoObenSvg(){ const k='mt'+(++bildNr), D='#1a1626', GR='#5a2f08', ritter=heldRitter(), U=x=>`url(#${k}${x})`, p=(d,f,b,s,x)=>sP(d,f,b==null?0.7:b,s||D,x), gold=(d,w)=>p(d,'',w+0.55,GR)+p(d,'',w,'#f2c14e');
+    const defs=`<defs>${verlauf(k,['#ff8a9a','#e02a52','#a8123c','#5c0a2a'])}${verlauf(k+'c',['#8d99b2','#ffffff','#b3bfd4','#4f5a75'])}`+(ritter?`<radialGradient id="${k}s" cx="0.34" cy="0.28" r="0.85"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#c3cede"/><stop offset="1" stop-color="#6c7891"/></radialGradient>${fV(k+'b','#7fd6ff','#2b9bdc','#10466f')}`:`<radialGradient id="${k}s" cx="0.34" cy="0.26" r="0.9"><stop offset="0" stop-color="#c98d60"/><stop offset="0.5" stop-color="#8a5636"/><stop offset="1" stop-color="#43241b"/></radialGradient><radialGradient id="${k}h" cx="0.34" cy="0.28" r="0.85"><stop offset="0" stop-color="#f7e3b4"/><stop offset="0.55" stop-color="#cfa668"/><stop offset="1" stop-color="#7d5732"/></radialGradient>${fV(k+'d','#d2a96c','#976b3e','#5e3d25')}`)+'</defs>';
+    const reifen=(y,h)=>`<rect x="9.700" y="${y}" width="4.600" height="${h}" rx="2.100" fill="${D}"/>`+p([1.700,3.400,5.100,6.800].filter(q=>q<h-0.8).map(q=>`M10.700 ${y+q+0.5}L12 ${y+q-0.3}L13.300 ${y+q+0.5}`).join(''),'',0.5,'#6a7088');
+    const maschine=reifen(-4.400,8.600)+reifen(21.400,8)
+      // Auspuffe, Heck mit Goldstern, Ruecklicht
+      +[6.900,17.100].map(x=>p(`M${x} 15V26.800`,'',2.500)+p(`M${x} 15V26.400`,'',1.500,'#d9a83a')+p(`M${x-0.35} 15.500V26`,'',0.4,'#fff6d0')+sE(x,27,1.050,0.650,'#2a1420',0.4,GR)).join('')
+      +p('M8.800 17H15.200L16 24.500Q14.800 27.600 12 28.600Q9.200 27.600 8 24.500Z',U(''),0.8)+gold('M9.700 19.500Q9.300 24 12 26.800Q14.700 24 14.300 19.500',0.45)+p('M10.600 27.200Q12 28 13.400 27.200','',0.9,'#ffb46a')
+      // Lenker, Spiegel, Front mit Ranke
+      +p('M3.400 5.200Q12 1.200 20.600 5.200','',2.300)+p('M3.600 5.200Q12 1.500 20.400 5.200','',1.100,'#dfe6ef')+p('M3 5.500L5.300 4.500M21 5.500L18.700 4.500','',2.100,'#3a2032')+p('M5.800 4L4 1.900M18.200 4L20 1.900','',0.7)+sE(3.400,1.500,1.800,1.100,'#bfe8f7',0.55,D,'transform="rotate(-24 3.400 1.500)"')+sE(20.600,1.500,1.800,1.100,'#bfe8f7',0.55,D,'transform="rotate(24 20.600 1.500)"')+p('M2.600 1.500L3.600 1M19.800 1.100L21 1.400','',0.4,'#fff')
+      +p('M8.700 5Q8.600 -0.600 12 -1.600Q15.400 -0.600 15.300 5L16 12H8Z',U(''),0.85)+p('M9.700 5Q9.800 1.500 11.200 0.200','',0.8,'#ffd6dc')+gold('M10.600 9Q10 6 12 4.300Q14 6 13.400 9M12 4.300V7.600',0.45)+sE(12,1.200,1.900,1.300,U('c'),0.5)+sE(12,1,1.250,0.850,'#fffbe0',0.35,GR);
+    const arme=ritter ? p('M7 12.500Q4 10.200 4.300 6.600M17 12.500Q20 10.200 19.700 6.600','',3.500)+p('M7 12.500Q4 10.200 4.300 6.600M17 12.500Q20 10.200 19.700 6.600','',2.200,'#c5cfdd')+p('M6 11Q4.400 9.300 4.200 7.400','',0.7,'#fff')+p('M3.100 8.200L5.700 8.600M18.300 8.600L20.900 8.200','',0.6)+[4.400,19.600].map(x=>sE(x,6,1.500,1.400,'#93a2bd',0.55)).join('')
+      : p('M7 12.500Q4 10.200 4.300 6.600M17 12.500Q20 10.200 19.700 6.600','',3.600)+p('M7 12.500Q4 10.200 4.300 6.600M17 12.500Q20 10.200 19.700 6.600','',2.300,'#9a6440')+p('M6 11Q4.400 9.300 4.200 7.600','',0.7,'#dba87c')+p('M3.200 8.100L5.600 8.500M18.400 8.500L20.800 8.100','',0.8,'#e0bd82')+[4.400,19.600].map(x=>sE(x,5.900,1.500,1.400,'#4a2a1e',0.55)).join('');
+    const reiter=ritter ? p('M7.200 12.500Q5.800 17 6.200 21.200Q8 22.200 9.300 21.200Q10.700 22.500 12 21.600Q13.300 22.500 14.700 21.200Q16 22.200 17.800 21.200Q18.200 17 16.800 12.500Z',U('b'),0.8)+p('M9.300 15Q8.900 18 9.200 20.400M14.700 15Q15.100 18 14.800 20.400','',0.55,'#123459')+p('M7.500 15.500Q7 18 7 20.200','',0.6,'#bfe9ff')
+        +[7.300,16.700].map(x=>sE(x,12.600,2.700,2.300,U('s'),0.7)+p(`M${x-1.800} 12.900Q${x} 14.200 ${x+1.800} 12.900`,'',0.45,'#4c5874')+sE(x,11.700,0.450,0.400,'#f2c14e',0)).join('')
+        +`<circle cx="12" cy="12" r="4.300" fill="${U('s')}" stroke="${D}" stroke-width="0.850"/>`+p('M9 9.300Q12 7.700 15 9.300','',1.100,'#20243a')+gold('M8.200 11.200Q12 9 15.800 11.200',0.5)+p('M9.200 12.600Q9.300 11.600 9.900 10.900','',0.7,'#fff')
+      : p('M7 12.500Q5.200 17 5.300 21.800Q7.300 23.200 9 22.200L10.300 20L12 21.200L13.700 20L15 22.200Q16.700 23.200 18.700 21.800Q18.800 17 17 12.500Z',U('s'),0.8)+p('M8.600 16Q7.800 19 8 21.500M15.400 16Q16.200 19 16 21.500M12 15.500V20.500','',0.55,'#3a2016')+p('M6.700 16Q6.200 18.500 6.300 20.800','',0.6,'#dba87c')
+        +p('M12 9.500Q18.400 9.700 19.300 13.600Q18.700 16.600 12 17.400Q5.300 16.600 4.700 13.600Q5.600 9.700 12 9.500Z',U('s'),0.8)+p('M6.400 14.700Q9 16 12 16.100M6.300 12.300Q7.500 10.900 9.500 10.600','',0.5,'#e3b488')+p('M12 16V17.300','',0.5,'#3a2016')
+        +p('M9 9.100Q9.400 5.900 12 5.700Q14.600 5.900 15 9.100Q12 8.100 9 9.100Z',U('d'),0.65)+p('M9.100 14.900Q9.500 17.600 12 17.800Q14.500 17.600 14.900 14.900Q12 15.900 9.100 14.900Z',U('d'),0.65)
+        +`<ellipse cx="12" cy="12" rx="4" ry="4.300" fill="${U('h')}" stroke="${D}" stroke-width="0.800"/>`+p('M12 7.800V16.200M8.100 12H15.900M9.500 8.900Q8.900 12 9.500 15.100M14.500 8.900Q15.100 12 14.500 15.100','',0.45,'#8a5a34','opacity="0.85"')+p('M9.200 10.500Q9.700 9 11 8.500','',0.75,'#fffbe8')
+        +p('M12 12Q9.300 9.900 9.400 12.100T12 12Q14.700 9.900 14.600 12.100T12 12Z','#b98a50',0.5)+sE(12,12,0.750,0.700,'#f3d9a6',0.4);
+    return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">${defs}${maschine}${arme}${reiter}</svg>`; }
+  // Schal (Sherlock) oder Helmbusch (Ritter): haengt am Nacken und flattert nach hinten, bewegt nur als Ganzes
+  function motoTuch(){ const k='tu'+(++bildNr), D='#1a1626', p=(d,f,b,s)=>sP(d,f,b,s||D), ritter=heldRitter();
+    return `<div class="mt-tuch"><svg viewBox="0 0 12 16" xmlns="http://www.w3.org/2000/svg"><defs>${ritter?fV(k,'#a8e8ff','#48c2f5','#1a78ad'):fV(k,'#a6e2fa','#4a9fd0','#1f5a84')}</defs>`
+      +(ritter ? p('M6 0.500Q3 2.500 3.500 7Q3.800 11.500 6.500 15.500Q9 11.500 8.700 7Q8.500 2.500 6 0.500Z',`url(#${k})`,0.7)+p('M6.100 2Q5.500 8 6.500 13.500M4.800 5L6 6.300M7.600 5L6.200 6.600M4.700 8.300L6.100 9.700M7.800 8.600L6.300 10','',0.5,'#e6f8ff')
+               : p('M4.200 0.600H7.800Q8.500 3.500 7.600 6T9.500 11L7.900 11.200L8 12.600L6.600 11.600Q5 9 5.300 6.500T4.200 0.600Z',`url(#${k})`,0.65)+p('M4.300 0.800Q2.800 4 3.700 7T1.800 13.600L3.600 13.200L4.100 14.900L5.300 13.400Q6.300 9.500 5.800 6.500T6.300 0.800Z',`url(#${k})`,0.7)+p('M3.200 11.200L5.500 11.700M3.700 9.300L5.900 9.700','',0.7,'#f2fbff')+p('M4.700 2Q4 4.500 4.600 7','',0.5,'#d8f2ff'))+'</svg></div>'; }
   // Die Kralle des Daemons – im Schloss statt der Katze
   function kralleInner(){
     // [x, y, Winkel, halbe Breite, Laenge, Kralle]
@@ -11463,7 +11563,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   const ST_LEVEL=[
     { key:'haus',  x:84,  y:896, name:[HW('Baker Street im Grünen','Das Haus des Ritters'),HW('Baker Street in the green','The knight’s house')], text:['Hier klopfte es mitten in der Nacht.','This is where the knocking came in the middle of the night.'], szene:'intro' },
     { key:'wald',  x:252, y:806, name:['Der dunkle Wald','The dark forest'], text:['Drei Hinweise, viele Wölfe – und auf der Lichtung tanzt etwas.','Three clues, many wolves – and something dances in the clearing.'], art:['Feld','Field'], nach:'nachWald' },
-    { key:'ufo',   x:98,  y:706, name:['Die Ufo-Jagd','The UFO chase'], text:['Zwei Minuten dranbleiben. Mindestens zwei von drei Ladestationen treffen!','Hang on for two minutes. Hit at least two of three charging stations!'], art:['Racing','Racing'], nach:'nachUfo' },
+    { key:'ufo',   x:98,  y:706, name:['Die Ufo-Jagd','The UFO chase'], text:['Zweieinhalb Minuten dranbleiben, jede Münze spart fünf Sekunden. Zwei von drei Ladeflächen treffen!','Hang on for two and a half minutes, every coin saves five seconds. Hit two of three charge pads!'], art:['Racing','Racing'], nach:'nachUfo' },
     { key:'weg',   x:262, y:606, name:['Der Weg zur Burg','The road to the castle'], text:['Seite an Seite mit dem Dämon gegen die Klone der Fremden.','Side by side with the demon against the stranger’s clones.'], art:['Feld','Field'], nach:'nachWeg' },
     { key:'garten',x:92,  y:512, name:['Huckepack','Piggyback'], text:[HW('Du bist der Dämon. Sherlock ist dein Rucksack.','Du bist der Dämon. Der Ritter ist dein Rucksack.'),HW('You are the demon. Sherlock is your backpack.','You are the demon. The knight is your backpack.')], art:['Feld','Field'], nach:'tor' },
     { key:'tor',   x:180, y:414, name:['Das Schloss am Schloss','The lock on the castle'], text:[HW('Ringe in Ringen: Du bist die Kralle, Sherlock ist der Kopf.','Ringe in Ringen: Du bist die Kralle, der Ritter ist der Kopf.'),HW('Rings within rings: you are the claw, Sherlock is the head.','Rings within rings: you are the claw, the knight is the head.')], art:['Kreis','Circle'], nach:'nachTor' },
@@ -11574,7 +11674,7 @@ window.addEventListener('beforeinstallprompt', function(e){
   function karteLos(){ const i=karteWahl; if(i>story.weiter) return; if(i===0){ szeneSpielen('intro',()=>storyKarte()); return; } if(karteUhr){ karteGehen(story.ort===i?i:i,()=>storyStart(ST_LEVEL[i].key)); return; } if(story.ort!==i){ karteGehen(i,()=>storyStart(ST_LEVEL[i].key)); return; } storyStart(ST_LEVEL[i].key); }
   function storyStart(key){
     clearInterval(karteUhr); karteUhr=null; sfx('click'); abenteuer=null; raceDuel=null; storyLauf=null;
-    if(key==='ufo'){ storyLauf='ufo'; raceStart(story.stufe,{ story:true, seed:storySamen('ufo'), free:false, endless:true, rockets:true, bombProb:RACE_BOMB[story.stufe]*0.55, coinProb:0.05 }); }
+    if(key==='ufo'){ storyLauf='ufo'; raceStart(story.stufe,{ story:true, seed:storySamen('ufo'), free:false, endless:true, rockets:true, bombProb:RACE_BOMB[story.stufe]*0.55 }); }
     else if(key==='tor'){ storyLauf='tor'; spcStart(story.stufe,{story:true}); }
     else { euleRuft=!!SF_LEVEL[key].eule; sfStart(key); }
   }
@@ -11599,33 +11699,114 @@ window.addEventListener('beforeinstallprompt', function(e){
   function storyOeffnen(){ if(!story.gesehen.intro){ teardownActive(); hideAllScreens(); szeneSpielen('intro',()=>{ story.gesehen.intro=true; story.fertig.haus=true; story.weiter=Math.max(1,story.weiter); storySichern(); storyKarte(); }); } else storyKarte(); }
 
   // ---------- Level 2: Ufo-Jagd (Haken im Racing-Modus) ----------
-  // Uhr ist raceElapsed(), die im offenen Fenster steht. Akku: 100 %, 1,3 % je Sekunde, eine Station bringt 40 % –
-  // mit zwei von drei Stationen reicht er immer fuer 120 s, mit einer nie.
-  const UFO_ZEIT=120, UFO_STATION=[27,58,88], UFO_VERBRAUCH=1.3, UFO_LADUNG=40;
-  function ufoNeu(){ race.leben=race.max=3; const v=$('race-host').querySelector('.race-view'), sp=race.stepPx; race.ufo={ x:3, el:el('div','race-ufo'), strahl:null, akku:100, zeit:0, st:0, geladen:0, naechst:7, z:mulberry32(race.seed^77) }; const u=race.ufo; u.el.innerHTML=ufoSvg(true); u.el.style.width=(sp*3)+'px'; u.el.style.top=(-sp*0.1)+'px'; race.fxEl.appendChild(u.el); u.leiste=el('div','race-akku','' ); u.leiste.innerHTML='<i></i>'; v.appendChild(u.leiste); ufoStellen(); sfx('ufo'); }
+  // Uhr ist raceElapsed(), die im offenen Fenster steht. Die Jagd dauert 150 s, jede Muenze zieht 5 s ab, kuerzer als 90 s wird sie nie.
+  // Akku: 100 %, 1,15 % je Sekunde, eine Ladeflaeche bringt 40 % – zwei von drei reichen auch ohne Muenze immer (Rest 7 %), eine nur
+  // mit mindestens sechs Muenzen, keine nie. Die Ladeflaechen haengen am Fortschritt (ufoWeit), nicht an der Uhr: wer Zeit abzieht,
+  // bekommt sie entsprechend frueher. UFO_MUENZE: im Mittel alle so viel Sekunden eine Muenze, unabhaengig vom Tempo.
+  const UFO_ZEIT=150, UFO_MIN=90, UFO_BONUS=5, UFO_STATION=[35,75,112], UFO_VERBRAUCH=1.15, UFO_LADUNG=40, UFO_VORLAUF=3, UFO_ABSTAND=6, UFO_REIHEN=4, UFO_MUENZE=7, UFO_STURZ=2;
+  const ufoEnde=()=>Math.max(UFO_MIN, UFO_ZEIT-race.ufo.abzug), ufoRest=()=>Math.max(0, ufoEnde()-race.ufo.zeit), ufoWeit=()=>UFO_ZEIT-ufoRest();
+  function ufoNeu(){
+    race.leben=race.max=3; const v=$('race-host').querySelector('.race-view'), sp=race.stepPx;
+    const u=race.ufo={ x:3, el:el('div','race-ufo'), sicht:v, strahl:null, akku:100, zeigt:100, zeit:0, abzug:0, st:0, geladen:0, naechst:7, ruf:null, feld:null, letzte:-99, stufe:0, puls:-1, pulsBis:0, laedtBis:0, sturz:0, knall:0, kopf:'', z:mulberry32(race.seed^77) };
+    u.el.innerHTML='<div class="uf-naeh"><div class="uf-wank"><div class="uf-strahlen"></div><div class="uf-rauch">'+'<i></i>'.repeat(6)+'</div><div class="uf-bild"></div>'+ufoLampen(0)+ufoLampen(1)+'<div class="uf-luke"></div></div></div>';
+    u.el.style.width=(sp*3)+'px'; race.fxEl.appendChild(u.el);
+    u.leiste=el('div','race-akku',''); u.leiste.innerHTML='<i></i>'; v.appendChild(u.leiste);
+    v.appendChild(el('div','ufo-glut'));
+    u.lage=el('div','ufo-boden'); race.gridEl.insertBefore(u.lage, race.groundEl.nextSibling);
+    ufoSchaden(1); ufoStellen(); sfx('ufo');
+  }
   function ufoStellen(){ const u=race.ufo; u.el.style.transform=`translateX(${race.pad+(u.x-1)*race.stepPx}px)`; }
-  // Neue Reihe: Ladestation (drei Spalten breit, ohne Hindernisse); Raketen kommen aus dem Ufo
-  function ufoReihe(r){ const u=race.ufo; if(!u) return r; if(u.st<UFO_STATION.length && raceElapsed()>=UFO_STATION[u.st]){ u.st++; r.objs.fill(null); r.lade=Math.floor(u.z()*(RACE_COLS-2)); u.frei=3; fundZeigen(race.fxEl, race.pad+(r.lade+1.5)*race.stepPx, race.stepPx*2.6, T('Ladestation!','Charger!')); return r; }
-    if(u.frei>0){ u.frei--; r.objs.fill(null); return r; } const i=r.objs.indexOf('rocket'); if(i>=0 && i!==u.x && !r.objs[u.x] && u.z()<0.6){ r.objs[i]=null; r.objs[u.x]='rocket'; } return r; }
+  // Schaden in vier Stufen: neues Bild, mehr Rauch, staerkeres Schlingern. Nur Inszenierung.
+  function ufoSchaden(n){
+    const u=race.ufo; if(n<=u.stufe) return; const erst=!u.stufe; u.stufe=n;
+    u.el.querySelector('.uf-bild').innerHTML=ufoSvg(n); u.el.className='race-ufo s'+n; u.sicht.classList.toggle('endspurt', n>=4);
+    if(!erst){ ufoKnall(0.5+Math.random()*2, 1, 0.8); ufoBeben(); }
+  }
+  function ufoBeben(){ const v=race.ufo.sicht; v.classList.remove('beben'); void v.offsetWidth; v.classList.add('beben'); }
+  // Explosion am Ufo (dx, dy in Feldern ab seiner linken oberen Ecke)
+  function ufoKnall(dx, dy, g){ const u=race.ufo, c=race.cell*(g||1), o=el('div','uf-knall'); o.style.cssText=`width:${c}px;height:${c}px;left:${(dx*race.stepPx-c/2).toFixed(0)}px;top:${(dy*race.stepPx-c/2).toFixed(0)}px`; u.el.querySelector('.uf-wank').appendChild(o); spawnExplosion(o); setTimeout(()=>o.remove(),800); }
+  // Neue Reihe: die Ladeflaeche ist drei Spalten breit und vier Reihen lang, ganz ohne Hindernisse, und laedt auf jeder ihrer Reihen.
+  // Raketen starten sichtbar in der Luke des Ufos und fliegen von dort in ihre Spalte.
+  function ufoReihe(r){
+    const u=race.ufo; if(!u) return r;
+    if(u.sturz){ r.objs.fill(null); return r; }
+    if(u.ruf && raceElapsed()>=u.ruf.ab){ u.feld={ x:u.ruf.x, py:r.py, n:UFO_REIHEN, el:ufoFlaeche(u.ruf.x) }; u.ruf.aus=true; u.letzte=raceElapsed(); }
+    if(u.feld && u.feld.n>0){ u.feld.n--; r.objs.fill(null); r.feld=u.feld; return r; }
+    const i=r.objs.indexOf('rocket'); let x=i; if(i>=0 && i!==u.x && !r.objs[u.x] && u.z()<0.6){ r.objs[i]=null; r.objs[u.x]='rocket'; x=u.x; }
+    if(x>=0){ if(x!==u.x) r.rkAnim={[x]:{ dx:u.x-x, dy:0, t0:Date.now(), ms:Math.max(200, Math.min(620, raceInterval()*5)) }}; ufoBlitz('feuert', 260); sfx('zisch'); }
+    return r;
+  }
+  function ufoBlitz(k, ms){ const l=race.ufo.el; l.classList.add(k); setTimeout(()=>l.classList.remove(k), ms); }
+  // Ladeflaeche: zwei Regenbogen, zu Pfeilen geknickt, auf dunklem Grund. Helle Baender auf Nachtblau tragen die Form auch ohne Farbe.
+  function ladeSvg(){ const k='lf'+(++bildNr), F=['#ef9d9d','#f4bb88','#f5dd90','#b4dca0','#8fd3d8','#9db4ee','#c8a5ea'];
+    const pfeil=(y)=>sP(`M6 ${y+46}L75 ${y}L144 ${y+46}V${y+107}L75 ${y+61}L6 ${y+107}Z`,'#0e1230',0)+F.map((f,i)=>`<path d="M6 ${y+46+i*8.300}L75 ${y+i*8.300}L144 ${y+46+i*8.300}V${y+54.500+i*8.300}L75 ${y+8.500+i*8.300}L6 ${y+54.500+i*8.300}Z" fill="${f}"/>`).join('')+`<path d="M6 ${y+46}L75 ${y}L144 ${y+46}" fill="none" stroke="#fffdf4" stroke-width="3.200" stroke-linejoin="round"/><path d="M6 ${y+105}L75 ${y+59}L144 ${y+105}" fill="none" stroke="#1a1626" stroke-width="1.500" opacity="0.5"/>`;
+    const blitz=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M2 -11L-8 2H-1L-3 11L8 -3H1Z" fill="#ffe98a" stroke="#1a1626" stroke-width="2" stroke-linejoin="round"/>`;
+    return `<svg viewBox="0 0 150 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f7c"/><stop offset="1" stop-color="#1a1d45"/></linearGradient></defs><rect x="1.500" y="1.500" width="147" height="197" rx="15" fill="url(#${k})" stroke="#1a1626" stroke-width="3"/>`
+      +`<svg x="5" y="5" width="140" height="190" viewBox="5 5 140 190">${pfeil(-2)}${pfeil(91)}</svg>`+blitz(75,104,1.150)+blitz(75,186,0.900)
+      +`<rect x="4.500" y="4.500" width="141" height="191" rx="12.500" fill="none" stroke="#fffbe6" stroke-width="2.600"/>`+[24,62,100,138,176].map(y=>`<circle cx="4.800" cy="${y}" r="3.100" fill="#fffbe6" stroke="#1a1626" stroke-width="1"/><circle cx="145.200" cy="${y}" r="3.100" fill="#fffbe6" stroke="#1a1626" stroke-width="1"/>`).join('')+'</svg>'; }
+  function ufoFlaeche(x){ const e=el('div','lade-flaeche'), sp=race.stepPx; e.style.cssText=`left:${race.pad+x*sp}px;width:${3*sp-race.gap}px;height:${UFO_REIHEN*sp-race.gap}px`; e.innerHTML='<div class="lf-schein"></div>'+ladeSvg()+'<div class="lf-fenster"><div class="lf-welle"></div></div>'; race.ufo.lage.appendChild(e); return e; }
+  // Einmal je Takt: die Flaeche haengt an ihrer untersten Reihe und faehrt mit dem Gitter mit
+  function ufoFeldStellen(){ const u=race.ufo, f=u.feld; if(!f || !f.el) return; const y=f.py-race.topPy; if(y-UFO_REIHEN>RACE_ROWS){ f.el.remove(); f.el=null; return; } f.el.style.transform=`translateY(${(race.pad+(y-UFO_REIHEN+1)*race.stepPx).toFixed(1)}px)`; }
+  // Ankuendigung: drei Sekunden vorher leuchten die drei Spuren auf, mit Schild unter dem Ufo
+  function ufoRufen(t){ const u=race.ufo, x=Math.floor(u.z()*(RACE_COLS-2)), e=el('div','lade-ruf'), sp=race.stepPx; u.ruf={ x, ab:t+UFO_VORLAUF, el:e };
+    e.style.cssText=`left:${race.pad+x*sp}px;width:${3*sp-race.gap}px;--sp:${sp}px`; e.innerHTML=`<div class="lr-bahn"></div><b><svg viewBox="0 0 16 22"><path d="M10 1L2 12H7.500L6 21L14 9H8.500Z"/></svg>${T('Ladefläche','Charge pad')}</b>`;
+    race.carEl.parentNode.insertBefore(e, race.fxEl); sfx('ruf'); }
+  function ufoMuenze(){
+    const u=race.ufo, vor=ufoRest(); u.abzug+=UFO_BONUS; const weg=Math.round(vor-ufoRest()), jetzt=Date.now(); sfx(weg>0?'zeit':'coin'); if(weg>0) u.pulsBis=jetzt+700;
+    fundZeigen(race.carEl.parentNode, race.carEl.offsetLeft+race.carEl.offsetWidth/2, race.carEl.offsetTop, weg>0?`\u2212${weg} s`:'★', 'zeit'); raceRenderStats();
+  }
+  // Geladen: Ring, Regenbogenfunken stuerzen auf das Motorrad zu, der Akkubalken leuchtet
+  function ufoLaden(f){
+    const u=race.ufo; f.war=true; u.geladen++; u.akku=Math.min(100,u.akku+UFO_LADUNG); u.laedtBis=Date.now()+900; sfx('lade');
+    const c=race.cell, x=race.pad+race.carX*race.stepPx+c/2, y=race.pad+race.carRow*race.stepPx+c/2, F=['#ef9d9d','#f4bb88','#f5dd90','#b4dca0','#8fd3d8','#9db4ee','#c8a5ea'];
+    fundZeigen(race.carEl.parentNode, x, race.carEl.offsetTop, '+'+UFO_LADUNG+' %','laden'); if(f.el) f.el.classList.add('voll');
+    u.leiste.classList.add('laedt'); setTimeout(()=>u.leiste.classList.remove('laedt'),1000);
+    for(let i=0;i<18;i++){ const e=el('div','lf-funke'), w=Math.random()*6.283, r=c*(1.5+Math.random()*1.3); e.style.cssText=`left:${x}px;top:${y}px;--f:${F[i%7]};--dx:${(Math.cos(w)*r).toFixed(0)}px;--dy:${(Math.sin(w)*r).toFixed(0)}px;animation-delay:${(Math.random()*0.28).toFixed(2)}s`; race.fxEl.appendChild(e); setTimeout(()=>e.remove(),900); }
+    raceRender();
+  }
+  // Herzschlag der letzten 15 Sekunden: wird heller und schneller. Kein Klang aus sfx(), weil sich die Tonhoehe aendert.
+  function ufoPuls(rest){ if(sfxStumm || !sfxOn || !audioResume()) return; const t=audioCtx.currentTime, h=1+(15-rest)/15; tone(70*h,0.16,'sine',t,0.42,44); tone(70*h,0.12,'sine',t+0.17,0.3,44); tone(330*h,0.07,'triangle',t,0.09); if(rest<=5) tone(660*h,0.09,'square',t,0.06); }
+  // Der Absturz: die Strecke rollt weiter, Hindernisse sind weggeblasen, das Ufo trudelt brennend auf die Bahn
+  function ufoStuerzen(t){
+    const u=race.ufo; u.sturz=t; u.knall=0; if(u.strahl){ u.strahl.el.remove(); u.strahl=null; } if(u.ruf) u.ruf.el.remove();
+    race.grid.forEach(r=>{ r.objs.fill(null); r.unter=null; r.rkAnim=null; });
+    u.el.classList.add('stuerzt'); u.sicht.classList.remove('endspurt'); u.sicht.appendChild(el('div','ufo-blitz')); ufoBeben(); ufoKnall(1.5,1,1.3); sfx('daemonAus'); sfx('sturz'); haptik('crash'); raceRender(); raceRenderStats();
+  }
   function ufoTakt(){ // Rueckgabe false: Fahrt vorbei
-    const u=race.ufo, t=raceElapsed(); if(!u) return true; const dt=Math.max(0,t-u.zeit); u.zeit=t; u.akku=Math.max(0,u.akku-dt*UFO_VERBRAUCH);
-    const r=raceCarRowData(); if(r && r.lade!=null && !r.war && race.carX>=r.lade && race.carX<=r.lade+2){ r.war=true; u.geladen++; u.akku=Math.min(100,u.akku+UFO_LADUNG); sfx('win'); fundZeigen(race.carEl.parentNode, race.carEl.offsetLeft+race.carEl.offsetWidth/2, race.carEl.offsetTop, '+'+UFO_LADUNG+' %','gut'); const e=r.els&&r.els['l'+r.lade]; if(e) e.classList.add('voll'); }
-    u.leiste.firstChild.style.transform=`scaleX(${u.akku/100})`; u.leiste.classList.toggle('knapp',u.akku<25);
+    const u=race.ufo, t=raceElapsed(); if(!u) return true; const dt=Math.max(0,t-u.zeit); u.zeit=t;
+    if(u.sturz){ const s=t-u.sturz; while(u.knall<4 && s>[0.35,0.75,1.1,1.55][u.knall]){ const n=u.knall++; if(n<3) ufoKnall([0.6,2.3,1.4][n],[0.9,0.7,1.2][n],0.9); else { ufoKnall(1.5,1,2.6); ufoBeben(); u.sicht.appendChild(el('div','ufo-blitz')); } }
+      if(s>=UFO_STURZ){ u.el.classList.add('wrack'); raceZiel(); return false; } return true; }
+    u.akku=Math.max(0,u.akku-dt*UFO_VERBRAUCH); const weit=ufoWeit(), rest=ufoRest();
+    race.coinProb=raceInterval()/1000/UFO_MUENZE;
+    // Ladeflaeche ankuendigen und ueberfahren
+    if(!u.ruf && u.st<UFO_STATION.length && weit>=UFO_STATION[u.st]-UFO_VORLAUF && t>=u.letzte+UFO_ABSTAND-UFO_VORLAUF){ u.st++; ufoRufen(t); }
+    const r=raceCarRowData(), f=r && r.feld; if(f && !f.war && race.carX>=f.x && race.carX<=f.x+2) ufoLaden(f);
+    if(u.ruf && u.ruf.aus && (u.feld.war || race.topPy+race.carRow<u.feld.py-UFO_REIHEN)){ const e=u.ruf.el; e.classList.add('weg'); setTimeout(()=>e.remove(),300); u.ruf=null; }
+    u.zeigt+=(u.akku-u.zeigt)*Math.min(1,dt*9); u.leiste.firstChild.style.transform=`scaleX(${(u.zeigt/100).toFixed(4)})`; const knapp=u.akku<25; if(u.knapp!==knapp){ u.knapp=knapp; u.leiste.classList.toggle('knapp',knapp); }
+    if(rest<=15) ufoSchaden(4); else if(weit>=105) ufoSchaden(3); else if(weit>=55) ufoSchaden(2);
+    if(rest<=15){ const p=Math.ceil(rest<=5?rest*2:rest); if(p!==u.puls){ u.puls=p; ufoPuls(rest); ufoTruemmer(); } }
     if(Math.abs(t-(u.zog||0))>0.5){ u.zog=t; if(!u.strahl){ const w=race.carX; if(w!==u.x && u.z()<0.75){ u.x=clamp(u.x+Math.sign(w-u.x),0,RACE_COLS-1); ufoStellen(); } } raceRenderStats(); }
-    // Laser: Spalte streift sich 1,2 s lang, dann brennt der Strahl 0,35 s
-    if(!u.strahl && t>u.naechst && t<UFO_ZEIT-2){ const s=el('div','race-laser'); s.style.left=(race.pad+u.x*race.stepPx)+'px'; s.style.width=race.cell+'px'; race.fxEl.appendChild(s); u.strahl={ el:s, x:u.x, ab:t+1.2*SF_TEMPO[race.diffKey], bis:t+1.2*SF_TEMPO[race.diffKey]+0.35 }; s.style.setProperty('--holt',(1200*SF_TEMPO[race.diffKey])+'ms'); sfx('holt'); }
-    if(u.strahl){ const s=u.strahl; if(t>=s.ab && !s.an){ s.an=true; s.el.classList.add('an'); sfx('laser'); } if(s.an && race.carX===s.x && !raceGeschuetzt()){ if(!raceTreffer()) return false; } if(t>=s.bis){ s.el.remove(); u.strahl=null; u.naechst=t+(4+u.z()*2.5)*SF_TEMPO[race.diffKey]; } }
+    // Laser: Spalte streift sich 1,2 s lang, dann brennt der Strahl 0,35 s. Dabei haelt das Ufo still
+    if(!u.strahl && t>u.naechst && rest>2){ const s=el('div','race-laser'), ms=1200*SF_TEMPO[race.diffKey]; s.style.left=(race.pad+u.x*race.stepPx)+'px'; s.style.width=race.cell+'px'; race.fxEl.appendChild(s); u.strahl={ el:s, x:u.x, ab:t+ms/1000, bis:t+ms/1000+0.35 }; s.style.setProperty('--holt',ms+'ms'); u.el.style.setProperty('--holt',ms+'ms'); u.el.classList.add('zielt'); sfx('holt'); }
+    if(u.strahl){ const s=u.strahl; if(t>=s.ab && !s.an){ s.an=true; s.el.classList.add('an'); u.el.classList.remove('zielt'); sfx('laser'); ufoBlitz('feuert',350); } if(s.an && race.carX===s.x && !raceGeschuetzt()){ if(!raceTreffer()) return false; } if(t>=s.bis){ s.el.remove(); u.strahl=null; u.naechst=t+(4+u.z()*2.5)*SF_TEMPO[race.diffKey]; } }
     if(u.akku<=0){ race.leer=true; race.leben=0; raceGameOver(); return false; }
-    if(t>=UFO_ZEIT){ u.el.classList.add('stuerzt'); raceZiel(); return false; }
+    if(rest<=0) ufoStuerzen(t);
     return true; }
-  function ufoKopf(){ const u=race.ufo, rest=Math.max(0,Math.ceil(UFO_ZEIT-(u?u.zeit:0))); return `<span class="st" style="color:#f6ead0">${kampfLeben(race)}</span>`+kopfWert(T('Akku','Battery'),Math.round(u?u.akku:100)+'&nbsp;%')+kopfWert(T('Noch','Left'),zeitText(rest))+kopfZone(raceCarRowData().zone); }
-  function ufoEndtext(gewonnen){ return gewonnen ? endeTitel(T('Das Ufo stürzt ab!','The UFO is going down!'))+T(`Zwei Minuten drangeblieben, <b>${race.ufo.geladen} von 3</b> Ladestationen genutzt.`,`Kept on its tail for two minutes, used <b>${race.ufo.geladen} of 3</b> chargers.`) : race.leer ? endeTitel(T('Akku leer!','Battery empty!'),true)+T('Du brauchst mindestens zwei der drei Ladestationen – die breiten Felder mit dem Blitz.','You need at least two of the three chargers – the wide pads with the bolt.') : endeTitel(T('Abgeworfen!','Thrown off!'),true)+T('Das Ufo feuert immer aus seiner Spalte. Streift sich die Bahn unter ihm, kommt der Laser.','The UFO always fires from its own column. When the lane below it turns striped, the laser is coming.'); }
+  // Abgefallene Teile am Streckenrand, ausserhalb der Spuren – sie sind Schmuck und treffen nichts
+  function ufoTruemmer(){ const sp=race.stepPx, r=Math.max(6,race.rand); for(const s of [0,1]){ if(Math.random()<0.35) continue; const e=el('div','uf-teil'), g=sp*(0.2+Math.random()*0.16); e.style.cssText=`width:${g}px;height:${g}px;left:${s?RACE_COLS*sp+r*0.3-g/2:-r*0.5-g/2}px;--h:${RACE_ROWS*sp}px;--f:${eins(['#cbbbe8','#f2c14e','#ff9fd2'])};--w:${(Math.random()*900-450).toFixed(0)}deg`; race.fxEl.appendChild(e); setTimeout(()=>e.remove(),900); } }
+  // Der Kopf wird in jedem Takt angefragt. Geschrieben wird nur, was sich geaendert hat; feste Breiten halten die Zeile ruhig.
+  function ufoKopf(){ const u=race.ufo, puls=u ? u.pulsBis-Date.now() : 0;
+    return `<span class="st" style="color:#f6ead0">${kampfLeben(race)}</span><span class="st ufo-w">${T('Akku','Battery')} <b>${Math.round(u?u.akku:100)}&nbsp;%</b></span><span class="st ufo-w zeit${puls>0?' puls':''}"${puls>0?` style="--da:${Math.round(puls-700)}ms"`:''}>${T('Noch','Left')} <b>${zeitText(Math.ceil(u?ufoRest():UFO_ZEIT))}</b></span>`+kopfZone(raceCarRowData().zone); }
+  function ufoEndtext(gewonnen){ const u=race.ufo, n=race.coins;
+    return gewonnen ? endeTitel(T('Das Ufo stürzt ab!','The UFO is going down!'))+T(`Nach <b>${zeitText(Math.round(u.sturz))}</b> Minuten war Schluss: <b>${u.geladen} von 3</b> Ladeflächen erwischt, <b>${n}</b> ${n===1?'Münze':'Münzen'} gesammelt.`,`It was over after <b>${zeitText(Math.round(u.sturz))}</b> minutes: <b>${u.geladen} of 3</b> charge pads hit, <b>${n}</b> ${n===1?'coin':'coins'} collected.`)
+      : race.leer ? endeTitel(T('Akku leer!','Battery empty!'),true)+T('Du brauchst mindestens zwei der drei Ladeflächen – die großen Regenbogenpfeile. Und jede Münze verkürzt die Jagd um fünf Sekunden.','You need at least two of the three charge pads – the big rainbow arrows. And every coin makes the chase five seconds shorter.')
+      : endeTitel(T('Abgeworfen!','Thrown off!'),true)+T('Das Ufo feuert immer aus seiner Spalte. Streift sich die Bahn unter ihm, kommt der Laser.','The UFO always fires from its own column. When the lane below it turns striped, the laser is coming.'); }
 
   // ---------- Level 5: Das Tor (Haken im Kreis-Modus) ----------
   function torKreis(diffKey, ov){ seedRng(storySamen('tor')); try{ return buildCircleConfig(diffKey, ov); } finally{ unseedRng(); } }
   function torMitte(pose, h){ const a=[[0,0],[-150,0],[-90,-90],[-40,-140]][pose]||[0,0]; return `<div class="tor-ritter" style="height:${Math.round(h*1.3)}px;--al:${a[0]}deg;--ar:${a[1]}deg">${puppe('ritter',{gesicht:['neutral','froh','entschlossen','boese'][pose]||'neutral'})}</div>`; }
   function torMarker(g, k, s){ g.innerHTML=`<g transform="scale(${(k*1.05).toFixed(3)})"><g class="cat-body">${kralleInner()}</g></g><text class="step-label" x="0" y="${(-15*k).toFixed(1)}" font-size="${(19*(s||1)).toFixed(1)}"></text>`; return g; }
-  function storyKurz(modus){ return modus==='racing' ? T('Bleib dem Ufo <b>zwei Minuten</b> auf den Fersen. Es wirft <b>Raketen</b> und schießt <b>Laser</b>: Streift sich die Bahn unter ihm, brennt dort gleich der Strahl. Der <b>Akku</b> deines Motorrads reicht nicht – fahr über mindestens <b>zwei der drei Ladestationen</b> (breite Felder mit Blitz). Du hast <b>drei Leben</b>. Die <b>Farbzonen</b> verdrehen deine Lenkung, und zwar bei jedem Versuch gleich.','Stay on the UFO’s heels for <b>two minutes</b>. It drops <b>rockets</b> and fires <b>lasers</b>: when the lane below it turns striped, the beam is about to burn. Your motorbike’s <b>battery</b> will not last – ride over at least <b>two of the three chargers</b> (wide pads with a bolt). You have <b>three lives</b>. The <b>colour zones</b> twist your steering, the same way on every attempt.')
+  function storyKurz(modus){ return modus==='racing' ? T('Bleib dem Ufo <b>zweieinhalb Minuten</b> auf den Fersen. Jede <b>Münze</b> zieht davon <b>5 Sekunden</b> ab. Der <b>Akku</b> deines Motorrads reicht nicht so weit – fahr über mindestens <b>zwei der drei Ladeflächen</b> (große <b>Regenbogenpfeile</b>, kurz vorher leuchten ihre Spuren auf). Nur wer viele Münzen sammelt, schafft es auch mit einer. Das Ufo wirft <b>Raketen</b> und schießt <b>Laser</b>: Streift sich die Bahn unter ihm, brennt dort gleich der Strahl. Du hast <b>drei Leben</b>. Die <b>Farbzonen</b> verdrehen deine Lenkung, und zwar bei jedem Versuch gleich.','Stay on the UFO’s heels for <b>two and a half minutes</b>. Every <b>coin</b> takes <b>5 seconds</b> off that. Your motorbike’s <b>battery</b> will not last that long – ride over at least <b>two of the three charge pads</b> (big <b>rainbow arrows</b>, their lanes light up shortly before). Only with plenty of coins can you make it on one. The UFO drops <b>rockets</b> and fires <b>lasers</b>: when the lane below it turns striped, the beam is about to burn. You have <b>three lives</b>. The <b>colour zones</b> twist your steering, the same way on every attempt.')
     : T('Wähle pro Zug eine Zahl: Die <b>Kralle des Dämons</b> wandert genau so viele Felder weiter. Zusätzlich dreht sich <b>jeder Ring</b> nach seiner eigenen, verborgenen Regel. Berührt dein Feld einen <b>Stern</b> eines Nachbarrings, greift die Kralle hinüber. Ganz innen liegt der <b>Tor-Ring</b> mit einem einzigen Stern – dahinter springt das Schloss auf. Tipp auf die <b>Figur</b> in der Mitte: Sie wechselt die Haltung und verändert damit eine Regel. Jeder Zug kostet ein <b>Herz</b>, außer er endet auf einem Stern.','Pick a number each turn: the <b>demon’s claw</b> moves exactly that many cells. On top of that <b>every ring</b> turns by its own hidden rule. If your cell touches a <b>star</b> on a neighbouring ring, the claw reaches across. Innermost lies the <b>gate ring</b> with a single star – behind it the lock springs open. Tap the <b>figure</b> in the middle: it changes its stance and with it one of the rules. Every move costs a <b>heart</b> unless it ends on a star.'); }
 
   function storyVorschau(){ return `<svg viewBox="0 150 360 270" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">${kulisseGanz('wald')}<g transform="translate(196 196) scale(0.62) rotate(-7)">${ufoSvg(false).replace(/<svg[^>]*>/,'<g>').replace('</svg>','</g>')}</g></svg><div class="rt">${puppe(heldArt(),{gesicht:'wirr',l:'waffe'})}</div>`; }
